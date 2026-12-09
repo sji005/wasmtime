@@ -11,6 +11,19 @@
   "z3_archive_sha256": "d56f60b06f432f33de5810f7f1a384a339131f361e2d54d08ea83eea14326880",
   "fixpoint_release_asset": 648710606,
   "fixpoint_archive_sha256": "7f23b085b848d42ce91618c722cf867ca16e2b570d5d2427138ed80a99d80f9a",
+  "fixpoint_build": {
+    "repository": "https://github.com/ucsd-progsys/liquid-fixpoint.git",
+    "revision": "0b924442ce26a8f270bffac18ba6295bc7411646",
+    "tree": "abb042f646e463088093342e0be091699fde7f71",
+    "stack_version": "3.7.1",
+    "stack_url": "https://github.com/commercialhaskell/stack/releases/download/v3.7.1/stack-3.7.1-linux-x86_64-bin",
+    "stack_sha256": "c9ba670e7efd3f3807528e60ad09667dd37eba3d941c7edf6ab09d938abc70a8",
+    "config_git_blobs": {
+      "stack.yaml": "f6ea86fa1849bb84478f666ead104098745a2aff",
+      "stack.yaml.lock": "19bdddd82389a2dbabbe084229556f089ee9c44f",
+      "cabal.project": "64ae3d9a2dc971467c60bc811a54f1500e5f1c12"
+    }
+  },
   "reviewed_flux_spec_git_blobs": {
     "lib/flux-core/src/slice/mod.rs": "c8922ac0482a0cffe1ddec5de06528072fc1d95b",
     "lib/flux-core/src/slice/index.rs": "bf5942da3c72407fb36c9be23551179f8f6cf5fb",

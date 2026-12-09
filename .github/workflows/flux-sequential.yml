@@ -15,6 +15,10 @@ on:
       - 'verification/flux/iovec_metadata.rs'
       - 'verification/flux/probe_original.py'
       - 'verification/flux/check_original_contracts.py'
+      - 'verification/flux/build_fixpoint.py'
+      - 'verification/flux/check_fixpoint_build.py'
+      - 'verification/flux/install.sh'
+      - 'verification/flux/pins.json'
       - '.github/workflows/flux-sequential.yml'
 
 permissions:
@@ -35,7 +39,8 @@ jobs:
       - name: Check source scope and Python syntax
         run: |
           python3 verification/flux/check_sources.py
-          python3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py verification/flux/check_iovec_metadata.py
+          python3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py verification/flux/check_iovec_metadata.py verification/flux/build_fixpoint.py verification/flux/check_fixpoint_build.py
+          bash -n verification/flux/install.sh
       - name: Install pinned Rust compiler
         run: |
           rustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools
@@ -52,7 +57,8 @@ jobs:
             ~/.cargo/bin/cargo-flux
             ~/.cargo/bin/z3
             ~/.cargo/bin/fixpoint
-          key: flux-fd-read-ubuntu24-x64-${{ hashFiles('verification/flux/install.sh', 'verification/flux/pins.json') }}
+            ~/.cache/fd-read-toolchain
+          key: flux-fd-read-ubuntu24-x64-${{ hashFiles('verification/flux/install.sh', 'verification/flux/pins.json', 'verification/flux/build_fixpoint.py', 'verification/flux/check_fixpoint_build.py') }}
       - name: Bootstrap unmodified checker if unavailable
         if: steps.flux-cache.outputs.cache-hit != 'true'
         run: bash verification/flux/install.sh
@@ -66,7 +72,10 @@ jobs:
             ~/.cargo/bin/cargo-flux
             ~/.cargo/bin/z3
             ~/.cargo/bin/fixpoint
+            ~/.cache/fd-read-toolchain
           key: ${{ steps.flux-cache.outputs.cache-primary-key }}
+      - name: Verify rebuilt or cached solver identity and retain build provenance
+        run: python3 verification/flux/check_fixpoint_build.py
       - name: Record baseline driver identity and run positive and negative controls
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT

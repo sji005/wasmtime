@@ -1,7 +1,18 @@
-# Proposed recovery of the pinned Fixpoint solver
+# Recovery of the pinned Fixpoint solver
 
-Status: proposal for user discussion; not implemented. No solver pin, verifier
-flag, production body or trusted specification has been changed.
+Status: source-build recovery approved by the user on December 9, 2026, in
+response to the proposal below. Implementation is prepared; no new build or
+proof result is claimed until its Actions run completes. The historical archive
+pin is retained. Flux, Rust, Z3, proof flags and production bodies are unchanged.
+
+The builder uses Stack 3.7.1 from its official release, with executable SHA-256
+`c9ba670e7efd3f3807528e60ad09667dd37eba3d941c7edf6ab09d938abc70a8`.
+It verifies the historical source tree and configuration blobs, uses
+`--lock-file=error-on-write`, and rejects tracked source changes. Its build
+receipt records the executable SHA-256, GHC identity, dependency list and
+commands. The environment gate matches the executable to that receipt and
+still requires every existing positive/negative control. Cached toolchains
+retain the receipt and build log and must pass the same identity gate.
 
 ## Failure observed after Actions was re-enabled
 

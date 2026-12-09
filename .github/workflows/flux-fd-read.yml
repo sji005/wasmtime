@@ -55,7 +55,8 @@ jobs:
             ~/.cargo/bin/cargo-flux
             ~/.cargo/bin/z3
             ~/.cargo/bin/fixpoint
-          key: flux-fd-read-ubuntu24-x64-${{ hashFiles('verification/flux/install.sh', 'verification/flux/pins.json') }}
+            ~/.cache/fd-read-toolchain
+          key: flux-fd-read-ubuntu24-x64-${{ hashFiles('verification/flux/install.sh', 'verification/flux/pins.json', 'verification/flux/build_fixpoint.py', 'verification/flux/check_fixpoint_build.py') }}
       - name: Bootstrap pinned checker and solvers
         if: steps.flux-cache.outputs.cache-hit != 'true'
         run: bash verification/flux/install.sh
@@ -69,7 +70,10 @@ jobs:
             ~/.cargo/bin/cargo-flux
             ~/.cargo/bin/z3
             ~/.cargo/bin/fixpoint
+            ~/.cache/fd-read-toolchain
           key: ${{ steps.flux-cache.outputs.cache-primary-key }}
+      - name: Verify rebuilt or cached solver identity and retain build provenance
+        run: python3 verification/flux/check_fixpoint_build.py
       - name: M0 arithmetic, slice and pointer acceptance and rejection
         run: python3 verification/flux/check_environment.py --output-dir artifacts/fd-read/environment
       - name: Collect original-body feasibility diagnostics (not a spatial proof)
@@ -123,6 +127,13 @@ jobs:
         with:
           name: fd-read-environment
           path: artifacts/fd-read/environment
+          if-no-files-found: warn
+      - name: Retain solver source-build provenance including failures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fd-read-solver-bootstrap
+          path: artifacts/fd-read/bootstrap
           if-no-files-found: warn
       - name: Retain actual compiler invocations and open diagnostics
         if: always()

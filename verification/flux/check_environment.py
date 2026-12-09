@@ -89,6 +89,9 @@ def main():
         for tool in ("rustc", "flux", "z3", "fixpoint"):
             if not shutil.which(tool):
                 raise FileNotFoundError(f"Missing tool: {tool}")
+        from check_fixpoint_build import verify
+        report["solver_build"] = verify()
+        save()
         for tool, flags in (("rustc", ["-vV"]), ("flux", ["--version"]), ("z3", ["--version"]), ("fixpoint", ["--version"])):
             code, log = run(f"version-{tool}", [tool, *flags])
             if code:

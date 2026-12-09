@@ -1,5 +1,16 @@
 # Execution checkpoint
 
+## Approved same-source Fixpoint rebuild
+
+The user approved the recorded recovery proposal. The prepared installer builds
+Fixpoint revision `0b924442ce26a8f270bffac18ba6295bc7411646` with its unchanged
+Stack resolver and lock, using checksum-pinned Stack 3.7.1. Build source and
+configuration are checked before/after compilation. Build receipts identify
+the new executable separately from the old archive. Cache identity is checked
+and the environment gate still requires all existing controls. Flux/Rust/Z3
+pins, production bodies, proof flags and trusted specifications are unchanged.
+No source-build success or new proof result is claimed yet.
+
 ## Actions restored; bootstrap checksum block
 
 The signed-in Actions page confirmed "Actions Enabled." The subsequent push
