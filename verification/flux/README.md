@@ -134,9 +134,15 @@ ordinary Rust before requiring an actual `E0999` refinement/overflow/bounds diag
 Syntax errors, unsupported constructs, timeouts and missing tools fail the gate;
 none count as bug evidence. Negative unsafe copies are compiled, never executed.
 All four probe sources, commands, hashes, versions and full logs are retained.
-The installer verifies solver archive hashes and reviewed external spec blobs;
-the upstream wrapper installation is not hermetic. A mutable fixpoint URL must
-fail closed if its pinned archive has changed.
+The installer verifies the Z3 archive, the Stack executable, the historical
+Fixpoint source/configuration blobs and reviewed Flux external-spec blobs.
+The user approved rebuilding the original Fixpoint revision after its archived
+nightly binary disappeared; the old archive digest remains historical evidence.
+The source lock is not regenerated. Build receipts record the new binary and
+are checked on cache restore and before environment controls. See
+[TOOLCHAIN_RECOVERY.md](TOOLCHAIN_RECOVERY.md). The upstream Flux wrapper build
+is still not hermetic; the new receipt does not establish historical binary
+equivalence or a fully hermetic build.
 
 The Wiggle regression test executes original Wiggle bodies and original
 MemoryRanges accessors. It covers exact-fit/empty/end/beyond-end ranges, untouched

@@ -7,6 +7,13 @@ also checked, including the selected slice length for slice-backed variants.
 The generated linker's `MemoryRanges` bound remains open. The checked bodies
 depend on the external primitive and standard-library assumptions below.
 
+On December 9 the user approved a distribution change for T-MACHINERY: rebuild
+the same recorded Fixpoint source revision with its unchanged Stack lock after
+the historical prebuilt artifact became unavailable. Flux, Rust, Z3 and proof
+flags stay pinned. The new executable is identified by a source-build receipt
+and still requires all existing controls; it is not claimed byte-identical to
+the historical binary. See [TOOLCHAIN_RECOVERY.md](TOOLCHAIN_RECOVERY.md).
+
 | ID | External assumption / machinery | Exact boundary and limitation |
 | --- | --- | --- |
 | T-LINMEM | Correct live selected linear-memory allocation, base/length, permissions and lifetime | The binding selects a Wasmtime Memory belonging to the caller's store. `MemoryRanges` retains Memory instance/index plus the StoreOpaque borrow; `.data()` and `.into_range_mut()` obtain base/current_length from that definition. Allocation origin correctness is assumed. Accessor forwarding, the consistency of `.len()` with that definition and guest offset validation still require checked contracts. The assumption never supplies guest-pointer validity. |

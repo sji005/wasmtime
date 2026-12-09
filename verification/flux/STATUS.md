@@ -1,5 +1,49 @@
 # Execution checkpoint
 
+## Rebuilt solver accepted; successful-offset contract checked
+
+[Run 48263914611](https://github.com/sji005/wasmtime/actions/runs/48263914611),
+source `6672ada7c178a469ae121980a4d06df2d333be0f`, completed the approved
+Fixpoint source rebuild using Stack 3.7.1, GHC 9.10.1 and the unchanged lock.
+The rebuilt solver SHA-256 is
+`36b3a477f009b065eba550c1298871b8c757a0362bb9d61b8294eb53710af1bb`.
+The source/configuration/identity checks and all three M0 negative controls
+passed. The Flux driver SHA-256 still matches the historical baseline:
+`62b01678134af6140f98c3ee24ac407d42b3988cfc36e001936c64e4f3ec25f9`.
+This is a new solver binary, not a historical binary-equivalence claim.
+
+The new annotation-only iovec probe checked the unchanged specialized
+`checked_mul(...).and_then(...)` expression with a successful-value contract:
+if the result is Some, its value is exactly `base + index * 8`. Together with
+the two existing isolated functions, Flux checked three bodies and solved 15
+constraints, with no trusted/ignored local bodies. The wrong-stride and
+wrong-base variants both compiled as Rust and failed this contract. The old
+exact-success contract still fails at `and_then`; this weaker success-value
+result cannot justify an unwrap/expect that requires guaranteed success.
+The generic production GuestPtr and iterator remain open.
+
+The same run repeated the original range proof (one body, seven constraints,
+101 excluded/trusted), three range mutations, the slice-backed accessor
+snapshot proof, the sequential worker bound and its extra-byte mutation, four
+file-read tests, and the extent snapshot controls. Unselected bodies remain
+unverified. No compiler crash occurred.
+
+The final step failed at the known production composition gap, rather than in
+the solver recovery. The original MemoryRanges probe reports E0999 at
+`memory.rs:1782` for pointer-add capacity and at `memory.rs:1781` for the exact
+returned slice length. The Wasmtime-enabled accessor snapshot reports E0999
+at `lib.rs:172`, on `data_range_mut(range).expect("range was validated")`.
+The isolated constructor and exposed-provenance probes still fail their
+postconditions. These are open refinement obligations, not a bug finding.
+
+Full artifact SHA-256:
+`183ab387f2129d4a88235fcd23db511c884d01b4b9b164b5b84cd826f115cba2`.
+Its archive, build receipt/configuration, gate report and selected exact
+diagnostics are retained under `evidence/run-48263914611/`. No production body,
+Flux specification, proof flag or trust boundary was relaxed. A proposed
+primitive-contract step is recorded in [SLICE_CONTRACT_REVIEW.md](SLICE_CONTRACT_REVIEW.md)
+for discussion before implementation. The full fd_read theorem remains open.
+
 ## Approved same-source Fixpoint rebuild
 
 The user approved the recorded recovery proposal. The prepared installer builds

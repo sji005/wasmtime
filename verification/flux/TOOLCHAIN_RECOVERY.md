@@ -1,8 +1,9 @@
 # Recovery of the pinned Fixpoint solver
 
 Status: source-build recovery approved by the user on December 9, 2026, in
-response to the proposal below. Implementation is prepared; no new build or
-proof result is claimed until its Actions run completes. The historical archive
+response to the proposal below. The rebuild and controls passed in
+[run 48263914611](https://github.com/sji005/wasmtime/actions/runs/48263914611).
+The historical archive
 pin is retained. Flux, Rust, Z3, proof flags and production bodies are unchanged.
 
 The builder uses Stack 3.7.1 from its official release, with executable SHA-256
@@ -13,6 +14,16 @@ receipt records the executable SHA-256, GHC identity, dependency list and
 commands. The environment gate matches the executable to that receipt and
 still requires every existing positive/negative control. Cached toolchains
 retain the receipt and build log and must pass the same identity gate.
+
+The accepted build used GHC 9.10.1 and produced executable SHA-256
+`36b3a477f009b065eba550c1298871b8c757a0362bb9d61b8294eb53710af1bb`.
+The unchanged Flux driver has the same hash as the historical baseline.
+All three checker negative controls passed, along with the component controls;
+the workflow later failed on the previously open Wasmtime slice/expect contract.
+See [the archived receipt](evidence/run-48263914611/bootstrap/fixpoint/receipt.json)
+and [the gate report](evidence/run-48263914611/environment-baseline/environment.json).
+The receipt retains its build-stage `built-controls-required` label; the separate
+gate report records that the controls subsequently passed.
 
 ## Failure observed after Actions was re-enabled
 
@@ -67,9 +78,9 @@ Exact source files available upstream:
 | stack.yaml.lock | 19bdddd82389a2dbabbe084229556f089ee9c44f |
 | cabal.project | 64ae3d9a2dc971467c60bc811a54f1500e5f1c12 |
 
-The requested decision is whether to replace the unavailable prebuilt solver
-artifact with a controlled source build of the same recorded revision. This
-changes bootstrap provenance, so it is being reported before implementation
-under the user's December 9 continuation rule. It does not propose loosening
+The user approved replacing the unavailable prebuilt solver artifact with a
+controlled source build of the same recorded revision. That decision changed
+bootstrap provenance and was discussed before implementation under the user's
+December 9 continuation rule. The recovery did not loosen
 the memory-isolation theorem, assuming unchecked helpers safe, disabling
 checksums, or patching the Flux checker.
