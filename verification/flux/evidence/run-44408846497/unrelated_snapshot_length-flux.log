@@ -1,0 +1,39 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:61:14
+   |
+61 |     unsafe { validated_range_width(base, len, range) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:32:72
+   |
+32 | #[cfg_attr(flux, flux::sig(fn(base: NonNull<u8>[@b, b, @n], len: usize{len == n && len <= isize::MAX}, Range<usize>[@r]) -> usize[r....
+   |                                                                        ^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:61:14
+   |
+61 |     unsafe { validated_range_width(base, len, range) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:32:84
+   |
+32 | #[cfg_attr(flux, flux::sig(fn(base: NonNull<u8>[@b, b, @n], len: usize{len == n && len <= isize::MAX}, Range<usize>[@r]) -> usize[r....
+   |                                                                                    ^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:61:14
+   |
+61 |     unsafe { validated_range_width(base, len, range) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:32:177
+   |
+32 | ...]) -> usize[r.end - r.start] requires r.start <= r.end && r.end <= len))]
+   |                                                              ^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

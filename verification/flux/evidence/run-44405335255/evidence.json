@@ -1,0 +1,13 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/44405335255",
+  "commit": "89c73dc0e6c9bb554f1a8ea077ab22e848cf0d33",
+  "job_id": 135158932164,
+  "artifact_id": 14473404471,
+  "artifact_sha256": "1280301b003fd688bea5a2e27977efe49ac90496afee3e60b1754e7de28a809c",
+  "checker": "unmodified pinned Flux",
+  "isolated_range_success": "2 checked, 0 trusted, 10 constraints solved; three negative controls rejected",
+  "isolated_raw_slice_constructor": "open: returned slice length postcondition with an already-bounded pointer",
+  "original_constructor_without_std": "open: pointer add precondition and returned slice postcondition",
+  "wasmtime_enabled_accessor": "open: success precondition of Result::expect",
+  "flux_crash": false
+}

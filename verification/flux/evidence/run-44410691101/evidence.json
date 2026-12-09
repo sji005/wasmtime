@@ -1,0 +1,11 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/44410691101",
+  "commit": "bac5556e0d456b9c9f1b59995158ecbddd284955",
+  "job_id": 135177695108,
+  "artifact_id": 14477735464,
+  "artifact_sha256": "8c7735f5c8b9893a2ff35b82bdea482e123d609567836a12f2e28fbcfb82f9e9",
+  "checker": "unmodified pinned Flux",
+  "isolated_iovec_arithmetic": "2 checked, 0 trusted, 14 constraints solved; all three negative controls rejected",
+  "guest_ptr_add_specialization": "open: postcondition at and_then closure",
+  "flux_crash": false
+}

@@ -1,0 +1,49 @@
+warning: unused variable: `len`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:32:42
+   |
+32 | pub fn iovec_metadata_ranges(start: u32, len: usize) -> Option<(Range<usize>, Range<usize>)> {
+   |                                          ^^^ help: if this is intentional, prefix it with an underscore: `_len`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:40:5
+   |
+40 |     Some((start as usize..second as usize, second as usize..end))
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:31:217
+   |
+31 | ...nd == start + 8 && r.end <= len})>[start % 4 == 0 && start + 4 <= u32::MAX && start + 8 <= len]))]
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:40:5
+   |
+40 |     Some((start as usize..second as usize, second as usize..end))
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:31:124
+   |
+31 | ...Range<usize>{r: r.start == start && r.end == start + 4 && r.end <= len}, Range<usize>{r: r.start == start + 4 && r.end == start +...
+   |                                                              ^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:40:5
+   |
+40 |     Some((start as usize..second as usize, second as usize..end))
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:31:201
+   |
+31 | ...e<usize>{r: r.start == start + 4 && r.end == start + 8 && r.end <= len})>[start % 4 == 0 && start + 4 <= u32::MAX && start + 8 <=...
+   |                                                              ^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+warning: 1 warning emitted
+
+Error: process exited unsuccessfully: exit status: 1

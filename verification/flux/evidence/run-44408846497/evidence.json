@@ -1,0 +1,13 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/44408846497",
+  "commit": "c9bb08c9a138f8384d47297cd708d1d0e48de340",
+  "job_id": 135171259474,
+  "artifact_id": 14475353462,
+  "artifact_sha256": "d96e4249259031316ba8ed652178ee5694c8d547fbab0e5a354ea0f8b0ce3ad8",
+  "checker": "unmodified pinned Flux",
+  "snapshot_extent": "3 checked, 0 trusted, 10 constraints solved; all four negative controls rejected",
+  "vm_pointer_reconstruction": "open: returned pointer refinement after with_exposed_provenance_mut",
+  "isolated_raw_slice_constructor": "open: returned slice length",
+  "wasmtime_enabled_accessor": "open: success precondition of Result::expect",
+  "flux_crash": false
+}

@@ -1,0 +1,24 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/weakened_guard.rs:27:9
+   |
+27 |     Ok((NonNull::slice_from_raw_parts(start, width), width))
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/ptr/non_null.rs:145:17
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/weakened_guard.rs:27:5
+   |
+27 |     Ok((NonNull::slice_from_raw_parts(start, width), width))
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/weakened_guard.rs:14:206
+   |
+14 | ...art, n - r.start], usize[r.end - r.start]), ()>[r.start <= r.end && r.end <= len]))]
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

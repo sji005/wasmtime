@@ -1,5 +1,43 @@
 # Execution checkpoint
 
+## December 9 continuation: annotation-only offset experiment prepared
+
+Commit `a2a0c8017d2917d99b4a5f0e7ff221566c3f2bef` adds an alternative
+successful-value contract to the unchanged specialized `and_then` expression:
+if it returns `Some(offset)`, the offset equals `base + index * 8`. It does
+not claim the operation returns Some whenever the arithmetic fits. The old
+exact-success probe remains alongside it, so that gap stays visible. The runner
+also requires two Rust-compilable mutations (wrong stride and wrong base) to
+fail Flux, and records commands, source hashes and diagnostics in result.json.
+This remains an isolated specialization, not a generic GuestPtr/iterator proof.
+
+No new Flux result is claimed. The commit was pushed to the existing fork
+branch, but no Actions run was created. The GitHub workflow page states:
+"Workflows are not currently being run on this fork due to the scale of GitHub
+Actions usage. A repository maintainer can choose to re-enable these."
+The GitHub connector reports the workflow active; that API state does not
+override the fork-level UI restriction. Re-enable the existing Actions workflow
+or prepare the pinned checker in WSL before accepting a new proof result.
+Local WSL has x86-64 Ubuntu 26.04.1 and Python 3.14.4, but no Flux/Rustup/solvers
+were found on its PATH. No verifier setup or trust expansion has been made.
+
+Local Rust 1.98.0 on Windows successfully compiled metadata for the positive
+partial contract and both new mutation bodies, with Flux annotations disabled.
+This is ordinary Rust compilation only, not Linux/pinned-Flux evidence.
+The component map's 42 local links resolve, and all 33 coverage edge IDs appear.
+The three previously retained evidence archives (44405335255, 44408846497,
+44410691101) match their recorded SHA-256 digests; all 23 retained log/driver
+files match original archive contents after line-ending normalization.
+
+[COMPONENTS.md](COMPONENTS.md) records 18 major components, their code sources,
+proof status, error ordering, trust boundaries and six compiler-reported gaps.
+The user's continuation instruction requires reporting exact diagnostics and
+discussing proposed workarounds before changing production bodies, checker or
+specification machinery, trusted assumptions, or verification restrictions.
+Production bodies and existing strict verifier settings remain unchanged.
+
+## Earlier checked results and open obligations
+
 The checked target is x86-64 Linux with WASI P1, which enables P2. The branch
 `flux/fd-read-memory-isolation` starts at `7c83a428028b44e1a73b40aa6a912d6700983624`.
 The source guard verifies that production differences consist of registered
@@ -68,6 +106,40 @@ postcondition. Wasmtime-enabled Wiggle also reached the `expect` on
 is carrying the selected allocation's extent into the VM pointer refinement and
 establishing the success and exact-length contract of `data_range_mut`.
 No checker crash occurred in either probe. Evidence is in `evidence/run-44403043130`.
+
+The [range success run](https://github.com/sji005/wasmtime/actions/runs/44405335255)
+checked the guard and a caller's `Result::expect` in the isolated raw descriptor
+model. Given the matching allocation and extent, the result is `Ok` exactly
+when `start <= end <= len`, and the returned byte count is `end - start`.
+Unmodified Flux checked two functions with ten constraints and rejected a
+weakened guard, a wrong width, and a caller without the range precondition.
+With an already-bounded pointer, the original `slice::from_raw_parts_mut`
+still failed the exact-length postcondition using the existing specifications.
+The production VM lookup and Wasmtime-enabled Wiggle `expect` remain open.
+There was no checker crash and no new trusted specification. Diagnostics are
+in `evidence/run-44405335255`.
+
+The [VM definition run](https://github.com/sji005/wasmtime/actions/runs/44408846497)
+checked a snapshot model whose base and length fields share one extent.
+Baseline Flux checked three functions with ten constraints. Removing the
+length-field refinement caused the caller to fail the matching-extent
+precondition. In a separate probe, the exact pointer reconstruction expression
+from `VmPtr::as_non_null`, `with_exposed_provenance_mut(addr)`, could not
+establish a returned pointer with the supplied extent. The raw slice length
+and production Wiggle `expect` still failed their refinements. The snapshot's
+input relationship remains to be established at the production VM lookup.
+No checker crash occurred and no new trusted specification was added.
+Diagnostics are in `evidence/run-44408846497`.
+
+The [P1 iovec arithmetic run](https://github.com/sji005/wasmtime/actions/runs/44410691101)
+checked the eight-byte stride and the two aligned, in-bounds four-byte field
+ranges in standalone bodies. The harness checked its layout against the
+archived generated P1 reader. Baseline Flux checked two bodies with 14
+constraints and rejected a wrong stride, a shifted field, and removal of the
+memory bound. The probe specialized from `GuestPtr::add` still failed its
+postcondition at `and_then`. The generic iterator, generated typed reads,
+and first-non-empty selection remain open. No checker crash or new trusted
+specification was introduced. Diagnostics are in `evidence/run-44410691101`.
 
 | Evidence | Checked result | Scope |
 | --- | --- | --- |
