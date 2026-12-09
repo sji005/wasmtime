@@ -1,5 +1,8 @@
 # Original fd_read memory-isolation investigation
 
+For a guided explanation of every major inspected component, its source,
+proof boundary and compiler-reported limitations, read [COMPONENTS.md](COMPONENTS.md).
+
 Current scope revision: scheduling, suspension/resumption and faithful task
 result forwarding are explicitly trusted; see [the exact boundary](SCHEDULING.md).
 The worker body and all guest-memory operations remain proof targets. This

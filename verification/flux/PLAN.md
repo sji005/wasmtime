@@ -1,5 +1,12 @@
 # Plan: Flux verification of fd_read memory isolation
 
+Continuation rule (December 9, 2026): keep annotation-only production changes
+as the first approach. Report exact compiler diagnostics and a concrete proposed
+remedy before relaxing verification restrictions, changing production bodies,
+changing verifier/specification machinery or broadening trust. No blanket
+permission to relax these constraints is granted. Keep the major-component
+reading map and limitation register in [COMPONENTS.md](COMPONENTS.md) current.
+
 Current user-authorized revision (November 18, 2026): treat scheduling and
 faithful task-result forwarding as trusted, under [SCHEDULING.md](SCHEDULING.md).
 Use the unmodified pinned verifier for future accepted results. This supersedes

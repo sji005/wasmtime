@@ -1,0 +1,99 @@
+# The fd_read path, component by component
+
+This is the reading map for `flux/fd-read-memory-isolation`, based on Wasmtime
+`7c83a428028b44e1a73b40aa6a912d6700983624`. The initial theorem targets Linux
+x86-64, Preview 1 with Preview 2 dependencies, and unshared guest memory.
+The complete hostcall theorem is open. This map groups all 33 inspected edges
+in [coverage.json](coverage.json); it is an inspection inventory, not a proof
+that the graph is complete. Source hashes are in [sources.json](sources.json).
+
+## Reading the path
+
+```text
+guest fd, iovecs pointer/count, nread pointer
+  -> generated linker selects caller memory and splits the store borrow
+  -> generated ABI wrapper constructs the iovec-array GuestPtr
+  -> first_non_empty_iovec
+       -> consume fuel
+       -> GuestPtr::iter / add
+       -> generated Iovec::read
+            -> two u32 reads -> range/alignment checks -> atomic loads
+       -> select first nonempty payload, or (0, 0)
+  -> descriptor lookup
+       -> file: acquire validated mutable guest slice
+            -> direct: Unix adapter -> FileExt::read_at
+            -> worker: drop guest slice; owned Vec -> file read -> truncate
+                 -> await returned Vec -> get_range -> copy_from_slice
+            -> checked file-position update
+       -> stdin: owned stream read -> explicit length check
+            -> get_range -> copy_from_slice
+       -> other descriptor: error
+  -> generated Ok branch: u32 nread write -> validation -> atomic store
+  -> generated Err branch: errno/trap handling without nread store
+```
+
+## Major components and their proof boundaries
+
+| Component / edges | Where to read | Role and facts that must cross the boundary | Current evidence and gap |
+| --- | --- | --- | --- |
+| 1. Linker memory selection — E01 | [wasmtime.rs](../../crates/wiggle/generate/src/wasmtime.rs) | Resolve the caller export named `memory`; distinguish unshared and shared memories. Establish which memory is the principal for all later accesses. Missing/wrong export traps. | Generated expansion archived. Selected live allocation is the T-LINMEM assumption; forwarding through local setup remains open. |
+| 2. Store borrow and Memory handle — E02, E30 | [memory.rs](../../crates/wasmtime/src/runtime/memory.rs), [store.rs](../../crates/wasmtime/src/runtime/store.rs) | `data_ranges_and_store_data_mut` checks the same store, splits host data from `StoreOpaque`, and retains the Memory handle in `MemoryRanges`. Preserve store, instance and memory index together. | Inspected. Rust borrowing and allocation validity are assumptions; checked forwarding contracts remain open. |
+| 3. Selected VM definition — E29, E31, E32, E33 | [data.rs](../../crates/wasmtime/src/runtime/store/data.rs), [instance.rs](../../crates/wasmtime/src/runtime/vm/instance.rs), [vmcontext.rs](../../crates/wasmtime/src/runtime/vm/vmcontext.rs), [provenance.rs](../../crates/wasmtime/src/runtime/vm/provenance.rs) | Look up the instance and indexed `VMMemoryDefinition`. Its base and `current_length` must describe the same selected allocation. `VmPtr` reconstructs the pointer from an exposed numeric address. | A snapshot model with matching extent checked. The actual lookup relation and pointer reconstruction extent remain open; see L02 below. |
+| 4. MemoryRanges byte access — E03, E04 | [memory.rs](../../crates/wasmtime/src/runtime/memory.rs), [provenance argument](MEMORY_RANGES.md) | `data` forms an immutable full-memory slice for reads. `data_range_mut` reborrows and delegates to `into_range_mut`, whose guard rejects reversed/out-of-bounds ranges before pointer addition and mutable slice formation. | Isolated range guard, exact width and success checked. Production pointer capacity, constructor length and success forwarding remain open; L02–L03. |
+| 5. Generated ABI dispatch — E05 | [funcs.rs](../../crates/wiggle/generate/src/funcs.rs), [captured fd_read](evidence/run-44240968739/fd-read-glue.rs) | Decode raw ABI integers into fd/iovec pointer/count and dispatch to `p1::fd_read`; retain the separate output pointer. A GuestPtr is an unchecked guest offset, not a validity witness. | Expansion inspected and boundary execution tests passed. Universal dispatch/result-effect composition remains open. |
+| 6. Fuel and first-nonempty selection — E06 | [p1.rs](../../crates/wasi/src/p1.rs), `first_non_empty_iovec` | Consume metadata fuel, visit descriptors in order, return the first nonempty payload and consume payload fuel. Return `(0, 0)` when all descriptors are empty. Stop on arithmetic, read or fuel errors. | Inspected and concrete all-empty/invalid-metadata cases tested. Original selector and loop contracts remain open. No readv/all-iovec payload model is used. |
+| 7. Guest pointer representation and iteration — E07 | [lib.rs](../../crates/wiggle/src/lib.rs), `GuestPtr`, `add`, `iter` | Sized pointers use a u32 offset; slice pointers use an offset/count tuple through `Pointee::Pointer`. Iteration computes `base + index * guest_size` with checked multiplication/addition. Preserve successful offsets and overflow exits. | Specialized iovec arithmetic checked. Generic associated-type representation and iterator composition remain open. Existing exact-success failure at `and_then`: L01. |
+| 8. Generated Iovec reader — E08 | Archived `wasi-expanded.rs` in [generated-glue.zip](evidence/run-44240968739/generated-glue.zip) | Each descriptor has stride 8 and alignment 4. Read the four-byte buffer pointer at offset 0 and four-byte length at offset 4. The payload pointer loaded from metadata still requires independent validation. | Generated layout anchored by the harness; isolated field ranges checked. Actual generated typed reads and their connection to iteration remain open. |
+| 9. Typed reads and alignment — E09, E13 | [guest_type.rs](../../crates/wiggle/src/guest_type.rs), [lib.rs](../../crates/wiggle/src/lib.rs), `validate_size_align` / `align_cells` | Validate the full byte range, split/cast cells with correct layout/alignment, prove a scalar exists before indexing, then use relaxed atomic loads and little-endian conversion. This path reads metadata. | Integer sizes/alignment checked. Original typed slice conversions, atomic-reference casts and access footprints remain open. Shared concurrency is excluded. |
+| 10. Common byte-range validator — E10, E11 | [lib.rs](../../crates/wiggle/src/lib.rs), `validate_range` | Multiply guest count by guest element width with overflow protection; retain offset, ordering, exact byte count and endpoint within memory. Distinguish slice-backed length from MemoryRanges length. | Original slice-backed validator checked by stock Flux; shifted-offset, removed-guard and halved-width variants rejected. Selected MemoryRanges extent still needs propagation. |
+| 11. Host descriptor and bookkeeping — E28 | [p1.rs](../../crates/wasi/src/p1.rs), `transact`, descriptor access and `fd_read` | After metadata selection, initialize/look up host descriptors and dispatch File/Stdin/Badf. Host-only dependencies require no-guest-effect accounting. File-position overflow may occur after payload writes. | Source ordering inspected and concrete errors tested. No wholesale descriptor wrapper is trusted; error/effect composition remains open. Filesystem authority is outside this memory theorem. |
+| 12. Mutable payload acquisition — E14, E15 | [lib.rs](../../crates/wiggle/src/lib.rs), `as_slice_mut`; [p1.rs](../../crates/wasi/src/p1.rs) | Validate the selected payload, then return direct mutable bytes for unshared memory; the Ranges branch expects prior validation to guarantee constructor success. | Original tuple field access crashed stock Flux (L04). A temporary concrete tuple accessor snapshot checked for slice-backed memory only. Wasmtime-enabled snapshot still fails at `expect` (L03). Production body remains unchanged. |
+| 13. Direct file read and external boundary — E16, E17 | [unix.rs](../../crates/wasi/src/filesystem/unix.rs), `read_at_cursor_unspecified`; [file specs](file_read_specs.rs) | Forward exactly the supplied mutable slice to `FileExt::read_at`; successful count must fit that slice. External writes must stay in the slice on success and error and preserve unrelated allocations. | Original adapter success-count contract checked in full WASI; oversized count mutation rejected. OS confinement/framing is T-FILE, not a checked heap-effect theorem. Direct caller composition remains open. |
+| 14. Worker ownership and task machinery — E18, E19, E20 | [p1.rs](../../crates/wasi/src/p1.rs), [filesystem.rs](../../crates/wasi/src/filesystem.rs), [runtime.rs](../../crates/wasi/src/runtime.rs), [scheduling boundary](SCHEDULING.md) | Drop the temporary guest slice, allocate initialized owned Vec, capture host buffer/position, read and truncate, then return the Vec. A cancelled task may finish its host read; it must not retain a borrowed guest pointer. | Synchronous transformed worker's returned-length contract checked with T-FILE/T-VEC. Scheduling and faithful result forwarding are T-TASK. Original callback, captures and async-to-copy composition remain open; L06. |
+| 15. Subrange and copy-back — E21, E22 | [lib.rs](../../crates/wiggle/src/lib.rs), `GuestPtr::get_range`, `GuestMemory::copy_from_slice` | Establish returned count <= original payload count, checked u32 conversion, zero-start subrange success, equal source/destination lengths, complete destination bounds and valid raw copy capacities. Empty copy returns before validating its unused destination. | Source-level zero-start argument recorded in MEMORY_RANGES.md. Original subrange, source/destination pointer facts and raw copy composition remain open. Exact-success facts are needed for unwrap; partial offset facts alone cannot close this. |
+| 16. Stdin and owned stream bytes — E23, E24 | [p1.rs](../../crates/wasi/src/p1.rs), `BlockingMode::read`; [impls.rs](../../crates/wasi-io/src/impls.rs) | Receive owned bytes from the stream boundary, explicitly reject a response longer than the iovec, then subrange/copy back. Account for closed/empty/error outcomes. The stream receives no guest pointer. | T-STREAM covers owned result validity and declared embedder effects. Debug assertions alone give no release guarantee. Original length guard, await and copy remain open. |
+| 17. Generated result write and scalar store — E25, E26, E12 | [funcs.rs](../../crates/wiggle/generate/src/funcs.rs), [guest_type.rs](../../crates/wiggle/src/guest_type.rs), `validate_size_align_mut` in [lib.rs](../../crates/wiggle/src/lib.rs) | Only successful fd_read writes `Size=u32` through the separate guest output pointer. Validate all four bytes and alignment, derive the typed cell, then perform the relaxed atomic store. Invalid output can trap after payload effects. | Expansion and execution boundaries inspected/tested. Production generated store, typed write path and complete error/alias composition remain open. |
+| 18. Shared-memory alternative — E27 | [wasmtime.rs](../../crates/wiggle/generate/src/wasmtime.rs), shared branches in [lib.rs](../../crates/wiggle/src/lib.rs) | Linker uses SharedMemory data and different cell/copy paths. Bounds, atomics and concurrent mutation require a separate argument. | Reachable but explicitly excluded from the initial theorem. Windows and 32-bit targets are also excluded. |
+
+## Error order, aliasing and lifetime obligations
+
+Metadata may be read before a bad descriptor is rejected. File reads may modify
+payload bytes before file-position overflow is detected. The final `nread`
+pointer may alias metadata or payload; its write occurs after hostcall success.
+An invalid final pointer can trap without rolling back a completed read. Every
+effect must fit when it occurs, including effects before errors. These ordering
+facts are inspected, not yet one composed Flux effect theorem.
+
+Rust borrowing and the declared primitive contracts supply reference validity
+and lifetime assumptions; integer inequalities alone do not supply provenance,
+initialization, exclusivity, or liveness. Worker capture discipline and guest
+memory across suspension remain local obligations even with T-TASK.
+
+## Compiler-reported limitations and decisions
+
+These are historical diagnostics retained on this branch. An E0999 proof
+failure identifies an open obligation; it does not by itself establish either
+a runtime defect or an unsupported compiler feature.
+
+| ID | Exact location / diagnostic evidence | What it establishes | Workaround status |
+| --- | --- | --- | --- |
+| L01 | [iterator_probe-flux.log](evidence/run-44410691101/iterator_probe-flux.log): E0999 `a postcondition cannot be proved` at `.and_then(...)`; note points to `base + index * 8 <= u32::MAX` | Pinned Option::and_then spec does not retain the exact success discriminant needed here. Full offset success has not checked; explicit-match isolated experiment did check. | First try an annotation-only successful-value contract on the unchanged specialized expression. This would not establish success for unwrap/expect. Explicit-match production rewrite or changed Option specification requires discussion before adoption. |
+| L02 | [provenance_probe-flux.log](evidence/run-44408846497/provenance_probe-flux.log): E0999 `a postcondition cannot be proved` at `with_exposed_provenance_mut(addr)` | A numeric address/extent input does not currently yield a Flux pointer carrying the supplied extent. The production selected-definition relation is independently open. | No new trusted pointer bridge adopted. Any external provenance specification must state live allocation obligations and be reviewed before use. |
+| L03 | [constructor_probe-flux.log](evidence/run-44408846497/constructor_probe-flux.log): E0999 `a postcondition cannot be proved` at `from_raw_parts_mut(start, width)`; production-enabled accessor fails the `Result::expect` precondition | Existing specifications do not establish the exact returned slice length, even in the bounded-pointer probe; production range success needs forwarding too. | No constructor postcondition assumed. A narrow standard-library constructor specification is a possible proposal, with validity/exclusivity/lifetime premises; it has not been added. |
+| L04 | [payload-flux.log](evidence/run-44396215837/payload-flux.log): crash in `fold_unfold.rs:567:26`, handling `Pointee::Pointer` for `[u8]` | Stock checker crashed on the original associated tuple field representation. | Temporary concrete tuple accessor in a source snapshot checked; it is not a production refactor or full Ranges proof. Production accessor changes require discussion. |
+| L05 | [flux.log](evidence/run-44401676665/flux.log): `pagemap` bitflags associated-type checker crash | An unrelated enabled module blocked the initial production probe after its range proof failures. | Existing diagnostic probe disables std to isolate the constructor. This changes the probe feature set, not the production body; full configuration remains open. |
+| L06 | Historical async/closure inference and projection failures in [STATUS.md](STATUS.md), with checker patch receipts in the referenced evidence | Compatibility experiments progressed into worker subrange obligations but do not establish input-dependent contracts across await. | Existing authorized T-TASK trusts scheduling/result forwarding only. Future accepted runs use stock pinned Flux; no further async trust expansion has been adopted. |
+
+## Continuation rule agreed December 9, 2026
+
+Try annotations on unchanged production bodies first. Keep stock pinned Flux,
+strict overflow and raw-dereference restrictions. Keep unchecked bodies open.
+For a compiler limitation, save the source, exact diagnostic, target/features,
+command, checker identity and proposed remedy. Before changing production
+control flow, checker/specification machinery, trusted assumptions or proof
+restrictions, report the concrete limitation and proposed change to the user.
+The user has asked to discuss such workarounds; no general relaxation is granted.
+
+Maintain this map when a major component is discovered or its status changes.
+Use STATUS.md for run-by-run evidence and TRUST.md for assumptions. Models and
+source snapshots remain explicitly separate from original-body results.

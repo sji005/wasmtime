@@ -19,7 +19,8 @@ pub fn checked_iovec_offset(base: u32, index: u32) -> Option<u32> {
 
 // Same arithmetic as the production GuestPtr::add specialized to an Iovec.
 #[cfg(iterator_probe)]
-#[cfg_attr(flux, flux::sig(fn(base: u32, index: u32) -> Option<u32[base + index * 8]>[base + index * 8 <= u32::MAX]))]
+#[cfg_attr(all(flux, not(partial_offset)), flux::sig(fn(base: u32, index: u32) -> Option<u32[base + index * 8]>[base + index * 8 <= u32::MAX]))]
+#[cfg_attr(all(flux, partial_offset), flux::sig(fn(base: u32, index: u32) -> Option<u32[base + index * 8]>))]
 pub fn iovec_offset_through_and_then(base: u32, index: u32) -> Option<u32> {
     index
         .checked_mul(IOVEC_STRIDE)
