@@ -1,0 +1,64 @@
+# Proposed recovery of the pinned Fixpoint solver
+
+Status: proposal for user discussion; not implemented. No solver pin, verifier
+flag, production body or trusted specification has been changed.
+
+## Failure observed after Actions was re-enabled
+
+[Run 48262377587](https://github.com/sji005/wasmtime/actions/runs/48262377587)
+used source `335e6a55b5b21cbb72ff44b13e6c4b6fd19e95c1`. Source/syntax checks,
+the pinned Rust install and formatting passed. The original cache was absent.
+Bootstrap downloaded Z3 with the correct checksum, then stopped at Fixpoint:
+
+```text
+sha256sum: WARNING: 1 computed checksum did NOT match
+/tmp/tmp.tEHLYN6qSq/fixpoint.tar.gz: FAILED
+Process completed with exit code 1.
+```
+
+This is a distribution/provenance failure before any Flux invocation, not a
+compiler diagnostic or a failed memory-safety proof. [Full job log and receipt](evidence/run-48262377587/).
+
+The installer uses a moving `nightly` download URL while requiring archive
+SHA-256 `7f23b085b848d42ce91618c722cf867ca16e2b570d5d2427138ed80a99d80f9a`.
+The original release asset ID `648710606` now returns HTTP 404. The current
+nightly release, published December 7, advertises asset `845142538` with
+SHA-256 `994f878255afe651a7ffa7339f262d623f95f6ef3a2423468cd52fd63fb561ff`.
+That advertised digest is metadata, not an independently measured digest of
+the failed download. Substituting it would change the pinned solver artifact.
+
+## Proposed smallest source-preserving recovery
+
+Historical `version-fixpoint.log` records version `0.9.6.3.8` at revision
+`0b924442ce26a8f270bffac18ba6295bc7411646`. That upstream commit still exists.
+Build that exact source instead of adopting a newer nightly solver:
+
+1. Fetch the exact historical Git commit. Verify its tree is
+   `abb042f646e463088093342e0be091699fde7f71`.
+2. Use its checked-in Stack resolver `nightly-2025-03-20` and unchanged
+   `stack.yaml.lock`. The lock pins the snapshot by SHA-256 and its extra
+   package revisions by Hackage/Pantry hashes. Record and pin the build tool
+   version and flags; do not silently regenerate dependencies or change resolver.
+3. Retain the historical archive digest as historical provenance. Identify the
+   rebuilt executable separately and record its SHA-256, compiler/dependency
+   provenance and build log. A source rebuild is not the original binary and
+   does not establish binary equivalence.
+4. Keep Flux revision, Rust revision, Z3 digest, reviewed specifications,
+   strict-overflow checks and raw-dereference restrictions unchanged.
+5. Rerun the existing environment positive/negative controls and component
+   mutations before accepting any result from this newly built artifact.
+
+Exact source files available upstream:
+
+| File | Git blob |
+| --- | --- |
+| stack.yaml | f6ea86fa1849bb84478f666ead104098745a2aff |
+| stack.yaml.lock | 19bdddd82389a2dbabbe084229556f089ee9c44f |
+| cabal.project | 64ae3d9a2dc971467c60bc811a54f1500e5f1c12 |
+
+The requested decision is whether to replace the unavailable prebuilt solver
+artifact with a controlled source build of the same recorded revision. This
+changes bootstrap provenance, so it is being reported before implementation
+under the user's December 9 continuation rule. It does not propose loosening
+the memory-isolation theorem, assuming unchecked helpers safe, disabling
+checksums, or patching the Flux checker.

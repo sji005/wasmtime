@@ -1,0 +1,22 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48262377587",
+  "source_revision": "335e6a55b5b21cbb72ff44b13e6c4b6fd19e95c1",
+  "job_id": 148159206636,
+  "status": "infrastructure-blocked-before-Flux",
+  "source_scope_and_python_syntax": "passed",
+  "pinned_rust_install": "passed",
+  "sequential_formatting": "passed",
+  "bootstrap": "fixpoint archive checksum mismatch; installer exited 1",
+  "flux_invoked": false,
+  "new_proof_result": false,
+  "expected_fixpoint_archive_sha256": "7f23b085b848d42ce91618c722cf867ca16e2b570d5d2427138ed80a99d80f9a",
+  "original_fixpoint_release_asset": 648710606,
+  "original_asset_lookup": "GitHub API returned 404 on December 9, 2026",
+  "current_nightly_asset": 845142538,
+  "current_nightly_advertised_sha256": "994f878255afe651a7ffa7339f262d623f95f6ef3a2423468cd52fd63fb561ff",
+  "historical_fixpoint_version": "0.9.6.3.8",
+  "historical_fixpoint_revision": "0b924442ce26a8f270bffac18ba6295bc7411646",
+  "pin_changes": [],
+  "verification_restrictions_changed": [],
+  "proposal": "Build historical solver source with its checked-in Stack resolver/lock; user discussion required before implementation."
+}

@@ -86,6 +86,12 @@ a runtime defect or an unsupported compiler feature.
 
 ## Continuation rule agreed December 9, 2026
 
+The resumed runner hit a separate infrastructure block before Flux: the moving
+Fixpoint nightly download failed its pinned checksum, and the original asset
+ID returns 404. See [TOOLCHAIN_RECOVERY.md](TOOLCHAIN_RECOVERY.md) for the exact
+run, preserved diagnostic and unimplemented source-build proposal. This does
+not change any component's proof status or establish a new compiler limitation.
+
 Try annotations on unchanged production bodies first. Keep stock pinned Flux,
 strict overflow and raw-dereference restrictions. Keep unchecked bodies open.
 For a compiler limitation, save the source, exact diagnostic, target/features,

@@ -1,0 +1,229 @@
+﻿2026-12-09T08:36:05.1076992Z Current runner version: '2.338.2'
+2026-12-09T08:36:05.1105870Z ##[group]Runner Image Provisioner
+2026-12-09T08:36:05.1106955Z Hosted Compute Agent
+2026-12-09T08:36:05.1107675Z Version: 20261111.635
+2026-12-09T08:36:05.1108613Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T08:36:05.1109598Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T08:36:05.1110473Z Worker ID: {5f2f1f2e-f259-4835-8229-e1d26a953e6f}
+2026-12-09T08:36:05.1111367Z Region: eastus2
+2026-12-09T08:36:05.1112091Z Cloud: Azure
+2026-12-09T08:36:05.1112753Z ##[endgroup]
+2026-12-09T08:36:05.1114634Z ##[group]Operating System
+2026-12-09T08:36:05.1115458Z Ubuntu
+2026-12-09T08:36:05.1116166Z 24.04.5
+2026-12-09T08:36:05.1116819Z LTS
+2026-12-09T08:36:05.1117453Z ##[endgroup]
+2026-12-09T08:36:05.1118447Z ##[group]Runner Image
+2026-12-09T08:36:05.1119256Z Image: ubuntu-24.04
+2026-12-09T08:36:05.1119944Z Version: 20261129.29.1
+2026-12-09T08:36:05.1121653Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T08:36:05.1123829Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T08:36:05.1125098Z ##[endgroup]
+2026-12-09T08:36:05.1126593Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T08:36:05.1128959Z Contents: read
+2026-12-09T08:36:05.1129653Z Metadata: read
+2026-12-09T08:36:05.1130484Z ##[endgroup]
+2026-12-09T08:36:05.1133239Z Secret source: Actions
+2026-12-09T08:36:05.1134429Z Cache mode: write
+2026-12-09T08:36:05.1135273Z Prepare workflow directory
+2026-12-09T08:36:05.1585106Z Prepare all required actions
+2026-12-09T08:36:05.1664578Z Getting action download info
+2026-12-09T08:36:05.4620053Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T08:36:05.6809297Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-09T08:36:05.9311841Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-09T08:36:06.2263878Z Complete job name: baseline
+2026-12-09T08:36:06.3073690Z ##[group]Run actions/checkout@v7
+2026-12-09T08:36:06.3074430Z with:
+2026-12-09T08:36:06.3074793Z   fetch-depth: 0
+2026-12-09T08:36:06.3075185Z   repository: sji005/wasmtime
+2026-12-09T08:36:06.3079324Z   token: ***
+2026-12-09T08:36:06.3079694Z   ssh-strict: true
+2026-12-09T08:36:06.3080080Z   ssh-user: git
+2026-12-09T08:36:06.3080467Z   persist-credentials: true
+2026-12-09T08:36:06.3080888Z   clean: true
+2026-12-09T08:36:06.3081265Z   sparse-checkout-cone-mode: true
+2026-12-09T08:36:06.3081722Z   fetch-tags: false
+2026-12-09T08:36:06.3082114Z   show-progress: true
+2026-12-09T08:36:06.3082538Z   lfs: false
+2026-12-09T08:36:06.3082891Z   submodules: false
+2026-12-09T08:36:06.3083277Z   set-safe-directory: true
+2026-12-09T08:36:06.3083718Z   allow-unsafe-pr-checkout: false
+2026-12-09T08:36:06.3084377Z ##[endgroup]
+2026-12-09T08:36:06.5331508Z Syncing repository: sji005/wasmtime
+2026-12-09T08:36:06.5333385Z ##[group]Getting Git version info
+2026-12-09T08:36:06.5334331Z Working directory is '/home/runner/work/wasmtime/wasmtime'
+2026-12-09T08:36:06.5335590Z [command]/usr/bin/git version
+2026-12-09T08:36:06.5419796Z git version 2.56.1
+2026-12-09T08:36:06.5438232Z ##[endgroup]
+2026-12-09T08:36:06.5449783Z Temporarily overriding HOME='/home/runner/work/_temp/8c6b1bab-163b-4e58-914b-a9aed6704aca' before making global git config changes
+2026-12-09T08:36:06.5452733Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T08:36:06.5455464Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wasmtime/wasmtime
+2026-12-09T08:36:06.5508004Z Deleting the contents of '/home/runner/work/wasmtime/wasmtime'
+2026-12-09T08:36:06.5511230Z ##[group]Determining repository object format
+2026-12-09T08:36:06.5513610Z ##[endgroup]
+2026-12-09T08:36:06.5515395Z ##[group]Initializing the repository
+2026-12-09T08:36:06.5517017Z [command]/usr/bin/git init /home/runner/work/wasmtime/wasmtime
+2026-12-09T08:36:06.5706169Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T08:36:06.5708431Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T08:36:06.5710742Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T08:36:06.5712666Z hint: call:
+2026-12-09T08:36:06.5713855Z hint:
+2026-12-09T08:36:06.5715228Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T08:36:06.5716901Z hint:
+2026-12-09T08:36:06.5718708Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T08:36:06.5721480Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T08:36:06.5723724Z hint:
+2026-12-09T08:36:06.5724899Z hint: 	git branch -m <name>
+2026-12-09T08:36:06.5726268Z hint:
+2026-12-09T08:36:06.5728259Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T08:36:06.5731159Z Initialized empty Git repository in /home/runner/work/wasmtime/wasmtime/.git/
+2026-12-09T08:36:06.5740746Z [command]/usr/bin/git remote add origin https://github.com/sji005/wasmtime
+2026-12-09T08:36:06.5799242Z ##[endgroup]
+2026-12-09T08:36:06.5800744Z ##[group]Disabling automatic garbage collection
+2026-12-09T08:36:06.5802544Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T08:36:06.5835877Z ##[endgroup]
+2026-12-09T08:36:06.5837641Z ##[group]Setting up auth
+2026-12-09T08:36:06.5839207Z Removing SSH command configuration
+2026-12-09T08:36:06.5842069Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T08:36:06.5879296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T08:36:06.6224530Z Removing HTTP extra header
+2026-12-09T08:36:06.6229321Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T08:36:06.6269016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T08:36:06.6470342Z Removing includeIf entries pointing to credentials config files
+2026-12-09T08:36:06.6473652Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T08:36:06.6512591Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T08:36:06.6717377Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T08:36:06.6828462Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path /home/runner/work/_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:06.6837362Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:06.6845635Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:06.6875814Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:06.6911376Z ##[endgroup]
+2026-12-09T08:36:06.6912737Z ##[group]Fetching the repository
+2026-12-09T08:36:06.6916379Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-09T08:36:15.2787055Z From https://github.com/sji005/wasmtime
+2026-12-09T08:36:15.2788260Z  * [new branch]            codespace-potential-space-telegram-9wr7r6w9r5q2pq59 -> origin/codespace-potential-space-telegram-9wr7r6w9r5q2pq59
+2026-12-09T08:36:15.2789583Z  * [new branch]            flux/fd-read-memory-isolation -> origin/flux/fd-read-memory-isolation
+2026-12-09T08:36:15.2790252Z  * [new branch]            flux/wiggle-bounds -> origin/flux/wiggle-bounds
+2026-12-09T08:36:15.2790778Z  * [new branch]            main               -> origin/main
+2026-12-09T08:36:15.2794841Z [command]/usr/bin/git branch --list --remote origin/flux/fd-read-memory-isolation
+2026-12-09T08:36:15.2834857Z   origin/flux/fd-read-memory-isolation
+2026-12-09T08:36:15.2841713Z [command]/usr/bin/git rev-parse refs/remotes/origin/flux/fd-read-memory-isolation
+2026-12-09T08:36:15.2871664Z 335e6a55b5b21cbb72ff44b13e6c4b6fd19e95c1
+2026-12-09T08:36:15.2874959Z ##[endgroup]
+2026-12-09T08:36:15.2875425Z ##[group]Determining the checkout info
+2026-12-09T08:36:15.2875802Z ##[endgroup]
+2026-12-09T08:36:15.2879445Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T08:36:15.2939667Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T08:36:15.2976023Z ##[group]Checking out the ref
+2026-12-09T08:36:15.2979536Z [command]/usr/bin/git checkout --progress --force -B flux/fd-read-memory-isolation refs/remotes/origin/flux/fd-read-memory-isolation
+2026-12-09T08:36:15.8411689Z Switched to a new branch 'flux/fd-read-memory-isolation'
+2026-12-09T08:36:15.8415051Z branch 'flux/fd-read-memory-isolation' set up to track 'origin/flux/fd-read-memory-isolation'.
+2026-12-09T08:36:15.8480702Z ##[endgroup]
+2026-12-09T08:36:15.8534099Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T08:36:15.8570421Z 335e6a55b5b21cbb72ff44b13e6c4b6fd19e95c1
+2026-12-09T08:36:15.8759790Z ##[group]Run python3 verification/flux/check_sources.py
+2026-12-09T08:36:15.8760173Z [36;1mpython3 verification/flux/check_sources.py[0m
+2026-12-09T08:36:15.8760882Z [36;1mpython3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py verification/flux/check_iovec_metadata.py[0m
+2026-12-09T08:36:15.8804169Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T08:36:15.8804469Z ##[endgroup]
+2026-12-09T08:36:16.5666745Z PASS: 29 frozen inputs; 33 recorded fd_read edges; production differs only by 22 registered Flux specification attribute(s)
+2026-12-09T08:36:16.6082652Z ##[group]Run rustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools
+2026-12-09T08:36:16.6083537Z [36;1mrustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools[0m
+2026-12-09T08:36:16.6084099Z [36;1mrustup default nightly-2026-10-22[0m
+2026-12-09T08:36:16.6121359Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T08:36:16.6121641Z ##[endgroup]
+2026-12-09T08:36:16.6519178Z info: syncing channel updates for nightly-2026-10-22-x86_64-unknown-linux-gnu
+2026-12-09T08:36:16.8440373Z info: latest update on 2026-10-22 for version 1.101.0-nightly (1a2c4797e 2026-10-21)
+2026-12-09T08:36:16.8440824Z info: downloading 7 components
+2026-12-09T08:36:33.6944245Z 
+2026-12-09T08:36:33.7011196Z   nightly-2026-10-22-x86_64-unknown-linux-gnu installed - rustc 1.101.0-nightly (1a2c4797e 2026-10-21)
+2026-12-09T08:36:33.7011713Z 
+2026-12-09T08:36:33.7218304Z info: using existing install for nightly-2026-10-22-x86_64-unknown-linux-gnu
+2026-12-09T08:36:33.7606429Z info: default toolchain set to nightly-2026-10-22-x86_64-unknown-linux-gnu
+2026-12-09T08:36:33.7606835Z 
+2026-12-09T08:36:33.7668449Z   nightly-2026-10-22-x86_64-unknown-linux-gnu unchanged - rustc 1.101.0-nightly (1a2c4797e 2026-10-21)
+2026-12-09T08:36:33.7668916Z 
+2026-12-09T08:36:33.7725862Z ##[group]Run rustfmt --edition 2024 --check verification/flux/sequential_worker.rs verification/flux/sequential_vec_specs.rs
+2026-12-09T08:36:33.7726539Z [36;1mrustfmt --edition 2024 --check verification/flux/sequential_worker.rs verification/flux/sequential_vec_specs.rs[0m
+2026-12-09T08:36:33.7766150Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T08:36:33.7766494Z ##[endgroup]
+2026-12-09T08:36:33.9305741Z ##[group]Run actions/cache/restore@v6
+2026-12-09T08:36:33.9305992Z with:
+2026-12-09T08:36:33.9306336Z   path: ~/.flux/sysroot
+~/.cargo/bin/flux
+~/.cargo/bin/cargo-flux
+~/.cargo/bin/z3
+~/.cargo/bin/fixpoint
+
+2026-12-09T08:36:33.9306886Z   key: flux-fd-read-ubuntu24-x64-183ebdba7bd0b60ddee3330c0b46030e70a051ad50f2d9a707083ad896bfd2e2
+2026-12-09T08:36:33.9307304Z   enableCrossOsArchive: false
+2026-12-09T08:36:33.9307524Z   fail-on-cache-miss: false
+2026-12-09T08:36:33.9307726Z   lookup-only: false
+2026-12-09T08:36:33.9308160Z ##[endgroup]
+2026-12-09T08:36:34.1945549Z Cache not found for input keys: flux-fd-read-ubuntu24-x64-183ebdba7bd0b60ddee3330c0b46030e70a051ad50f2d9a707083ad896bfd2e2
+2026-12-09T08:36:34.2079781Z ##[group]Run bash verification/flux/install.sh
+2026-12-09T08:36:34.2080097Z [36;1mbash verification/flux/install.sh[0m
+2026-12-09T08:36:34.2117023Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T08:36:34.2117291Z ##[endgroup]
+2026-12-09T08:36:34.2285987Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-09T08:36:34.2288676Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-09T08:36:34.2289064Z 
+2026-12-09T08:36:34.3671053Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-09T08:36:34.3671541Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-09T08:36:34.5504598Z 
+2026-12-09T08:36:34.5505176Z 100 66.4M  100 66.4M    0     0   206M      0 --:--:-- --:--:-- --:--:--  206M
+2026-12-09T08:36:34.6025646Z /tmp/tmp.tEHLYN6qSq/z3.zip: OK
+2026-12-09T08:36:35.9423767Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-09T08:36:35.9424425Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-09T08:36:35.9424841Z 
+2026-12-09T08:36:36.1050176Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-09T08:36:36.1050613Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-09T08:36:36.1864629Z 
+2026-12-09T08:36:36.1865200Z 100 9453k  100 9453k    0     0  37.7M      0 --:--:-- --:--:-- --:--:-- 37.7M
+2026-12-09T08:36:36.1978700Z sha256sum: WARNING: 1 computed checksum did NOT match
+2026-12-09T08:36:36.1979085Z /tmp/tmp.tEHLYN6qSq/fixpoint.tar.gz: FAILED
+2026-12-09T08:36:36.2225823Z ##[error]Process completed with exit code 1.
+2026-12-09T08:36:36.2733705Z ##[group]Run actions/upload-artifact@v7
+2026-12-09T08:36:36.2733937Z with:
+2026-12-09T08:36:36.2734119Z   name: baseline-sequential-worker
+2026-12-09T08:36:36.2734347Z   path: artifacts/fd-read
+2026-12-09T08:36:36.2734536Z   if-no-files-found: warn
+2026-12-09T08:36:36.2734719Z   compression-level: 6
+2026-12-09T08:36:36.2734912Z   overwrite: false
+2026-12-09T08:36:36.2735099Z   include-hidden-files: false
+2026-12-09T08:36:36.2735295Z   archive: true
+2026-12-09T08:36:36.2735466Z ##[endgroup]
+2026-12-09T08:36:36.3873495Z ##[warning]No files were found with the provided path: artifacts/fd-read. No artifacts will be uploaded.
+2026-12-09T08:36:36.4561841Z Post job cleanup.
+2026-12-09T08:36:36.5344365Z [command]/usr/bin/git version
+2026-12-09T08:36:36.5378604Z git version 2.56.1
+2026-12-09T08:36:36.5408863Z Temporarily overriding HOME='/home/runner/work/_temp/5c79bb8a-3378-4428-9509-dc2d622f0d0b' before making global git config changes
+2026-12-09T08:36:36.5410132Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T08:36:36.5413279Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wasmtime/wasmtime
+2026-12-09T08:36:36.6129490Z Removing SSH command configuration
+2026-12-09T08:36:36.6136797Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T08:36:36.6195991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T08:36:36.6435509Z Removing HTTP extra header
+2026-12-09T08:36:36.6441392Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T08:36:36.6485909Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T08:36:36.6720984Z Removing includeIf entries pointing to credentials config files
+2026-12-09T08:36:36.6740053Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T08:36:36.7106787Z includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path
+2026-12-09T08:36:36.7107418Z includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path
+2026-12-09T08:36:36.7108005Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T08:36:36.7108365Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T08:36:36.7116299Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path
+2026-12-09T08:36:36.7150137Z /home/runner/work/_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:36.7158866Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e73a84f2\-edc5\-4bcb\-8cd3\-079e21e6080b\.config
+2026-12-09T08:36:36.7211344Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path
+2026-12-09T08:36:36.7246245Z /home/runner/work/_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:36.7253508Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e73a84f2\-edc5\-4bcb\-8cd3\-079e21e6080b\.config
+2026-12-09T08:36:36.7312234Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T08:36:36.7341980Z /github/runner_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:36.7348897Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e73a84f2\-edc5\-4bcb\-8cd3\-079e21e6080b\.config
+2026-12-09T08:36:36.7392466Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T08:36:36.7421332Z /github/runner_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config
+2026-12-09T08:36:36.7427508Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e73a84f2\-edc5\-4bcb\-8cd3\-079e21e6080b\.config
+2026-12-09T08:36:36.7492171Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T08:36:36.7712078Z Removing credentials config '/home/runner/work/_temp/git-credentials-e73a84f2-edc5-4bcb-8cd3-079e21e6080b.config'
+2026-12-09T08:36:36.7846157Z Cleaning up orphan processes

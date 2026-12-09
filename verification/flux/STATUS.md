@@ -1,5 +1,21 @@
 # Execution checkpoint
 
+## Actions restored; bootstrap checksum block
+
+The signed-in Actions page confirmed "Actions Enabled." The subsequent push
+created [run 48262377587](https://github.com/sji005/wasmtime/actions/runs/48262377587)
+at `335e6a55b5b21cbb72ff44b13e6c4b6fd19e95c1`. Source/syntax checks, pinned
+Rust installation and formatting passed. Bootstrap accepted the Z3 checksum
+but rejected the downloaded Fixpoint archive's checksum. No Flux function was
+checked in this run. The original pinned Fixpoint asset now returns 404, while
+the moving nightly release advertises a different artifact digest.
+
+The checksum requirement remains intact. [TOOLCHAIN_RECOVERY.md](TOOLCHAIN_RECOVERY.md)
+records a concrete proposal to build the same historical solver source revision
+with its checked-in dependency lock and fresh controls. This changes binary
+provenance and has not been implemented pending user discussion. The full job
+log and failure receipt are in `evidence/run-48262377587/`.
+
 ## December 9 continuation: annotation-only offset experiment prepared
 
 After the user completed GitHub sign-in, the Actions page visibly confirmed
