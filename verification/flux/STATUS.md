@@ -28,6 +28,10 @@ The component map's 42 local links resolve, and all 33 coverage edge IDs appear.
 The three previously retained evidence archives (44405335255, 44408846497,
 44410691101) match their recorded SHA-256 digests; all 23 retained log/driver
 files match original archive contents after line-ending normalization.
+The existing `check_sources.py` guard passed using WSL Python: 29 frozen
+inputs, 33 recorded edges and exactly 22 registered production Flux attributes.
+Python syntax compilation and the original/generated iovec source anchors
+passed as well. These checks do not execute Flux.
 
 [COMPONENTS.md](COMPONENTS.md) records 18 major components, their code sources,
 proof status, error ordering, trust boundaries and six compiler-reported gaps.
