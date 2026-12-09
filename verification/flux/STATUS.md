@@ -2,6 +2,12 @@
 
 ## December 9 continuation: annotation-only offset experiment prepared
 
+After the user completed GitHub sign-in, the Actions page visibly confirmed
+"Actions Enabled." The fork-level runner block is cleared. A follow-up push
+includes the iovec runner in the workflow's Python syntax check and names the
+prepared successful-offset experiment in its step label. No production body,
+checker setting or trusted specification is changed by this restart.
+
 Commit `a2a0c8017d2917d99b4a5f0e7ff221566c3f2bef` adds an alternative
 successful-value contract to the unchanged specialized `and_then` expression:
 if it returns `Some(offset)`, the offset equals `base + index * 8`. It does

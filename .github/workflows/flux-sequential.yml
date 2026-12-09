@@ -35,7 +35,7 @@ jobs:
       - name: Check source scope and Python syntax
         run: |
           python3 verification/flux/check_sources.py
-          python3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py
+          python3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py verification/flux/check_iovec_metadata.py
       - name: Install pinned Rust compiler
         run: |
           rustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools
@@ -95,7 +95,7 @@ jobs:
         run: python3 verification/flux/check_original_contracts.py --only-range --positive-report artifacts/fd-read/baseline-original-range/original-body-probes.json
       - name: Check the slice accessor experiment and stop on a Flux crash
         run: python3 verification/flux/check_slice_accessor.py
-      - name: Check P1 iovec stride and metadata bounds
+      - name: Check P1 iovec stride, metadata bounds and successful offsets
         run: python3 verification/flux/check_iovec_metadata.py
       - name: Check pointer arithmetic against a supplied allocation extent
         run: python3 verification/flux/check_memory_range_extent.py
