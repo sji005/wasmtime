@@ -25,6 +25,15 @@ passed; the environment job remains failed with M1 open. Full digest-verified
 [evidence](evidence/run-48549783606/) is retained. No new Vec specification
 or copy-effect assumption was introduced.
 
+## Approved VM bridge diagnostic
+
+The user approved designing and testing a diagnostic-only trusted bridge
+for the selected unshared VM allocation and extent. The first experiment
+introduces no bridge or trusted assumption: it tests whether stock Flux can
+represent a pointer and its matching byte length together in a refined
+carrier. A positive must check before a missing-capacity construction is
+tried. This numeric experiment establishes no VM identity or Rust validity.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)
