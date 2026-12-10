@@ -1,5 +1,10 @@
 # fd_write trusted boundaries and open obligations
 
+The current stock-only continuation rule forbids broadening trust; the
+previously approved diagnostic bridge experiments described below are
+historical and must not be rerun under this rule. Modified-compiler results
+are diagnostic history only and invalid as verification evidence.
+
 These are the declared proof boundaries, not newly implemented external
 Flux specifications. No fd_write production body is trusted wholesale.
 The initial theorem is unshared memory on Linux x86-64, WASI P1 with P2.

@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Diagnose the original guest-to-owned-vector copy with a selected Flux driver."""
+"""Diagnose the original guest-to-owned-vector copy with stock Flux."""
 
-import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,42 +16,15 @@ END = "\n    /// Copies the data pointed to by `slice` into this guest region.\n
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--candidate", action="store_true")
-    args = parser.parse_args()
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         raise RuntimeError("The diagnostic requires the pinned x86-64 Linux runner")
     output = OUTPUT
-    if args.candidate:
-        output = ROOT / "artifacts/fd-write/m2-copy-candidate"
-        receipt_path = os.environ.get("FLUX_COMPAT_RECEIPT")
-        driver_path = os.environ.get("FLUX_DRIVER")
-        if not receipt_path or not driver_path:
-            raise RuntimeError("Candidate driver and receipt are required")
-        receipt = json.loads(Path(receipt_path).read_text())
-        patches = ("associated-field-normalization.patch", "strict-type-projections.patch")
-        expected = {
-            name: hashlib.sha256((ROOT / "verification/flux/toolchain" / name).read_bytes()).hexdigest()
-            for name in patches
-        }
-        if (receipt["base_revision"] != "b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
-                or receipt["patches"] != expected
-                or receipt["driver_sha256"] != hashlib.sha256(Path(driver_path).read_bytes()).hexdigest()):
-            raise RuntimeError("Candidate receipt does not match the approved patches and driver")
-        gate = json.loads((ROOT / "artifacts/fd-write/environment-candidate/environment.json").read_text())
-        if gate["status"] != "passed" or gate["checker_variant"] != receipt:
-            raise RuntimeError("Candidate M0 must pass with the same receipt")
-        projection = json.loads((ROOT / "artifacts/fd-read/compat-projection/projection.json").read_text())
-        if projection["status"] != "passed":
-            raise RuntimeError("Candidate projection controls must pass first")
-        checker = receipt
-    else:
-        gate = json.loads((ROOT / "artifacts/fd-write/environment/environment.json").read_text())
-        if gate["status"] != "passed" or gate["checker_variant"] != "unmodified pinned baseline":
-            raise RuntimeError("Unmodified M0 must pass first")
-        if os.environ.get("FLUX_DRIVER") or os.environ.get("FLUX_COMPAT_RECEIPT"):
-            raise RuntimeError("Compatibility drivers are not permitted in baseline mode")
-        checker = "unmodified pinned Flux"
+    gate = json.loads((ROOT / "artifacts/fd-write/environment/environment.json").read_text())
+    if gate["status"] != "passed" or gate["checker_variant"] != "unmodified pinned baseline":
+        raise RuntimeError("Unmodified M0 must pass first")
+    if os.environ.get("FLUX_DRIVER") or os.environ.get("FLUX_COMPAT_RECEIPT"):
+        raise RuntimeError("Compatibility drivers are not permitted")
+    checker = "unmodified pinned Flux"
 
     output.mkdir(parents=True, exist_ok=True)
     snapshot = output / "wiggle"
@@ -137,41 +108,7 @@ def main():
     try:
         positive, _ = attempt("positive")
         if positive["status"] == "checker-crash":
-            before = "let guest = self.validate_size_align::<T>(ptr.pointer.0, ptr.pointer.1)?;"
-            if text.count(before) != 1:
-                raise RuntimeError("Tuple projection anchor changed")
-            transformed = text.replace(
-                before,
-                "let (offset, len) = ptr.fd_write_slice_parts();\n"
-                "        let guest = self.validate_size_align::<T>(offset, len)?;",
-                1,
-            ) + (
-                "\nimpl<T> GuestPtr<[T]> {\n"
-                "    fn fd_write_slice_parts(self) -> (u32, u32) {\n"
-                "        self.pointer\n"
-                "    }\n"
-                "}\n"
-            )
-            included.write_text(transformed)
-            try:
-                snapshot, _ = attempt("slice-parts-snapshot", expected=2)
-                if snapshot["status"] == "positive-checked-mutations-required":
-                    before = "host.set_len(guest.len());"
-                    if transformed.count(before) != 1:
-                        raise RuntimeError("Snapshot set_len mutation anchor changed")
-                    included.write_text(transformed.replace(before, "host.set_len(usize::MAX);", 1))
-                    negative, log = attempt("snapshot-oversized-set-len", expected=2)
-                    if (negative["status"] == "open-refinement-obligation"
-                            and "a precondition cannot be proved" in log
-                            and "host.set_len(usize::MAX)" in log):
-                        report["snapshot_control"] = "oversized set_len rejected"
-                    else:
-                        report["snapshot_control"] = "open-" + negative["status"]
-                else:
-                    report["snapshot_control"] = "not attempted: snapshot positive did not pass"
-            finally:
-                included.write_text(text)
-            raise RuntimeError("Original to_vec Flux crash; transformed snapshot is diagnostic only")
+            raise RuntimeError("Original to_vec Flux crash; stop for production workaround review")
         if positive["status"] == "positive-checked-mutations-required":
             before = "host.set_len(guest.len());"
             if text.count(before) != 1:

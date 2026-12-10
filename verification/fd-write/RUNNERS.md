@@ -1,5 +1,11 @@
 # Actions execution and evidence
 
+The stock-only continuation rule in [../../AGENTS.md](../../AGENTS.md)
+supersedes historical instructions below. Do not rerun the known checker
+crash or execute the historical VM or Vec trusted-bridge experiments. Their
+archives are retained as diagnostics, not expanded trust boundaries.
+No new proof run is authorized by this rule change.
+
 All compiler, test, expansion and Flux work runs in the personal fork's
 `Original fd_write memory isolation` workflow on Ubuntu 24.04 x86-64.
 Push either `flux/fd-write-memory-isolation` or

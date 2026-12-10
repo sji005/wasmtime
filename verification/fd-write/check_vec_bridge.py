@@ -190,4 +190,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise RuntimeError("Historical trusted bridge disabled by the stock-only continuation rule")

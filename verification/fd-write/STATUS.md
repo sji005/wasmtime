@@ -1,5 +1,15 @@
 # fd_write execution checkpoint
 
+## Stock-only rule selected
+
+The user selected the fetched source branch's rule: never modify Flux, do not
+broaden trust, and stop on unexpected Flux failures for review of a
+behavior-preserving production workaround. Modified-compiler results are
+invalid as verification evidence and remain archived as diagnostic history.
+The experimental candidate workflow and active VM/Vec bridge steps are
+disabled. No production workaround has been applied or new proof run started.
+This checkpoint supersedes the older continuation instructions below.
+
 ## Source branch divergence
 
 The latest fetch found six commits on `origin/flux/fd-write-memory-isolation`
@@ -7,8 +17,8 @@ that are not on this continuation. Its `AGENTS.md` now says never modify Flux
 or broaden trust, while this continuation separately received approval for a
 diagnostic checker candidate and a diagnostic Vec allocation bridge. No
 source-branch changes have been merged. The candidate results below remain
-diagnostic only; the rule conflict requires clarification before further
-checker or trust changes.
+diagnostic history only. The user resolved the rule conflict by selecting the
+source branch's stock-only rule.
 
 ## Guest-to-owned-vector copy diagnostic
 

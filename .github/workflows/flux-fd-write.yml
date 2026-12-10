@@ -89,10 +89,6 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/fd-write/check_copy_parts.py
-      - name: Diagnose approved Vec allocation bridge
-        run: |
-          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
-          python3 verification/fd-write/check_vec_bridge.py
       - name: Check diagnostic immutable slice constructor specification
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
@@ -137,14 +133,6 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/fd-write/m1_immutable_spec_probe.py
-      - name: Diagnose transformed accessor with approved VM bridge
-        run: |
-          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
-          python3 verification/fd-write/m1_vm_bridge_probe.py
-      - name: Diagnose guest-to-owned-vector copy
-        run: |
-          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
-          python3 verification/fd-write/m2_copy_probe.py
       - name: M1 constructor and VM extent diagnostic frontiers
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT

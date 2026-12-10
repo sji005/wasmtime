@@ -1,5 +1,14 @@
 # Plan: verify original fd_write memory isolation with Flux
 
+## Current continuation rule
+
+The user selected the source branch's stock-only rule. Never modify Flux or
+use modified-compiler results as verification evidence. Do not broaden trust,
+weaken contracts or relax restrictions. On unexpected Flux failure, stop and
+present the exact diagnostic and a behavior-preserving production workaround
+for review; do not apply it without approval. This rule supersedes older
+checkpoint instructions below.
+
 Prepared December 9, 2026, from fd_read checkpoint `25eeac815c`.
 Execution host: GitHub Actions Ubuntu 24.04, x86-64 Linux. Read the exact pins
 in [../flux/pins.json](../flux/pins.json); do not adopt a newer moving nightly.

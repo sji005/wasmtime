@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48570237439: transformed slice-to-selected-length assertion passed with a rejecting mutation, conditional on the approved VM bridge, equality assumption and constructor. The equality signature is invalid for arbitrary inputs and restricted to one diagnostic call. Original body, VM identity and M1 remain open"
+      "latest_evidence": "Run 48570237439: historical transformed slice-to-selected-length diagnostic assumed a VM bridge, equality and constructor. The equality signature is invalid for arbitrary inputs; these assumptions are not active trust boundaries. Original body, VM identity and M1 remain open"
     },
     {
       "id": "W03",
@@ -123,7 +123,7 @@
       "trust": "T-VEC,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48632391892: standalone byte copy checked under approved trusted Vec allocation bridge and rejected zero-capacity copy, but Flux accepted oversized set_len and could not prove result length. Run 48621555483: generic borrowed-slice copy failed three validity/alignment preconditions. Original body, bridge assumptions, initialization and M2 remain open"
+      "latest_evidence": "Stock Flux crashed on original-text to_vec in run 48604127246. Run 48632391892: historical conditional Vec bridge diagnostic accepted oversized set_len; the bridge is not a proof or an active trust boundary. Run 48621555483: generic borrowed-slice copy failed three validity/alignment preconditions. Original body, initialization and M2 remain open"
     },
     {
       "id": "W10",
