@@ -1,0 +1,38 @@
+{
+  "run_id": 48535119556,
+  "job_id": 149112318161,
+  "artifact_id": 16398789955,
+  "url": "https://github.com/sji005/wasmtime/actions/runs/48535119556",
+  "source_revision": "12936c5cc8213f3f208f58598dc3ff97a9d0b004",
+  "archive_sha256": "e573b9d1f3c9c47c07707cc0f4978bc2ec46408bb0306741a11eb5ba1c20e402",
+  "file_sha256": {
+    "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+    "compiler-invocation.json": "ae6da03bc789a809fe6bd30df22da9eddb4bf7872f6c51813a4ca74d9e8efd48",
+    "complete-artifact.zip": "e573b9d1f3c9c47c07707cc0f4978bc2ec46408bb0306741a11eb5ba1c20e402",
+    "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+    "flux.log": "01c9f5417b5ed9c0f6d6c18e9e68dd7d4fc33b6cbb33ee80b851d52810d1baab",
+    "job.log": "9e830bc9e6e90bff2d8ab135f42325368e6d268a9c3367b84b44f6a649e1ccc9",
+    "jobs.json": "119779f0e817ee93606858ad1ef01af1fc2dd20c48fc076c72e80dda1207a8d3",
+    "ordinary-compiler-invocation.json": "870f8d7df5d0b590f0a402aa8505b87ec0535f68bf5880d7822ead549b8b3cc5",
+    "read-buffer-result.json": "6bc0814c868642dce42ed5e06278c6d3047ced530427d730554207938df2504b"
+  },
+  "passed": [
+    "source scope: 31 frozen inputs, 34 edges, 59 attributes, 3 cumulative records",
+    "unchanged pinned driver and 11 standard artifacts",
+    "six baseline identity guard controls",
+    "M0 and slice-constructor positive/negative controls",
+    "synchronous runtime tests",
+    "4 production Wiggle runtime tests",
+    "2 generated P1 runtime tests",
+    "actual P1 ordinary Rust compilation for ReadBuffer positive"
+  ],
+  "failed": "first production ReadBuffer Flux positive: OpenFlags macro bounds obligation and associated Internal type ICE at filesystem.rs:696",
+  "skipped": "all five ReadBuffer mutation cases and every later verification step",
+  "proof_flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "conclusion": "stopped for user review; no ReadBuffer proof; no production repair, checker change or restriction relaxation after failure"
+}

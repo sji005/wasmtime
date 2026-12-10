@@ -1,5 +1,41 @@
 # Execution checkpoint
 
+## PathFlags runtime checks passed; stopped at stock-Flux OpenFlags failure
+
+[Run 48535119556](https://github.com/sji005/wasmtime/actions/runs/48535119556)
+tested source 12936c5cc8213f3f208f58598dc3ff97a9d0b004 with the exact approved
+PathFlags patch and cumulative source registration. Source scope passed:
+31 frozen inputs, 34 edges, 59 attributes and three cumulative runtime records.
+Identity controls matched the unchanged driver and 11 standard artifacts and
+rejected all six guard mutations. M0, external primitive loading and existing
+slice-constructor controls passed. All four production Wiggle tests and both
+generated P1 runtime tests passed. The actual P1 library also compiled as
+ordinary Rust for the ReadBuffer positive gate.
+
+The first production Flux positive then failed at filesystem.rs:696, in the
+next bitflags declaration, OpenFlags:
+
+```text
+error[E0999]: assertion might fail: possible out-of-bounds access
+error: internal compiler error: crates/flux-refineck/src/type_env/place_ty.rs:917:47:
+Query(Bug { location: "crates/flux-infer/src/infer.rs:1142:22",
+msg: "incompatible base types: `InternalBitFlags` - `<OpenFlags as PublicFlags>::Internal`" })
+```
+
+The bounds diagnostic originates in __impl_public_bitflags; the ICE originates
+in __impl_public_bitflags_forward. This repeats the L12/L13 macro mechanisms
+on OpenFlags. The earlier PathFlags diagnostic is absent, but the aborted
+invocation supplies no completed PathFlags or ReadBuffer proof. The positive
+exits 101. All five mutation cases and subsequent verification steps were
+skipped. Implementation work stopped immediately; only evidence and review
+documentation followed. Flux, proof flags, contracts and trust are unchanged.
+
+Complete artifact 16398789955 and selected exact invocation/identity/log/report
+files are retained under evidence/run-48535119556. Archive SHA-256:
+`e573b9d1f3c9c47c07707cc0f4978bc2ec46408bb0306741a11eb5ba1c20e402`.
+OPENFLAGS_FAILURE_REVIEW.md records the component and an unapplied mask-15
+production representation proposal. Another production repair needs review.
+
 ## Approved PathFlags production patch applied; verification pending
 
 The user approved the exact PATHFLAGS_PRODUCTION_REVIEW.patch, including

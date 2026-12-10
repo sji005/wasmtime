@@ -2,7 +2,9 @@
 
 Prepared at `1c86740159daa936fbeecbd8e950b354c17c0d15`. **The user approved
 this exact patch, including hidden-hook removal. It is applied and registered;
-production verification is pending. Flux and restrictions remain unchanged.**
+ordinary Rust and six production runtime tests passed in run 48535119556.
+Stock Flux then stopped at OpenFlags; no completed proof is claimed.
+Flux and restrictions remain unchanged.**
 The exact one-file change is [PATHFLAGS_PRODUCTION_REVIEW.patch](PATHFLAGS_PRODUCTION_REVIEW.patch).
 [The receipt](PATHFLAGS_PRODUCTION_REVIEW.json) records its source, dependency
 and patch hashes. Only the PathFlags macro invocation would be replaced.

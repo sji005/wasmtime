@@ -1,5 +1,5 @@
 {
-  "status": "USER-APPROVED exact PathFlags patch applied; production verification pending",
+  "status": "exact approved PathFlags patch applied; ordinary Rust/runtime passed; stopped at stock-Flux OpenFlags macro failure",
   "baseline_revision": "1c86740159daa936fbeecbd8e950b354c17c0d15",
   "target": "crates/wasi/src/filesystem.rs",
   "production_sha256_lf": "8103c65076ee0aae78266cbbf69afc6243f3f85ba418fb934c4e00633ba6b66f",
@@ -43,8 +43,39 @@
     "production_sha256_lf": "279e8366c762641c3eea8c58f9aaa61cbe86232fe43e617644da0a5b2f044ba9",
     "source_registration": "existing filesystem.rs record extended; prior OpenMode patch receipt and replacement retained",
     "flux_unchanged": true,
-    "production_validation": "pending",
+    "production_validation": "ordinary Rust and six production runtime tests passed; stock Flux stopped at OpenFlags",
     "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
-    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+    "new_flux_runs": [
+      48535119556
+    ],
+    "commit_or_push": "12936c5cc8213f3f208f58598dc3ff97a9d0b004 pushed to user fork branch"
+  },
+  "applied_validation": {
+    "run_id": 48535119556,
+    "job_id": 149112318161,
+    "artifact_id": 16398789955,
+    "url": "https://github.com/sji005/wasmtime/actions/runs/48535119556",
+    "source_revision": "12936c5cc8213f3f208f58598dc3ff97a9d0b004",
+    "archive_sha256": "e573b9d1f3c9c47c07707cc0f4978bc2ec46408bb0306741a11eb5ba1c20e402",
+    "passed": [
+      "source scope: 31 frozen inputs, 34 edges, 59 attributes, 3 cumulative records",
+      "unchanged pinned driver and 11 standard artifacts",
+      "six baseline identity guard controls",
+      "M0 and slice-constructor positive/negative controls",
+      "synchronous runtime tests",
+      "4 production Wiggle runtime tests",
+      "2 generated P1 runtime tests",
+      "actual P1 ordinary Rust compilation for ReadBuffer positive"
+    ],
+    "failed": "first production ReadBuffer Flux positive: OpenFlags macro bounds obligation and associated Internal type ICE at filesystem.rs:696",
+    "skipped": "all five ReadBuffer mutation cases and every later verification step",
+    "proof_flags": [
+      "-Fcheck-overflow=strict",
+      "-Fallow-raw-deref=none",
+      "-Fstd-extern-specs=on",
+      "-Ffixpoint-timeout=30"
+    ],
+    "conclusion": "stopped for user review; no ReadBuffer proof; no production repair, checker change or restriction relaxation after failure"
   }
 }

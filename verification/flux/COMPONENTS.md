@@ -10,8 +10,8 @@ that the graph is complete. Source hashes are in [sources.json](sources.json).
 The user-approved scalar-payload refactor is now applied exactly as reviewed.
 ReadBuffer (E34) carries concrete payload offset/count through fd_read, and
 Wiggle's new scalar helpers hold the original validation/copy operations.
-Two cumulative runtime changes and 59 Flux attributes are registered.
-Four Wiggle and two generated P1 runtime tests passed in run 48491984916.
+Three cumulative runtime records and 59 Flux attributes are registered.
+Four Wiggle and two generated P1 runtime tests passed in run 48535119556.
 The first production ReadBuffer Flux gate stopped at the OpenMode bitflags
 crash (L12); identity/mutation/accessor verification remains open. Earlier
 production bounds results describe the pre-refactor checkpoint. No further
@@ -21,6 +21,9 @@ production refactor. OPENMODE_PRODUCTION_REVIEW.md records its API/hidden-hook
 boundaries and isolated ordinary-Rust comparison evidence. Six production
 runtime regressions and ordinary Rust compilation passed in run 48532259866;
 stock Flux then stopped at the next bitflags type, PathFlags (L13).
+The user separately approved the exact PathFlags workaround. It is applied
+in 12936c5; ordinary Rust and all six runtime tests passed. Stock Flux now
+stops at OpenFlags (L14); no ReadBuffer proof or subsequent runtime repair.
 
 All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
@@ -127,12 +130,28 @@ contains the exact patch and its comparison evidence: 339 raw values,
 114921 ordered pairs, 15 parser/name cases and native compile/const checks.
 The user subsequently approved applying it, including hidden-hook removal.
 The exact patch is now applied and added to the cumulative filesystem record
-while preserving OpenMode's approved replacement/receipt. Production runtime
-and stock-Flux verification are pending. No Flux or restriction change.
+while preserving OpenMode's approved replacement/receipt. Ordinary Rust and
+six production runtime tests passed in run 48535119556; stock Flux then
+stopped at OpenFlags (L14). No completed PathFlags or ReadBuffer proof is
+claimed. No Flux or restriction change.
 OpenFlags controls create/directory/exclusive/truncate decisions (mask 15),
 and DescriptorFlags describes read/write/sync/directory mutation (mask 63).
-Both remain unchanged; recurrence there is a possibility, not an observed
-diagnostic in this run. No filesystem authority theorem is claimed.
+Both remain unchanged. OpenFlags now has the observed L14 failure;
+DescriptorFlags remains a possible recurrence with no diagnostic established
+for it in this run. No filesystem authority theorem is claimed.
+
+### 22. Open/create flags and host open decisions
+
+OpenFlags is crate-private with CREATE=1, DIRECTORY=2, EXCLUSIVE=4, TRUNCATE=8.
+P1 From<Oflags> accumulates those bits. filesystem open_at uses them for
+create versus create_new, truncation/write bookkeeping, rejection of
+contradictory directory flags, preopen permission enforcement and detecting
+a non-directory host result. The checking environment now fails on its macro
+at filesystem.rs:696 (L14). OPENFLAGS_FAILURE_REVIEW.md records the exact
+diagnostic and an unapplied concrete usize/mask-15 proposal preserving every
+contains predicate, raw unknown bits, existing API and caller ordering.
+No runtime repair or compiler change followed. DescriptorFlags is still a
+potential next macro limitation, without a diagnostic established in this run.
 
 ## Error order, aliasing and lifetime obligations
 
@@ -168,7 +187,8 @@ a runtime defect or an unsupported compiler feature.
 | L10 | [production tuple contract diagnostic](evidence/run-48450572442/flux.log): E0999 no field 0/1 on the Pointee::Pointer sort | Even GuestPtr<[u8]>'s refinement index retains an abstract associated sort in this annotation position. Direct tuple projection cannot express the exact helper contract there. | The associated-refinement attempt also failed at L11. Both exact targets are retained in pointer_identity.rs as open capability probes, not accepted production specifications or rejected semantic mutations. |
 | L11 | [associated-refinement diagnostic](evidence/run-48451318658/flux.log): E0999 mismatched sorts, expected unit | Pinned sort_of.rs maps Rust tuples to unit; a whole tuple behind the associated type does not become a pair of logical value indices. | Exact identity/count is unproved. Concrete per-component tuple controls are a separate capability test. See POINTER_IDENTITY_REVIEW.md for the source receipt and next checker/representation boundary; no additional trust or flag change has been adopted. |
 | L12 | [production ReadBuffer gate](evidence/run-48491984916/flux.log): filesystem.rs:130 bitflags OpenMode emits a bounds obligation and an ICE comparing InternalBitFlags with the PublicFlags::Internal associated type | Stock Flux did not complete the actual P1 crate check; ReadBuffer identity is not established. Ordinary Rust and six runtime regressions passed. | The user separately approved the exact explicit OpenMode implementation and hidden-hook removal. It is applied in 13cf79e. Ordinary Rust and six production runtime tests passed; the next stock-Flux gate now fails at PathFlags (L13). No new ignore/trust, feature exclusion or compiler patch. |
-| L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms now reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | Stopped immediately; five mutations and later checks skipped. PATHFLAGS_PRODUCTION_REVIEW.md now records an exact unapplied mask-1 replacement and isolated ordinary-Rust comparison. No Flux, trust, proof-flag or further runtime change. |
+| L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-1 production replacement and hidden-hook removal. It is applied in 12936c5; ordinary Rust and six runtime tests passed. Stock Flux now stops at OpenFlags (L14). No Flux, trust or proof-flag change. |
+| L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms now reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | Stopped immediately; five mutations and later checks skipped. OPENFLAGS_FAILURE_REVIEW.md records a mask-15 representation proposal only. No additional runtime, Flux, trust or proof-flag change. |
 
 ## Continuation rule agreed December 9, 2026
 
