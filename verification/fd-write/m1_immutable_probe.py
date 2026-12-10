@@ -150,6 +150,7 @@ def main():
         # only a genuine refinement rejection counts as a control result.
         for name, key, before, after in (
             ("false-witness", "witness", "    bytes.len() == expected\n", "    false\n"),
+            ("inequality-witness", "witness", "    bytes.len() == expected\n", "    bytes.len() != expected\n"),
             ("wrong-width", "data", "definition.current_length())", "definition.current_length() + 1)"),
         ):
             path = files[key]

@@ -46,9 +46,9 @@ open. Additional conservatively selected macro bodies would make the expected
 count fail rather than silently expanding the claim. A failed invocation with
 no summary cannot establish a passing body count from missing diagnostics.
 
-Only after the combined positive passes, compile and check two temporary
-controls: replace the witness result with `false`, and increase the raw
-constructor length by one. Require ordinary Rust acceptance and genuine Flux
+Only after the combined positive passes, compile and check three temporary
+controls: return `false`, return the opposite inequality, and increase the
+raw constructor length by one. Require ordinary Rust acceptance and genuine Flux
 refinement rejection; unsupported constructs, crashes and timeouts do not
 count. These controls do not establish allocation identity or exact extent.
 Unsafe mutants are never executed. Stop on any checker crash.
