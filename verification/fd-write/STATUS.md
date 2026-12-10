@@ -54,6 +54,23 @@ selected VM allocation identity or immutable constructor provenance.
 No original production body, mutation, external specification or trust
 assumption passed this run as a complete contract. M1 remains open.
 
+## December 10: exact-owner selector run remained undercounted
+
+[Run 48509738518](https://github.com/sji005/wasmtime/actions/runs/48509738518)
+isolated and named the HIR owners `runtime::memory::{impl#13}::len` and
+`runtime::memory::{impl#13}::data`, plus the witness. Ordinary Rust and HIR
+discovery passed. The Wiggle snapshot passed ordinary Rust and HIR, then
+reproduced E0999 at `memory.data()[range]`.
+
+Stock Flux reported `1 checked; 4321 trusted; 0 ignored`, so only the witness
+owner was counted despite exact HIR discovery finding three owners. This run
+is not a passing MemoryRanges contract. It establishes no exact
+data/len relationship and no payload/index proof.
+
+Further owner-name iteration is no longer justified. The next valid M1 step
+requires a checker-selection remedy or a separately approved snapshot/spec
+boundary, not repeated name guessing.
+
 ## M1 reached original bodies; stopped at the associated-pointer checker crash
 
 [Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221),

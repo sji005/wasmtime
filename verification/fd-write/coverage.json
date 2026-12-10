@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48505669317: isolated immutable len/data snapshot compiled ordinarily and HIR-discovered; witness-only stock Flux result passed, while a Rust-compilable current-length mutation was not rejected"
+      "latest_evidence": "Run 48509738518: exact len/data/witness HIR owners were discovered, but stock Flux still counted only the witness; no data/len contract or mutation result passed"
     },
     {
       "id": "W03",

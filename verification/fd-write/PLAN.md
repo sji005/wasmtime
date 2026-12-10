@@ -112,6 +112,11 @@ crashes on the associated-pointer representation. This leaves M1 open and
 does not establish the exact payload, selected-allocation or immutable
 constructor obligations.
 
+Run `48509738518` confirmed exact HIR owner discovery but stock Flux still
+counted only the witness. Do not iterate owner strings or broad-select the
+whole impl. The next M1 work needs a concrete selection remedy or an approved
+snapshot/specification boundary.
+
 ## Actual path and effects
 
 ```text
