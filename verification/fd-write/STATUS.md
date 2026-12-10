@@ -1,5 +1,14 @@
 # fd_write execution checkpoint
 
+## Generic GuestPtr addition diagnostic staged
+
+A file-isolated full Wiggle snapshot retains the exact `GuestPtr::add` body
+and adds an untrusted, conditional success-value annotation. The diagnostic
+checks the original arithmetic under the existing `GuestType` layout
+relationship, without requiring `Ok` or modifying production code. Checked
+count and excluded dependencies are recorded; wrong-base and wrong-stride
+mutations run only after a positive. Results are pending.
+
 ## Metadata arithmetic and Ciovec layout checks
 
 [Run 48517863473](https://github.com/sji005/wasmtime/actions/runs/48517863473),
