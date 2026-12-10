@@ -1,5 +1,10 @@
 # OpenFlags stock-Flux failure and proposed production remedy
 
+The complete unapplied patch and passing isolated ordinary-Rust comparison
+are now prepared in [OPENFLAGS_PRODUCTION_REVIEW.md](OPENFLAGS_PRODUCTION_REVIEW.md).
+The failure/design excerpt below records the earlier checkpoint. Production
+and Flux remain unchanged since that failure.
+
 Implementation work stopped after [run 48535119556](https://github.com/sji005/wasmtime/actions/runs/48535119556).
 Source: `12936c5cc8213f3f208f58598dc3ff97a9d0b004`. The exact approved
 OpenMode and PathFlags workarounds are applied, with their hidden hooks
@@ -99,8 +104,9 @@ The generated hidden PublicFlags hook would be removed for this type. That
 requires approval specifically for OpenFlags; approvals for other types do
 not authorize it. Preserving const iteration with the exact existing iterator
 types would retain the pinned hidden const constructors, as in the earlier
-reviews. Before application, prepare the complete exact patch and compare it
-against the current macro. No candidate comparison or Flux run was made here.
+reviews. The later OPENFLAGS_PRODUCTION_REVIEW.md contains the exact unapplied
+patch and a passing comparison against the current macro. No Flux check was
+made for the candidate; application still requires user review.
 
 DescriptorFlags remains macro-generated and may independently encounter the
 same limitation. No diagnostic for it was established in this run, and no

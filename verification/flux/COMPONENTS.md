@@ -150,8 +150,24 @@ a non-directory host result. The checking environment now fails on its macro
 at filesystem.rs:696 (L14). OPENFLAGS_FAILURE_REVIEW.md records the exact
 diagnostic and an unapplied concrete usize/mask-15 proposal preserving every
 contains predicate, raw unknown bits, existing API and caller ordering.
-No runtime repair or compiler change followed. DescriptorFlags is still a
+OPENFLAGS_PRODUCTION_REVIEW.md contains the exact reviewed patch and
+ordinary-Rust differential evidence: 339 values, 114921 ordered pairs,
+21 parser/name inputs, and native metadata/const checks. No new Flux run.
+The user subsequently approved this exact patch and hidden-hook removal.
+It is now applied; the cumulative source record retains all prior approved
+replacements and patch hashes. Production verification is pending. No Flux
+or restriction change. DescriptorFlags is still a
 potential next macro limitation, without a diagnostic established in this run.
+
+### 23. Shared OpenFlags conversions across WASI interfaces
+
+Besides P1 From<Oflags>, P2's async filesystem host and P3's filesystem module
+convert their generated OpenFlags to the shared crate-private type by the
+same four named bits. P2 also has a sync-to-async generated flags bridge.
+These conversions were inspected and hashed for the OpenFlags compatibility
+review; they remain unchanged. Preserved constants, empty and \|= semantics
+retain their results. This is compatibility inventory, not an added P3 or
+whole-open_at verification claim; the 34-edge fd_read proof scope is unchanged.
 
 ## Error order, aliasing and lifetime obligations
 
@@ -188,7 +204,7 @@ a runtime defect or an unsupported compiler feature.
 | L11 | [associated-refinement diagnostic](evidence/run-48451318658/flux.log): E0999 mismatched sorts, expected unit | Pinned sort_of.rs maps Rust tuples to unit; a whole tuple behind the associated type does not become a pair of logical value indices. | Exact identity/count is unproved. Concrete per-component tuple controls are a separate capability test. See POINTER_IDENTITY_REVIEW.md for the source receipt and next checker/representation boundary; no additional trust or flag change has been adopted. |
 | L12 | [production ReadBuffer gate](evidence/run-48491984916/flux.log): filesystem.rs:130 bitflags OpenMode emits a bounds obligation and an ICE comparing InternalBitFlags with the PublicFlags::Internal associated type | Stock Flux did not complete the actual P1 crate check; ReadBuffer identity is not established. Ordinary Rust and six runtime regressions passed. | The user separately approved the exact explicit OpenMode implementation and hidden-hook removal. It is applied in 13cf79e. Ordinary Rust and six production runtime tests passed; the next stock-Flux gate now fails at PathFlags (L13). No new ignore/trust, feature exclusion or compiler patch. |
 | L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-1 production replacement and hidden-hook removal. It is applied in 12936c5; ordinary Rust and six runtime tests passed. Stock Flux now stops at OpenFlags (L14). No Flux, trust or proof-flag change. |
-| L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms now reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | Stopped immediately; five mutations and later checks skipped. OPENFLAGS_FAILURE_REVIEW.md records a mask-15 representation proposal only. No additional runtime, Flux, trust or proof-flag change. |
+| L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms now reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | Stopped immediately; five mutations and later checks skipped. OPENFLAGS_PRODUCTION_REVIEW.md now records an exact unapplied mask-15 patch and differential ordinary-Rust evidence. No additional runtime, Flux, trust or proof-flag change. |
 
 ## Continuation rule agreed December 9, 2026
 

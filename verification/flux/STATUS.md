@@ -1,5 +1,35 @@
 # Execution checkpoint
 
+## Approved OpenFlags production patch applied; verification pending
+
+The user approved the exact OPENFLAGS_PRODUCTION_REVIEW.patch, including
+removal of its hidden PublicFlags hook. Its unchanged SHA-256 is
+561f4defded0f0b90ee5ae76900b6da038f59ec408a3066429bd0a0dcd455019.
+It is applied exactly. The existing cumulative filesystem.rs source record
+retains the OpenMode/PathFlags replacements and patch receipts and adds the
+approved OpenFlags replacement. Conversion sources and open_at are unchanged.
+No annotation, trust, compiler, specification, proof flag, workflow or guard
+logic change was made. Production runtime and stock-Flux verification are
+pending. Stop and explain any Flux failure before another implementation edit.
+
+## OpenFlags workaround prepared for review; not applied
+
+OPENFLAGS_PRODUCTION_REVIEW.md and its exact patch propose replacing only the
+OpenFlags macro with concrete usize storage, mask 15 and the complete existing
+flags interface. CREATE=1, DIRECTORY=2, EXCLUSIVE=4, TRUNCATE=8 and all raw-bit
+predicates remain unchanged. All P1/P2/P3 conversions and open_at decisions,
+error precedence and host operations stay unchanged. The hidden PublicFlags
+hook would be removed; exact const iterator constructors remain a dependency.
+The user has not approved applying this OpenFlags patch.
+
+The isolated comparison against checksum-verified bitflags 2.11.1 passed:
+339 raw values, 114921 ordered pairs, 21 parser/name cases on wasm32; native
+x86_64 metadata/const checks also passed. No native runtime, full pinned
+production build or Flux check was run. Production sources, runtime manifests,
+compiler, proof flags, contracts, trust and guard logic remain unchanged.
+Patch applicability and the unchanged source guard passed. Flux source is
+clean at the pinned revision. Only review artifacts/docs changed.
+
 ## PathFlags runtime checks passed; stopped at stock-Flux OpenFlags failure
 
 [Run 48535119556](https://github.com/sji005/wasmtime/actions/runs/48535119556)
