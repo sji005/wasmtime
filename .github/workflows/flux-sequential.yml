@@ -21,6 +21,7 @@ on:
       - 'verification/flux/check_iovec_metadata.py'
       - 'verification/flux/iovec_metadata.rs'
       - 'verification/flux/probe_original.py'
+      - 'verification/flux/export_local_checker.py'
       - 'verification/flux/check_original_contracts.py'
       - 'verification/flux/build_fixpoint.py'
       - 'verification/flux/check_fixpoint_build.py'
@@ -160,6 +161,10 @@ jobs:
         run: python3 verification/flux/check_slice_accessor.py --with-wasmtime --without-std
       - name: Record the unresolved whole-tuple index limitation separately from the bounds proof
         run: python3 verification/flux/check_pointer_identity.py
+      - name: Probe the actual scalar iovec selector before adding a contract
+        env:
+          FD_READ_PROBE_TIMINGS: '1'
+        run: python3 verification/flux/probe_original.py --case iovec-selector-parts --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/selector-original
       - name: Retain complete diagnostics including failures
         if: always()
         uses: actions/upload-artifact@v7
@@ -167,3 +172,29 @@ jobs:
           name: baseline-sequential-worker
           path: artifacts/fd-read
           if-no-files-found: warn
+
+  export-local-checker:
+    if: github.repository == 'sji005/wasmtime'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Restore the same pinned binaries
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.flux/sysroot
+            ~/.cargo/bin/flux
+            ~/.cargo/bin/cargo-flux
+            ~/.cargo/bin/z3
+            ~/.cargo/bin/fixpoint
+            ~/.cache/fd-read-toolchain
+          key: flux-fd-read-ubuntu24-x64-${{ hashFiles('verification/flux/install.sh', 'verification/flux/pins.json', 'verification/flux/build_fixpoint.py', 'verification/flux/check_fixpoint_build.py') }}
+          fail-on-cache-miss: true
+      - name: Verify identity and export binaries only
+        run: python3 verification/flux/export_local_checker.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pinned-flux-local-tools
+          path: artifacts/local-checker
+          if-no-files-found: error

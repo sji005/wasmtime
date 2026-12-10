@@ -1,5 +1,17 @@
 # Execution checkpoint
 
+## Autonomous continuation authorized; production review before minimal refactors
+
+The user now authorizes continued work without per-failure approval, including
+minimal behavior-preserving helpers/accessors/representation changes when
+annotations are insufficient. Flux, strict restrictions and trust stay unchanged.
+The existing scheduling boundary may forward verified callback results; it does
+not verify callback bodies, capture discipline or guest effects. First target:
+original first_non_empty_iovec_parts, then typed copy and direct/worker/stdin
+caller composition. Preserve all existing controls and record actual proofs,
+models, capability gaps and runtime changes separately. A complete report is
+required at the end; no complete fd_read theorem is currently established.
+
 ## Annotation-only strengthening passed; all scheduled baseline gates green
 
 Run 48567978456 (job 149227899136) succeeded on

@@ -47,6 +47,7 @@ CASES = [
     ("guest-size", "wiggle", "crates/wiggle/src/guest_type.rs", "def:>::guest_size", ["--all-features"]),
     ("guest-align", "wiggle", "crates/wiggle/src/guest_type.rs", "def:>::guest_align", ["--all-features"]),
     ("iovec-selector", "wasmtime-wasi", "crates/wasi/src/p1.rs", "    fn first_non_empty_iovec(", ["--no-default-features", "--features", "p1"]),
+    ("iovec-selector-parts", "wasmtime-wasi", "crates/wasi/src/p1.rs", "def:first_non_empty_iovec_parts", ["--no-default-features", "--features", "p1"]),
     ("fd-read-caller", "wasmtime-wasi", "crates/wasi/src/p1.rs", "    async fn fd_read(", ["--no-default-features", "--features", "p1"]),
     ("unix-read-adapter", "wasmtime-wasi", "crates/wasi/src/filesystem/unix.rs", "pub(crate) fn read_at_cursor_unspecified(", ["--no-default-features", "--features", "p1"]),
 ]
