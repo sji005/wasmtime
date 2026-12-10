@@ -1,5 +1,14 @@
 # fd_write execution checkpoint
 
+## Immutable constructor diagnostic staged
+
+The workflow now isolates immutable `slice::from_raw_parts` under an explicitly
+supplied bounded-pointer premise and asks Flux to prove the exact slice length.
+This is a diagnostic only, not a VM lookup or production-body proof. It uses
+the inherited specifications, requires ordinary compilation, and runs its
+wrong-width mutation only after a positive check. Runner results are pending;
+M1 remains open and no new trusted specification has been added.
+
 ## Immutable isolation complete; exact extent comparison remains open
 
 [Run 48513013948](https://github.com/sji005/wasmtime/actions/runs/48513013948),
