@@ -1,0 +1,95 @@
+{
+  "run_id": 48564582171,
+  "job_id": 149215743830,
+  "artifact_id": 16414588039,
+  "url": "https://github.com/sji005/wasmtime/actions/runs/48564582171",
+  "source_revision": "dd72c4f13ad08cd5b147130a2f0801aeda3a337b",
+  "archive_sha256": "0bc84c60ccb1a78f5790db9f425c97d9cffe91ec3d30a1893a234bb00348b361",
+  "file_sha256": {
+    "accessor-compiler-invocation.json": "774495799d414d4f1d51e4fe704e5e3261eaca24b67163a8f04279321eda5055",
+    "accessor-flux.log": "a2918891e434cef19c15e2c1f0d38f877846db2bd1a4ef8553f84c35fd2e5d47",
+    "accessor-ordinary-compiler-invocation.json": "200492689d00038c1dc3088d283378244fd8153455e84cac015efc51b4bb5e62",
+    "accessor-result.json": "b3b40458b81605b17252d046d53a038ea9168ada113df58362340e7ae3842346",
+    "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+    "complete-artifact.zip": "0bc84c60ccb1a78f5790db9f425c97d9cffe91ec3d30a1893a234bb00348b361",
+    "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+    "job.log": "b54533b7bbbb86d3ad31b833254cbb48cfec01c3d2385161895da92f9f3896de",
+    "original-range-result.json": "7f27f27b1ec78aba4ef71f6414b1d2ebd6bdc5e6bfccf3b4a2a4e44f3ad63dd2",
+    "range-mutations-result.json": "2c52144b92ee80c58f430f1c536044b7ecc88a7511795d2656ba5681bb2c3bd3",
+    "read-buffer-changed-prefix-base-flux.log": "e7f40e3013c175a87dfc2c50b1efb092bccd27d3b29dddaea1d8f6d754df1276",
+    "read-buffer-compiler-invocation.json": "10d637bb10217fa0f2f7142e81054a773d0d5a57d34a2193a89e3ed66a3698c6",
+    "read-buffer-missing-prefix-guard-flux.log": "7a6934017d47173dd1020b1b1874d92848f53b0e7586f0885aed1eaa2cdc55aa",
+    "read-buffer-ordinary-compiler-invocation.json": "870f8d7df5d0b590f0a402aa8505b87ec0535f68bf5880d7822ead549b8b3cc5",
+    "read-buffer-positive-flux.log": "5f338b9fb4c58a94782d76930af9c5f138b5b3abb84ad0ac8b9322a3ae1fb2d8",
+    "read-buffer-result.json": "3ac531bab7755cd6dd804f8def57cf7260cec6860c84e415ffd7731e6e5b5e29",
+    "read-buffer-swapped-constructor-flux.log": "75742e3a1edd15d7c0f4fc2ed26864d92fb2b3b78c404eafbbc90c5db33a5eb2",
+    "read-buffer-timings.json": "46cbb6f9bba4b9b950cb2c520e45ed1e5f0ef610997e4bd1f9c8b00ad877c8c4",
+    "read-buffer-wrong-length-flux.log": "74377b935621c058e336b2e9d434bbdd4e5b3e2397f3fe2c1e9cbadef01a0f56",
+    "read-buffer-wrong-prefix-length-flux.log": "44a695ffc5aca893adca95dda0bf336fe965a79f86ac83b3b31ec16c1c78a175",
+    "sequential-worker-result.json": "47cc1f0d4da1cdc093aa417e711d0e1037d67802555ce72b55d680b6500e8c6d",
+    "vm-allocation-result.json": "f834be99a52cdabc4b10d5e50500601ebcf4a4fff1ad1add98aa04db63e4c38c"
+  },
+  "checker_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+  "proof_flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "read_buffer_status": "production-read-buffer-checked-five-mutations-rejected",
+  "read_buffer_exact_coverage": {
+    "methods": {
+      "p1::ReadBuffer::prefix": 1,
+      "p1::ReadBuffer::new": 1,
+      "p1::ReadBuffer::len": 1
+    },
+    "tracing_static_entries": 2522,
+    "distinct_static_display_paths": 1218,
+    "total_body_entries": 2525,
+    "processed_functions": 3991,
+    "trusted_functions": 3988,
+    "ignored_functions": 0
+  },
+  "read_buffer_cases": [
+    {
+      "name": "positive",
+      "status": "production-checked"
+    },
+    {
+      "name": "swapped-constructor",
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "wrong-length",
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "changed-prefix-base",
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "wrong-prefix-length",
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "missing-prefix-guard",
+      "status": "rust-valid-refinement-rejection"
+    }
+  ],
+  "passed": [
+    "37 frozen inputs, 34 edges, 59 annotations, four runtime records",
+    "Eight exact-method coverage regression tests",
+    "12 pinned compiler/standard artifact identities and six guard controls",
+    "M0, primitive and constructor controls",
+    "Four Wiggle and two generated P1 runtime tests",
+    "Actual production ReadBuffer methods and five Rust-valid refinement mutations",
+    "Original VM forwarding and validator with five mutations, existing no-std VM contract boundary",
+    "Transformed sequential worker and extra-byte mutant",
+    "Original Wiggle range positive/primitive controls and three Rust-valid mutations"
+  ],
+  "stopped": "Slice-backed accessor positive: E0999 at crates/wiggle/src/lib.rs:166:38, legacy Some/None postcondition cannot be proved; ordinary exit zero, Flux exit 101",
+  "skipped": "Later P1 iovec, allocation-extent, Wasmtime-enabled accessor and whole-tuple capability steps",
+  "post_stop_changes": "Read-only diagnosis, evidence and documentation only",
+  "proposed_change_unapplied": "Strengthen as_slice_mut_at result annotation with existing legacy result relation, retaining all old guarantees and runtime code",
+  "scope_limit": "ReadBuffer constructor, length and prefix checked relative to current specs; selector identity, typed copy, original async composition and whole hostcall remain open"
+}

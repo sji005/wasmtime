@@ -1,5 +1,29 @@
 # Execution checkpoint
 
+## ReadBuffer and five mutations passed; stopped at accessor result contract
+
+Run 48564582171 tested dd72c4f13ad08cd5b147130a2f0801aeda3a337b.
+The approved harness checks exactly new/len/prefix once each; all five original
+semantic mutations compiled in ordinary Rust and failed with E0999 refinements.
+ReadBuffer's three production method contracts are now checked with stock Flux.
+No metadata-to-field identity, typed copy-back, async caller or whole-hostcall
+proof follows. Production, compiler, restrictions and trust remain unchanged.
+
+Source scope (37/34/59/four), eight coverage tests, 12 artifact identities,
+guard controls and six runtime tests passed. VM forwarding/validator plus five
+mutations passed under the existing no-std VM boundary. The transformed
+sequential worker/control and original Wiggle range/three mutation checks passed.
+
+The actual slice-backed accessor positive then failed at lib.rs:166:38:
+E0999 refinement type error, a postcondition cannot be proved, pointing to the
+legacy wrapper's `m.kind != 2 => present == (m.kind == 0)` result relation.
+Ordinary Rust passed; Flux exited 101 with no crash. This aborted accessor check
+does not establish its four selected bodies. All later steps were skipped.
+Stopped: no implementation/annotation/harness changes after this diagnostic.
+ACCESSOR_RESULT_CONTRACT_REVIEW.md records the exact error and an unapplied
+annotation-only strengthening of the helper's postcondition, retaining all
+current guarantees and runtime code. Evidence: evidence/run-48564582171.
+
 ## Approved exact-method coverage harness applied; verification pending
 
 The user approved replacing the aggregate-three shortcut with exact per-item
