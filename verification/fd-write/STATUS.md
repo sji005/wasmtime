@@ -8,6 +8,20 @@ trusted specification. A positive must check exactly one body before an
 empty-range mutation is attempted; a passing mutation gate would not prove
 the selected VM extent, actual loads or M1.
 
+[Run 48589185603](https://github.com/sji005/wasmtime/actions/runs/48589185603)
+checked the original-text method and its existing success contract (one
+checked, 101 excluded/trusted, zero ignored, seven constraints). Replacing
+the range with an empty range compiled as Rust and was rejected at the
+annotated length postcondition. Four integration tests passed; the environment
+job failed at the existing M1 frontier. The contract does not relate the
+`Ranges` variant to the selected VM extent; excluded callees, actual accesses
+and M1 remain open. Full digest-verified
+[evidence](evidence/run-48589185603/) is retained.
+
+The next separate control removes the bounds-error branch to test whether
+the same contract detects an unchecked out-of-bounds result for slice-backed
+memory. It does not strengthen the `Ranges` contract.
+
 ## Checked stream remainder decrease
 
 [Run 48546670596](https://github.com/sji005/wasmtime/actions/runs/48546670596)

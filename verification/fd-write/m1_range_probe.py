@@ -107,17 +107,23 @@ def main():
     try:
         positive, _ = attempt("positive")
         if positive["status"] == "positive-checked-mutations-required":
-            before = "let range = offset..offset + byte_len;"
-            if text.count(before) != 1:
-                raise RuntimeError("Range mutation anchor changed")
-            included.write_text(text.replace(before, "let range = offset..offset;", 1))
-            try:
-                negative, log = attempt("empty-range")
-            finally:
-                included.write_text(text)
-            if (negative["status"] != "open-refinement-obligation"
-                    or "a postcondition cannot be proved" not in log):
-                raise RuntimeError("Empty-range mutation was not rejected at the postcondition")
+            for name, before, after, condition in (
+                ("empty-range", "let range = offset..offset + byte_len;",
+                 "let range = offset..offset;", "r.end - r.start == len * T::size_of()"),
+                ("missing-bounds-error", "if oob {", "if false {",
+                 "r.end <= m.slice_len"),
+            ):
+                if text.count(before) != 1:
+                    raise RuntimeError(name + ": mutation anchor changed")
+                included.write_text(text.replace(before, after, 1))
+                try:
+                    negative, log = attempt(name)
+                finally:
+                    included.write_text(text)
+                if (negative["status"] != "open-refinement-obligation"
+                        or "a postcondition cannot be proved" not in log
+                        or condition not in log):
+                    raise RuntimeError(name + ": expected postcondition was not rejected")
             report["status"] = "range-contract-checked-M1-open"
         else:
             report["status"] = "open-range-" + positive["status"]
