@@ -50,7 +50,7 @@ pub enum GuestMemory<'a> {
     /// written are considered modified (see
     /// `wasmtime::Memory::data_ranges_and_store_data_mut`).
     #[cfg(feature = "wasmtime")]
-    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges[@m]) -> GuestMemory[m.definition.extent, 2]))]
+    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges[@m]) -> GuestMemory[m.memories(m.instance, m.index).extent, 2]))]
     Ranges(wasmtime::MemoryRanges<'a>),
 }
 

@@ -1730,18 +1730,18 @@ mod tests {
 /// [`MemoryRanges::data`]) and modified with
 /// [`MemoryRanges::data_range_mut`], which considers only the range it
 /// returns modified.
-#[cfg_attr(flux, flux::refined_by(instance: int, index: int, definition: vm::VMMemoryDefinition))]
-#[cfg_attr(flux, flux::invariant(definition.valid))]
+#[cfg_attr(flux, flux::refined_by(instance: int, index: int, memories: (int, int) -> vm::VMMemoryDefinition))]
+#[cfg_attr(flux, flux::invariant(memories(instance, index).valid))]
 pub struct MemoryRanges<'a> {
     #[cfg_attr(flux, flux::field(Memory[instance, index]))]
     memory: Memory,
-    #[cfg_attr(flux, flux::field(&mut StoreOpaque{memories: memories(instance, index) == definition}))]
+    #[cfg_attr(flux, flux::field(&mut StoreOpaque[memories]))]
     store: &'a mut StoreOpaque,
 }
 
 impl<'a> MemoryRanges<'a> {
     /// The length of the memory, in bytes.
-    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@m]) -> usize[m.definition.extent]))]
+    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@m]) -> usize[m.memories(m.instance, m.index).extent]))]
     pub fn len(&self) -> usize {
         self.memory.internal_data_size(self.store)
     }
@@ -1769,7 +1769,7 @@ impl<'a> MemoryRanges<'a> {
 
     /// `range` of the memory, for modification, or an error if it is out of
     /// bounds. Only this range is considered modified.
-    #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.definition.extent]))]
+    #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.memories(m.instance, m.index).extent]))]
     pub fn data_range_mut(&mut self, range: Range<usize>) -> Result<&mut [u8], MemoryAccessError> {
         MemoryRanges {
             memory: self.memory,
@@ -1778,7 +1778,7 @@ impl<'a> MemoryRanges<'a> {
         .into_range_mut(range)
     }
 
-    #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.definition.extent]))]
+    #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.memories(m.instance, m.index).extent]))]
     fn into_range_mut(self, range: Range<usize>) -> Result<&'a mut [u8], MemoryAccessError> {
         let len = self.len();
         if range.start > range.end || range.end > len {

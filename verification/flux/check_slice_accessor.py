@@ -17,10 +17,16 @@ from check_vm_allocation import selectors as vm_selectors
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--with-wasmtime", action="store_true")
+    parser.add_argument("--without-std", action="store_true", help="Existing diagnostic isolation for the recorded pagemap checker crash")
     args = parser.parse_args()
+    if args.without_std and not args.with_wasmtime:
+        parser.error("without-std requires with-wasmtime")
     configuration = "wasmtime-enabled" if args.with_wasmtime else "slice-backed"
     suffix = "-wasmtime" if args.with_wasmtime else ""
     features = ["--features", "wasmtime,wasmtime/runtime,wasmtime/std"] if args.with_wasmtime else []
+    if args.without_std:
+        configuration += "-without-std"
+        features = ["--features", "wasmtime,wasmtime/runtime"]
     output = ROOT / "artifacts/fd-read" / f"slice-accessor{suffix}"
     output.mkdir(parents=True, exist_ok=True)
     original = ROOT / "crates/wiggle"

@@ -1,0 +1,12 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48445414213",
+  "source_revision": "3775e3488e8680f9249a97a0415e99b0d395c3b6",
+  "job_id": 148807616114,
+  "artifact_id": 16352854304,
+  "artifact_sha256": "1c2c5abcd04ed7acfb1518b38f3cce2925b2908dae3f4eab43193742c753b1bd",
+  "result": "The dependency-loading correction worked. Flux stopped at the explicit Rust lifetime in the MemoryRanges store field refinement; this parser expects an elided reference lifetime. No new forwarding theorem or mutation result established.",
+  "correction": "Elide the lifetime only in the Flux field specification. The Rust field retains its original lifetime; no semantic contract, runtime body or proof flag changed.",
+  "checker": "unmodified pinned Flux",
+  "runtime_body_changes": [],
+  "proof_flag_changes": []
+}

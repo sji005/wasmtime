@@ -69,7 +69,7 @@ def wrap(arguments):
         command = [compiler, *args]
         (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')
         return subprocess.run(command,close_fds=False).returncode
-    included = {'wasmtime_environ': 'def:__no_vm_origin_dependency_body_is_checked__',
+    included = {'wasmtime_environ': 'def:types::DefinedMemoryIndex',
                 'wasmtime': os.environ['FD_READ_VM_SELECTORS'],
                 'wiggle': os.environ.get('FD_READ_PROBE_SELECTOR','def:validate_range')}[crate]
     command = ['flux', *args, *FLAGS, '-Ffull-compilation=on',
@@ -116,7 +116,7 @@ def mutation_controls(env, report):
         for mode in ('ordinary','flux'):
             mutant_env['FD_READ_VM_MODE'] = mode
             command = ['cargo','rustc','--locked','--target',TARGET,'-p','wasmtime','--no-default-features',
-                       '--features','runtime,std','--lib','--','--cfg','fd_read_vm_' + name.replace('-','_')+'_'+mode]
+                       '--features','runtime','--lib','--','--cfg','fd_read_vm_' + name.replace('-','_')+'_'+mode]
             run = subprocess.run(command,cwd=ROOT,env=mutant_env,text=True,capture_output=True,timeout=900)
             log = run.stdout+run.stderr
             (case_dir/(mode+'.log')).write_text(log)
@@ -151,7 +151,7 @@ def main():
             if mode == 'flux':
                 env.update(RUSTC_WORKSPACE_WRAPPER=str(wrapper), FD_READ_VM_OUTPUT=str(OUTPUT), FD_READ_VM_SELECTORS=selectors())
             command = ['cargo','rustc','--locked','--target',TARGET,'-p','wiggle','--no-default-features',
-                       '--features','wasmtime,wasmtime/runtime,wasmtime/std','--lib','--','--cfg','fd_read_vm_allocation_' + mode]
+                       '--features','wasmtime,wasmtime/runtime','--lib','--','--cfg','fd_read_vm_allocation_' + mode]
             result = subprocess.run(command,cwd=ROOT,env=env,text=True,capture_output=True,timeout=1200)
             log = result.stdout+result.stderr
             (OUTPUT/(mode+'.log')).write_text(log)

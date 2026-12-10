@@ -10,6 +10,16 @@ dependency refinement metadata using the pinned Flux and checks the original
 forwarding bodies and Wasmtime-enabled range validator. No new successful
 production result is claimed until its positive and mutation checks pass.
 
+Initial runs 48444574599/48444954406/48445414213 corrected declaration syntax
+and metadata search paths. Run 48445725645 reached substantive checking:
+it reported an excluded external DefinedMemoryIndex type, an undetermined
+MemoryRanges ghost `definition`, and the previously recorded std/pagemap
+bitflags compiler crash (`InternalBitFlags` versus PublicFlags::Internal at
+place_ty.rs:917). The next candidate exports the index type, determines the
+allocation map directly from the store field, and reuses the existing no-std
+diagnostic configuration. Full std/pagemap remains open; no checker patch,
+ignore annotation, runtime rewrite or proof-flag relaxation is introduced.
+
 ## Constructor and conditional slice-success proofs checked
 
 The approved constructor contract passed in
