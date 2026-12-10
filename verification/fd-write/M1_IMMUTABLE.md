@@ -99,3 +99,27 @@ next annotation-first investigation must connect both getters to the same
 selected VM extent without assuming the relationship at an unchecked helper.
 The existing <= isize::MAX bound does not establish this or constructor safety.
 Digest-verified full archives and logs are in evidence/run-48513013948.
+
+## Immutable constructor diagnostic
+
+The workflow also checks `immutable_constructor.rs` before the snapshot probe.
+This standalone, untrusted function asks whether the existing primitive
+specifications establish the exact length returned by the immutable
+`slice::from_raw_parts`, assuming a bounded pointer and the documented Rust
+validity and lifetime conditions. It does not derive those assumptions from
+Wasmtime. Ordinary Rust compilation precedes Flux, and a passing positive must
+check exactly one body and reject a Rust-compilable wrong-width mutation.
+If the positive postcondition fails, mutations are not run; an unrelated
+diagnostic, unsupported construct or crash is an infrastructure failure.
+
+This diagnostic adds no primitive specification and cannot establish
+allocation identity, pointer provenance, stable VM lookup, or M1. Its result
+will be recorded separately from the unchanged `MemoryRanges::data` body.
+
+Run 48515830430 compiled the positive probe as ordinary Rust, but Flux failed
+at `std::slice::from_raw_parts(start, width)` with E0999, `a postcondition
+cannot be proved`. No mutation was run. The bounded-pointer premise and
+documented safety obligations were inputs to this isolated probe, not facts
+derived from the selected VM memory. An immutable constructor specification
+would be a new trusted boundary and requires discussion before implementation;
+it would not by itself establish the selected extent or getter equality.

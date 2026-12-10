@@ -85,6 +85,18 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/flux/compile_primitive_specs.py
+      - name: Check inherited specialized metadata arithmetic
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/flux/check_iovec_metadata.py
+      - name: Diagnose generic GuestPtr add success values
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/m1_guest_add_probe.py
+      - name: Diagnose immutable raw-slice constructor length
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/check_immutable_constructor.py
       - name: M1 constructor and VM extent diagnostic frontiers
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
@@ -98,6 +110,7 @@ jobs:
             artifacts/fd-write
             artifacts/fd-read/bootstrap
             artifacts/fd-read/file-primitive-specs
+            artifacts/fd-read/iovec-metadata
           if-no-files-found: warn
 
   integration:
