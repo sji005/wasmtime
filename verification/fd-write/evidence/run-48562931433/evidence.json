@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48562931433",
+  "source_revision": "d13a37a94dc6a7336e3ca866af877b4081501252",
+  "environment": "Flux could not prove bridge length equals MemoryRanges::len; mutation skipped; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16415495293,
+      "sha256": "28103b14971cd4c77162dc81c688819b74e9e685558c46433444fa11489128e0"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16414031129,
+      "sha256": "01b74f8c52910a9d69b37d193a63525edd985079f83acac2e717eaaa02b888cc"
+    }
+  ]
+}

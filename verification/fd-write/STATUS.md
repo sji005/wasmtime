@@ -69,6 +69,15 @@ The next separate case selects the original `len` body and compares it
 with the bridge length using an untrusted helper; any result remains
 conditional on the bridge.
 
+[Run 48562931433](https://github.com/sji005/wasmtime/actions/runs/48562931433)
+compiled the bridge-versus-`MemoryRanges::len()` case as Rust, but Flux
+failed E0999 at the equality helper with the original `len` body selected.
+The wrong-length mutation was skipped. Four integration tests passed. This
+is an open refinement relationship, not a runtime finding. The approved
+bridge does not encode the relationship between its length and `len()`;
+assuming that equality would introduce an additional trust boundary.
+Full digest-verified [evidence](evidence/run-48562931433/) is retained.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)

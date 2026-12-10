@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48537144773: data with annotated as_ptr and the approved address contract still fails base, capacity, size and nonwrapping; as_non_null is excluded. VM identity, extent and M1 remain open"
+      "latest_evidence": "Run 48560349148: transformed accessor and exact-length assertion pass conditionally on the trusted VM bridge and constructor. Run 48562931433: bridge length versus original len remains open. The bridge and VM identity are assumed, not proved; M1 remains open"
     },
     {
       "id": "W03",
