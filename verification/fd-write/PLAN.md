@@ -27,9 +27,9 @@ an unchecked local bounds helper safe to make its caller pass.
 Before changing production control flow, checker/specification machinery,
 trusted assumptions or verification restrictions, record the exact diagnostic
 and propose the smallest remedy for user discussion. The user has now approved
-testing the immutable raw-slice constructor specification separately; it is
-not yet loaded into production-body checks or accepted without its controls.
-The mutable constructor and other changes remain unapproved.
+testing the immutable raw-slice constructor specification, including an
+isolated original-text accessor diagnostic after its controls pass. The
+mutable constructor and other changes remain unapproved.
 
 ## Continuation checkpoint: December 10, 2026
 
@@ -38,7 +38,7 @@ Run 48520900450 separated the two extent frontiers described in
 the exact immutable constructor and VM lookup witness each failed E0999.
 Four integration tests, including 14 additional original-binding boundary
 cases, passed. The subsequently authorized immutable constructor contract is
-restricted to its diagnostic pending positive and negative controls.
+restricted to diagnostics gated by positive and negative controls.
 Both frontiers remain open; see [STATUS.md](STATUS.md) for the exact scope.
 
 Earlier checkpoint: run 48513013948 completed the immutable isolation request

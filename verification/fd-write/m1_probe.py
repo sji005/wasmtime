@@ -177,6 +177,23 @@ def wrap(args):
         for kind in ("rmeta", "rlib"):
             command += ["--extern", "force:fd_read_file_primitive=" + primitive["artifacts"][kind]]
         command += ["-L", "dependency=" + str(Path(primitive["artifacts"]["rmeta"]).parent)]
+        immutable_manifest = os.environ.get("FD_WRITE_M1_IMMUTABLE_SPEC_MANIFEST")
+        if immutable_manifest:
+            immutable = json.loads(Path(immutable_manifest).read_text())
+            required = {"borrowed-positive": "passed", "borrowed-wrong-length": "rejected-as-expected"}
+            cases = {case["name"]: case.get("status") for case in immutable["cases"]}
+            if immutable["status"] != "diagnostic-controls-passed-M1-open" or any(
+                cases.get(name) != status for name, status in required.items()
+            ):
+                raise RuntimeError("Immutable constructor controls have not passed")
+            for kind in ("rmeta", "rlib"):
+                command += [
+                    "--extern",
+                    "force:fd_write_immutable_slice_spec=" + immutable["spec_artifacts"][kind],
+                ]
+            command += [
+                "-L", "dependency=" + str(Path(immutable["spec_artifacts"]["rmeta"]).parent),
+            ]
     compiler_cwd = os.environ.get("FD_WRITE_M1_COMPILER_CWD")
     if compiler_cwd is not None:
         assert Path(compiler_cwd).is_absolute()

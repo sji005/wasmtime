@@ -1,9 +1,9 @@
 # Proposed immutable constructor contract
 
 Status: user authorized a diagnostic-only external specification in
-[immutable_slice_specs.rs](immutable_slice_specs.rs). Its controls are pending
-Actions; it is not loaded into production-body checks. This is separate from
-the still-open selected-memory extent forwarding proof.
+[immutable_slice_specs.rs](immutable_slice_specs.rs). After its controls pass,
+an isolated original-text accessor snapshot may load it for diagnostics.
+This is separate from the still-open selected-memory extent forwarding proof.
 
 ## Evidence and source
 

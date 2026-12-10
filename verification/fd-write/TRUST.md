@@ -24,11 +24,12 @@ The [fd_read constructor proposal](../flux/SLICE_CONTRACT_REVIEW.md) remains
 unimplemented. The user authorized testing the separate immutable constructor
 proposal in [IMMUTABLE_SLICE_CONTRACT_REVIEW.md](IMMUTABLE_SLICE_CONTRACT_REVIEW.md).
 [immutable_slice_specs.rs](immutable_slice_specs.rs) is a trusted external
-contract loaded only by its diagnostic runner until its controls pass. Its
-numeric premises do not establish provenance, initialization, lifetime or
-immutability; these remain explicit Rust/VM obligations. It is not a proof of
-the production accessor. No pointer bridge, checker patch or verification
-restriction relaxation is introduced.
+contract. It is loaded into the isolated original-text accessor diagnostic
+only after its positive, negative and borrowed-slice controls pass. Its numeric
+premises do not establish provenance, initialization, lifetime or immutability;
+these remain explicit Rust/VM obligations. It is not a proof of the production
+accessor. No pointer bridge, checker patch or verification restriction
+relaxation is introduced.
 
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem

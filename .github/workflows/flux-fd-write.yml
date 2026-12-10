@@ -105,6 +105,10 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/fd-write/m1_fuel_probe.py
+      - name: Diagnose original immutable accessor with constructor specification
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/m1_immutable_spec_probe.py
       - name: M1 constructor and VM extent diagnostic frontiers
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
