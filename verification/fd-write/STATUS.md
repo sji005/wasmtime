@@ -31,6 +31,13 @@ requires source and destination validity and alignment. Four integration
 tests passed; the environment job failed at the original crash, before the
 later M1 frontier step. This snapshot does not prove original copy safety.
 Full digest-verified [evidence](evidence/run-48604127246/) is retained.
+The user approved a separate, narrowly patched Flux diagnostic, without
+weakening the strict overflow or raw-dereference restrictions. The candidate
+uses the existing associated-field structural-normalization patch together
+with its fail-closed projection patch. Stock M0, candidate M0 and the existing
+projection controls must pass before the candidate is used. It is not the
+pinned stock checker, and its results will not establish a stock-checker
+proof or eliminate the independent `ptr::copy` obligations.
 
 ## Guest range validator diagnostic
 

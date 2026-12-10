@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Diagnose the original guest-to-owned-vector copy with stock Flux."""
+"""Diagnose the original guest-to-owned-vector copy with a selected Flux driver."""
 
+import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -16,16 +18,45 @@ END = "\n    /// Copies the data pointed to by `slice` into this guest region.\n
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", action="store_true")
+    args = parser.parse_args()
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         raise RuntimeError("The diagnostic requires the pinned x86-64 Linux runner")
-    gate = json.loads((ROOT / "artifacts/fd-write/environment/environment.json").read_text())
-    if gate["status"] != "passed" or gate["checker_variant"] != "unmodified pinned baseline":
-        raise RuntimeError("Unmodified M0 must pass first")
-    if os.environ.get("FLUX_DRIVER") or os.environ.get("FLUX_COMPAT_RECEIPT"):
-        raise RuntimeError("Compatibility drivers are not permitted")
+    output = OUTPUT
+    if args.candidate:
+        output = ROOT / "artifacts/fd-write/m2-copy-candidate"
+        receipt_path = os.environ.get("FLUX_COMPAT_RECEIPT")
+        driver_path = os.environ.get("FLUX_DRIVER")
+        if not receipt_path or not driver_path:
+            raise RuntimeError("Candidate driver and receipt are required")
+        receipt = json.loads(Path(receipt_path).read_text())
+        patches = ("associated-field-normalization.patch", "strict-type-projections.patch")
+        expected = {
+            name: hashlib.sha256((ROOT / "verification/flux/toolchain" / name).read_bytes()).hexdigest()
+            for name in patches
+        }
+        if (receipt["base_revision"] != "b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+                or receipt["patches"] != expected
+                or receipt["driver_sha256"] != hashlib.sha256(Path(driver_path).read_bytes()).hexdigest()):
+            raise RuntimeError("Candidate receipt does not match the approved patches and driver")
+        gate = json.loads((ROOT / "artifacts/fd-write/environment-candidate/environment.json").read_text())
+        if gate["status"] != "passed" or gate["checker_variant"] != receipt:
+            raise RuntimeError("Candidate M0 must pass with the same receipt")
+        projection = json.loads((ROOT / "artifacts/fd-read/compat-projection/projection.json").read_text())
+        if projection["status"] != "passed":
+            raise RuntimeError("Candidate projection controls must pass first")
+        checker = receipt
+    else:
+        gate = json.loads((ROOT / "artifacts/fd-write/environment/environment.json").read_text())
+        if gate["status"] != "passed" or gate["checker_variant"] != "unmodified pinned baseline":
+            raise RuntimeError("Unmodified M0 must pass first")
+        if os.environ.get("FLUX_DRIVER") or os.environ.get("FLUX_COMPAT_RECEIPT"):
+            raise RuntimeError("Compatibility drivers are not permitted in baseline mode")
+        checker = "unmodified pinned Flux"
 
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    snapshot = OUTPUT / "wiggle"
+    output.mkdir(parents=True, exist_ok=True)
+    snapshot = output / "wiggle"
     shutil.copytree(ROOT / "crates/wiggle", snapshot, dirs_exist_ok=True)
     source = snapshot / "src/lib.rs"
     original = source.read_text()
@@ -44,7 +75,7 @@ def main():
             if (snapshot / relative).read_bytes() != path.read_bytes():
                 raise RuntimeError(f"Unexpected snapshot change: {relative}")
 
-    wrapper = OUTPUT / "rustc-wrapper"
+    wrapper = output / "rustc-wrapper"
     wrapper.write_text("#!/usr/bin/env python3\nimport sys\nsys.path.insert(0, " + repr(str(HERE))
                        + ")\nfrom m1_probe import wrap\nsys.exit(wrap(sys.argv[1:]))\n")
     wrapper.chmod(0o755)
@@ -54,7 +85,7 @@ def main():
         "source_revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
-        "checker": "unmodified pinned Flux", "flags": FLAGS,
+        "checker": checker, "flags": FLAGS,
         "original_source_sha256": sha(original.encode()),
         "original_method_sha256": sha(method.encode()),
         "snapshot_source_sha256": sha(source.read_bytes()),
@@ -69,7 +100,7 @@ def main():
     }
 
     def record():
-        save(OUTPUT / "result.json", report)
+        save(output / "result.json", report)
 
     record()
     command = ["cargo", "rustc", "--locked", "--target", TARGET, "-p", "wiggle",
@@ -81,15 +112,15 @@ def main():
                     FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(included.relative_to(compiler_cwd))]))
 
     def attempt(name, expected=1):
-        output = OUTPUT / name
-        output.mkdir(exist_ok=True)
+        case_output = output / name
+        case_output.mkdir(exist_ok=True)
         case = {"name": name, "source_sha256": sha(included.read_bytes()),
                 "expected_checked": expected, "runs": []}
         report["cases"].append(case)
         for mode in ("ordinary", "flux"):
-            env = dict(base_env, FD_WRITE_M1_MODE=mode, FD_WRITE_M1_CASE_OUTPUT=str(output))
+            env = dict(base_env, FD_WRITE_M1_MODE=mode, FD_WRITE_M1_CASE_OUTPUT=str(case_output))
             current = command + ["--cfg", "fd_write_m2_copy_" + name.replace("-", "_") + "_" + mode]
-            code, log = run(current, env, output, mode)
+            code, log = run(current, env, case_output, mode)
             case["runs"].append({"mode": mode, "command": current, "exit_code": code})
             record()
             if mode == "ordinary" and code:
