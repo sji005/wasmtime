@@ -14,6 +14,17 @@ flags stay pinned. The new executable is identified by a source-build receipt
 and still requires all existing controls; it is not claimed byte-identical to
 the historical binary. See [TOOLCHAIN_RECOVERY.md](TOOLCHAIN_RECOVERY.md).
 
+The user subsequently approved a narrow T-CORE external specification for
+`core::slice::from_raw_parts_mut`: exact element count with explicit spatial,
+alignment, non-null, isize-size and nonwrapping requirements. Its Rust unsafe
+premises still include initialized elements in one live allocation and
+exclusive access for the returned lifetime (T-RUST). The contract does not
+manufacture provenance, prove VM lookup consistency, or trust a local wrapper.
+The prepared byte/u32/ZST and borrowed-slice probes require positive checks
+and wrong-length/capacity/alignment/nullability/isize controls. See
+[SLICE_CONTRACT_REVIEW.md](SLICE_CONTRACT_REVIEW.md); no new positive result
+is claimed until the run completes.
+
 | ID | External assumption / machinery | Exact boundary and limitation |
 | --- | --- | --- |
 | T-LINMEM | Correct live selected linear-memory allocation, base/length, permissions and lifetime | The binding selects a Wasmtime Memory belonging to the caller's store. `MemoryRanges` retains Memory instance/index plus the StoreOpaque borrow; `.data()` and `.into_range_mut()` obtain base/current_length from that definition. Allocation origin correctness is assumed. Accessor forwarding, the consistency of `.len()` with that definition and guest offset validation still require checked contracts. The assumption never supplies guest-pointer validity. |

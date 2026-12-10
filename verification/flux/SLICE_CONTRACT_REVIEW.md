@@ -1,8 +1,9 @@
 # Next proposed step: the raw slice constructor contract
 
-Status: for user discussion; no constructor specification or production change
-has been added. The approved solver recovery is complete. This is a separate
-decision about the standard-library specification boundary.
+Status: the user approved the annotation-and-contract path on December 9,
+2026. The narrow constructor specification and controls are prepared. Their
+results still need verification; no production body has changed. The source
+allocation, returned length and range-success obligations remain distinct.
 
 ## Fresh compiler evidence
 
@@ -56,5 +57,6 @@ close the VM lookup proof, or establish production expect success. Any separate
 provenance bridge or production refactor would be reported independently.
 
 The user requested discussion before changes to specification machinery or
-trusted boundaries. Only the solver source-build recovery has been approved
-so far; this constructor step is not included in that approval.
+trusted boundaries and approved this constructor/annotation step after the
+scope and limitations above were explained. Runtime refactoring and any
+separate trusted VM provenance bridge still require discussion.

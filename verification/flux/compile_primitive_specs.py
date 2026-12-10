@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile explicit std File and Range primitive contracts."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -38,7 +39,15 @@ def main():
             "std FileExt::read_at for File",
             "usize identity Clone and Range<Idx> fieldwise Clone preserving Idx::cloned",
             "ExactSizeIterator::len for Range<usize>",
+            "core::slice::from_raw_parts_mut exact element length under spatial and Rust unsafe validity/lifetime premises",
         ],
+        "source_sha256_lf": hashlib.sha256((HERE / "file_read_specs.rs").read_text().encode()).hexdigest(),
+        "slice_constructor_source": {
+            "rust_revision": "1a2c4797ef2570bd76ca5dee34449169bc7dc457",
+            "path": "library/core/src/slice/raw.rs",
+            "git_blob": "80b2176933dab215bef525076ceb9089c04389cb",
+            "non_spatial_premises": "one live allocation, initialized T values and exclusive access for the returned lifetime; not proved by address arithmetic",
+        },
     }, indent=2) + "\n")
     with Path(os.environ["GITHUB_ENV"]).open("a") as env_file:
         env_file.write("FD_READ_PRIMITIVE_MANIFEST=" + str(manifest) + "\n")

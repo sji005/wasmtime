@@ -60,6 +60,9 @@ def main():
                 if name == "positive" and (run.returncode or "3 checked; 0 trusted; 0 ignored" not in log):
                     return 1
                 if name in probes:
+                    if name == "constructor_probe" and run.returncode:
+                        print("Approved constructor contract did not close the bounded-pointer probe.", flush=True)
+                        return 1
                     if not run.returncode:
                         if "4 checked; 0 trusted; 0 ignored" not in log:
                             return 1

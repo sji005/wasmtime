@@ -1,5 +1,17 @@
 # Execution checkpoint
 
+## Approved raw-slice constructor contract: controls prepared
+
+The user approved proceeding with annotations and the narrow standard-library
+constructor contract. `file_read_specs.rs` now supplies exact element length
+for `core::slice::from_raw_parts_mut` under explicit byte-capacity, non-null,
+alignment, isize-size and address-space bounds. Initialization, exclusivity
+and lifetime remain Rust unsafe obligations; no local body is trusted.
+The prepared controls cover u8, u32, zero-sized elements, a borrowed-slice
+caller, wrong length and removed safety premises. The old bounded-pointer
+constructor probe must now pass. Production bodies, VM provenance assumptions
+and proof flags remain unchanged. No new positive result is claimed yet.
+
 ## Rebuilt solver accepted; successful-offset contract checked
 
 [Run 48263914611](https://github.com/sji005/wasmtime/actions/runs/48263914611),
