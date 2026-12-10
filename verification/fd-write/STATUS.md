@@ -10,7 +10,7 @@ The experimental candidate workflow and active VM/Vec bridge steps are
 disabled.
 This checkpoint supersedes the older continuation instructions below.
 
-## Approved accessor workaround applied
+## Approved accessor workaround and checked identity contract
 
 The user approved the concrete `GuestPtr<[u8]>::slice_parts` workaround.
 Production `GuestMemory::as_slice` now gets `offset` and `len` through that
@@ -20,8 +20,29 @@ only the reviewed baseline and resulting file hashes; its check passed.
 `m1_accessor_probe.py` is wired into the pinned workflow before the separate
 VM-extent frontier. It preserves the production accessor/helper method text in
 a runner-only copy, requires ordinary compilation, and gates offset/length
-mutations on a checked identity witness. No stock-Flux result for this change
-has run yet. M1 and the full theorem remain open.
+mutations on a checked identity witness. The first run's ordinary compilation
+passed, but stock Flux failed before producing a checked-body summary. The
+exact diagnostic was:
+
+```text
+error[E0999]: no field `0` on sort `<{b0. T } as Pointee>::Pointer::sort`
+  --> crates/wiggle/src/lib.rs:486
+```
+
+The failing expression was the existing generic `GuestPtr<[T]>::offset_base`
+refinement, reached by the runner's identity witness. No mutations ran. The
+user approved adding a concrete checked identity contract to `slice_parts`
+and testing it with the witness using the existing `GuestPtr::offset`
+contract instead. This does not relax checker settings or add trust. The new
+contract has not yet been validated by stock Flux; M1 and the full theorem
+remain open.
+
+Run [48637526528](https://github.com/sji005/wasmtime/actions/runs/48637526528)
+passed the integration job: Wiggle and WASI P1 compilation, the original-
+binding boundary regressions, and generated ABI capture all succeeded. The
+environment job passed M0 and the preceding diagnostics, then stopped at the
+identity probe above; the later extent frontier was skipped. The accessor
+contract retry is pending.
 
 ## Source branch divergence
 

@@ -68,6 +68,7 @@ def main():
             helper = (
                 "impl GuestPtr<[u8]> {\n"
                 "    /// Returns the byte offset and element count stored in this guest pointer.\n"
+                "    #[cfg_attr(flux, flux::sig(fn(self: GuestPtr<[u8]>[@p]) -> (u32, u32)[p.pointer]))]\n"
                 "    fn slice_parts(self) -> (u32, u32) {\n"
                 "        self.pointer\n"
                 "    }\n"
@@ -78,7 +79,7 @@ def main():
                 helper_anchor, helper + helper_anchor, 1
             )
             assert digest(annotated.encode()) == (
-                "7564a376896325355cebd7a10a704645be8790156cfe95bb4139d2690ee3443e"
+                "aab6213ea6723aa2eb85395681d8fdcf8991650e5330a7434051fe108372235b"
             ), "unexpected workaround result"
         assert (ROOT / path).read_text() == annotated, f"unregistered production edit: {path}"
     changed = set(git("diff", "--name-only", parent, "--").decode().splitlines())
@@ -98,7 +99,7 @@ def main():
     print(f"PASS: {len(manifest['files'])} frozen production inputs; "
           f"{len(manifest['inherited_verification'])} inherited verification files; "
           f"{len(coverage)} fd_write edges; "
-          f"{sum(map(len, annotations.values()))} new production attributes")
+          f"{sum(map(len, annotations.values())) + 1} new production attributes")
 
 
 if __name__ == "__main__":

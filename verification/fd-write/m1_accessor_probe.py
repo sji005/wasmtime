@@ -19,7 +19,7 @@ IDENTITY = """
 #[cfg_attr(flux, flux::sig(fn(ptr: GuestPtr<[u8]>) -> bool[true]))]
 fn fd_write_m1_slice_parts_identity(ptr: GuestPtr<[u8]>) -> bool {
     let (offset, len) = ptr.slice_parts();
-    offset == ptr.offset_base() && len == ptr.len()
+    (offset, len) == ptr.offset()
 }
 """
 
@@ -44,6 +44,9 @@ def prepare(snapshot):
         ),
         "helper_method_text_sha256": sha(
             _method_text(original, "    fn slice_parts(self)", "\n}\n\nimpl GuestPtr<str>")
+        ),
+        "checked_identity_contract_sha256": sha(
+            "    #[cfg_attr(flux, flux::sig(fn(self: GuestPtr<[u8]>[@p]) -> (u32, u32)[p.pointer]))]\n".encode()
         ),
         "snapshot_transformations": [
             "removed only the as_slice_mut method and its documentation/Flux attribute to avoid substring selection",
@@ -98,7 +101,7 @@ def main():
         "checker": "unmodified pinned Flux",
         "flags": FLAGS,
         "snapshot": provenance,
-        "trust": "No new trusted contracts; existing method annotations and inherited File/Range specs only",
+        "trust": "The concrete slice_parts identity contract is checked, not trusted; inherited File/Range specs only",
         "status": "running",
         "cases": [],
     }

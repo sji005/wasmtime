@@ -568,6 +568,7 @@ impl<T> GuestPtr<[T]> {
 
 impl GuestPtr<[u8]> {
     /// Returns the byte offset and element count stored in this guest pointer.
+    #[cfg_attr(flux, flux::sig(fn(self: GuestPtr<[u8]>[@p]) -> (u32, u32)[p.pointer]))]
     fn slice_parts(self) -> (u32, u32) {
         self.pointer
     }

@@ -66,11 +66,12 @@ carry the actual positive/open/checker/infrastructure classifications.
 
 The approved production `slice_parts` workaround is checked by
 m1_accessor_probe.py immediately before m1_frontier.py. Its runner-only crate
-copy preserves the production `as_slice` and `slice_parts` bodies, removing
-only `as_slice_mut` to avoid Flux's substring selector. Ordinary compilation
-precedes each stock-Flux attempt. Wrong-offset and wrong-length controls are
-gated on a passing identity witness; the accessor caller is checked only after
-those controls pass. A crash or unexpected diagnostic stops the probe.
+copy preserves the production `as_slice` and `slice_parts` bodies and checked
+concrete identity contract, removing only `as_slice_mut` to avoid Flux's
+substring selector. Ordinary compilation precedes each stock-Flux attempt.
+Wrong-offset and wrong-length controls are gated on a passing identity
+witness; the accessor caller is checked only after those controls pass. A
+crash or unexpected diagnostic stops the probe.
 
 The independent m1_fuel_probe.py checks the original consume_fuel method text
 in a full WASI P1 snapshot, using the same stock file selection. A passing

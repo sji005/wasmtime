@@ -13,7 +13,9 @@ their documented scope.
 
 The user-approved `GuestMemory::as_slice` `slice_parts` workaround is applied
 on the continuation branch and registered in the source guard. Its stock-Flux
-identity and caller checks are pending; M1 is not complete.
+identity and caller checks are still required; M1 is not complete. A checked,
+concrete helper identity contract is now part of the production change after
+the first probe hit an unrelated generic `offset_base` sort error.
 
 M1 now has 33 passing original-binding scenarios and an isolated original-text
 fuel subtraction check with a genuine missing-guard arithmetic rejection.

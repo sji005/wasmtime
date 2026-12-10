@@ -91,7 +91,8 @@ gate.
    - Production now uses the concrete `slice_parts` accessor approved in
      `M1_REVIEW.md`; the source guard accepts only its exact transformation.
    - In the runner-only snapshot, preserve the production accessor/helper
-     text, require ordinary compilation, then check an identity witness.
+     text and checked concrete identity contract, require ordinary
+     compilation, then check an identity witness.
    - Only after a positive identity check, require Rust-compilable
      wrong-offset and wrong-length controls to be rejected before checking
      the caller. Snapshot results remain limited to the exact selected bodies.

@@ -2,12 +2,13 @@
 
 The user approved and the continuation branch now applies the narrowly scoped
 `slice_parts` workaround to production `GuestMemory::as_slice`. The exact
-source transformation is registered in `check_sources.py`. This avoids the
-known stock Flux associated-pointer crash but is not itself proof of M1. The
-new `m1_accessor_probe.py` checks the actual accessor/helper text in a
-runner-only snapshot, gates wrong-offset and wrong-length controls on a
-positive identity witness, and then checks the caller. Results must come from
-the unmodified pinned Flux workflow; no new result is recorded yet.
+source transformation is registered in `check_sources.py`. A checked
+concrete identity contract on `slice_parts` was subsequently approved after
+the first probe reached a generic `offset_base` sort error. It is not trusted;
+the production body must prove it under stock Flux. This still does not prove
+M1. The `m1_accessor_probe.py` runner checks the actual accessor/helper text,
+gates wrong-offset and wrong-length controls on a positive identity witness,
+and then checks the caller.
 
 The immutable MemoryRanges frontier remains separate, using existing file-glob
 capabilities as described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
