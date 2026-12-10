@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48530026411",
+  "source_revision": "02998b4d33d9d124c75ce5f29e61cc71f2639677",
+  "environment": "constructor controls and fuel guard passed; M1 frontier remains open and the job failed intentionally",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16398048706,
+      "sha256": "bab0b5ab5720d6f6fb20a5c0fde8862862993b4cbbb5a75de1a37819a4e0d1d4"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16395999924,
+      "sha256": "055bc8b187adf6e88fa00e0c84bfb37669ab4f9ffff408eeb211ef573c669f7f"
+    }
+  ]
+}

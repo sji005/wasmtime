@@ -1,5 +1,22 @@
 # fd_write execution checkpoint
 
+## Constructor controls pass within the Flux pointer model
+
+[Run 48530026411](https://github.com/sji005/wasmtime/actions/runs/48530026411)
+compiled the approved diagnostic-only external constructor contract. Its u8,
+u16, ZST and empty positives checked; the wrong-length control and omitted
+nonnull, alignment, base, capacity and size controls were rejected. A separate
+reachability control rejected an unconditionally false postcondition under
+the other premises, but accepted it when additionally assuming a wrapping
+address. Thus the wrap violation is unreachable under those premises in this
+Flux pointer model; this does not establish real allocation provenance.
+
+The original-text fuel guard and its missing-guard control also passed.
+Independent integration passed four tests. The environment job still failed
+at the open M1 frontier. The constructor contract has not been loaded into the
+original-body probes; a real-borrow test is pending. See the digest-verified
+[evidence](evidence/run-48530026411/).
+
 ## Immutable constructor diagnostic: nonwrapping control open
 
 [Run 48529095895](https://github.com/sji005/wasmtime/actions/runs/48529095895)
