@@ -68,4 +68,4 @@ impl FileExt for File {
              len * T::size_of() <= p.size &&
              len * T::size_of() <= isize::MAX &&
              p.addr + len * T::size_of() <= usize::MAX)]
-const unsafe fn from_raw_parts_mut<'a, T>(data: *mut T, len: usize) -> &'a mut [T];
+unsafe fn from_raw_parts_mut<'a, T>(data: *mut T, len: usize) -> &'a mut [T];
