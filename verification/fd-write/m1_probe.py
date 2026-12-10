@@ -111,26 +111,29 @@ def discover(hir, package, methods):
         for selector in selectors:
             if not any(selector + ")" in owner[0] for owner in owners):
                 raise RuntimeError("Missing exact method HIR owner: " + selector)
-        witness = [re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1]
-                   for x in owners if x[0].endswith("::fd_write_m1_extent_witness)")]
+        witness = sorted({re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1]
+                          for x in owners if x[0].endswith("::fd_write_m1_extent_witness)")})
         if len(witness) != 1:
             raise RuntimeError("Missing unique extent-witness HIR owner")
-        selectors += witness
         all_paths = [re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1] for x in owners]
-        matched = sorted({path for path in all_paths if any(s in path for s in selectors)})
-        return selectors, matched
+        # HIR debug paths use impl numbers, whereas def_path_str (used by
+        # stock Flux) prints the inherent self type. Select that type's whole
+        # small impl explicitly, and record all its method owners as coverage.
+        matched = sorted({path for path in all_paths if path.startswith(prefix + "::")}
+                         | set(witness))
+        return ["MemoryRanges", "fd_write_m1_extent_witness"], matched
     # Wiggle method names are unique in the original crate. Include the range
     # validator's body as well as its caller; dependency contracts stay explicit.
     selectors = []
     for method in methods:
-        candidates = [re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1]
-                      for x in owners if x[0].endswith("::" + method + ")")]
+        candidates = sorted({re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1]
+                             for x in owners if x[0].endswith("::" + method + ")")})
         if len(candidates) != 1:
             raise RuntimeError(f"Expected one {method} HIR owner, found {candidates}")
         selectors += candidates
     all_paths = [re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1] for x in owners]
     matched = sorted({path for path in all_paths if any(s in path for s in selectors)})
-    return selectors, matched
+    return methods, matched
 
 
 def classify(code, log, expected):

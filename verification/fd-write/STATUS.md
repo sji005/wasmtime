@@ -1,5 +1,22 @@
 # fd_write execution checkpoint
 
+## Second M1 launch: HIR-reference deduplication before Flux
+
+[Run 48492436132](https://github.com/sji005/wasmtime/actions/runs/48492436132),
+source 3c984ccf3c, passed the first snapshot's ordinary compilation. HIR
+collection succeeded, but discovery counted repeated references to the same
+caller definition as distinct owners and stopped with Missing unique
+extent-witness HIR owner. Again no M1 Flux invocation occurred. The parser
+now deduplicates DefPaths. HIR debug paths use impl numbers; stock Flux uses
+user-facing def_path_str names, so selection now names MemoryRanges and the
+unique caller explicitly, recording the complete small impl's method owners.
+Wiggle uses the existing bare method-name selector form and records prefix
+siblings. These are harness/coverage corrections, not checker modifications.
+
+The second environment archive matches published SHA-256
+561054530b7d99259fc7d767d2931f5936e431f3b2c7b3515d9cdaab06b361f1.
+Both pre-Flux attempts remain infrastructure failures, not proof results.
+
 ## First M1 launch: caller documentation failure before Flux
 
 [Run 48491924856](https://github.com/sji005/wasmtime/actions/runs/48491924856),

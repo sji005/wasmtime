@@ -14,6 +14,21 @@ records driver identity, and runs the existing three positive/negative smoke
 controls. It uploads diagnostics even on failure. It never builds or selects
 the historical patched compatibility driver.
 
+For M1, this job then loads the unchanged inherited File/Range specifications
+and runs m1_probe.py. Real crate snapshots are compiled as ordinary Rust,
+expanded to HIR for method-name discovery, and checked by stock Flux. The
+Wasmtime snapshot appends an untrusted same-receiver length assertion; no
+production method body is replaced. Each mode gets a distinct compiler cfg
+so Cargo cannot reuse an ordinary result as a Flux result. Positive bodies
+must check before temporary width mutations are attempted. Crashes stop the
+attempt, and open obligations leave the job failed with artifacts retained.
+
+The initial MemoryRanges probe uses a no-std diagnostic configuration to
+avoid the inherited pagemap checker crash; it is not a proof of full P1.
+The Wiggle probe enables Wasmtime/std. Source-position selection is avoided;
+stock name selection also includes prefix siblings, which are recorded from
+HIR alongside expected coverage. No broad dependency trust is inferred.
+
 `integration` separately checks the source manifest, installs matching Rust
 and Wasm targets, compiles Wiggle/WASI P1, executes the new original-binding
 fd_write regressions, and captures fresh expanded ABI code. Independent jobs
