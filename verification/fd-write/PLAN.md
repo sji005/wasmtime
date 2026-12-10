@@ -103,6 +103,15 @@ source hashes, exact selectors and ordinary/Flux outcomes remain separate
 from the original-body report. The current run still needs to pass ordinary
 compilation and Flux before mutations are attempted.
 
+Run `48505669317` resolved the snapshot infrastructure issues. The
+MemoryRanges snapshot compiled ordinarily, and stock Flux checked a witness
+case. Its Rust-compilable width mutation was not rejected, so no contract
+pass is claimed. The Wiggle snapshot compiled ordinarily and through HIR,
+then reached a normal open E0999 at `memory.data()[range]`; it no longer
+crashes on the associated-pointer representation. This leaves M1 open and
+does not establish the exact payload, selected-allocation or immutable
+constructor obligations.
+
 ## Actual path and effects
 
 ```text

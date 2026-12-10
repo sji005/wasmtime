@@ -23,6 +23,33 @@ The Wiggle snapshot then overremoved methods between `as_slice_mut` and
 helpers. The isolation is now narrowed to remove only `as_slice_mut` and its
 associated docs/attribute, while retaining the rest of the implementation.
 
+## December 10, 2026: isolated M1 run reached a normal refinement gate
+
+[Run 48505669317](https://github.com/sji005/wasmtime/actions/runs/48505669317)
+completed the MemoryRanges isolated snapshot and reached a Wiggle isolated
+snapshot. Integration passed. M0 passed. The environment job did not pass
+because M1 remains open.
+
+| Check | Result |
+| --- | --- |
+| MemoryRanges snapshot ordinary Rust | Passed |
+| MemoryRanges snapshot HIR discovery | Passed |
+| MemoryRanges isolated snapshot stock Flux | Checked the witness locally; 1 checked, 4321 trusted, 0 ignored |
+| MemoryRanges width mutation ordinary Rust | Passed |
+| MemoryRanges width mutation stock Flux | Not rejected; mutation is not accepted as evidence |
+| Wiggle snapshot ordinary Rust | Passed |
+| Wiggle snapshot HIR discovery | Passed |
+| Wiggle isolated snapshot stock Flux | Open E0999 at `memory.data()[range]` in `as_slice` |
+| Associated-pointer crash | Resolved by the runner-only `slice_parts` snapshot |
+
+The Wiggle diagnostic is now a normal refinement obligation, not a checker
+crash: Flux cannot prove the slice indexing precondition for
+`memory.data()[range]`. The snapshot does not establish exact payload length,
+selected VM allocation identity or immutable constructor provenance.
+
+No original production body, mutation, external specification or trust
+assumption passed this run as a complete contract. M1 remains open.
+
 ## M1 reached original bodies; stopped at the associated-pointer checker crash
 
 [Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221),
