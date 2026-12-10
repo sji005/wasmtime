@@ -1,5 +1,37 @@
 # Execution checkpoint
 
+## Approved DescriptorFlags patch applied; verification pending
+
+The user approved the exact DESCRIPTORFLAGS_PRODUCTION_REVIEW.patch,
+including removal of its hidden PublicFlags hook. The unchanged SHA-256 is
+37fabf14ddc014b54c0ebfb1d8734d0e0ad64a6fa030082a84755aedb9e2273c.
+It is applied exactly. The cumulative filesystem source record retains all
+earlier approved OpenMode/PathFlags/OpenFlags replacements and patch receipts
+and adds only the approved DescriptorFlags replacement. All reviewed caller
+hashes still match. No annotation, trust, compiler, contract, specification,
+proof flag, workflow or source-guard logic change was made. Production runtime
+and stock-Flux verification are pending; stop on any Flux failure before
+another implementation change.
+
+## DescriptorFlags workaround prepared for review; not applied
+
+DESCRIPTORFLAGS_PRODUCTION_REVIEW.md and its exact patch propose replacing
+only the DescriptorFlags macro with concrete usize storage, direct mask 63
+and the complete existing flags interface. All six constants, raw unknown
+bits, constness, operators, Flags, iteration and formatting are preserved.
+Status adapters, P1/P2/P3 conversions, shared descriptor reporting and open_at
+are unchanged. The hidden PublicFlags hook would be removed, requiring
+separate approval; exact const iterator constructors remain a dependency.
+
+The isolated comparison against checksum-verified bitflags 2.11.1 passed:
+339 raw values, 114921 ordered pairs and 22 parser/name cases, including all
+64 known-bit combinations. Native x86_64 metadata/const checks also passed;
+no native runtime, production build, host filesystem test or Flux invocation.
+Only review artifacts/docs changed. Production, runtime manifests, compiler,
+restrictions, contracts, trust and source-guard logic remain unchanged.
+Patch applicability and the unchanged source guard passed. Flux source is
+clean at the pinned revision. The DescriptorFlags patch remains unapplied.
+
 ## OpenFlags runtime checks passed; stopped at stock-Flux DescriptorFlags failure
 
 [Run 48540287872](https://github.com/sji005/wasmtime/actions/runs/48540287872)

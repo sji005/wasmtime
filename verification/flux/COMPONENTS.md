@@ -186,7 +186,23 @@ open_at uses them for options, read fallback, unsupported-sync errors and
 the existing Windows directory/write result branch. These sources were
 inspected as compatibility inventory, without expanding the proof scope.
 The current macro causes L15. DESCRIPTORFLAGS_FAILURE_REVIEW.md records an
-unapplied concrete usize/mask-63 proposal; no runtime or compiler change.
+unapplied concrete usize/mask-63 proposal. DESCRIPTORFLAGS_PRODUCTION_REVIEW.md
+contains the exact reviewed patch and isolated comparison: 339 values,
+114921 ordered pairs, 22 parser/name inputs and native metadata/const checks.
+All 64 known combinations are covered. The user subsequently approved this
+exact patch and hidden-hook removal. It is applied and registered with all
+earlier replacements/receipts preserved. Production verification is pending;
+no Flux or restriction change.
+
+### 25. Platform descriptor-status adapters
+
+Unix get_flags reads fcntl_getfl and uses set for its existing platform-gated
+DSYNC→REQUESTED_WRITE_SYNC, SYNC→FILE_INTEGRITY_SYNC and
+RSYNC→DATA_INTEGRITY_SYNC mappings. Windows maps FILE_WRITE_THROUGH to
+REQUESTED_WRITE_SYNC. The DescriptorFlags proposal leaves these exact bodies,
+conditions and errors unchanged; preserving empty/set and bit values retains
+their output. This is compatibility inspection, not a Unix/Windows status
+verification theorem; the initial proof scope remains Linux/P1.
 
 ## Error order, aliasing and lifetime obligations
 
@@ -224,7 +240,7 @@ a runtime defect or an unsupported compiler feature.
 | L12 | [production ReadBuffer gate](evidence/run-48491984916/flux.log): filesystem.rs:130 bitflags OpenMode emits a bounds obligation and an ICE comparing InternalBitFlags with the PublicFlags::Internal associated type | Stock Flux did not complete the actual P1 crate check; ReadBuffer identity is not established. Ordinary Rust and six runtime regressions passed. | The user separately approved the exact explicit OpenMode implementation and hidden-hook removal. It is applied in 13cf79e. Ordinary Rust and six production runtime tests passed; the next stock-Flux gate now fails at PathFlags (L13). No new ignore/trust, feature exclusion or compiler patch. |
 | L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-1 production replacement and hidden-hook removal. It is applied in 12936c5; ordinary Rust and six runtime tests passed. Stock Flux now stops at OpenFlags (L14). No Flux, trust or proof-flag change. |
 | L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-15 replacement and hidden-hook removal; applied in 3455ae4. Ordinary Rust and six runtime tests passed, then stock Flux failed at DescriptorFlags (L15). No Flux, trust or restriction change. |
-| L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms now reported for the six-bit descriptor/status type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | Stopped; all five mutations and later checks skipped. DESCRIPTORFLAGS_FAILURE_REVIEW.md records a mask-63 proposal only. No new runtime, checker, trust or restriction change. |
+| L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms reported for the six-bit descriptor/status type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | Stopped; all five mutations and later checks skipped. DESCRIPTORFLAGS_PRODUCTION_REVIEW.md now records an exact unapplied mask-63 patch and differential ordinary-Rust evidence. No new runtime, checker, trust or restriction change. |
 
 ## Continuation rule agreed December 9, 2026
 

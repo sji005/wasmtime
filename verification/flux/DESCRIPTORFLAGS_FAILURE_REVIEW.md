@@ -1,5 +1,10 @@
 # DescriptorFlags stock-Flux failure and proposed production remedy
 
+The complete unapplied patch and passing isolated comparison are now prepared
+in [DESCRIPTORFLAGS_PRODUCTION_REVIEW.md](DESCRIPTORFLAGS_PRODUCTION_REVIEW.md).
+The failure/design excerpt below records the earlier checkpoint. Production
+code and Flux remain unchanged since that failure.
+
 Implementation work stopped after [run 48540287872](https://github.com/sji005/wasmtime/actions/runs/48540287872).
 Source: `3455ae400ac62d935a25db75e0d39f9536e5ce09`. The separately approved
 OpenMode, PathFlags and OpenFlags patches are applied with their hidden hooks
@@ -105,7 +110,7 @@ Flags/FLAGS order, iterator types/order/remaining bits and formatting.
 Removing this type's hidden PublicFlags hook requires separate user approval;
 approval for another flags type does not authorize it. Retaining exact const
 iterators would keep the same pinned hidden constructor dependency as the
-earlier patches. Before application, prepare the full exact replacement and
-compare against the current macro, including all 64 known combinations and
-unknown bits. No candidate comparison, new Flux run or new trust was made
-for DescriptorFlags here.
+earlier patches. The later DESCRIPTORFLAGS_PRODUCTION_REVIEW.md contains the
+full exact unapplied replacement and passing comparison, including all 64
+known combinations and unknown bits. No candidate Flux invocation, new trust
+or production change was made. Application requires user review.

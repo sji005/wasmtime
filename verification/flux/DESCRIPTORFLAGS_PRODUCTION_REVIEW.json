@@ -1,0 +1,59 @@
+{
+  "status": "USER-APPROVED exact DescriptorFlags patch applied; production verification pending",
+  "baseline_revision": "dfe7f3f662c043d47778c0b2de0f6ba0a34e5d7a",
+  "target": "crates/wasi/src/filesystem.rs",
+  "production_sha256_lf": "761039d1dc6ff2f7842d17d1d5fcd838a80202d605e53798cab92069016033c2",
+  "draft_filesystem_sha256_lf": "cb657f5e9b870ac87cf207b2c62d335c3e655279c47576f9cddea893b668a558",
+  "candidate_block_sha256_lf": "3acdd920bdd09265100c8f287f98d319f3f0c1f23d619b9785a38e6fbaa212ce",
+  "review_source_sha256_lf": "7489f805fa7e92fa431e9aa84cac98f13624a3a7907c797c3a727d96f7169d81",
+  "patch_sha256": "37fabf14ddc014b54c0ebfb1d8734d0e0ad64a6fa030082a84755aedb9e2273c",
+  "comparison_source_sha256_lf": "a42ca0d78b65c1087eaa7704dd1ff54483e7f7e0078b952c43d2d528362c1d5e",
+  "runtime_log_sha256_lf": "3815853c45504a82ffb13779edd78699ad6700662963dcbeaa61ead45710ade0",
+  "unchanged_caller_sources_sha256_lf": {
+    "crates/wasi/src/p1.rs": "f0d80932428631ceaf288b9a0380489f4cddc1b6a7914ab4f54dd6316c8b483a",
+    "crates/wasi/src/p2/host/filesystem.rs": "a95105bb533b2dced5a2b566f6918d9a777ba5e064d0be5fac605778122a63ea",
+    "crates/wasi/src/p2/host/filesystem/sync.rs": "a284693116cdbbe7ef2ba154e6d9f17204546acf5b00259f99cb4e5228d92e48",
+    "crates/wasi/src/p3/filesystem/mod.rs": "9e9ab6744b5332f3ddb5b409361d1adbecd4dc29a0cc196f439135bf83318a77",
+    "crates/wasi/src/filesystem/unix.rs": "471b8d0a4b8ed7115c0aea7a1b15479fa7fe0eb67866723700531843e2a8e384",
+    "crates/wasi/src/filesystem/windows.rs": "e651fa754ccb6f3ae770a10d42a2d87575f58c522aa423bff46ec91073cc43f2"
+  },
+  "bitflags": {
+    "version": "2.11.1",
+    "archive_sha256": "c4512299f36f043ab09a583e57bceb5a5aab7a73db1805848e8fef3c9e8c78b3",
+    "dependency_source_files_matched_archive": 42
+  },
+  "patch_scope": {
+    "old_block_lines": 45,
+    "new_block_lines": 336,
+    "production_file_count": 1,
+    "changes_outside_DescriptorFlags_macro": "none",
+    "hidden_hook": "user-approved removal of DescriptorFlags bitflags::__private::PublicFlags applied",
+    "retained_dependency": "same hidden const iterator constructors, preserving exact iterator types and constness"
+  },
+  "validation": {
+    "ordinary_rust": "rustc 1.98.0 (88d9e12ae 2026-08-18); installed toolchain, not pinned CI nightly",
+    "wasm32_wasip1_runtime": "PASS: 32-bit usize; 339 raw values; 114921 ordered pairs; 22 text cases; const API and traits compiled",
+    "known_bit_combinations_covered": 64,
+    "known_bit_ordered_pairs_covered": 4096,
+    "native_x86_64": "metadata compilation and const evaluation passed; no native runtime comparison",
+    "actual_production_macro_in_comparison": "exact source text match",
+    "production_crate_build": "not run; patch unapplied",
+    "production_flux": "not run; no new Flux diagnostic or proof",
+    "git_apply_check": "passed; review patch not applied",
+    "git_diff_check": "passed",
+    "production_and_configuration_unchanged": true,
+    "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+  },
+  "constraints": "only exact approved DescriptorFlags replacement; no compiler, standard specs, proof flags, contracts, trust, workflow or source-guard logic change",
+  "application": {
+    "approved_hidden_hook_removal": true,
+    "exact_review_patch_applied": true,
+    "production_sha256_lf": "cb657f5e9b870ac87cf207b2c62d335c3e655279c47576f9cddea893b668a558",
+    "source_registration": "cumulative filesystem record extended; all earlier replacements and review hashes retained",
+    "flux_unchanged": true,
+    "production_validation": "pending",
+    "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+  }
+}
