@@ -130,7 +130,7 @@
     },
     {
       "anchor": "    store: &'a mut StoreOpaque,\n",
-      "annotation": "    #[cfg_attr(flux, flux::field(&'a mut StoreOpaque{memories: memories(instance, index) == definition}))]\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(&mut StoreOpaque{memories: memories(instance, index) == definition}))]\n",
       "expected_count": 2,
       "occurrence": 1
     },

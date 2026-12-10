@@ -1735,7 +1735,7 @@ mod tests {
 pub struct MemoryRanges<'a> {
     #[cfg_attr(flux, flux::field(Memory[instance, index]))]
     memory: Memory,
-    #[cfg_attr(flux, flux::field(&'a mut StoreOpaque{memories: memories(instance, index) == definition}))]
+    #[cfg_attr(flux, flux::field(&mut StoreOpaque{memories: memories(instance, index) == definition}))]
     store: &'a mut StoreOpaque,
 }
 

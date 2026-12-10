@@ -1,0 +1,12 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48444954406",
+  "source_revision": "19d731159033b125e63e86936598cee6ea3cd8a7",
+  "job_id": 148806033553,
+  "artifact_id": 16353783071,
+  "artifact_sha256": "c8d5f01418c09a553c3aa99cc76c7fb8dcb355b7b0c8913e318e31e83f289b67",
+  "result": "Source-scope and existing constructor controls passed. Flux emitted environ metadata (zero checked bodies); ordinary unwinder compilation then failed E0463 loading wasmtime_environ. No new forwarding theorem or mutation result established.",
+  "correction": "Add the existing Flux sysroot and custom primitive metadata directories to ordinary downstream compiler dependency search paths.",
+  "checker": "unmodified pinned Flux",
+  "runtime_body_changes": [],
+  "proof_flag_changes": []
+}

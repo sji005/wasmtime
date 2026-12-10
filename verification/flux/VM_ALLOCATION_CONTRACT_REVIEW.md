@@ -5,6 +5,28 @@ The exact trusted observations are listed in vm_allocation_contract.json and
 TRUST.md. No runtime refactor or proof-flag change is included. Positive and
 mutation checks must pass before any new checked result is claimed.
 
+## Machine representation under test
+
+`StoreOpaque` carries an abstract allocation map for the current borrow.
+`StoreInstanceId` carries the combined store/instance identity, and
+`DefinedMemoryIndex` retains its actual u32 index. Indexing the store returns
+an Instance carrying the same map and selected instance identity. Its memory
+lookup returns exactly that map entry at the supplied memory index.
+
+An entry records base, byte extent and a validity bit. `MemoryRanges` ties its
+Memory handle and store borrow to that same entry and requires the entry to
+be valid. Its local reborrow must retain the association. `VmPtr::as_ptr`
+requires the valid witness before returning a pointer with that capacity;
+arbitrary VmPtr values have no such precondition proof. The VM definition's
+validity invariant supplies the numerical safety bounds.
+
+The selected producer supplying the witness, correct identity representation,
+the allocation map's stability/generation, initialization and exclusive live
+access remain assumptions. There is no concrete runtime map or new storage:
+these are Flux annotations. Four origin/representation observations are trusted;
+length forwarding, range guards, slice width, conditional result and caller
+premises must still be checked.
+
 ## What the approved constructor step established
 
 [Run 48441399449](https://github.com/sji005/wasmtime/actions/runs/48441399449)
