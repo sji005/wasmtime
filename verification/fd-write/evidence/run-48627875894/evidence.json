@@ -1,0 +1,65 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48627875894",
+  "source_revision": "54396e2b863bbaa7e741f4a09e5d96655ee6453a",
+  "environment": "failure: normal unproved original constructor caller premises; no checker crash",
+  "integration": "success: four tests / 33 scenarios; empty formatting patch",
+  "constructor_acceptance": "passed again: 22 cases, 8 positives and 14 expected rejections; all ordinary Rust well typed",
+  "original_data": "Exact original method text in full-crate file-relocated snapshot. Ordinary compilation passed. Flux E0999 at from_raw_parts for six caller predicates; no positive summary or mutation.",
+  "unproved_predicates": [
+    "p.addr > 0",
+    "p.base <= p.addr",
+    "p.size >= 0",
+    "len <= p.size",
+    "len <= isize::MAX",
+    "p.addr + len <= usize::MAX"
+  ],
+  "interpretation": "Related proof obligations: capacity plus nonnegative length implies nonnegative remaining capacity, and capacity plus stock pointer invariant implies no-wrap. VM identity/base/capacity/stable extent forwarding remains open. This is not an unsafe finding.",
+  "spec_source_sha256": "82e665dca683d6b027b670ef21fb773341fa609d54488b63e7b7554ea16ce3a0",
+  "limitations": "Primitive trusted under reviewed T-RUST/T-LINMEM validity obligations. No trusted local helper, VM bridge, checker patch, relaxed restriction, production runtime change or complete M1 theorem.",
+  "artifacts": [
+    {
+      "id": 16445793675,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ0NTc5MzY3NQ==",
+      "name": "fd-write-integration",
+      "size_in_bytes": 614875,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16445793675",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16445793675/zip",
+      "expired": false,
+      "digest": "sha256:7d994e7714bb201d97d1636a72f00f0308fb1469a42cee3fd4b642cb948aa1ac",
+      "created_at": "2026-12-10T19:30:32Z",
+      "updated_at": "2026-12-10T19:30:32Z",
+      "expires_at": "2027-03-10T19:25:09Z",
+      "workflow_run": {
+        "id": 48627875894,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "54396e2b863bbaa7e741f4a09e5d96655ee6453a"
+      },
+      "archive": "integration.zip",
+      "digest_verified": true
+    },
+    {
+      "id": 16444534610,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ0NDUzNDYxMA==",
+      "name": "fd-write-environment",
+      "size_in_bytes": 1641403,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16444534610",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16444534610/zip",
+      "expired": false,
+      "digest": "sha256:a82662e30a6b9b539bccfedc318d7ba23937317498fcde9b469c49435634c05d",
+      "created_at": "2026-12-10T19:26:37Z",
+      "updated_at": "2026-12-10T19:26:37Z",
+      "expires_at": "2027-03-10T19:25:09Z",
+      "workflow_run": {
+        "id": 48627875894,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "54396e2b863bbaa7e741f4a09e5d96655ee6453a"
+      },
+      "archive": "environment.zip",
+      "digest_verified": true
+    }
+  ]
+}

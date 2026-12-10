@@ -1,5 +1,51 @@
 # Separate the two missing extent relationships
 
+## Current checkpoint: accepted constructor, open original caller
+
+Run 48626134548 passed the reviewed immutable primitive's 22 isolated controls,
+including exact borrowed reconstruction and its wrong-length rejection. It also
+passed the original-text fuel guard and missing-guard control. The older
+constructor/VM experiments below intentionally retain their original spec set.
+
+Run 48627875894 repeated all 22 controls, then loaded the hash-matched primitive
+only into the selected original-text data() snapshot. Ordinary Rust passed.
+Flux emitted six normal E0999 precondition failures at its raw constructor:
+
+| Unproved numeric premise | Meaning at this call |
+| --- | --- |
+| `p.addr > 0` | The VM pointer conversion has not forwarded non-nullness. |
+| `p.base <= p.addr` | The reconstructed address has not been related to its allocation base. |
+| `p.size >= 0` | Remaining allocation capacity has not been forwarded. |
+| `len <= p.size` | The loaded byte extent has not been bounded by that capacity. |
+| `len <= isize::MAX` | The original VM length getter supplies no checked size bound. |
+| `p.addr + len <= usize::MAX` | The call lacks the capacity fact needed to derive no-wrap. |
+
+These are related obligations, not six independent missing assumptions:
+nonnegative length plus byte capacity implies nonnegative remaining capacity,
+and the existing pointer invariant plus byte capacity implies no-wrap. Alignment
+for u8 is trivial. No completed positive coverage summary is claimed for data(),
+and no mutation follows its failed positive. This is neither a checker crash
+nor evidence that Wasmtime violates these conditions at runtime.
+
+The next annotation-first work must carry the selected store/instance/index,
+allocation base/capacity and stable unshared extent along the actual path:
+`data_ranges_and_store_data_mut` -> `MemoryRanges` -> store index ->
+`Instance::memory` -> `VMMemoryDefinition::load` -> `current_length` and
+`VmPtr::as_ptr`. The allocation-facing source `vm/memory.rs::vmmemory` derives
+base and byte_size from the same LinearMemory; that relation is not yet encoded
+or checked through the VM copies. The source uses exposed-provenance conversion
+inside `VmPtr::as_non_null`, and VM definition loading contains a raw dereference.
+Both require explicit treatment under the current raw-deref restriction.
+
+Do not assign allocation capacity to every VmPtr: it also has dangling pointer
+constructors and carries no length itself. Do not equate every relaxed atomic
+load: the general getter serves shared memories. Any new trusted VM/provenance
+bridge or primitive contract needs its own concrete review and user discussion;
+the immutable constructor authorization does not cover it. Keep numeric bounds
+separate from initialization, provenance, permissions and lifetime obligations.
+
+## Historical diagnostics
+
 Run 48513013948 isolated the original-text accessors and found a real failure
 of the verification caller's explicit true-result postcondition. The next
 runner, `m1_frontier.py`, separates constructor length from VM forwarding.

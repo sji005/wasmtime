@@ -1,5 +1,27 @@
 # fd_write execution checkpoint
 
+## Accepted primitive applied: original VM caller premises remain open
+
+[Run 48627875894](https://github.com/sji005/wasmtime/actions/runs/48627875894),
+source `54396e2b863bbaa7e741f4a09e5d96655ee6453a`, passed unchanged M0 and
+repeated all 22 constructor acceptance controls. The original-text data()
+snapshot compiled as ordinary Rust. Loading the accepted primitive produced
+six normal E0999 precondition failures at the original `from_raw_parts` call:
+non-nullness, allocation lower bound, nonnegative remaining capacity, byte
+extent within capacity, isize size bound and nonwrapping address.
+
+There was no checker crash, positive data() summary or mutation. The
+environment job failed on this open original caller obligation; later old
+frontier/fuel steps were skipped, with run 48626134548 retaining their latest
+results. Integration passed four tests / 33 scenarios with empty formatting
+output. The source guard preserved 29 production inputs and 200 inherited
+verification files; the baseline driver digest is unchanged. Full verified
+artifacts, original diagnostics and receipt are in `evidence/run-48627875894/`.
+See M1_EXTENT.md for the exact predicates, their dependencies and the next
+annotation-first VM path.
+The primitive is now usable under its reviewed premises, but the original
+caller and the independent VM length equality remain unproved. M1 stays open.
+
 ## Immutable constructor acceptance complete; original caller diagnostic prepared
 
 [Run 48626134548](https://github.com/sji005/wasmtime/actions/runs/48626134548),

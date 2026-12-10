@@ -1,7 +1,7 @@
-# Proposed immutable constructor contract
+# Reviewed immutable constructor contract
 
 Status: user authorized implementation with "go" after the concrete proposal
-and M1 options discussion. The narrow external specification is now staged in
+and M1 options discussion. The narrow external specification is implemented in
 `immutable_slice_specs.rs`, with runner-only acceptance controls in
 `check_immutable_slice_specs.py`. Run 48626134548 passed all 22 acceptance
 controls, including exact borrowed reconstruction and its wrong-length rejection
@@ -21,7 +21,7 @@ rejected by Flux. The separate VM-only length comparison also failed, showing
 that this proposal cannot close the entire accessor relationship. Exact logs
 and hashes are in STATUS.md.
 
-The pinned checker has slice-length/access specifications but no reviewed
+The inherited pinned baseline has slice-length/access specifications but no reviewed
 exact-length specification for `core::slice::from_raw_parts`. Do not infer an
 exact constructor contract from the weak isize bound accepted for data().
 
@@ -32,7 +32,7 @@ hashed during this continuation. It constructs the descriptor using the
 supplied element count. The proposed contract follows that implementation's
 safety requirements; it does not prove those requirements for Wasmtime.
 
-## Proposed scope and premises
+## Scope and premises
 
 Add a narrow external contract for this standard-library primitive, first
 validated by the borrowed immutable u8 diagnostic. A specification of the

@@ -1,0 +1,5 @@
+{
+  "working_directory": "/",
+  "source": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-constructor-callers/wasmtime/src/lib.rs",
+  "output_paths_from_cargo": true
+}

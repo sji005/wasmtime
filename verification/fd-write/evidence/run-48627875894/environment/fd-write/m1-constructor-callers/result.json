@@ -1,0 +1,126 @@
+{
+  "claim": "Exact original immutable accessor text under accepted primitive; snapshot diagnostic only",
+  "source_revision": "54396e2b863bbaa7e741f4a09e5d96655ee6453a",
+  "acceptance_report_sha256": "0cac3c3e42f7be6302854fb5ead184220ae4df79f71b080ce2bc3982697c6d9e",
+  "spec_source_sha256": "82e665dca683d6b027b670ef21fb773341fa609d54488b63e7b7554ea16ce3a0",
+  "spec_artifacts": {
+    "rlib": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+      "sha256": "79b0f430a9508ecdcf627c9abee5de306fc1484293a29a253d28ab2c2a840ec2"
+    },
+    "rmeta": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+      "sha256": "841a74ec0ba61c222efdf729974658263b11361ebd0d988344e040c61746c005"
+    },
+    "fluxmeta": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.fluxmeta",
+      "sha256": "84e0f0ca50b3fb09a629d894c8cff3bdf5a239c02f2a41be4d81b73887b6c608"
+    }
+  },
+  "new_trusted_specifications": [
+    "core::slice::from_raw_parts"
+  ],
+  "snapshot": {
+    "original_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+    "snapshot_source_sha256": "bc95f48be26db6f3a0336b6687f82c91e8719b70017da7bbc887ba9cbcf03de6",
+    "relocated_methods": {
+      "len": {
+        "source_start_line": 1735,
+        "exact_method_text_sha256": "76639e6677e58751b56632c93e46d0b664b629410f197877e512c03c7e6d9b2e",
+        "unchanged_text": true
+      },
+      "data": {
+        "source_start_line": 1745,
+        "exact_method_text_sha256": "21ba5e9fd337933043d847e0fe913bd707ce75c6cd9659f7468b259ef72a47f6",
+        "unchanged_text": true
+      }
+    },
+    "included_files": {
+      "len": {
+        "path": "artifacts/fd-write/m1-constructor-callers/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "sha256": "f2802fa5e590f8cde0f6d5e7df834cc7df1320d6d9fea992e24b6644fc3a1ae9"
+      },
+      "data": {
+        "path": "artifacts/fd-write/m1-constructor-callers/wasmtime/src/runtime/fd_write_m1_data.rs",
+        "sha256": "8355a481db472eb733ce49dbe7dbc92679f1e5ec8deb8226045f1404fb308860"
+      },
+      "witness": {
+        "path": "artifacts/fd-write/m1-constructor-callers/wasmtime/src/runtime/fd_write_m1_witness.rs",
+        "sha256": "1db2a97ccd83f0f016e81dd2797a97e3d513ff3d9b704620c3a2b4635a7a8c2c"
+      }
+    }
+  },
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "cases": [
+    {
+      "name": "data-with-accepted-constructor",
+      "selector": "glob:home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-constructor-callers/wasmtime/src/runtime/fd_write_m1_data.rs",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_constructor_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_constructor_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ],
+  "status": "open-original-constructor-caller-premises",
+  "expected_selected": [
+    "MemoryRanges::data"
+  ],
+  "excluded": [
+    "all other local bodies",
+    "VM lookup, raw base and extent forwarding",
+    "provenance/initialization/lifetime permissions",
+    "full M1/generated accesses"
+  ],
+  "production_runtime_changes": [],
+  "mutations": "not attempted: original caller positive did not pass",
+  "meaning": "Accepted exact-length primitive exposes unproved original VM pointer/extent call premises; no unsafe finding or caller proof"
+}

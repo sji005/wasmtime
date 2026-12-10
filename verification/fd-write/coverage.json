@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48626134548: accepted immutable primitive passes all 22 isolated controls, including exact borrowed length and wrong-length rejection. Separate original VM equality remains open under inherited specs. Acceptance-gated original data() caller diagnostic prepared; no full W02 proof."
+      "latest_evidence": "Run 48627875894: all 22 immutable primitive controls repeat; exact original data() snapshot ordinary compilation passes, then accepted primitive exposes six normal unproved VM pointer/extent caller premises. No positive summary or mutation. Separate original VM equality and full W02 remain open."
     },
     {
       "id": "W03",

@@ -2,8 +2,9 @@
 
 These are the declared proof boundaries. The reviewed immutable constructor
 specification passed its isolated acceptance controls in run 48626134548.
-The next explicitly gated original-text data() snapshot may load the same
-hash-matched primitive. No fd_write production body is trusted wholesale.
+The explicitly gated original-text data() snapshot loaded the same hash-matched
+primitive in run 48627875894 and left its VM caller premises open. No fd_write
+production body is trusted wholesale.
 The initial theorem is unshared memory on Linux x86-64, WASI P1 with P2.
 
 | ID | Boundary | Assumption and remaining local obligation |

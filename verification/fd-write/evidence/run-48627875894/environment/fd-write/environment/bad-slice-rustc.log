@@ -1,0 +1,10 @@
+warning: unused variable: `index`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_slice.rs:13:33
+   |
+13 | pub fn slice_read(bytes: &[u8], index: usize) -> u8 {
+   |                                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

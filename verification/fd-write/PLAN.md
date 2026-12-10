@@ -37,9 +37,11 @@ The inherited mutable proposal remains unimplemented.
 Current continuation: the reviewed immutable `from_raw_parts` primitive passed
 all 22 isolated acceptance controls in run 48626134548. Exact borrowed length
 and its wrong-length rejection passed without changing as_ptr; stock pointer
-invariants supply the nonwrapping implication. The next exact original data()
-snapshot may load the accepted primitive only after validating the complete
-report and source/artifact hashes on that runner. This does not close
+invariants supply the nonwrapping implication. Run 48627875894 validated that
+report and the source/artifact hashes, then applied the primitive to exact
+original data() text. Its VM pointer/extent call premises failed normally.
+The next annotation-first path and restrictions are recorded in M1_EXTENT.md.
+This does not close
 the independent VM forwarding or generated-access obligations. The older
 checkpoint paragraphs below are retained as history; STATUS.md is authoritative.
 
