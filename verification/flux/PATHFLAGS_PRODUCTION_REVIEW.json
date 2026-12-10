@@ -1,0 +1,50 @@
+{
+  "status": "USER-APPROVED exact PathFlags patch applied; production verification pending",
+  "baseline_revision": "1c86740159daa936fbeecbd8e950b354c17c0d15",
+  "target": "crates/wasi/src/filesystem.rs",
+  "production_sha256_lf": "8103c65076ee0aae78266cbbf69afc6243f3f85ba418fb934c4e00633ba6b66f",
+  "draft_filesystem_sha256_lf": "279e8366c762641c3eea8c58f9aaa61cbe86232fe43e617644da0a5b2f044ba9",
+  "candidate_block_sha256_lf": "b57c52f7e8ef3f121439b192ed54f8036418db0e8e2412e5094b62498c7e8d3d",
+  "review_source_sha256_lf": "efa6774b9301ba2305eaa64dccfc9c01caee10510d0a6db44008754cdfaa3e4f",
+  "patch_sha256": "bd2d62060713b73f867955cd5a857710bdee387a32e9e7f1ab4a6612033d3aca",
+  "comparison_source_sha256_lf": "95ca769e5fd80a806e89a35a1eb25a3b35724edc804353c9f71175759ed36410",
+  "runtime_log_sha256_lf": "63b96f1f81db9f0a5feb335410bb0c8b6cc45091d9971465bbdf4b15bdaa2648",
+  "p1_source_sha256_lf": "f0d80932428631ceaf288b9a0380489f4cddc1b6a7914ab4f54dd6316c8b483a",
+  "bitflags": {
+    "version": "2.11.1",
+    "archive_sha256": "c4512299f36f043ab09a583e57bceb5a5aab7a73db1805848e8fef3c9e8c78b3",
+    "dependency_source_files_matched_archive": 42
+  },
+  "patch_scope": {
+    "old_block_lines": 9,
+    "new_block_lines": 282,
+    "production_file_count": 1,
+    "changes_outside_PathFlags_macro": "none",
+    "hidden_hook": "user-approved removal of PathFlags bitflags::__private::PublicFlags applied",
+    "retained_dependency": "same hidden const iterator constructors, preserving exact iterator types and constness"
+  },
+  "validation": {
+    "ordinary_rust": "rustc 1.98.0 (88d9e12ae 2026-08-18); installed toolchain, not pinned CI nightly",
+    "wasm32_wasip1_runtime": "PASS: 32-bit usize; 339 raw values; 114921 ordered pairs; 15 text cases; const API and traits compiled",
+    "native_x86_64": "metadata compilation and const evaluation passed; no native runtime comparison",
+    "actual_production_macro_in_comparison": "exact source text match",
+    "production_crate_build": "not run; patch unapplied",
+    "production_flux": "not run; no new Flux diagnostic or proof",
+    "git_apply_check": "passed; review patch not applied",
+    "git_diff_check": "passed",
+    "production_and_configuration_unchanged": true,
+    "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+  },
+  "constraints": "only exact approved PathFlags production replacement; no compiler, standard specs, proof flags, contracts, trust, workflow or source-guard logic change",
+  "application": {
+    "approved_hidden_hook_removal": true,
+    "exact_review_patch_applied": true,
+    "production_sha256_lf": "279e8366c762641c3eea8c58f9aaa61cbe86232fe43e617644da0a5b2f044ba9",
+    "source_registration": "existing filesystem.rs record extended; prior OpenMode patch receipt and replacement retained",
+    "flux_unchanged": true,
+    "production_validation": "pending",
+    "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+  }
+}

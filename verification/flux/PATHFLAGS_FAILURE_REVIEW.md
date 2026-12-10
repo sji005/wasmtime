@@ -1,5 +1,10 @@
 # PathFlags stock-Flux failure and proposed production remedy
 
+An exact unapplied patch and ordinary-Rust differential comparison are now
+prepared in [PATHFLAGS_PRODUCTION_REVIEW.md](PATHFLAGS_PRODUCTION_REVIEW.md).
+The design excerpt below records the earlier failure checkpoint; no production
+or Flux change has followed it.
+
 Implementation work stopped after [run 48532259866](https://github.com/sji005/wasmtime/actions/runs/48532259866).
 Source: `13cf79e5a2c00e9065b5f5393a2e9a4e3facae4f`. The exact approved
 OpenMode and empty-registry patches are applied. No PathFlags, other flags,
@@ -83,10 +88,11 @@ The generated hidden PublicFlags hook would be removed for this crate-private
 type. This needs approval for PathFlags separately; OpenMode's approval was
 specific to that type. The same pinned const iterator constructors would be
 needed to preserve its existing exact iterator types and const methods.
-No external public type or signature needs to change. A comparison against
-the current macro and exact source registration should accompany the full
-patch before application; neither comparison nor a new Flux check has been
-run for a PathFlags candidate.
+No external public type or signature needs to change. The later
+PATHFLAGS_PRODUCTION_REVIEW.md now includes the complete unapplied patch and
+a passing comparison against the current macro. No new Flux check has been
+run for a PathFlags candidate; exact cumulative source registration follows
+only after approval to apply.
 
 ## Neighboring components still unchanged
 

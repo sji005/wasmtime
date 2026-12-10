@@ -1,5 +1,37 @@
 # Execution checkpoint
 
+## Approved PathFlags production patch applied; verification pending
+
+The user approved the exact PATHFLAGS_PRODUCTION_REVIEW.patch, including
+removal of its hidden PublicFlags hook. The unchanged reviewed SHA-256 is
+bd2d62060713b73f867955cd5a857710bdee387a32e9e7f1ab4a6612033d3aca.
+The patch is applied exactly; filesystem.rs now has explicit OpenMode and
+PathFlags implementations. Its cumulative runtime-change record preserves
+the prior OpenMode replacement and reviewed patch receipt, and adds only
+the approved PathFlags replacement. No new annotation, trust, compiler,
+proof flag, specification, workflow or source-guard logic change was made.
+Production runtime and stock-Flux checks are pending. Stop on any Flux failure
+before another implementation change.
+
+## PathFlags workaround prepared for review; not applied
+
+PATHFLAGS_PRODUCTION_REVIEW.md and its exact patch propose replacing only the
+PathFlags macro with a concrete crate-private usize newtype and existing flags
+API. SYMLINK_FOLLOW=1 and contains(follow)==(bits&1==1) remain unchanged; P1
+conversion, follow/no-follow choices and link_at rejection order stay intact.
+Unknown bits, const methods, operators, Flags, iteration and formatting are
+preserved. The hidden PublicFlags hook would be removed; the existing hidden
+const iterator constructors would remain. Approval to apply is pending.
+
+The isolated ordinary-Rust comparison against checksum-verified bitflags
+2.11.1 passed: wasm32 runtime covers 339 raw values, 114921 ordered pairs and
+15 parser/name cases. Native x86_64 metadata/const compilation also passed;
+no native runtime or pinned-toolchain production/Flux run was made.
+Patch applicability and the unchanged source guard passed; Flux source is
+clean at the pinned revision. The proposal remains unapplied.
+Only review artifacts/docs changed. Production sources, manifests, Flux,
+proof flags, contracts, trust and source-guard logic remain unchanged.
+
 ## OpenMode runtime checks passed; stopped at stock-Flux PathFlags failure
 
 [Run 48532259866](https://github.com/sji005/wasmtime/actions/runs/48532259866)

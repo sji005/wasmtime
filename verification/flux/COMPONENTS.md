@@ -122,7 +122,13 @@ Its macro participates in the actual
 P1 crate checking environment and now causes L13. It carries no payload or
 allocation witness. PATHFLAGS_FAILURE_REVIEW.md records the exact diagnostic
 and proposes a concrete usize newtype with mask 1, unchanged callers/bit
-semantics and the existing flags API. No candidate is applied or verified.
+semantics and the existing flags API. PATHFLAGS_PRODUCTION_REVIEW.md now
+contains the exact patch and its comparison evidence: 339 raw values,
+114921 ordered pairs, 15 parser/name cases and native compile/const checks.
+The user subsequently approved applying it, including hidden-hook removal.
+The exact patch is now applied and added to the cumulative filesystem record
+while preserving OpenMode's approved replacement/receipt. Production runtime
+and stock-Flux verification are pending. No Flux or restriction change.
 OpenFlags controls create/directory/exclusive/truncate decisions (mask 15),
 and DescriptorFlags describes read/write/sync/directory mutation (mask 63).
 Both remain unchanged; recurrence there is a possibility, not an observed
@@ -162,7 +168,7 @@ a runtime defect or an unsupported compiler feature.
 | L10 | [production tuple contract diagnostic](evidence/run-48450572442/flux.log): E0999 no field 0/1 on the Pointee::Pointer sort | Even GuestPtr<[u8]>'s refinement index retains an abstract associated sort in this annotation position. Direct tuple projection cannot express the exact helper contract there. | The associated-refinement attempt also failed at L11. Both exact targets are retained in pointer_identity.rs as open capability probes, not accepted production specifications or rejected semantic mutations. |
 | L11 | [associated-refinement diagnostic](evidence/run-48451318658/flux.log): E0999 mismatched sorts, expected unit | Pinned sort_of.rs maps Rust tuples to unit; a whole tuple behind the associated type does not become a pair of logical value indices. | Exact identity/count is unproved. Concrete per-component tuple controls are a separate capability test. See POINTER_IDENTITY_REVIEW.md for the source receipt and next checker/representation boundary; no additional trust or flag change has been adopted. |
 | L12 | [production ReadBuffer gate](evidence/run-48491984916/flux.log): filesystem.rs:130 bitflags OpenMode emits a bounds obligation and an ICE comparing InternalBitFlags with the PublicFlags::Internal associated type | Stock Flux did not complete the actual P1 crate check; ReadBuffer identity is not established. Ordinary Rust and six runtime regressions passed. | The user separately approved the exact explicit OpenMode implementation and hidden-hook removal. It is applied in 13cf79e. Ordinary Rust and six production runtime tests passed; the next stock-Flux gate now fails at PathFlags (L13). No new ignore/trust, feature exclusion or compiler patch. |
-| L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms now reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | Stopped immediately; five mutations and later checks skipped. PATHFLAGS_FAILURE_REVIEW.md records an unapplied mask-1 production representation proposal. No Flux, trust, proof-flag or further runtime change. |
+| L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms now reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | Stopped immediately; five mutations and later checks skipped. PATHFLAGS_PRODUCTION_REVIEW.md now records an exact unapplied mask-1 replacement and isolated ordinary-Rust comparison. No Flux, trust, proof-flag or further runtime change. |
 
 ## Continuation rule agreed December 9, 2026
 
