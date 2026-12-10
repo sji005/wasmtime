@@ -5,7 +5,7 @@ use core::num::NonZeroUsize;
 #[flux_rs::extern_spec]
 impl NonZeroUsize {
     #[flux::sig(fn(NonZeroUsize) -> usize{v: v > 0})]
-    pub const fn get(self) -> usize;
+    fn get(self) -> usize;
 }
 
 #[flux_rs::extern_spec(core::ptr)]

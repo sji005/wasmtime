@@ -21,6 +21,11 @@ base/capacity/extent or generic-pointer obligations.
 The user approved testing these two contracts. The new runner gate first
 compiles them and checks standalone positive and wrong-result controls. It
 does not yet load them into the original-text pointer or accessor diagnostics.
+[Run 48535307753](https://github.com/sji005/wasmtime/actions/runs/48535307753)
+stopped at the new gate: Flux's extern-spec parser expected `fn` rather than
+`pub const fn` in the `NonZeroUsize` impl. No contract or control ran.
+The retry removes those declaration modifiers without changing either
+contract's meaning.
 
 ## VM pointer chain remains open
 
