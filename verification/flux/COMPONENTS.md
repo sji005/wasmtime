@@ -1,5 +1,13 @@
 # The fd_read path, component by component
 
+The user subsequently approved exact-method coverage accounting for component
+29. The harness now requires new/len/prefix once each and no unexpected method
+paths, separately accounts for tracing static entries and checks summary totals
+with zero ignored functions. Stale timing artifacts are removed before Flux.
+Eight coverage regression tests pass; all five semantic mutations are retained.
+Actual production/mutation and later proof gates are pending. Compiler,
+production, contracts, restrictions and trust remain unchanged.
+
 Current generator checkpoint: the user approved and applied both exact Wiggle
 generator review patches, including hidden PublicFlags-hook removal. Components
 26–28 now use the reviewed concrete integer generator. Their pre-application

@@ -10,6 +10,7 @@ on:
       - 'verification/flux/check_sequential_worker.py'
       - 'verification/flux/check_slice_accessor.py'
       - 'verification/flux/check_read_buffer.py'
+      - 'verification/flux/test_read_buffer_coverage.py'
       - 'verification/flux/check_pointer_identity.py'
       - 'verification/flux/baseline_checker.py'
       - 'verification/flux/baseline_checker.json'
@@ -72,6 +73,7 @@ jobs:
           python3 -m py_compile verification/flux/check_vm_allocation.py verification/flux/check_slice_accessor.py verification/flux/check_sources.py
           python3 -m py_compile verification/flux/check_pointer_identity.py
           python3 -m py_compile verification/flux/check_read_buffer.py
+          python3 -m unittest discover -s verification/flux -p test_read_buffer_coverage.py
           python3 -m py_compile verification/flux/baseline_checker.py
           bash -n verification/flux/install.sh
       - name: Install pinned Rust compiler

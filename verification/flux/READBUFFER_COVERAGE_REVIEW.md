@@ -1,5 +1,25 @@
 # ReadBuffer coverage accounting — stopped for review
 
+## Approved harness change
+
+After reviewing the diagnostic, the user approved exact method coverage and
+continued verification. check_read_buffer.py now requires exactly one timing
+entry each for p1::ReadBuffer::{new,len,prefix}, with no other non-tracing body
+paths. __CALLSITE/META entries are counted separately, retaining duplicate
+display paths. It requires zero ignored functions, processed minus trusted =
+three, and checked = all timing entries. A missing/malformed timing artifact
+or ambiguous summary stops execution. Existing timing output is removed before
+each Flux run to prevent stale positive evidence. All five semantic mutations
+and their ordinary-Rust/refinement-rejection conditions remain unchanged.
+
+test_read_buffer_coverage.py accepts the real captured stock result and rejects
+missing methods (each of three), duplicates, unexpected bodies, inconsistent
+checked/trusted/ignored counters, absent/duplicate summaries, absent timing
+entries and unaccounted static entries. Eight local tests pass; CI runs the same
+tests in its source/syntax step. Its path filter includes the regression file.
+No production, Flux, contract, selector, proof flag, trust or source-registry
+change. The next production/mutation run is pending; no proof claimed yet.
+
 ## Authorized timing retry result
 
 The user approved a timing-only diagnostic. [Run 48561509878](https://github.com/sji005/wasmtime/actions/runs/48561509878)

@@ -1,5 +1,20 @@
 # Execution checkpoint
 
+## Approved exact-method coverage harness applied; verification pending
+
+The user approved replacing the aggregate-three shortcut with exact per-item
+ReadBuffer coverage. The positive now requires new/len/prefix once each,
+rejects every other non-tracing body path, separately counts __CALLSITE/META
+entries without deduplicating them, requires zero ignored functions and checks
+function/static totals against the stock summary. Old timing output is removed
+before each Flux invocation so a missing fresh artifact fails closed.
+All five semantic mutations and rejection requirements remain unchanged.
+Eight local unittest cases (including missing-each-method and counter controls)
+pass on the actual pinned-Flux diagnostic artifact. CI runs these controls too.
+Flux, production code, strict proof flags, contracts, selectors, trust and source
+registries are unchanged. Actual positive/mutation and later verification pending;
+stop and explain any failure before further implementation changes.
+
 ## Timing retry completed; exact ReadBuffer methods identified; guard unchanged
 
 Run 48561509878 tested 59a55cb2bd3d175c3b197e8b58aff291902b4b62.

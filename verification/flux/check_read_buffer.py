@@ -2,6 +2,7 @@
 """Check actual production P1 ReadBuffer methods; stop on positive failure."""
 
 import hashlib
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,32 @@ import subprocess
 
 from baseline_checker import verify
 from probe_original import ROOT, HERE, TARGET, FLAGS
+
+
+def check_positive_coverage(timings, log):
+    """Require exact method identities; account for known tracing statics separately."""
+    expected = Counter({f"p1::ReadBuffer::{name}": 1 for name in ("new", "len", "prefix")})
+    entries = timings["functions"]
+    methods = Counter()
+    statics = Counter()
+    for entry in entries:
+        path = entry["def_path"]
+        if re.search(r"::__CALLSITE(?:::META)?$", path):
+            statics[path] += 1
+        else:
+            methods[path] += 1
+    if methods != expected:
+        raise RuntimeError(f"Exact ReadBuffer coverage mismatch: {dict(methods)}")
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", log)
+    summaries = re.findall(r"^summary\. (\d+) functions processed: (\d+) checked; (\d+) trusted; (\d+) ignored\.", plain, re.M)
+    if len(summaries) != 1:
+        raise RuntimeError("Missing or ambiguous Flux coverage summary")
+    processed, checked, trusted, ignored = map(int, summaries[0])
+    if ignored != 0 or processed - trusted != 3 or checked != len(entries):
+        raise RuntimeError("Flux summary disagrees with exact method/static coverage")
+    return {"methods": dict(methods), "tracing_static_entries": sum(statics.values()),
+            "distinct_static_display_paths": len(statics), "total_body_entries": len(entries),
+            "processed_functions": processed, "trusted_functions": trusted, "ignored_functions": ignored}
 
 
 def main():
@@ -55,6 +82,9 @@ def main():
             report["cases"].append(case)
             for mode in ("ordinary", "flux"):
                 case_env["FD_READ_PROBE_MODE"] = mode
+                timings_path = case_dir / "flux-log/wasmtime_wasi-timings.json"
+                if mode == "flux":
+                    timings_path.unlink(missing_ok=True)
                 command = ["cargo", "rustc", "--locked", "--target", TARGET, "-p", "wasmtime-wasi", "--no-default-features", "--features", "p1", "--lib", "--", "--cfg", "fd_read_buffer_" + name.replace("-", "_") + "_" + mode]
                 result = subprocess.run(command, cwd=ROOT, env=case_env, text=True, capture_output=True, timeout=1200)
                 log = result.stdout + result.stderr
@@ -72,8 +102,10 @@ def main():
                 elif re.search(r"internal (?:compiler|flux) error|panicked at|unsupported|not supported|timed out", log, re.I):
                     raise RuntimeError("Checker limitation; stop for user review: " + name)
                 elif name == "positive":
-                    if result.returncode or not re.search(r"\b3 checked; \d+ trusted; 0 ignored\.", log):
-                        raise RuntimeError("Production positive proof/coverage failed; stop for user review")
+                    if result.returncode:
+                        raise RuntimeError("Production positive proof failed; stop for user review")
+                    case["coverage"] = check_positive_coverage(json.loads(timings_path.read_text()), log)
+                    print("Exact ReadBuffer coverage: " + json.dumps(case["coverage"]), flush=True)
                 elif not result.returncode or "error[E0999]: refinement type error" not in log:
                     raise RuntimeError("Expected semantic mutation rejection was not established: " + name)
             case["status"] = "production-checked" if name == "positive" else "rust-valid-refinement-rejection"
