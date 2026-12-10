@@ -78,3 +78,16 @@ to check the guard against unsigned subtraction underflow. The positive has
 no stronger state-transition contract; a missing-guard mutation is required
 before claiming even this local arithmetic result. Guest effects, complete
 fuel-cost accounting and generated binding composition remain separate.
+
+The first full WASI fuel attempt (run 48522957315) compiled normally but
+triggered the stock selector's conservative handling of foreign bitflags
+definition paths. It selected unrelated filesystem OpenMode code and crashed
+on an associated InternalBitFlags type. It stopped before mutation; no fuel
+proof follows. The next selection experiment sets only the compiler process's
+working directory to `/` and uses the corresponding relative file glob.
+All source/dependency/output paths remain absolute; Cargo stays in its normal
+repository directory. Real registry macro paths can then be normalized under
+the source-map working directory and excluded by the existing glob match.
+No checker code, trust attribute or production body changes. Require matching
+ordinary compilation, exactly one checked body, zero ignored and the normal
+missing-guard underflow control. Record actual compiler context separately.

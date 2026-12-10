@@ -1,0 +1,77 @@
+{
+  "claim": "Original-text consume_fuel subtraction guard only; full M1 remains open",
+  "source_revision": "d507c9d2aaac91281749964688d21ed49cf86020",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "original_source_sha256": "c735fc98a6eaa582b4821c54fdb3a69b3d970c0ab8444a4709bb9ce2afd03093",
+  "original_method_sha256": "e6691e7f39aa397a86ee2fd26ae5935a17f284b409e699313a92bd851b685d8c",
+  "snapshot_source_sha256": "c42148c8e4d915cdda167ab44fddcf2e5e631d85bf912894e6be71681c0bf37c",
+  "included_source_sha256": "9dac348519695a0753ff53b6aac6e51d596ecc95d0a0f984767aff91c4115db6",
+  "selected_body": "WasiP1Ctx::consume_fuel",
+  "expected_checked": 1,
+  "features": [
+    "--no-default-features",
+    "--features",
+    "p1"
+  ],
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "limitations": "Default contract only. Excluded callees remain unproved. No exact state-transition, array cost, error iff, pointer, guest-memory effect or full hostcall proof.",
+  "status": "infrastructure-or-control-failure",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "9dac348519695a0753ff53b6aac6e51d596ecc95d0a0f984767aff91c4115db6",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_fuel_positive_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_fuel_positive_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "checker-crash",
+      "summaries": []
+    }
+  ],
+  "reason": "RuntimeError('Checker crash; stop')"
+}

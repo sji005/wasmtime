@@ -178,7 +178,22 @@ def wrap(args):
             command += ["--extern", "force:fd_read_file_primitive=" + primitive["artifacts"][kind]]
         command += ["-L", "dependency=" + str(Path(primitive["artifacts"]["rmeta"]).parent)]
     save(output / f"{mode}-compiler-invocation.json", command)
-    return subprocess.run(command, close_fds=False).returncode
+    compiler_cwd = os.environ.get("FD_WRITE_M1_COMPILER_CWD")
+    if compiler_cwd is not None:
+        assert Path(compiler_cwd).is_absolute()
+        # Cargo's output and dependency paths must stay absolute when changing
+        # only the compiler's source-map working directory for selection.
+        assert Path(rustargs[rustargs.index("--out-dir") + 1]).is_absolute()
+        for i, value in enumerate(command):
+            if value == "--extern" and "=" in command[i + 1]:
+                assert Path(command[i + 1].split("=", 1)[1]).is_absolute()
+            if value == "-L":
+                assert Path(command[i + 1].split("=", 1)[-1]).is_absolute()
+    save(output / f"{mode}-compiler-context.json", {
+        "working_directory": compiler_cwd or os.getcwd(),
+        "source": rustargs[matches[0]], "output_paths_from_cargo": True,
+    })
+    return subprocess.run(command, cwd=compiler_cwd, close_fds=False).returncode
 
 
 def run(command, env, output, name):

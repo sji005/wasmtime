@@ -56,6 +56,8 @@ def main():
         "original_source_sha256": sha(original.encode()), "original_method_sha256": sha(method.encode()),
         "snapshot_source_sha256": sha(source.read_bytes()), "included_source_sha256": sha(included.read_bytes()),
         "selected_body": "WasiP1Ctx::consume_fuel", "expected_checked": 1,
+        "compiler_working_directory": "/",
+        "selection": "Stock file glob relative to /; absolute source/dependency/output paths. Foreign real-file macro definitions now normalize inside the working directory and must match the glob instead of being conservatively included.",
         "features": ["--no-default-features", "--features", "p1"],
         "production_runtime_changes": [], "new_trusted_specifications": [],
         "limitations": "Default contract only. Excluded callees remain unproved. No exact state-transition, array cost, error iff, pointer, guest-memory effect or full hostcall proof.",
@@ -67,7 +69,8 @@ def main():
     base_env = dict(os.environ, RUSTUP_TOOLCHAIN="nightly-2026-10-22", CARGO_INCREMENTAL="0",
                     CARGO_TERM_COLOR="never", RUSTC_WORKSPACE_WRAPPER=str(wrapper),
                     FD_WRITE_M1_CRATE="wasmtime_wasi", FD_WRITE_M1_SNAPSHOT=str(snapshot),
-                    FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(included.relative_to(ROOT))]))
+                    FD_WRITE_M1_COMPILER_CWD="/",
+                    FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(included.relative_to(Path("/")))]))
 
     def attempt(name):
         output = OUTPUT / name
@@ -89,6 +92,7 @@ def main():
                 save(OUTPUT / "result.json", report)
                 if CRASH.search(log):
                     report["status"] = "stopped-on-checker-crash"
+                    save(OUTPUT / "result.json", report)
                     raise RuntimeError("Checker crash; stop")
         return case, log
 
