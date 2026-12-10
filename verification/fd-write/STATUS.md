@@ -18,6 +18,11 @@ The rerun then found an orphaned pair of snapshot doc comments after mutable
 methods were removed. The runner now removes those comments in the diagnostic
 snapshot; no original or production source changed.
 
+The Wiggle snapshot then overremoved methods between `as_slice_mut` and
+`validate_range`, causing ordinary compilation to lose alignment and `to_vec`
+helpers. The isolation is now narrowed to remove only `as_slice_mut` and its
+associated docs/attribute, while retaining the rest of the implementation.
+
 ## M1 reached original bodies; stopped at the associated-pointer checker crash
 
 [Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221),

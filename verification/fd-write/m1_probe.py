@@ -102,10 +102,22 @@ def isolate_wiggle_snapshot(source):
     start = text.find("    pub fn as_slice_mut(")
     if start < 0:
         raise RuntimeError("Missing wiggle as_slice_mut isolation anchor")
-    end = text.find("    fn validate_range", start)
+    end = text.find("\n    }\n", start)
     if end < 0:
-        raise RuntimeError("Missing wiggle validate_range isolation anchor")
-    text = text[:start] + text[end:]
+        raise RuntimeError("Missing wiggle as_slice_mut isolation end")
+    text = text[:start] + text[end + len("\n    }\n"):]
+    cfg = text.find("    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory")
+    if cfg >= 0:
+        cfg_end = text.find("\n", cfg)
+        text = text[:cfg] + text[cfg_end + 1:]
+    text = text.replace(
+        "    /// Attempts return `ptr` as a raw slice of mutable bytes in wasm linear\n"
+        "    /// memory.\n"
+        "    ///\n"
+        "    /// Like [`GuestMemory::as_slice`] this only works for `Unshared` memories\n"
+        "    /// and will not work for `Shared` memories.\n",
+        "",
+    )
     text = text.replace(
         "        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;\n"
         "        match self {",
