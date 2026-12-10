@@ -133,42 +133,69 @@ fn fd_write_direct_worker_and_append_boundaries() -> Result<()> {
     add_to_linker_sync(&mut linker, |ctx| ctx)?;
     for allow_blocking in [true, false] {
         for append in [false, true] {
-            let temp = tempfile::tempdir()?;
-            let file = "payload";
-            std::fs::write(temp.path().join(file), b"old")?;
-            let ctx = WasiCtxBuilder::new()
-                .allow_blocking_current_thread(allow_blocking)
-                .preopened_dir(temp.path(), ".", FsPerms::ReadWrite)?
-                .build_p1();
-            let mut store = Store::new(&engine, ctx);
-            let instance = linker.instantiate(&mut store, &module)?;
-            let memory = instance.get_memory(&mut store, "memory").unwrap();
-            let open = instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "open")?;
-            let write =
-                instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "write")?;
-            let mut expected = vec![SENTINEL; PAGE];
-            expected[32..32 + file.len()].copy_from_slice(file.as_bytes());
-            ciovec(&mut expected, 0, (PAGE - 4) as u32, 4);
-            expected[PAGE - 4..PAGE].copy_from_slice(b"wxyz");
-            memory.write(&mut store, 0, &expected)?;
-            let flags = if append { 1 } else { 0 }; // fdflags::APPEND
-            assert_eq!(
-                open.call(&mut store, (32, file.len() as u32, flags, OUTPUT as u32))?,
-                0
-            );
-            let fd =
-                u32::from_le_bytes(memory.data(&store)[OUTPUT..OUTPUT + 4].try_into().unwrap());
-            assert_eq!(write.call(&mut store, (fd, 0, 1, OUTPUT as u32))?, 0);
-            expected[OUTPUT..OUTPUT + 4].copy_from_slice(&4u32.to_le_bytes());
-            assert!(memory.data(&store) == expected.as_slice());
-            assert_eq!(
-                std::fs::read(temp.path().join(file))?,
-                if append {
-                    &b"oldwxyz"[..]
+            for (name, output, bad_payload, trap, emitted) in [
+                ("normal", OUTPUT, false, false, true),
+                ("result aliases payload", PAGE - 4, false, false, true),
+                ("invalid result after output", PAGE, false, true, true),
+                ("invalid payload", OUTPUT, true, true, false),
+            ] {
+                let temp = tempfile::tempdir()?;
+                let file = "payload";
+                std::fs::write(temp.path().join(file), b"old")?;
+                let ctx = WasiCtxBuilder::new()
+                    .allow_blocking_current_thread(allow_blocking)
+                    .preopened_dir(temp.path(), ".", FsPerms::ReadWrite)?
+                    .build_p1();
+                let mut store = Store::new(&engine, ctx);
+                let instance = linker.instantiate(&mut store, &module)?;
+                let memory = instance.get_memory(&mut store, "memory").unwrap();
+                let open =
+                    instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "open")?;
+                let write =
+                    instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "write")?;
+                let mut expected = vec![SENTINEL; PAGE];
+                expected[32..32 + file.len()].copy_from_slice(file.as_bytes());
+                let base = if bad_payload { PAGE - 1 } else { PAGE - 4 };
+                ciovec(&mut expected, 0, base as u32, 4);
+                expected[PAGE - 4..PAGE].copy_from_slice(b"wxyz");
+                memory.write(&mut store, 0, &expected)?;
+                let flags = if append { 1 } else { 0 }; // fdflags::APPEND
+                assert_eq!(
+                    open.call(&mut store, (32, file.len() as u32, flags, OUTPUT as u32))?,
+                    0
+                );
+                let fd =
+                    u32::from_le_bytes(memory.data(&store)[OUTPUT..OUTPUT + 4].try_into().unwrap());
+                expected[OUTPUT..OUTPUT + 4].copy_from_slice(&fd.to_le_bytes());
+                let result = write.call(&mut store, (fd, 0, 1, output as u32));
+                if trap {
+                    assert!(
+                        result.is_err(),
+                        "allow_blocking={allow_blocking}, append={append}, {name}: {result:?}"
+                    );
                 } else {
-                    &b"wxyz"[..]
+                    assert_eq!(
+                        result?, 0,
+                        "allow_blocking={allow_blocking}, append={append}, {name}"
+                    );
+                    expected[output..output + 4].copy_from_slice(&4u32.to_le_bytes());
                 }
-            );
+                assert!(
+                    memory.data(&store) == expected.as_slice(),
+                    "allow_blocking={allow_blocking}, append={append}, {name}"
+                );
+                assert_eq!(
+                    std::fs::read(temp.path().join(file))?,
+                    if !emitted {
+                        &b"old"[..]
+                    } else if append {
+                        &b"oldwxyz"[..]
+                    } else {
+                        &b"wxyz"[..]
+                    },
+                    "allow_blocking={allow_blocking}, append={append}, {name}"
+                );
+            }
         }
     }
     Ok(())
