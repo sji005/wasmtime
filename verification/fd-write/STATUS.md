@@ -2,7 +2,7 @@
 
 ## December 9, 2026: initial runner checkpoint prepared
 
-Branch `codex/fd-write-memory-isolation` starts at fd_read checkpoint
+Branch `flux/fd-write-memory-isolation` starts at fd_read checkpoint
 `25eeac815c`. The fd_read experiment and its evidence are retained unchanged.
 No new production body, attribute, primitive specification, checker patch,
 proof flag or trust-boundary expansion is introduced by this checkpoint.

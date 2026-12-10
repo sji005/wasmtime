@@ -1,6 +1,6 @@
 # Original fd_write memory-isolation investigation
 
-Branch: `codex/fd-write-memory-isolation`, created from fd_read checkpoint
+Branch: `flux/fd-write-memory-isolation`, created from fd_read checkpoint
 `25eeac815c` on December 9, 2026. Production is inherited unchanged, including
 the fd_read experiment's Flux attributes. No fd_write proof is claimed.
 
