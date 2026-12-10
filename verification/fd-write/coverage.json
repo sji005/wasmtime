@@ -40,7 +40,7 @@
       "trust": "T-LINMEM",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48532740892: as_ptr checks conditional on excluded as_non_null and rejects a null mutation; selecting as_non_null fails the new_unchecked nonnull precondition. Exposed provenance and matching allocation remain open"
+      "latest_evidence": "Run 48533979076: standalone NonZeroUsize::get > 0 and exposed-provenance reconstruction from a nonzero address both fail E0999. Run 48532740892: as_ptr checks only conditional on excluded as_non_null. Matching allocation remains open"
     },
     {
       "id": "W04",

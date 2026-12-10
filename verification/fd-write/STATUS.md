@@ -1,5 +1,23 @@
 # fd_write execution checkpoint
 
+## Two primitive nonnull relationships are missing
+
+[Run 48533979076](https://github.com/sji005/wasmtime/actions/runs/48533979076)
+compiled both standalone diagnostics as Rust. Flux rejected the untrusted
+postcondition `value.get() > 0` for `NonZeroUsize` and independently rejected
+the postcondition that `with_exposed_provenance_mut(addr)` has a nonzero
+address when `addr > 0`. Both produced E0999; neither wrong-result mutation
+ran because its positive did not pass. This does not show a runtime defect.
+M0 and four integration tests passed; the environment job remains failed with
+M1 open. Full digest-verified [evidence](evidence/run-48533979076/) is retained.
+
+A possible next experiment is two narrowly scoped trusted primitive contracts:
+`NonZeroUsize::get` returns a positive integer and exposed-provenance pointer
+construction preserves its input address. Neither promises a valid allocation,
+pointer capacity, live provenance, lifetime or VM identity. Both would need
+explicit approval and controls before use; they would not solve the remaining
+base/capacity/extent or generic-pointer obligations.
+
 ## VM pointer chain remains open
 
 [Run 48532740892](https://github.com/sji005/wasmtime/actions/runs/48532740892)

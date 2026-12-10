@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48533979076",
+  "source_revision": "5a241d843f50f022691618e89cb910a9d76ebef8",
+  "environment": "M0 passed; standalone NonZeroUsize::get and exposed-address nonnull postconditions remain open; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16400122801,
+      "sha256": "f487fef2be768d7bd3b675c022e399e084468a6d704eefc8b6feb74b1b6a9de6"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16400127696,
+      "sha256": "3f136eefdbbe19e1f01e7befca21466fd126707e90d62e01d8a74dca4b148b1d"
+    }
+  ]
+}

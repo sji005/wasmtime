@@ -1,0 +1,15 @@
+error[E0999]: refinement type error
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/exposed-nonnull/probe.rs:6:44
+  |
+6 |     core::ptr::with_exposed_provenance_mut(addr)
+  |                                            ^^^^ a postcondition cannot be proved
+  |
+note: this is the condition that cannot be proved
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/exposed-nonnull/probe.rs:4:65
+  |
+4 | #[cfg_attr(flux, flux::sig(fn(addr: usize{addr > 0}) -> *mut{p: p.addr > 0} u8))]
+  |                                                                 ^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

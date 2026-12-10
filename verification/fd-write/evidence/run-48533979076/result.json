@@ -1,0 +1,426 @@
+{
+  "claim": "M1 diagnostic frontiers only; no complete production theorem",
+  "source_revision": "5a241d843f50f022691618e89cb910a9d76ebef8",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "status": "diagnostics-complete-M1-open",
+  "cases": [
+    {
+      "name": "borrowed-identity",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "expected_checked": 1,
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "source_sha256": "ee15b8873fbf36cc25c09740d8c2ca3360c833e2f469cc31c05844dd698bbeec",
+      "control": "ordinary Rust accepted wrong length; Flux refinement rejected it"
+    },
+    {
+      "name": "borrowed-identity-wrong-length",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity-wrong-length",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity-wrong-length/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity-wrong-length",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity-wrong-length/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/borrowed-identity-wrong-length/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "expected_checked": 1,
+      "status": "open-refinement-obligation",
+      "summaries": [],
+      "source_sha256": "388275e7ecba0def3f384bdcb09746dbf160b6e056caef93a95a69cf8a9c8548"
+    },
+    {
+      "name": "immutable-constructor-bound",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-bound",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-bound/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-bound",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-bound/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-bound/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "expected_checked": 1,
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "source_sha256": "3d94f9f36bb3ca3e0ebcbbb6141b63482775243db0adba01778f6f32a8a48706"
+    },
+    {
+      "name": "immutable-constructor-exact",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-exact",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-exact/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-exact",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-exact/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/immutable-constructor-exact/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "expected_checked": 1,
+      "status": "open-refinement-obligation",
+      "summaries": [],
+      "source_sha256": "e3295079f4e674490d08b3be99189ef22c1c518a73df85d2f0c9b1649ddc14eb",
+      "scope": "Input Rust borrow supplies validity/lifetime; exact constructor length is tested without VM lookup",
+      "control": "not attempted: exact-length positive did not pass"
+    },
+    {
+      "name": "nonzero-get",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/nonzero-get",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/nonzero-get/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/nonzero-get",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/nonzero-get/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/nonzero-get/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "expected_checked": 1,
+      "status": "open-refinement-obligation",
+      "summaries": [],
+      "source_sha256": "ae06234de04682e614a59870f7b9398854c7962d965943f34c95beb345970943",
+      "control": "not attempted: positive did not pass"
+    },
+    {
+      "name": "exposed-nonnull",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/exposed-nonnull",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/exposed-nonnull/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/exposed-nonnull",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/exposed-nonnull/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/exposed-nonnull/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "expected_checked": 1,
+      "status": "open-refinement-obligation",
+      "summaries": [],
+      "source_sha256": "170e23b17fba9e091d079fc72c573a9d65e425ddec79e1d40450c4da4d52ec8e",
+      "control": "not attempted: positive did not pass"
+    },
+    {
+      "name": "vm-lookup",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_frontier_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_frontier_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "expected_checked": 4,
+      "status": "open-refinement-obligation",
+      "summaries": [],
+      "snapshot": {
+        "original_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+        "snapshot_source_sha256": "bc95f48be26db6f3a0336b6687f82c91e8719b70017da7bbc887ba9cbcf03de6",
+        "relocated_methods": {
+          "len": {
+            "source_start_line": 1735,
+            "exact_method_text_sha256": "76639e6677e58751b56632c93e46d0b664b629410f197877e512c03c7e6d9b2e",
+            "unchanged_text": true
+          },
+          "data": {
+            "source_start_line": 1745,
+            "exact_method_text_sha256": "21ba5e9fd337933043d847e0fe913bd707ce75c6cd9659f7468b259ef72a47f6",
+            "unchanged_text": true
+          }
+        },
+        "included_files": {
+          "len": {
+            "path": "artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/fd_write_m1_len.rs",
+            "sha256": "f2802fa5e590f8cde0f6d5e7df834cc7df1320d6d9fea992e24b6644fc3a1ae9"
+          },
+          "data": {
+            "path": "artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/fd_write_m1_data.rs",
+            "sha256": "8355a481db472eb733ce49dbe7dbc92679f1e5ec8deb8226045f1404fb308860"
+          },
+          "witness": {
+            "path": "artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/fd_write_m1_witness.rs",
+            "sha256": "1db2a97ccd83f0f016e81dd2797a97e3d513ff3d9b704620c3a2b4635a7a8c2c"
+          }
+        },
+        "comparison": "memory.len() equals current_length through the original matching handle/store lookup; no raw constructor involved",
+        "additional_relocations": {
+          "artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/memory.rs": {
+            "before_sha256": "bc95f48be26db6f3a0336b6687f82c91e8719b70017da7bbc887ba9cbcf03de6",
+            "after_sha256": "2a7d15f6af37d792e17e806dd038dd3218435a8469e984334342efdb6d3ca86a",
+            "exact_method_text_sha256": "f2380f3da04bfa2b223909677d74725ee40550693fb0b5a501dafc7fe40db90f",
+            "method_text_unchanged": true,
+            "included_file": "artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/fd_write_m1_internal_size.rs",
+            "included_sha256": "b53a21f666ad18d04a2b1ed66c52c42ec399e6a8efa918d1179f66858449da85"
+          },
+          "artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/vm/vmcontext.rs": {
+            "before_sha256": "b8df30c2a5e2cdd33b0c9a476a05e1604d38df31047d25583dd33a47954c06f9",
+            "after_sha256": "153cf6006195d2c8c5b852f448a9be470e2f6a5f0b92ef42c34f091b6d695c40",
+            "exact_method_text_sha256": "9d02f784dd01eb653e53a24743ba10d67e9f4cf74e9787c2c7ffb377333d7c0e",
+            "method_text_unchanged": true,
+            "included_file": "artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/vm/fd_write_m1_vm_length.rs",
+            "included_sha256": "0fd700e44d7b428a8ca5f02bea0b03c8e4164de9e90e1933b18a2f44ad41c75f"
+          }
+        },
+        "final_witness_sha256": "44e420261cc2b880082b8812aa474d88a7b74dbff3c18d5600fd7ad2fc0c4f73"
+      },
+      "selectors": [
+        "glob:artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "glob:artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/fd_write_m1_internal_size.rs",
+        "glob:artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/vm/fd_write_m1_vm_length.rs",
+        "glob:artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/runtime/fd_write_m1_witness.rs"
+      ],
+      "selected_bodies": [
+        "MemoryRanges::len",
+        "Memory::internal_data_size",
+        "VMMemoryDefinition::current_length",
+        "untrusted lookup witness"
+      ],
+      "boundary": "Default getter contracts and unchanged AtomicUsize::load semantics; no stable-unshared-extent assumption added"
+    }
+  ]
+}
