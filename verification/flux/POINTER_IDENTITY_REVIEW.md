@@ -33,8 +33,8 @@ targets open even when collection of the expected diagnostics succeeds.
 
 ## Current scope
 
-Production keeps the previously approved bounds/result contract. There is no
-new trusted tuple helper, identity axiom, checker patch or proof-flag change.
+Production keeps the previously approved bounds/result contract and baseline
+checker. There is no new trusted tuple helper, identity axiom or proof-flag change.
 The exact identity/count target has not been discharged or treated as assumed.
 The runtime refactor itself is the single exact registered production change.
 The two failed stronger candidates remain in checksum-verified artifacts.
@@ -54,6 +54,18 @@ The unmodified pinned driver remains the reference. The tuple-accessor runtime
 approval did not authorize checker changes. The user subsequently authorized
 a separate isolated experiment; see [TUPLE_CHECKER_REVIEW.md](TUPLE_CHECKER_REVIEW.md).
 Production acceptance remains subject to these gates.
+
+The isolated candidate passed whole-tuple and standalone GuestPtr identity
+controls in run 48481615888, with eleven Rust-valid mutation rejections and
+both strict M0 gates passed. That result is separate from the pinned baseline
+and does not by itself establish exact identity/count in the production accessor.
+Run 48482478668 additionally checked an annotation-only copy of the slice-backed
+production accessor and rejected swapped-helper and zero-length-result mutants.
+The tested annotations are saved, unapplied, in TUPLE_EXACT_COUNT_ANNOTATIONS.patch.
+Wasmtime-enabled exact-count integration and candidate regression gates remain
+open. Candidate
+source edits, rejected intermediate builds and receipts are recorded in
+TUPLE_CHECKER_REVIEW.md, STATUS.md and their evidence directories.
 
 A refined concrete pointer representation is another possible design, but
 changing Pointee::Pointer's tuple representation would affect generic APIs and

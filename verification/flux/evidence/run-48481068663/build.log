@@ -1,0 +1,176 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded camino v1.2.1
+  Downloaded equivalent v1.0.2
+  Downloaded same-file v1.0.6
+  Downloaded unicode-ident v1.0.22
+  Downloaded indexmap v2.12.0
+  Downloaded cargo_metadata v0.23.1
+  Downloaded toml_datetime v0.7.3
+  Downloaded quote v1.0.42
+  Downloaded xflags v0.3.2
+  Downloaded ryu v1.0.20
+  Downloaded itoa v1.0.15
+  Downloaded semver v1.0.27
+  Downloaded anyhow v1.0.100
+  Downloaded winnow v0.7.13
+  Downloaded toml_parser v1.0.4
+  Downloaded walkdir v2.5.0
+  Downloaded serde_json v1.0.145
+  Downloaded home v0.5.12
+  Downloaded thiserror-impl v2.0.17
+  Downloaded serde_spanned v1.0.3
+  Downloaded xflags-macros v0.3.2
+  Downloaded serde v1.0.228
+  Downloaded cargo-platform v0.3.1
+  Downloaded serde_derive v1.0.228
+  Downloaded serde_core v1.0.228
+  Downloaded toml_writer v1.0.4
+  Downloaded toml v0.9.8
+  Downloaded hashbrown v0.16.0
+  Downloaded thiserror v2.0.17
+  Downloaded syn v2.0.110
+  Downloaded memchr v2.7.6
+  Downloaded proc-macro2 v1.0.103
+   Compiling flux-sysroot v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-sysroot)
+   Compiling flux-dev v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/flux-dev)
+   Compiling xtask v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/xtask)
+    Finished `dev` profile [unoptimized] target(s) in 1.38s
+     Running `/home/runner/.cache/fd-read-flux-tuple-target/debug/xtask build-sysroot`
+$ cargo build --bin flux-driver --profile dev --message-format=json-render-diagnostics
+ Downloading crates ...
+  Downloaded anstream v0.6.21
+  Downloaded ahash v0.8.12
+  Downloaded anstyle v1.0.13
+  Downloaded allocator-api2 v0.2.21
+  Downloaded aho-corasick v1.1.4
+  Downloaded displaydoc v0.2.5
+  Downloaded bitflags v2.10.0
+  Downloaded colorchoice v1.0.4
+  Downloaded lazy_static v1.5.0
+  Downloaded intl_pluralrules v7.0.2
+  Downloaded anstyle-query v1.1.5
+  Downloaded fluent-langneg v0.13.1
+  Downloaded intl-memoizer v0.5.3
+  Downloaded toposort-scc v0.5.4
+  Downloaded utf8parse v0.2.2
+  Downloaded scopeguard v1.2.0
+  Downloaded version_check v0.9.5
+  Downloaded tracing-serde v0.2.0
+  Downloaded errno v0.3.14
+  Downloaded rustc-hash v2.1.1
+  Downloaded type-map v0.5.1
+  Downloaded zerofrom v0.1.6
+  Downloaded clap_lex v0.7.6
+  Downloaded fastrand v2.3.0
+  Downloaded unic-langid v0.9.6
+  Downloaded attr_alias v0.1.5
+  Downloaded cfg-if v1.0.4
+  Downloaded heck v0.5.0
+  Downloaded is_terminal_polyfill v1.70.2
+  Downloaded pad-adapter v0.1.1
+  Downloaded either v1.15.0
+  Downloaded dashmap v5.5.3
+  Downloaded self_cell v1.2.1
+  Downloaded lock_api v0.4.14
+  Downloaded thread_local v1.1.9
+  Downloaded synstructure v0.13.2
+  Downloaded fluent-syntax v0.12.0
+  Downloaded pin-project-lite v0.2.16
+  Downloaded ena v0.14.3
+  Downloaded strsim v0.11.1
+  Downloaded tracing-log v0.2.0
+  Downloaded anstyle-parse v0.2.7
+  Downloaded process_control v5.2.0
+  Downloaded clap_derive v4.5.49
+  Downloaded smallvec v1.15.1
+  Downloaded parking_lot_core v0.9.12
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded tracing-attributes v0.1.30
+  Downloaded tinystr v0.8.2
+  Downloaded globset v0.4.18
+  Downloaded tempfile v3.23.0
+  Downloaded sharded-slab v0.1.7
+  Downloaded derive-where v1.6.0
+  Downloaded getrandom v0.3.4
+  Downloaded tracing-core v0.1.34
+  Downloaded fluent-bundle v0.16.0
+  Downloaded log v0.4.28
+  Downloaded once_cell v1.21.3
+  Downloaded bstr v1.12.1
+  Downloaded clap v4.5.52
+  Downloaded unic-langid-impl v0.9.6
+  Downloaded tracing v0.1.41
+  Downloaded bumpalo v3.19.0
+  Downloaded zerovec v0.11.5
+  Downloaded itertools v0.14.0
+  Downloaded regex v1.12.2
+  Downloaded clap_builder v4.5.52
+  Downloaded hashbrown v0.14.5
+  Downloaded tracing-subscriber v0.3.20
+  Downloaded zerocopy v0.8.27
+  Downloaded regex-syntax v0.8.8
+  Downloaded rustix v1.1.2
+  Downloaded regex-automata v0.4.13
+  Downloaded libc v0.2.177
+  Downloaded linux-raw-sys v0.11.0
+   Compiling flux-macros v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-macros)
+   Compiling flux-config v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-config)
+   Compiling flux-arc-interner v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-arc-interner)
+   Compiling liquid-fixpoint v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/liquid-fixpoint)
+   Compiling flux-common v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-common)
+   Compiling flux-errors v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-errors)
+   Compiling flux-rustc-bridge v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-rustc-bridge)
+   Compiling flux-syntax v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-syntax)
+   Compiling flux-sysroot v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-sysroot)
+   Compiling flux-middle v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-middle)
+   Compiling flux-infer v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-infer)
+   Compiling flux-fhir-analysis v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-fhir-analysis)
+   Compiling flux-refineck v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-refineck)
+   Compiling flux-metadata v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-metadata)
+   Compiling flux-opt v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-opt)
+   Compiling flux-desugar v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-desugar)
+   Compiling flux-driver v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-driver)
+    Finished `dev` profile [unoptimized] target(s) in 18.49s
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/debug/flux-driver /home/runner/work/_temp/fd-read-flux-tuple/sysroot
+$ cargo build --bin cargo-flux --profile dev --message-format=json-render-diagnostics
+   Compiling flux-bin v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-bin)
+    Finished `dev` profile [unoptimized] target(s) in 1.45s
+$ export FLUX_SYSROOT=/home/runner/work/_temp/fd-read-flux-tuple/sysroot
+$ /home/runner/.cache/fd-read-flux-tuple-target/debug/cargo-flux flux clean
+     Removed 116 files, 27.1MiB total
+$ export FLUX_SYSROOT=/home/runner/work/_temp/fd-read-flux-tuple/sysroot
+$ /home/runner/.cache/fd-read-flux-tuple-target/debug/cargo-flux flux build -p flux-alloc -p flux-attrs -p flux-core -p flux-rs --message-format=json-render-diagnostics
+   Compiling proc-macro2 v1.0.103
+   Compiling quote v1.0.42
+   Compiling unicode-ident v1.0.22
+   Compiling flux-attrs-impl v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-attrs-impl)
+   Compiling flux-attrs v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-attrs)
+   Compiling syn v2.0.110
+   Compiling flux-core v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-core)
+   Compiling flux-rs v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-rs)
+warning: feature `custom_inner_attributes` is declared but not used
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default
+
+summary. 60 functions processed: 2 checked; 58 trusted; 0 ignored. 0 constraints solved. Finished in 145.88ms
+warning: `flux-rs` (lib) generated 1 warning
+   Compiling flux-alloc v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-alloc)
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 840.91ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 113.69ms
+    Finished `flux` profile [unoptimized] target(s) in 5.42s
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/libflux_attrs.so /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_attrs.so
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/libflux_rs.rlib /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_rs.rlib
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/build/flux-rs/abcf0796620def9d/out/libflux_rs-abcf0796620def9d.rmeta /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_rs.rmeta
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/build/flux-rs/abcf0796620def9d/out/libflux_rs-abcf0796620def9d.fluxmeta /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_rs.fluxmeta
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/libflux_core.rlib /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_core.rlib
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/build/flux-core/139ceccab1e0744b/out/libflux_core-139ceccab1e0744b.rmeta /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_core.rmeta
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/build/flux-core/139ceccab1e0744b/out/libflux_core-139ceccab1e0744b.fluxmeta /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_core.fluxmeta
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/libflux_alloc.rlib /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_alloc.rlib
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/build/flux-alloc/55a79ea9cadadae9/out/libflux_alloc-55a79ea9cadadae9.rmeta /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_alloc.rmeta
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/flux/build/flux-alloc/55a79ea9cadadae9/out/libflux_alloc-55a79ea9cadadae9.fluxmeta /home/runner/work/_temp/fd-read-flux-tuple/sysroot/libflux_alloc.fluxmeta
+$ write /home/runner/work/_temp/fd-read-flux-tuple/sysroot/sysroot.toml

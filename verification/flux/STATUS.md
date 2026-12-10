@@ -1,5 +1,110 @@
 # Execution checkpoint
 
+## Isolated checker and slice-backed annotation experiment passed
+
+[Run 48482478668](https://github.com/sji005/wasmtime/actions/runs/48482478668)
+passed on source bdc22c8352009370fb2a29b9f670736e283c2f1c. The isolated
+candidate now checks exact GuestPtr tuple identity and an annotation-only
+copy of the slice-backed production accessor: three selected bodies,
+14 constraints, 100 other bodies excluded/trusted, zero ignored. Both the
+swapped-helper and zero-length-result mutants compiled as Rust and were
+rejected with refinement errors. The positive copy changes exactly two Flux
+attributes; its runtime source matches production. The standalone eleven
+body / eleven mutation gate and both strict M0 gates also passed. Baseline
+sysroot hashes before/after matched.
+
+The complete artifact and selected logs/commands are archived under
+evidence/run-48482478668; SHA-256:
+`51cd288b4ff130464dde0e77ab1bb516cfb263840aae0c4d3e2fb4964614c804`.
+The candidate driver SHA-256 is
+`a91c2302b825768126b82199db45a15db292ad766dd4df61fae84013874aa557`;
+its source patch SHA-256 is
+`1d8ca74ed283bfbfd28b412a2eb3579db591585559aa942c729199a37657e139`.
+All standard-spec binaries/metadata are independently hashed in receipt.json.
+
+The two stronger annotations are saved, unapplied, in
+[TUPLE_EXACT_COUNT_ANNOTATIONS.patch](TUPLE_EXACT_COUNT_ANNOTATIONS.patch).
+Wasmtime-enabled exact-count integration and existing VM/constructor/accessor
+controls under the candidate remain acceptance gates. The pinned baseline,
+accepted production annotations, runtime files, trust and verification flags
+are unchanged. The complete fd_read theorem remains open.
+
+### Isolated candidate development and retained failures
+
+Run 48481615888 passed the isolated checker gate. Six whole-tuple functions
+checked with seven constraints; five associated GuestPtr functions checked
+with two constraints, all with zero trusted or ignored local bodies. Seven
+tuple mutations and four GuestPtr mutations compiled as Rust and were
+rejected with refinement errors. These include stale/wrong writes, incomplete
+swap, wrong branch/nesting, scalar identity, tuple constructor, component swap
+and incorrect count. Both baseline and candidate strict M0 passed. Baseline
+sysroot hashes before/after matched. Complete artifact SHA-256:
+`385e78b402cf2f8a4c03cbb4c00c7ee7c4b176b67b230342e56355ed5a0cca8e`.
+The candidate driver and rebuilt standard-spec metadata are independently
+identified in its receipt. This is an isolated checker result, not an exact
+production accessor or whole-fd_read theorem.
+
+The full existing baseline workflow also passed in run 48480547818 on the
+branch with the isolated tooling added, including the production VM and
+accessor controls. It used the unmodified pinned checker and existing bounds
+contracts. The candidate does not replace or inherit those production results.
+
+The next gate uses an annotation-only copy of production Wiggle source:
+slice_parts returns the input offset/count exactly, and as_slice_mut returns
+a Some slice of precisely that requested count, bounded by the selected
+extent. Runtime source in the positive copy is unchanged. Both swapped-helper
+and zero-length-result mutations must be ordinary-Rust-valid refinement
+rejections. The initial experiment is slice-backed only; Wasmtime-enabled
+composition and its original controls remain separate acceptance gates.
+
+Run 48482117027 passed all isolated checker gates but the copied production
+validator failed its existing r.end <= m.slice_len postcondition. The new
+workflow had omitted the baseline's external primitive manifest, including
+the approved Range::clone identity contract. The rerun explicitly compiles
+and loads unchanged file_read_specs.rs with the candidate. This is a harness
+omission, not evidence for weakening the validator or expanding trust.
+Its complete artifact SHA-256 is
+`18fc709f5214404ec73fc5e7a6e849d79b9d7c0312066c4cb43d1d118a113fe9`;
+the exact source, commands and log are archived in evidence/run-48482117027.
+
+The user authorized a separate tuple checker candidate with verification
+restrictions retained. No runtime code, production annotation, primitive
+contract, trust inventory or solver flag changed in this experiment.
+[TUPLE_CHECKER_REVIEW.md](TUPLE_CHECKER_REVIEW.md) inventories each compiler
+component, isolation boundary and required acceptance controls.
+
+Run 48480547959 compiled the candidate driver but failed while rebuilding
+standard-spec metadata: fail-closed normalization reported unresolved
+Index::Output and SliceIndex::Output logical sorts. Its baseline M0 passed
+and baseline sysroot hashes before/after matched. Complete evidence:
+evidence/run-48480547959/complete-artifact.zip, SHA-256
+`7fdb82b343247c7c4f53a55a01d846d49d677919c318cda0633d9e22d4258c29`.
+The follow-up confines rustc normalization to logical sort shape, as the
+existing SortNormalizer does, while keeping value-type normalization
+fail-closed. Generic associated sort templates are instantiated with actual
+Rust type arguments in a separately rebuilt metadata schema.
+
+Run 48480900949 stopped during Rust compilation on two explicit compiler
+lifetime requirements in that new sort-instantiation path. Those were fixed
+by naming the GlobalEnv/type lifetimes; no proof restriction changed. Its
+baseline M0 passed and baseline hashes matched. Complete evidence:
+evidence/run-48480900949/complete-artifact.zip, SHA-256
+`b9fddfe34e62be99a0cd8393516b82643cadb1c9b70dc51d98fed49358bbdb25`.
+At this intermediate point candidate acceptance was pending. The production
+bounds result below remains the last accepted original-production checkpoint.
+
+Run 48481068663 then built the driver and metadata and passed strict M0 for
+both baseline and candidate. Its tuple suite found an annotation syntax
+ambiguity, corrected in the next run. Artifact SHA-256:
+`2dd61aea622e01d7a9bfe1b01d9c671cd6fdd17d2018a1ac7e79f5675add48e5`.
+Run 48481327232 again passed M0 and caught the field-write environment crash
+described in TUPLE_CHECKER_REVIEW.md. The next patch derives constructed
+tuple indices directly from known field values. Artifact SHA-256:
+`5e57e416b55a12429ea1caba7309d14aa2fe81c52df071534857d1fbd5f9ca4a`.
+Both complete artifacts, exact failing probes and receipts are archived in
+their corresponding evidence/run-* directories. Crashes are open checker
+failures, never semantic mutation rejections.
+
 ## Approved tuple-accessor refactor: production bounds checked
 
 [Run 48452374872](https://github.com/sji005/wasmtime/actions/runs/48452374872),

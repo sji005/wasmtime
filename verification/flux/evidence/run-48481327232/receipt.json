@@ -1,0 +1,27 @@
+{
+  "base_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+  "patches": {
+    "tuple-index.patch": "87b3a7cf56f3d196f6f9e2099f15891ef9b5a4b22c1adc41085b54508140319a"
+  },
+  "driver_sha256": "6f2d24bdb6f66d5ecd22ce565b5c8c33555a7d74f73bbcd2bf4f17c5bc1bad10",
+  "sysroot": "/home/runner/work/_temp/fd-read-flux-tuple/sysroot",
+  "sysroot_sha256": {
+    "flux-driver": "6f2d24bdb6f66d5ecd22ce565b5c8c33555a7d74f73bbcd2bf4f17c5bc1bad10",
+    "libflux_alloc.fluxmeta": "76dcd06bd6a66d025dfa39955c51b0f28de8604e04ed3f15e801323d4689df62",
+    "libflux_alloc.rlib": "e482d0caff88622a1258b7bd88448d33eac89478b24d595a36b42d15f4020111",
+    "libflux_alloc.rmeta": "f545a2ecbab78492a4d56d451ade3b6366a9300c0914e14652e9efca5a03a428",
+    "libflux_attrs.so": "55ddc7685efc7a944c7e2346be2387d3d0aba1691ed42d5f9f1094a0e4e7e6b1",
+    "libflux_core.fluxmeta": "26795802c3d46b3506970f4765ffac4c277566bae3b44fc917d99d80ced4ac16",
+    "libflux_core.rlib": "64f85f1e13a5503bd2e62fa04d974c3bf6fd008d7777e3f52952fc558ac680e7",
+    "libflux_core.rmeta": "08953a21d63b703ecb2b9972411645b282902e2136acd7840f8c1b7c9108518f",
+    "libflux_rs.fluxmeta": "ed471c0da3408d1a157d32b99a482b310bfaaea9d5ebab4d3aeea33699383214",
+    "libflux_rs.rlib": "419aa703d5a1f78b3133eb5151363e5dd05f68625bdfcb6a654d6073bfae891a",
+    "libflux_rs.rmeta": "a8acdaa8931ec025f39be74936d4d8450ca00a5175fec5a476525a6522b310b0",
+    "sysroot.toml": "ea99e16b50e2077ce1ea81792c193f3668b5a0d8a63d68594cd20752a78c50d1"
+  },
+  "rustc": "rustc 1.101.0-nightly (1a2c4797e 2026-10-21)\nbinary: rustc\ncommit-hash: 1a2c4797ef2570bd76ca5dee34449169bc7dc457\ncommit-date: 2026-10-21\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0-nightly\nLLVM version: 23.1.4\n",
+  "profile": "dev, debug information disabled; CARGO_BUILD_JOBS=2",
+  "scope": "tuple sorts, tuple value/component relation, tuple field update index reconstruction, generic associated sort templates, fail-closed unresolved type projections; rustc normalization only for sort shape",
+  "standard_specs": "unchanged source, rebuilt in isolated candidate sysroot; no primitive contract edits",
+  "status": "candidate only; requires strict M0 and semantic tuple controls"
+}

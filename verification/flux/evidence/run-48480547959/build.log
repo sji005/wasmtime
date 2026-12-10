@@ -1,0 +1,296 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded equivalent v1.0.2
+  Downloaded cargo_metadata v0.23.1
+  Downloaded quote v1.0.42
+  Downloaded cargo-platform v0.3.1
+  Downloaded home v0.5.12
+  Downloaded proc-macro2 v1.0.103
+  Downloaded itoa v1.0.15
+  Downloaded serde_spanned v1.0.3
+  Downloaded memchr v2.7.6
+  Downloaded toml_datetime v0.7.3
+  Downloaded ryu v1.0.20
+  Downloaded same-file v1.0.6
+  Downloaded semver v1.0.27
+  Downloaded camino v1.2.1
+  Downloaded toml_parser v1.0.4
+  Downloaded serde_derive v1.0.228
+  Downloaded anyhow v1.0.100
+  Downloaded thiserror v2.0.17
+  Downloaded serde_core v1.0.228
+  Downloaded unicode-ident v1.0.22
+  Downloaded xflags-macros v0.3.2
+  Downloaded walkdir v2.5.0
+  Downloaded toml_writer v1.0.4
+  Downloaded thiserror-impl v2.0.17
+  Downloaded xflags v0.3.2
+  Downloaded serde v1.0.228
+  Downloaded toml v0.9.8
+  Downloaded indexmap v2.12.0
+  Downloaded hashbrown v0.16.0
+  Downloaded serde_json v1.0.145
+  Downloaded winnow v0.7.13
+  Downloaded syn v2.0.110
+   Compiling serde_core v1.0.228
+   Compiling proc-macro2 v1.0.103
+   Compiling quote v1.0.42
+   Compiling unicode-ident v1.0.22
+   Compiling syn v2.0.110
+   Compiling serde v1.0.228
+   Compiling camino v1.2.1
+   Compiling thiserror v2.0.17
+   Compiling serde_json v1.0.145
+   Compiling winnow v0.7.13
+   Compiling serde_derive v1.0.228
+   Compiling toml_parser v1.0.4
+   Compiling thiserror-impl v2.0.17
+   Compiling serde_spanned v1.0.3
+   Compiling toml_datetime v0.7.3
+   Compiling toml_writer v1.0.4
+   Compiling memchr v2.7.6
+   Compiling itoa v1.0.15
+   Compiling anyhow v1.0.100
+   Compiling ryu v1.0.20
+   Compiling toml v0.9.8
+   Compiling cargo-platform v0.3.1
+   Compiling semver v1.0.27
+   Compiling home v0.5.12
+   Compiling xflags-macros v0.3.2
+   Compiling same-file v1.0.6
+   Compiling walkdir v2.5.0
+   Compiling flux-sysroot v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-sysroot)
+   Compiling xflags v0.3.2
+   Compiling cargo_metadata v0.23.1
+   Compiling flux-dev v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/flux-dev)
+   Compiling xtask v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/xtask)
+    Finished `dev` profile [unoptimized] target(s) in 7.19s
+     Running `/home/runner/.cache/fd-read-flux-tuple-target/debug/xtask build-sysroot`
+$ cargo build --bin flux-driver --profile dev --message-format=json-render-diagnostics
+ Downloading crates ...
+  Downloaded heck v0.5.0
+  Downloaded lazy_static v1.5.0
+  Downloaded lock_api v0.4.14
+  Downloaded zerocopy v0.8.27
+  Downloaded fluent-bundle v0.16.0
+  Downloaded aho-corasick v1.1.4
+  Downloaded anstyle-parse v0.2.7
+  Downloaded allocator-api2 v0.2.21
+  Downloaded attr_alias v0.1.5
+  Downloaded hashbrown v0.14.5
+  Downloaded is_terminal_polyfill v1.70.2
+  Downloaded anstyle-query v1.1.5
+  Downloaded errno v0.3.14
+  Downloaded smallvec v1.15.1
+  Downloaded type-map v0.5.1
+  Downloaded zerofrom v0.1.6
+  Downloaded fluent-langneg v0.13.1
+  Downloaded tracing v0.1.41
+  Downloaded ahash v0.8.12
+  Downloaded bitflags v2.10.0
+  Downloaded process_control v5.2.0
+  Downloaded sharded-slab v0.1.7
+  Downloaded tinystr v0.8.2
+  Downloaded utf8parse v0.2.2
+  Downloaded anstream v0.6.21
+  Downloaded clap_builder v4.5.52
+  Downloaded colorchoice v1.0.4
+  Downloaded strsim v0.11.1
+  Downloaded fastrand v2.3.0
+  Downloaded pad-adapter v0.1.1
+  Downloaded scopeguard v1.2.0
+  Downloaded self_cell v1.2.1
+  Downloaded tracing-serde v0.2.0
+  Downloaded version_check v0.9.5
+  Downloaded dashmap v5.5.3
+  Downloaded rustc-hash v2.1.1
+  Downloaded cfg-if v1.0.4
+  Downloaded clap_lex v0.7.6
+  Downloaded ena v0.14.3
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded tracing-log v0.2.0
+  Downloaded intl-memoizer v0.5.3
+  Downloaded intl_pluralrules v7.0.2
+  Downloaded clap_derive v4.5.49
+  Downloaded once_cell v1.21.3
+  Downloaded parking_lot_core v0.9.12
+  Downloaded thread_local v1.1.9
+  Downloaded toposort-scc v0.5.4
+  Downloaded unic-langid v0.9.6
+  Downloaded displaydoc v0.2.5
+  Downloaded either v1.15.0
+  Downloaded globset v0.4.18
+  Downloaded fluent-syntax v0.12.0
+  Downloaded pin-project-lite v0.2.16
+  Downloaded synstructure v0.13.2
+  Downloaded tempfile v3.23.0
+  Downloaded tracing-attributes v0.1.30
+  Downloaded tracing-core v0.1.34
+  Downloaded getrandom v0.3.4
+  Downloaded log v0.4.28
+  Downloaded anstyle v1.0.13
+  Downloaded clap v4.5.52
+  Downloaded derive-where v1.6.0
+  Downloaded unic-langid-impl v0.9.6
+  Downloaded bumpalo v3.19.0
+  Downloaded itertools v0.14.0
+  Downloaded zerovec v0.11.5
+  Downloaded regex v1.12.2
+  Downloaded bstr v1.12.1
+  Downloaded tracing-subscriber v0.3.20
+  Downloaded regex-syntax v0.8.8
+  Downloaded rustix v1.1.2
+  Downloaded regex-automata v0.4.13
+  Downloaded libc v0.2.177
+  Downloaded linux-raw-sys v0.11.0
+   Compiling memchr v2.7.6
+   Compiling syn v2.0.110
+   Compiling once_cell v1.21.3
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.177
+   Compiling smallvec v1.15.1
+   Compiling tracing-core v0.1.34
+   Compiling log v0.4.28
+   Compiling utf8parse v0.2.2
+   Compiling rustc-hash v2.1.1
+   Compiling anstyle-parse v0.2.7
+   Compiling aho-corasick v1.1.4
+   Compiling anstyle-query v1.1.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling regex-syntax v0.8.8
+   Compiling displaydoc v0.2.5
+   Compiling tinystr v0.8.2
+   Compiling unic-langid-impl v0.9.6
+   Compiling serde_derive v1.0.228
+   Compiling unic-langid v0.9.6
+   Compiling thiserror-impl v2.0.17
+   Compiling anstyle v1.0.13
+   Compiling colorchoice v1.0.4
+   Compiling anstream v0.6.21
+   Compiling thiserror v2.0.17
+   Compiling regex-automata v0.4.13
+   Compiling serde v1.0.228
+   Compiling type-map v0.5.1
+   Compiling version_check v0.9.5
+   Compiling either v1.15.0
+   Compiling clap_lex v0.7.6
+   Compiling hashbrown v0.16.0
+   Compiling equivalent v1.0.2
+   Compiling strsim v0.11.1
+   Compiling zerocopy v0.8.27
+   Compiling heck v0.5.0
+   Compiling clap_derive v4.5.49
+   Compiling clap_builder v4.5.52
+   Compiling indexmap v2.12.0
+   Compiling itertools v0.14.0
+   Compiling ahash v0.8.12
+   Compiling intl-memoizer v0.5.3
+   Compiling fluent-syntax v0.12.0
+   Compiling intl_pluralrules v7.0.2
+   Compiling fluent-langneg v0.13.1
+   Compiling tracing-attributes v0.1.30
+   Compiling bstr v1.12.1
+   Compiling pin-project-lite v0.2.16
+   Compiling self_cell v1.2.1
+   Compiling serde_json v1.0.145
+   Compiling tracing v0.1.41
+   Compiling fluent-bundle v0.16.0
+   Compiling globset v0.4.18
+   Compiling clap v4.5.52
+   Compiling synstructure v0.13.2
+   Compiling parking_lot_core v0.9.12
+   Compiling flux-macros v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-macros)
+   Compiling flux-config v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-config)
+   Compiling allocator-api2 v0.2.21
+   Compiling scopeguard v1.2.0
+   Compiling hashbrown v0.14.5
+   Compiling lock_api v0.4.14
+   Compiling rustix v1.1.2
+   Compiling getrandom v0.3.4
+   Compiling dashmap v5.5.3
+   Compiling flux-common v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-common)
+   Compiling bitflags v2.10.0
+   Compiling linux-raw-sys v0.11.0
+   Compiling attr_alias v0.1.5
+   Compiling process_control v5.2.0
+   Compiling flux-errors v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-errors)
+   Compiling flux-arc-interner v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-arc-interner)
+   Compiling derive-where v1.6.0
+   Compiling fastrand v2.3.0
+   Compiling tempfile v3.23.0
+   Compiling liquid-fixpoint v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/liquid-fixpoint)
+   Compiling flux-rustc-bridge v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-rustc-bridge)
+   Compiling flux-syntax v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-syntax)
+   Compiling ena v0.14.3
+   Compiling bumpalo v3.19.0
+   Compiling toposort-scc v0.5.4
+   Compiling regex v1.12.2
+   Compiling flux-middle v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-middle)
+   Compiling pad-adapter v0.1.1
+   Compiling lazy_static v1.5.0
+   Compiling sharded-slab v0.1.7
+   Compiling tracing-serde v0.2.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.9
+   Compiling nu-ansi-term v0.50.3
+   Compiling flux-sysroot v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-sysroot)
+   Compiling tracing-subscriber v0.3.20
+   Compiling flux-infer v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-infer)
+   Compiling flux-fhir-analysis v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-fhir-analysis)
+   Compiling flux-refineck v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-refineck)
+   Compiling flux-metadata v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-metadata)
+   Compiling flux-opt v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-opt)
+   Compiling flux-desugar v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-desugar)
+   Compiling flux-driver v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-driver)
+    Finished `dev` profile [unoptimized] target(s) in 26.31s
+$ cp /home/runner/.cache/fd-read-flux-tuple-target/debug/flux-driver /home/runner/work/_temp/fd-read-flux-tuple/sysroot
+$ cargo build --bin cargo-flux --profile dev --message-format=json-render-diagnostics
+   Compiling cargo-platform v0.3.1
+   Compiling flux-bin v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/crates/flux-bin)
+   Compiling cargo_metadata v0.23.1
+    Finished `dev` profile [unoptimized] target(s) in 1.65s
+$ export FLUX_SYSROOT=/home/runner/work/_temp/fd-read-flux-tuple/sysroot
+$ /home/runner/.cache/fd-read-flux-tuple-target/debug/cargo-flux flux clean
+     Removed 0 files
+$ export FLUX_SYSROOT=/home/runner/work/_temp/fd-read-flux-tuple/sysroot
+$ /home/runner/.cache/fd-read-flux-tuple-target/debug/cargo-flux flux build -p flux-alloc -p flux-attrs -p flux-core -p flux-rs --message-format=json-render-diagnostics
+   Compiling proc-macro2 v1.0.103
+   Compiling quote v1.0.42
+   Compiling unicode-ident v1.0.22
+   Compiling flux-attrs-impl v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-attrs-impl)
+   Compiling flux-attrs v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-attrs)
+   Compiling syn v2.0.110
+   Compiling flux-core v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-core)
+   Compiling flux-rs v0.1.0 (/home/runner/work/_temp/fd-read-flux-tuple/lib/flux-rs)
+warning: feature `custom_inner_attributes` is declared but not used
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default
+
+summary. 60 functions processed: 2 checked; 58 trusted; 0 ignored. 0 constraints solved. Finished in 105.92ms
+warning: `flux-rs` (lib) generated 1 warning
+error[E0999]: unsupported signature
+   --> /home/runner/.rustup/toolchains/nightly-2026-10-22-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/array/mod.rs:382:1
+    |
+382 | / const impl<T, I, const N: usize> Index<I> for [T; N]
+383 | | where
+384 | |     [T]: [const] Index<I>,
+    | |__________________________^
+    |
+    = note: unresolved projection; refinement-erasing fallback disabled: AliasTerm { kind: ProjectionTy { def_id: DefId(1:50301 ~ core[adca]::ops::index::Index::Output) }, args: [[T], I] }
+
+error[E0999]: unsupported signature
+  --> /home/runner/.rustup/toolchains/nightly-2026-10-22-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:11:1
+   |
+11 | / const impl<T, I> ops::Index<I> for [T]
+12 | | where
+13 | |     I: [const] SliceIndex<[T]>,
+   | |_______________________________^
+   |
+   = note: unresolved projection; refinement-erasing fallback disabled: AliasTerm { kind: ProjectionTy { def_id: DefId(1:14994 ~ core[adca]::slice::index::SliceIndex::Output) }, args: [I, [T]] }
+
+error: could not compile `flux-core` (lib) due to 2 previous errors
+Error: command exited with non-zero code: 101
