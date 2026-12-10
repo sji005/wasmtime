@@ -29,6 +29,12 @@ The Wiggle probe enables Wasmtime/std. Source-position selection is avoided;
 stock name selection also includes prefix siblings, which are recorded from
 HIR alongside expected coverage. No broad dependency trust is inferred.
 
+The environment job also reruns the unchanged inherited specialized iovec
+arithmetic and its controls. The integration job checks the fresh generated
+Ciovec stride, alignment and read-offset syntax. Matching these facts is
+limited arithmetic/layout evidence, not a proof of the generic iterator,
+generated reader, typed loads or their composition.
+
 The next isolated probe runs m1_immutable_probe.py instead, retaining the
 initial harness for reproducibility. It uses stock file globs on a full-crate
 snapshot with byte-identical len/data methods relocated into included files.
@@ -49,8 +55,8 @@ substitute the current nightly asset or disable a digest check to save time.
 
 ## Artifacts and acceptance
 
-Upload the complete `artifacts/fd-write` tree plus any shared installer output
-under `artifacts/fd-read/bootstrap`. Each run must identify its Git SHA,
+Upload the complete `artifacts/fd-write` tree plus shared installer and
+metadata arithmetic output under `artifacts/fd-read`. Each run must identify its Git SHA,
 target, actual features, Rust/Flux/solver versions, driver hash, inputs and
 commands. Full expanded ABI source is retained alongside extracted snippets.
 The fd_write run manifest supplements the unchanged historical smoke report.

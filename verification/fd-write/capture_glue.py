@@ -15,6 +15,19 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def inspect_ciovec(fragment):
+    """Check only the generated layout and field-offset syntax."""
+    reader = fragment.split("fn write(", 1)[0]
+    if not re.search(r"fn guest_size\(\) -> u32 \{\s*8u32\s*\}", reader):
+        raise ValueError("Generated Ciovec stride is not 8")
+    if not re.search(r"fn guest_align\(\) -> usize \{\s*4usize\s*\}", reader):
+        raise ValueError("Generated Ciovec alignment is not 4")
+    offsets = re.findall(r"location\.cast::<u8>\(\)\.add\((\d+u32)\)\?\.cast\(\)", reader)
+    if offsets != ["0u32", "4u32"]:
+        raise ValueError(f"Unexpected Ciovec read offsets: {offsets}")
+    return {"stride": 8, "alignment": 4, "read_offsets": [0, 4]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("expanded", type=Path)
@@ -58,6 +71,7 @@ def main():
             "expanded_source_line": text[:start].count("\n") + 1,
             "sha256": hashlib.sha256(fragment.encode()).hexdigest(),
         }
+        return fragment
 
     # The P1 types module immediately precedes its ABI module. Preserve the last
     # Ciovec GuestType impl before the selected P1 function, excluding P0's types.
@@ -68,7 +82,8 @@ def main():
     ciovec_end = re.search(r"(?m)^" + re.escape(ciovec[1]) + r"}\s*$", text[ciovec.end():])
     if ciovec_end is None:
         raise SystemExit("Missing generated Ciovec closing brace")
-    preserve("p1-ciovec-guest-type.rs", ciovec.start(), ciovec.end() + ciovec_end.end())
+    ciovec_source = preserve("p1-ciovec-guest-type.rs", ciovec.start(), ciovec.end() + ciovec_end.end())
+    ciovec_layout = inspect_ciovec(ciovec_source)
     # Capture both sync and async actual linker closures, including memory
     # selection and GuestMemory construction. The next sibling linker call is
     # the delimiter; this does not infer branch safety from generator templates.
@@ -97,6 +112,7 @@ def main():
         "expanded_source_line": text[:match.start()].count("\n") + 1,
         "wrapper_sha256": hashlib.sha256(snippet.encode()).hexdigest(),
         "generated_fragments": fragments,
+        "ciovec_syntax": ciovec_layout,
         "abi_arguments": {"arg0": "fd", "arg1": "ciovs pointer", "arg2": "ciovs count", "arg3": "nwritten output pointer"},
         "observed_output": "Size store through arg3 after the fd_write trait call; Size is u32 in typenames.witx",
         "remaining": ["Flux proof of expanded wrapper", "exact control-flow/error framing", "pointer validity, alignment and aliases", "actual allocation binding"],

@@ -1,5 +1,14 @@
 # fd_write execution checkpoint
 
+## Metadata arithmetic and Ciovec layout checks staged
+
+The workflow now reruns the inherited specialized iovec arithmetic checks and
+their controls with the pinned checker. Separately, fresh P1 expansion must
+match Ciovec stride 8, alignment 4 and read-offset syntax 0 and 4. Both are
+diagnostic gates only; they do not prove the original generic iterator,
+generated reader, scalar loads, or their composition. No new specification
+or production body is changed. Results are pending.
+
 ## Immutable constructor diagnostic: exact length remains open
 
 [Run 48515830430](https://github.com/sji005/wasmtime/actions/runs/48515830430),
