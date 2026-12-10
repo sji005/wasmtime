@@ -54,7 +54,7 @@ trust attribute, production edit or checker change. The original-binding test
 adds 14 M1 metadata/fuel/result-ordering cases. All results are pending Actions;
 see [M1_EXTENT.md](M1_EXTENT.md) for the exact scope and acceptance rules.
 
-## Generic GuestPtr addition diagnostic staged
+## Generic GuestPtr addition diagnostic: associated sort remains open
 
 A file-isolated full Wiggle snapshot retains the exact `GuestPtr::add` body
 and adds an untrusted, conditional success-value annotation. The diagnostic
@@ -69,7 +69,17 @@ with E0999 `mismatched sorts`: `p.pointer` remained an abstract
 body; no mutations ran. A follow-up snapshot repeats the method's existing
 `GuestType + Pointee<Pointer = u32>` bounds on its enclosing impl, leaving
 the method text and body unchanged. This is a separate structural snapshot,
-not a proof of the original impl arrangement. Follow-up results are pending.
+not a proof of the original impl arrangement.
+
+[Run 48520697322](https://github.com/sji005/wasmtime/actions/runs/48520697322),
+source `1f70873b35e8e62d07ac84139a547037215d8447`, compiled that follow-up
+as Rust, but Flux reported the same mismatched-sort diagnostic at `p.pointer`.
+Neither attempt produced a checked-body summary or ran mutations; the generic
+success contract remains open. M0 and integration passed on both runs; the environment
+jobs failed at the existing immutable extent witness. Both complete archives
+and selected logs were independently digest-checked and retained in
+[run-48519947627](evidence/run-48519947627/) and
+[run-48520697322](evidence/run-48520697322/).
 
 ## Metadata arithmetic and Ciovec layout checks
 

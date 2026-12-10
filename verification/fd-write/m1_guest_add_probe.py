@@ -114,8 +114,12 @@ def main():
                 return code, log, case["status"]
 
     try:
-        _, _, status = attempt("positive")
+        _, log, status = attempt("positive")
         if status != "positive-checked-mutations-required":
+            if (status != "open-refinement-obligation"
+                    and not (status == "open-compiler-or-specification-diagnostic"
+                             and "error[E0999]: mismatched sorts" in log)):
+                raise RuntimeError(f"Positive diagnostic failed unexpectedly: {status}")
             report["status"] = "open-positive-" + status
             report["mutations"] = "not attempted: positive did not pass"
             save(OUTPUT / "result.json", report)

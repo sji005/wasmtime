@@ -1,0 +1,79 @@
+{
+  "claim": "Conditional successful-value snapshot diagnostic; not iterator success or metadata safety",
+  "source_revision": "1f70873b35e8e62d07ac84139a547037215d8447",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "features": [
+    "--no-default-features",
+    "--features",
+    "wasmtime,wasmtime/runtime,wasmtime/std"
+  ],
+  "snapshot": {
+    "original_source_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
+    "original_method_sha256": "b1fb5ff8ca9ca21d0f67e065722a5f3da8cf9b2083abc436c26b0c852bf5d802",
+    "snapshot_source_sha256": "ecb7e357b6e0825d0bd2243c4d77ef1fb2d3e55b69faa462c40f99b98f185c77",
+    "included_source_sha256": "889470e3808d844e386933cfd1107badc2462341d770248ff2d1d9af78875e10",
+    "source_start_line": 466,
+    "method_body_unchanged": true,
+    "snapshot_impl": "Method's existing GuestType and Pointee<Pointer = u32> bounds are also on the enclosing impl"
+  },
+  "selected_body": "GuestPtr::add",
+  "limitations": "Snapshot impl repeats the method bounds; unselected local dependencies are excluded/trusted, not checked. No Ok/Err discriminant or generated Ciovec contract is claimed.",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "889470e3808d844e386933cfd1107badc2462341d770248ff2d1d9af78875e10",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_guest_add_positive_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_guest_add_positive_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-compiler-or-specification-diagnostic",
+      "summaries": []
+    }
+  ],
+  "status": "open-positive-open-compiler-or-specification-diagnostic",
+  "mutations": "not attempted: positive did not pass"
+}
