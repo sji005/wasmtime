@@ -88,10 +88,10 @@ gate.
      selected export/store identity and exact payload length.
 
 2. **Check the approved associated-pointer workaround.**
-   - Production now uses the concrete `slice_parts` accessor approved in
-     `M1_REVIEW.md`; the source guard accepts only its exact transformation.
-   - In the runner-only snapshot, preserve the production accessor/helper
-     text and checked concrete identity contract, require ordinary
+   - Production now uses two concrete scalar accessors approved in
+     `M1_REVIEW.md`; the source guard accepts only their exact transformation.
+   - In the runner-only snapshot, preserve the production scalar accessor
+     text and checked concrete identity contracts, require ordinary
      compilation, then check an identity witness.
    - Only after a positive identity check, require Rust-compilable
      wrong-offset and wrong-length controls to be rejected before checking

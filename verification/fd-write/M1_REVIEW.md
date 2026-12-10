@@ -1,14 +1,14 @@
 # M1 accessor workaround and remaining limitations
 
-The user approved and the continuation branch now applies the narrowly scoped
-`slice_parts` workaround to production `GuestMemory::as_slice`. The exact
-source transformation is registered in `check_sources.py`. A checked
-concrete identity contract on `slice_parts` was subsequently approved after
-the first probe reached a generic `offset_base` sort error. It is not trusted;
-the production body must prove it under stock Flux. This still does not prove
-M1. The `m1_accessor_probe.py` runner checks the actual accessor/helper text,
-gates wrong-offset and wrong-length controls on a positive identity witness,
-and then checks the caller.
+The user approved a narrowly scoped concrete accessor workaround for
+production `GuestMemory::as_slice`. After Flux rejected the tuple-result
+contract syntax, the user approved two concrete borrowed scalar accessors,
+each with a checked field-identity contract. The exact source transformation
+is registered in `check_sources.py`. These contracts are not trusted; their
+bodies must prove under stock Flux. This still does not prove M1.
+`m1_accessor_probe.py` checks the actual accessor text, gates wrong-offset
+and wrong-length controls on a positive identity witness, and then checks the
+caller.
 
 The immutable MemoryRanges frontier remains separate, using existing file-glob
 capabilities as described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
@@ -30,17 +30,22 @@ associated tuple's fields directly:
 let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;
 ```
 
-The approved behavior-preserving refactor uses a concrete accessor:
+The current approved behavior-preserving refactor uses two concrete accessors:
 
 ```rust
 impl GuestPtr<[u8]> {
-    fn slice_parts(self) -> (u32, u32) {
-        self.pointer
+    fn slice_offset(&self) -> u32 {
+        self.pointer.0
+    }
+
+    fn slice_len(&self) -> u32 {
+        self.pointer.1
     }
 }
 
 // In as_slice:
-let (offset, len) = ptr.slice_parts();
+let offset = ptr.slice_offset();
+let len = ptr.slice_len();
 let range = self.validate_range::<u8>(offset, len)?;
 ```
 

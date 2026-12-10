@@ -14,11 +14,12 @@ from m1_probe import classify, discover, run, save, sha
 OUTPUT = ROOT / "artifacts/fd-write/m1-accessor"
 IDENTITY = """
 
-/// Runner-only check that the production accessor preserves both pointer fields.
+/// Runner-only check that both production accessors preserve their pointer fields.
 #[cfg(fd_write_m1_witness)]
 #[cfg_attr(flux, flux::sig(fn(ptr: GuestPtr<[u8]>) -> bool[true]))]
-fn fd_write_m1_slice_parts_identity(ptr: GuestPtr<[u8]>) -> bool {
-    let (offset, len) = ptr.slice_parts();
+fn fd_write_m1_slice_accessors_identity(ptr: GuestPtr<[u8]>) -> bool {
+    let offset = ptr.slice_offset();
+    let len = ptr.slice_len();
     (offset, len) == ptr.offset()
 }
 """
@@ -32,8 +33,10 @@ def prepare(snapshot):
     start = original.rfind("    /// Attempts return `ptr` as a raw slice of mutable bytes", 0, start)
     end = original.index("\n    }\n", start) + len("\n    }\n")
     text = original[:start] + original[end:]
-    assert text.count("fn slice_parts(self) -> (u32, u32)") == 1
-    assert text.count("let (offset, len) = ptr.slice_parts();") == 1
+    assert text.count("fn slice_offset(&self) -> u32") == 1
+    assert text.count("fn slice_len(&self) -> u32") == 1
+    assert text.count("let offset = ptr.slice_offset();") == 1
+    assert text.count("let len = ptr.slice_len();") == 1
     text += IDENTITY
     source.write_text(text)
     return source, {
@@ -42,12 +45,16 @@ def prepare(snapshot):
         "accessor_method_text_sha256": sha(
             _method_text(original, "    pub fn as_slice(", "\n    /// Same as [`GuestMemory::as_slice`]")
         ),
-        "helper_method_text_sha256": sha(
-            _method_text(original, "    fn slice_parts(self)", "\n}\n\nimpl GuestPtr<str>")
+        "offset_method_text_sha256": sha(
+            _method_text(original, "    fn slice_offset(&self)", "\n\n    /// Returns the byte length")
         ),
-        "checked_identity_contract_sha256": sha(
-            "    #[cfg_attr(flux, flux::sig(fn(self: GuestPtr<[u8]>[@p]) -> (u32, u32)[p.pointer]))]\n".encode()
+        "length_method_text_sha256": sha(
+            _method_text(original, "    fn slice_len(&self)", "\n}\n\nimpl GuestPtr<str>")
         ),
+        "checked_identity_contracts_sha256": [
+            sha("    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[u8]>[@p]) -> u32[p.pointer.0]))]\n".encode()),
+            sha("    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[u8]>[@p]) -> u32[p.pointer.1]))]\n".encode()),
+        ],
         "snapshot_transformations": [
             "removed only the as_slice_mut method and its documentation/Flux attribute to avoid substring selection",
             "appended an untrusted identity witness",
@@ -94,14 +101,14 @@ def main():
         "--cfg", "fd_write_m1_witness",
     ]
     report = {
-        "claim": "Approved production accessor/helper text only; no complete M1 claim",
+        "claim": "Approved production scalar accessor text only; no complete M1 claim",
         "source_revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
         "checker": "unmodified pinned Flux",
         "flags": FLAGS,
         "snapshot": provenance,
-        "trust": "The concrete slice_parts identity contract is checked, not trusted; inherited File/Range specs only",
+        "trust": "Both concrete scalar identity contracts are checked, not trusted; inherited File/Range specs only",
         "status": "running",
         "cases": [],
     }
@@ -117,8 +124,8 @@ def main():
     code, hir = run(hir_command, hir_env, output, "hir")
     if code:
         raise RuntimeError("HIR discovery failed before any Flux check")
-    methods = ["slice_parts", "as_slice", "validate_range",
-               "fd_write_m1_slice_parts_identity"]
+    methods = ["slice_offset", "slice_len", "as_slice", "validate_range",
+               "fd_write_m1_slice_accessors_identity"]
     selectors, matched = discover(hir, "wiggle", methods)
     report["hir_owners"] = matched
     report["selection"] = ["def:" + item for item in selectors]
@@ -163,7 +170,9 @@ def main():
             return case
         return case
 
-    identity = attempt("identity", ["slice_parts", "fd_write_m1_slice_parts_identity"])
+    identity = attempt("identity", [
+        "slice_offset", "slice_len", "fd_write_m1_slice_accessors_identity"
+    ])
     if identity["status"] != "positive-checked-mutations-required":
         report["status"] = "identity-open; mutations-not-run"
         record()
@@ -171,11 +180,11 @@ def main():
 
     for name, before, after in (
         ("wrong-offset",
-         "    fn slice_parts(self) -> (u32, u32) {\n        self.pointer\n    }",
-         "    fn slice_parts(self) -> (u32, u32) {\n        (0, self.pointer.1)\n    }"),
+         "    fn slice_offset(&self) -> u32 {\n        self.pointer.0\n    }",
+         "    fn slice_offset(&self) -> u32 {\n        0\n    }"),
         ("wrong-length",
-         "    fn slice_parts(self) -> (u32, u32) {\n        self.pointer\n    }",
-         "    fn slice_parts(self) -> (u32, u32) {\n        (self.pointer.0, 0)\n    }"),
+         "    fn slice_len(&self) -> u32 {\n        self.pointer.1\n    }",
+         "    fn slice_len(&self) -> u32 {\n        0\n    }"),
     ):
         original = source.read_text()
         assert original.count(before) == 1
@@ -183,7 +192,7 @@ def main():
         try:
             result = attempt(
                 name,
-                ["slice_parts", "fd_write_m1_slice_parts_identity"],
+                ["slice_offset", "slice_len", "fd_write_m1_slice_accessors_identity"],
                 mutation={"before": before, "after": after},
             )
         finally:
@@ -195,7 +204,9 @@ def main():
         result["accepted_refinement_rejection"] = True
         record()
 
-    accessor = attempt("accessor", ["slice_parts", "as_slice", "validate_range"])
+    accessor = attempt(
+        "accessor", ["slice_offset", "slice_len", "as_slice", "validate_range"]
+    )
     if accessor["status"] != "positive-checked-mutations-required":
         report["status"] = "accessor-open; M1-remains-open"
         record()
