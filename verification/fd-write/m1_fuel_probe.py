@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -107,8 +108,9 @@ def main():
         finally:
             included.write_text(text)
         if (negative["status"] != "open-refinement-obligation"
-                or "error[E0999]: arithmetic operation may underflow" not in log):
-            raise RuntimeError("Expected a genuine underflow rejection for the missing guard")
+                or not re.search(r"error\[E0999\]: arithmetic operation may (?:over|under)flow", log)
+                or "self.hostcall_fuel -= fuel;" not in log):
+            raise RuntimeError("Expected a genuine arithmetic rejection at the unguarded subtraction")
         report["status"] = "subtraction-guard-checked-full-M1-open"
     else:
         report["status"] = "open-fuel-diagnostic-" + positive["status"]

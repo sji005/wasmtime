@@ -1,0 +1,31 @@
+warning: constant `IOVEC_STRIDE` is never used
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:8:7
+  |
+8 | const IOVEC_STRIDE: u32 = 8;
+  |       ^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:18:2
+   |
+18 | }
+   |  ^ a postcondition cannot be proved
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:18:2
+   |
+18 | }
+   |  ^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:12:87
+   |
+12 | #[cfg_attr(flux, flux::sig(fn(base: u32, index: u32) -> Option<u32[base + index * 8]>[base + index * 8 <= u32::MAX]))]
+   |                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+warning: 1 warning emitted
+
+Error: process exited unsuccessfully: exit status: 1
