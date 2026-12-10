@@ -9,6 +9,11 @@ No production body, Flux machinery, primitive specification or trust boundary
 has changed. The next Actions run will determine whether these isolated
 snapshots establish a positive gate. No M1 or fd_write proof is claimed.
 
+The first staged run found an isolated-snapshot compile defect in
+`Memory::data_range_mut`/`into_range_mut` removal. The snapshot boundary was
+corrected so ordinary compilation can reach the intended immutable methods;
+this infrastructure result is not an M1 proof.
+
 ## M1 reached original bodies; stopped at the associated-pointer checker crash
 
 [Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221),

@@ -46,6 +46,17 @@ def isolate_memory_snapshot(source):
     removed method was verified.
     """
     text = source.read_text()
+    public_mut = "    pub fn data_range_mut<'a, T: 'static>("
+    start = text.find(public_mut)
+    if start < 0:
+        raise RuntimeError("Missing public data_range_mut isolation anchor")
+    comment = text.rfind("\n    /// Like [`Memory::data_and_store_mut`]", 0, start)
+    if comment >= 0:
+        start = comment
+    end = text.find("\n    }\n", start)
+    if end < 0:
+        raise RuntimeError("Missing public data_range_mut isolation end")
+    text = text[:start] + text[end + len("\n    }\n"):]
     for anchor in (
         "    pub fn data_range_mut(&mut self, range: Range<usize>)",
         "    pub fn data_range(&self, range: Range<usize>)",
@@ -54,6 +65,13 @@ def isolate_memory_snapshot(source):
         start = text.find(anchor)
         if start < 0:
             raise RuntimeError("Missing MemoryRanges isolation anchor: " + anchor)
+        if anchor.startswith("    pub fn data_range"):
+            marker = ("\n    /// `range` of the memory, for modification."
+                      if "mut" in anchor
+                      else "\n    /// `range` of the memory, for reading.")
+            comment = text.rfind(marker, 0, start)
+            if comment >= 0:
+                start = comment
         end = text.find("\n    }\n", start)
         if end < 0:
             raise RuntimeError("Missing MemoryRanges isolation end: " + anchor)
