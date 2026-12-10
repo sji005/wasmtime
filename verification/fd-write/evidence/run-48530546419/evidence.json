@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48530546419",
+  "source_revision": "07b0e6f8a788b9ee98830d479120293e747db784",
+  "environment": "constructor controls passed, including borrowed-slice positive and wrong-length negative; M1 frontier remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16399690259,
+      "sha256": "4bc94830b0bb56da76e83d751e96bec89f187b885f2b3dab648fb91cec2ca394"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16399705347,
+      "sha256": "394893895063b2f2724b068b7aeda2b00bad95dc38ae5f6dcc879b84d2b4bcc4"
+    }
+  ]
+}

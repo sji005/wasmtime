@@ -1,5 +1,20 @@
 # fd_write execution checkpoint
 
+## Borrowed-slice constructor control passes
+
+[Run 48530546419](https://github.com/sji005/wasmtime/actions/runs/48530546419)
+checked the borrowed-slice reconstruction under the approved external
+constructor specification: one body, zero ignored and six constraints. A
+Rust-compilable zero-length reconstruction was rejected at the expected
+postcondition. All preceding constructor controls also passed. Four
+independent integration tests passed; the M1 environment job remained failed.
+
+This validates the specification on an actual borrowed u8 slice, not the
+original VM-backed accessor or its allocation/identity obligations. The next
+gated diagnostic applies it to the original-text accessor snapshot. Complete
+digest-verified artifacts are in
+[evidence/run-48530546419](evidence/run-48530546419/).
+
 ## Constructor controls pass within the Flux pointer model
 
 [Run 48530026411](https://github.com/sji005/wasmtime/actions/runs/48530026411)
