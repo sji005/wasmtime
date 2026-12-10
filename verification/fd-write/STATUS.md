@@ -9,6 +9,16 @@ Flux body before attempting a Rust-compilable oversized `split_at` mutation.
 Excluded callees, source bounds, stream effects, liveness and full M3 remain
 open. This adds no trust specification or production-body change.
 
+[Run 48540272328](https://github.com/sji005/wasmtime/actions/runs/48540272328)
+checked the original-text stream body (one checked, 5,184 excluded/trusted,
+zero ignored, one constraint) and rejected an oversized split mutation at
+`split_at`. This establishes only the selected check under excluded callee
+contracts, not full M3. Full digest-verified
+[evidence](evidence/run-48540272328/) is retained. The next separately
+labeled snapshot inserts an untrusted assertion that each chunk is at most
+4096 bytes; if it checks, a mutation removing `min(4096)` must fail at that
+assertion.
+
 ## Address contract does not close the pointer chain
 
 [Run 48537144773](https://github.com/sji005/wasmtime/actions/runs/48537144773)

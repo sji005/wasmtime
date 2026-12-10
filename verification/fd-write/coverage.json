@@ -147,7 +147,8 @@
       "sink": "blocking_write_and_flush",
       "trust": "T-STREAM,T-VEC,T-TASK",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48540272328: original-text stream body checked one constraint with excluded callees and rejected an oversized split mutation; source bounds, 4096-byte assertion, stream effects and M3 remain open"
     },
     {
       "id": "W12",

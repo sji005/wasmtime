@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48540272328",
+  "source_revision": "68543e4fee7d60b88ba4933f7119cf815653f07e",
+  "environment": "M0 passed; original-text stream body checked one constraint and rejected an oversized split; M1 and M3 remain open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16403676011,
+      "sha256": "b30b4f0f4d4540765bc12aeeeaefdace526913f2699f424626404faa9e80effc"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16403705070,
+      "sha256": "58a7fe69062833cbfdd4bb709af5ad7f9f903dcdd5abc90b14922bf5020ebe5c"
+    }
+  ]
+}

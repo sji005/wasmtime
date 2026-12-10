@@ -120,6 +120,25 @@ def main():
                     or "error[E0999]" not in log or "bytes.split_at(len)" not in log):
                 raise RuntimeError("Oversized split was not rejected at the original split")
             report["status"] = "chunk-split-checked-M3-open"
+
+            assertion = "            assert!(len <= 4096);\n"
+            anchor = "            let (chunk, rest) = bytes.split_at(len);\n"
+            assert text.count(anchor) == 1
+            instrumented = text.replace(anchor, assertion + anchor, 1)
+            included.write_text(instrumented)
+            try:
+                bounded, _ = attempt("bounded-chunk-instrumented")
+                if bounded["status"] == "positive-checked-mutations-required":
+                    included.write_text(instrumented.replace(before, "let len = bytes.len();", 1))
+                    wrong, log = attempt("unbounded-chunk-instrumented")
+                    if (wrong["status"] != "open-refinement-obligation"
+                            or "error[E0999]" not in log or "assert!(len <= 4096)" not in log):
+                        raise RuntimeError("Unbounded chunk was not rejected at the assertion")
+                    report["instrumented"] = "4096-byte bound checked; original body remains distinct"
+                else:
+                    report["instrumented"] = "4096-byte assertion remains open"
+            finally:
+                included.write_text(text)
         else:
             report["status"] = "open-stream-diagnostic"
             report["mutations"] = "not attempted: positive did not pass"
