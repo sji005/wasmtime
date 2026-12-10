@@ -97,6 +97,10 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/fd-write/check_immutable_constructor.py
+      - name: Check original hostcall fuel subtraction guard
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/m1_fuel_probe.py
       - name: M1 constructor and VM extent diagnostic frontiers
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT

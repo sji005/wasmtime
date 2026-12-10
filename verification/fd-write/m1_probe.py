@@ -157,7 +157,7 @@ def wrap(args):
     if crate != selected:
         return subprocess.run([compiler, *rustargs], close_fds=False).returncode
     output = Path(os.environ["FD_WRITE_M1_CASE_OUTPUT"])
-    package = {"wasmtime": "wasmtime", "wiggle": "wiggle"}[selected]
+    package = {"wasmtime": "wasmtime", "wiggle": "wiggle", "wasmtime_wasi": "wasi"}[selected]
     original = f"crates/{package}/src/lib.rs"
     matches = [i for i, value in enumerate(rustargs)
                if value.endswith(original) or value == str(ROOT / original)]

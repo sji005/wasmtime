@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48513013948: file-isolated len/data each checked 1 body with 0 ignored under existing weak contracts; explicit bool[true] extent witness and combined group fail E0999 at data().len() == len(); no crash, no mutation, exact extent/provenance open"
+      "latest_evidence": "Run 48520900450: borrow-based raw reconstruction exact length and separate matching VM lookup comparison each fail a normal postcondition after ordinary Rust passes; both extent frontiers remain open"
     },
     {
       "id": "W03",
@@ -65,7 +65,8 @@
       "sink": "GuestMemory::read",
       "trust": "T-CORE",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48520900450: original-binding fuel, metadata alignment/error ordering and first-nonempty stopping cases pass; universal original-loop proof remains open"
     },
     {
       "id": "W06",
@@ -79,7 +80,7 @@
       "trust": "T-CORE,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48517863473: inherited specialized iovec arithmetic and mutations checked; fresh Ciovec syntax matches stride 8, alignment 4, offsets 0/4. Exact success at and_then, generic iterator, generated reader and typed loads remain open"
+      "latest_evidence": "Run 48520900450: inherited specialized arithmetic/controls pass and generated Ciovec layout matches; generic GuestPtr::add annotation has mismatched associated-pointer sort; generated typed-reader composition remains open"
     },
     {
       "id": "W07",
@@ -171,7 +172,8 @@
       "sink": "atomic store",
       "trust": "T-CORE,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48520900450: original-binding exact-fit/misaligned result, zero-count and errno-with-invalid-result cases pass with whole-memory comparisons; generated typed store proof remains open"
     },
     {
       "id": "W14",

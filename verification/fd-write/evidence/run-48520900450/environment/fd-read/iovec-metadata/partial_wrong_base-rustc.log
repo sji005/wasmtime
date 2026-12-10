@@ -1,0 +1,10 @@
+warning: unused variable: `base`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/partial_wrong_base.rs:24:38
+   |
+24 | pub fn iovec_offset_through_and_then(base: u32, index: u32) -> Option<u32> {
+   |                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

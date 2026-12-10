@@ -50,6 +50,13 @@ extent forwarding and keeps both earlier harnesses reproducible. See
 environment job failed while M1 remains open; individual results and logs
 carry the actual positive/open/checker/infrastructure classifications.
 
+The independent m1_fuel_probe.py checks the original consume_fuel method text
+in a full WASI P1 snapshot, using the same stock file selection. A passing
+default-contract body must count exactly one checked body and zero ignored,
+then reject a Rust-compilable missing guard for unsigned underflow. It claims
+only that arithmetic guard, not exact accounting or memory framing. No new
+production annotation, primitive contract or trusted body is added.
+
 `integration` separately checks the source manifest, installs matching Rust
 and Wasm targets, compiles Wiggle/WASI P1, executes the new original-binding
 fd_write regressions, and captures fresh expanded ABI code. Independent jobs

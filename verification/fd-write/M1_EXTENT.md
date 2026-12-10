@@ -59,3 +59,21 @@ the independent integration job repeat. The environment job remains failed
 while M1 is open, even if diagnostic collection completes normally. Archive
 the full artifacts with published digest verification and propose any new
 primitive/trust remedy only after inspecting the actual diagnostics.
+
+## Results: run 48520900450
+
+Both frontiers failed normally after ordinary Rust passed. Exact immutable
+reconstruction still lacked its returned-length postcondition even with a
+real input borrow. The VM-only comparison independently lacked a proof of
+matching length, selecting the three original getters and the untrusted
+caller. No passing count is claimed for that failed group. The borrowed
+identity control checked and its Rust-compilable wrong-length mutation failed
+Flux; the reconstruction's weak bound checked one body/constraint. No crash.
+Independent integration passed four tests and all 33 scenarios. See STATUS.md
+and evidence/run-48520900450 for exact commands and digest-verified artifacts.
+
+The continuation also isolates original consume_fuel in a full WASI snapshot
+to check the guard against unsigned subtraction underflow. The positive has
+no stronger state-transition contract; a missing-guard mutation is required
+before claiming even this local arithmetic result. Guest effects, complete
+fuel-cost accounting and generated binding composition remain separate.

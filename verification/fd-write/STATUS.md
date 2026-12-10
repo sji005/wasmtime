@@ -1,5 +1,49 @@
 # fd_write execution checkpoint
 
+## Constructor and VM-forwarding gaps separated; 33 binding scenarios pass
+
+[Run 48520900450](https://github.com/sji005/wasmtime/actions/runs/48520900450),
+source 755f33ad12d7e7a3f721e69335d7cfb01063a91b, passed preservation, M0,
+inherited specialized metadata arithmetic/controls and independent integration.
+All four regression tests passed, covering 33 scenarios. The 14 new M1 cases
+confirmed metadata/result alignment, zero-count behavior, first-nonempty
+stopping, bad-descriptor/error ordering, fuel exhaustion and exact fuel.
+The runner formatting patch is archived and applied in the continuation.
+
+| Diagnostic | Observed result |
+| --- | --- |
+| Exact borrowed-slice identity | 1 checked, 0 trusted, 0 ignored; wrong-length Rust control rejected by Flux |
+| Borrow-based immutable reconstruction, weak isize bound | 1 checked, 0 trusted, 0 ignored; 1 constraint |
+| Same reconstruction, exact input length | Ordinary Rust passed; E0999 at from_raw_parts result postcondition |
+| Original-text VM lookup comparison, without slice construction | Ordinary Rust passed; E0999 at expected == definition.current_length() |
+| Generic GuestPtr::add annotation | Mismatched sorts: associated Pointee::Pointer sort is not resolved to the arithmetic sort |
+
+The reconstruction takes a real &[u8] and ties the output lifetime to it, so
+the constructor diagnostic does not depend on manufacturing validity from a
+numeric address. Its exact positive failed; no constructor mutation was run.
+The separate VM snapshot selected len, internal_data_size, current_length
+and an untrusted comparison caller. The failing group has no passing summary;
+do not claim four accepted bodies. Neither experiment crashed the checker.
+
+Thus adding only a constructor length specification could not establish the
+matching stable VM extent. Conversely, VM forwarding alone cannot recover
+the missing primitive result relation. Generic-pointer sort resolution is a
+third, separate specification/checker obstacle, not an arithmetic rejection.
+All production bodies and trusted boundaries remain unchanged. M1 is open.
+
+Full digest-verified archives and selected sources/logs are retained in
+[evidence/run-48520900450](evidence/run-48520900450/). SHA-256: environment
+902a0969aa44f55462d80d70e1911ade6408d514026a8e816704cd942dcfc233;
+integration 05eeee55011d279c17cdcfcce9d1eab47dd4cc60987360d22fe491ee66e02548.
+The immutable primitive proposal is written in
+[IMMUTABLE_SLICE_CONTRACT_REVIEW.md](IMMUTABLE_SLICE_CONTRACT_REVIEW.md);
+it is unimplemented and would require the plan's boundary discussion.
+
+The next independent M1 check isolates the exact original consume_fuel body
+in a full WASI snapshot and tests its subtraction guard. It adds no production
+annotation or trusted specification. A missing-guard mutation runs only after
+the positive passes and must be Rust-compilable and rejected for underflow.
+
 ## Next M1 diagnostic frontiers prepared
 
 The continuation separates the exact immutable raw-constructor result from
