@@ -1,13 +1,24 @@
 # fd_write execution checkpoint
 
-## Immutable constructor diagnostic staged
+## Immutable constructor diagnostic: exact length remains open
 
-The workflow now isolates immutable `slice::from_raw_parts` under an explicitly
-supplied bounded-pointer premise and asks Flux to prove the exact slice length.
-This is a diagnostic only, not a VM lookup or production-body proof. It uses
-the inherited specifications, requires ordinary compilation, and runs its
-wrong-width mutation only after a positive check. Runner results are pending;
-M1 remains open and no new trusted specification has been added.
+[Run 48515830430](https://github.com/sji005/wasmtime/actions/runs/48515830430),
+source `b3ecca6b1de58075490233ce0fd20be270322c56`, passed source preservation
+and M0. The isolated immutable constructor compiled as ordinary Rust, but
+stock Flux reported E0999 at `std::slice::from_raw_parts(start, width)`:
+`a postcondition cannot be proved`. The diagnostic supplied a bounded-pointer
+premise and asks for a returned slice of exactly `width`; it did not derive
+allocation validity, provenance or lifetime from Wasmtime. The wrong-width
+mutation was not attempted because the positive failed. This is a separate
+open primitive obligation, not a production-body proof or a runtime bug.
+
+The file-isolated M1 witness again failed, so M1 remains open. The diagnostic
+added no trusted specification. Independent integration passed all three
+runtime tests, package checks and fresh ABI capture. The environment artifact
+has SHA-256
+`f5d8538797cd9dfb4b4be47f846b0c6ba77dced7cf483d2888303dfc1b1e35e8`;
+the integration artifact has SHA-256
+`e1881fd88458cabe088c63e1140b80c1c1db5da25d5238e8fdac8eb262c561bf`.
 
 ## Immutable isolation complete; exact extent comparison remains open
 
