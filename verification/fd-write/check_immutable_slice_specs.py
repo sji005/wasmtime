@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import subprocess
 
+from m1_frontier import REBUILD
 from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, run, save, sha
 
 OUTPUT = ROOT / "artifacts/fd-write/immutable-slice-spec"
@@ -157,6 +158,10 @@ def main():
             "The other premises were reachable, but a wrapping address was unreachable "
             "in this Flux pointer model; this does not independently validate real pointer provenance."
         )
+        borrowed = REBUILD.replace("RETURN", "&[u8][n]")
+        case("borrowed-positive", borrowed, "pass")
+        case("borrowed-wrong-length", borrowed.replace("source.len())", "0)"),
+             "a postcondition cannot be proved", anchor="core::slice::from_raw_parts(source.as_ptr(), 0)")
         report["status"] = "diagnostic-controls-passed-M1-open"
         record()
     except Exception as error:
