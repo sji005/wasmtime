@@ -36,7 +36,7 @@ pub fn branch(parts: Pair, choose: bool) -> u32 {
 
 pub type Nested = (Pair, u32);
 
-#[cfg_attr(flux, flux::sig(fn(Nested[@p]) -> u32[p.0.1]))]
+#[cfg_attr(flux, flux::sig(fn(Nested[@p]) -> u32[(p.0).1]))]
 pub fn nested(parts: Nested) -> u32 {
     parts.0.1
 }
