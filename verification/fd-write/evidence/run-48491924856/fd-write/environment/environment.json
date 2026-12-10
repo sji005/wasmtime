@@ -1,0 +1,422 @@
+{
+  "claim": "M0 checker compatibility only; no production function checked",
+  "status": "passed",
+  "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "target": "x86_64-unknown-linux-gnu",
+  "toolchain": "nightly-2026-10-22",
+  "pins": {
+    "baseline": "7c83a428028b44e1a73b40aa6a912d6700983624",
+    "historical_experiment": "c6a59fc114302c2f6438893994138a0cbcfe2b12",
+    "flux_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+    "toolchain": "nightly-2026-10-22",
+    "target": "x86_64-unknown-linux-gnu",
+    "runner": "ubuntu-24.04",
+    "wasi_features": [
+      "p1",
+      "p2"
+    ],
+    "wasi_default_features": false,
+    "z3_version": "5.3.3",
+    "z3_archive_sha256": "d56f60b06f432f33de5810f7f1a384a339131f361e2d54d08ea83eea14326880",
+    "fixpoint_release_asset": 648710606,
+    "fixpoint_archive_sha256": "7f23b085b848d42ce91618c722cf867ca16e2b570d5d2427138ed80a99d80f9a",
+    "fixpoint_build": {
+      "repository": "https://github.com/ucsd-progsys/liquid-fixpoint.git",
+      "revision": "0b924442ce26a8f270bffac18ba6295bc7411646",
+      "tree": "abb042f646e463088093342e0be091699fde7f71",
+      "stack_version": "3.7.1",
+      "stack_url": "https://github.com/commercialhaskell/stack/releases/download/v3.7.1/stack-3.7.1-linux-x86_64-bin",
+      "stack_sha256": "c9ba670e7efd3f3807528e60ad09667dd37eba3d941c7edf6ab09d938abc70a8",
+      "config_git_blobs": {
+        "stack.yaml": "f6ea86fa1849bb84478f666ead104098745a2aff",
+        "stack.yaml.lock": "19bdddd82389a2dbabbe084229556f089ee9c44f",
+        "cabal.project": "64ae3d9a2dc971467c60bc811a54f1500e5f1c12"
+      }
+    },
+    "reviewed_flux_spec_git_blobs": {
+      "lib/flux-core/src/slice/mod.rs": "c8922ac0482a0cffe1ddec5de06528072fc1d95b",
+      "lib/flux-core/src/slice/index.rs": "bf5942da3c72407fb36c9be23551179f8f6cf5fb",
+      "lib/flux-core/src/ptr/mod.rs": "bbdca5c0b76889aec726d4c292301e639eac1743",
+      "lib/flux-core/src/num/mod.rs": "f7269aaf58028f8d898edc858e3d75fb0a73f452"
+    },
+    "proof_flags": [
+      "--cfg",
+      "flux",
+      "-Fcheck-overflow=strict",
+      "-Fallow-raw-deref=none"
+    ],
+    "bootstrap_limitation": "Upstream cargo xtask install may resolve wrapper dependencies; bootstrap is not hermetic. Historical success is not this branch's M0 result."
+  },
+  "checker_variant": "unmodified pinned baseline",
+  "frozen_sources": {
+    "baseline": "7c83a428028b44e1a73b40aa6a912d6700983624",
+    "hash_encoding": "SHA-256 of UTF-8 Git source, CRLF normalized to LF",
+    "files": {
+      "Cargo.toml": "4996bf6a74024bf91f047d81313c5c4b4a15e054bf7d65189d75a87f98b25e43",
+      "Cargo.lock": "f20ab4ac6fbf49b42e2f44dba2246ff6506125727be944679bf8d2d7dc20e701",
+      "crates/wiggle/Cargo.toml": "5222ea1e5b77e9c29e4d79596fb5f7da0de29fb411742b0b7961211dc2743d25",
+      "crates/wasi/Cargo.toml": "43dd605c2d4386f0cd9b30e1960246cb96cab17dc50e33c133dd1f758c0e93b4",
+      "crates/wiggle/src/lib.rs": "9fee3c8755490b2aac5409ca2e9cd4ac4e98786619e09e7ecd5e0ff6b3f93b91",
+      "crates/wiggle/src/guest_type.rs": "5d6532a5a1827bb02502a64db41ae609c34d4fb8c390cb63605b265d3032488f",
+      "crates/wiggle/src/guest_error.rs": "03f35e9b18117d2928d51279c925db108bceb8aca08d6a37bd8eb590a7ef226d",
+      "crates/wiggle/src/region.rs": "5a4e9284148747f00dbe08831b87c5c2528e68eff266a6f1996fcb11d00ed821",
+      "crates/wiggle/generate/src/wasmtime.rs": "321ba0c244565bca845906d96a7e258455d67353da21c5155ecfca42365b64e9",
+      "crates/wiggle/generate/src/funcs.rs": "70fa853f25103a9341d69539d91dff00ce8e1e16ca25b74db9acf5b6ab3ec6cb",
+      "crates/wiggle/generate/src/types/record.rs": "7bffc7c5ea311387821fc0bad4d5d6f1ea37ba2189b0c10216f33a72689a4d0a",
+      "crates/wiggle/generate/src/module_trait.rs": "ee7ace6b9e04913286efa62fa8359436fdaf1c36a5559bda939c1852d2d4c5cb",
+      "crates/wiggle/macro/src/lib.rs": "862c8e7c4314cf345c8dcc4b70e0f816703cc41a5aebddfb65c6d9f01dacb770",
+      "crates/wasi/src/p1.rs": "c735fc98a6eaa582b4821c54fdb3a69b3d970c0ab8444a4709bb9ce2afd03093",
+      "crates/wasi/src/filesystem.rs": "59a0dd0965e02e7e11afeab3a9d8ea92fda65a337a90f7eed80ab6bcc550730a",
+      "crates/wasi/src/filesystem/unix.rs": "c4032ed7b80f9b52871df7a5effc70647ff896320502f5dc67642a3052e17fc2",
+      "crates/wasi/src/runtime.rs": "7c7e78e102c7b587797f9cf305bbe4daab4ee5331fccb9fcddd906a15f635619",
+      "crates/wasmtime/src/runtime/memory.rs": "798642cb7abb69d209f00f89700dbcc887b221648a836ee06ecb649078dfda18",
+      "crates/wasi/src/p2/host/io.rs": "d10928e92a5ca520eb1e36a2ac1624ec67d728c7d375c4627d1e3d08caf073ee",
+      "crates/wasi-io/src/impls.rs": "4684abc7147a10a601f344c320a16d5c601bd0e70b8003bb9da30720c1d4b0b4",
+      "crates/wasi-io/src/streams.rs": "0911d8de54526b5cf9086de6336ab71e748aa16f2c5426c2a57be4f22a6f5ba7",
+      "crates/wasi/witx/p1/wasi_snapshot_preview1.witx": "7bcedd2dc45f952ffe36266ca59b9e3a55f94e648ed82f6c4864d003b2f260b4",
+      "crates/wasi/witx/p1/typenames.witx": "838d37c5bb36c55d378eb3ebdd83ef56ef0b6eeec08ffc028647a04a92e30ac0",
+      "crates/wasmtime/src/runtime/store.rs": "dd09c3f146c2e43a531a787bc4baad8f036dc11e3e7f623b85e039fb2a673505",
+      "crates/wasmtime/src/runtime/vm/vmcontext.rs": "b8df30c2a5e2cdd33b0c9a476a05e1604d38df31047d25583dd33a47954c06f9",
+      "crates/wasmtime/src/runtime/store/data.rs": "52fbf3e54cbf9c2af1da0741465ad30e0ed5d888e9c80f0b5c93533be106e41b",
+      "crates/wasmtime/src/runtime/vm/instance.rs": "8ffb8b577bb5db1a32e869c167bfcbd695f7dcf865f3ce141c6c1ce7aab6956e",
+      "crates/wasmtime/src/runtime/vm/provenance.rs": "bc9330fa74fb9eadfdb698380751eacbb9fdf475dedd863e04c49dcfd18ff7da",
+      "crates/environ/src/vmtypes.rs": "a7186f11e40b3f8f8a79ecddf95daf14297b886a7c486b5a2aff50b9aca9ba7b"
+    }
+  },
+  "harness_inputs_sha256": {
+    "check_environment.py": "55b441e31cc5cd9df0c4b4f5d04cd63e1fe5941e88c1ed060d8b2b703e6ad092",
+    "smoke.rs": "e3cf36c50ac6173e0dfb3ecee0d1f7f3690a1252a1622258c124c38f3e30b5c2",
+    "pins.json": "fb43028bd65374755b9475450d38139a332334c0932e92fb7032b4062cfe5676"
+  },
+  "source_revision": "e75e8257c6cff17a953f5af7525ecd24fb6e5cb9",
+  "working_tree": "",
+  "runs": [
+    {
+      "name": "version-rustc",
+      "command": [
+        "rustc",
+        "-vV"
+      ],
+      "exit_code": 0,
+      "log": "version-rustc.log"
+    },
+    {
+      "name": "version-flux",
+      "command": [
+        "flux",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "version-flux.log"
+    },
+    {
+      "name": "version-z3",
+      "command": [
+        "z3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "version-z3.log"
+    },
+    {
+      "name": "version-fixpoint",
+      "command": [
+        "fixpoint",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "version-fixpoint.log"
+    },
+    {
+      "name": "positive-rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/positive.rs"
+      ],
+      "exit_code": 0,
+      "log": "positive-rustc.log"
+    },
+    {
+      "name": "positive-flux",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/positive.rs"
+      ],
+      "exit_code": 0,
+      "log": "positive-flux.log"
+    },
+    {
+      "name": "bad-addition-rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_addition.rs"
+      ],
+      "exit_code": 0,
+      "log": "bad-addition-rustc.log"
+    },
+    {
+      "name": "bad-addition-flux",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_addition.rs"
+      ],
+      "exit_code": 1,
+      "log": "bad-addition-flux.log"
+    },
+    {
+      "name": "bad-slice-rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_slice.rs"
+      ],
+      "exit_code": 0,
+      "log": "bad-slice-rustc.log"
+    },
+    {
+      "name": "bad-slice-flux",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_slice.rs"
+      ],
+      "exit_code": 1,
+      "log": "bad-slice-flux.log"
+    },
+    {
+      "name": "bad-pointer-width-rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_pointer_width.rs"
+      ],
+      "exit_code": 0,
+      "log": "bad-pointer-width-rustc.log"
+    },
+    {
+      "name": "bad-pointer-width-flux",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_pointer_width.rs"
+      ],
+      "exit_code": 1,
+      "log": "bad-pointer-width-flux.log"
+    }
+  ],
+  "checked_production_bodies": [],
+  "trusted_local_bodies": [],
+  "ignored_local_bodies": [],
+  "solver_build": {
+    "status": "built-controls-required",
+    "mode": "source-build",
+    "pins": {
+      "repository": "https://github.com/ucsd-progsys/liquid-fixpoint.git",
+      "revision": "0b924442ce26a8f270bffac18ba6295bc7411646",
+      "tree": "abb042f646e463088093342e0be091699fde7f71",
+      "stack_version": "3.7.1",
+      "stack_url": "https://github.com/commercialhaskell/stack/releases/download/v3.7.1/stack-3.7.1-linux-x86_64-bin",
+      "stack_sha256": "c9ba670e7efd3f3807528e60ad09667dd37eba3d941c7edf6ab09d938abc70a8",
+      "config_git_blobs": {
+        "stack.yaml": "f6ea86fa1849bb84478f666ead104098745a2aff",
+        "stack.yaml.lock": "19bdddd82389a2dbabbe084229556f089ee9c44f",
+        "cabal.project": "64ae3d9a2dc971467c60bc811a54f1500e5f1c12"
+      }
+    },
+    "commands": [
+      [
+        "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+        "--numeric-version"
+      ],
+      [
+        "git",
+        "init",
+        "--quiet",
+        "/tmp/fd-read-fixpoint-iowgzpm6/liquid-fixpoint"
+      ],
+      [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/ucsd-progsys/liquid-fixpoint.git"
+      ],
+      [
+        "git",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "0b924442ce26a8f270bffac18ba6295bc7411646"
+      ],
+      [
+        "git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      [
+        "git",
+        "hash-object",
+        "stack.yaml"
+      ],
+      [
+        "git",
+        "hash-object",
+        "stack.yaml.lock"
+      ],
+      [
+        "git",
+        "hash-object",
+        "cabal.project"
+      ],
+      [
+        "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+        "--no-terminal",
+        "--lock-file=error-on-write",
+        "build",
+        "--jobs=2",
+        "--copy-bins",
+        "--local-bin-path",
+        "/home/runner/.cargo/bin",
+        "liquid-fixpoint:exe:fixpoint"
+      ],
+      [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      [
+        "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+        "--no-terminal",
+        "--lock-file=error-on-write",
+        "path",
+        "--compiler-exe"
+      ],
+      [
+        "/tmp/fd-read-fixpoint-iowgzpm6/stack-root/programs/x86_64-linux/ghc-tinfo6-9.10.1/bin/ghc-9.10.1",
+        "--numeric-version"
+      ],
+      [
+        "/tmp/fd-read-fixpoint-iowgzpm6/stack-root/programs/x86_64-linux/ghc-tinfo6-9.10.1/bin/ghc-9.10.1",
+        "--info"
+      ],
+      [
+        "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+        "--no-terminal",
+        "--lock-file=error-on-write",
+        "ls",
+        "dependencies"
+      ],
+      [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      [
+        "/home/runner/.cargo/bin/fixpoint",
+        "--version"
+      ]
+    ],
+    "binary_equivalence_to_historical_archive": false,
+    "stack_version_output": "3.7.1",
+    "ghc_version": "9.10.1",
+    "ghc_sha256": "a344ccd0bdfe55a83af40dde707e5a9e55cc667080e599dd55851b76c78cf810",
+    "version_output": "Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.\nAll Rights Reserved.\n\nfixpoint 0.9.6.3.8 (0b924442ce26a8f270bffac18ba6295bc7411646)",
+    "solver_sha256": "bd4074c53e31972513a9fd6eb1caabf9d692e761a73a50c8f8c37b0ab610cd49",
+    "build_arguments": [
+      "--no-terminal",
+      "--lock-file=error-on-write",
+      "build",
+      "--jobs=2",
+      "--copy-bins"
+    ],
+    "target": "x86_64-unknown-linux-gnu",
+    "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+  },
+  "source_sha256": {
+    "positive": "e3cf36c50ac6173e0dfb3ecee0d1f7f3690a1252a1622258c124c38f3e30b5c2",
+    "bad-addition": "c1bd6f0a8ea682f33d7162cf5e8be1bbdb78382995d403e9c8ef08b0f2fee5d4",
+    "bad-slice": "b17bf0d52f2458653b8545809e27fd7befd92ebed4b8ac96a38c072f39fd2a47",
+    "bad-pointer-width": "f90716b496c1962d94d95651822421797596cf8f538055cb411700746a68d57f"
+  }
+}

@@ -25,7 +25,8 @@
       "sink": "slice::from_raw_parts",
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48493403221: ordinary Rust passed; group includes mutable siblings with open capacity/length refinements; no isolated immutable accessor proof"
     },
     {
       "id": "W03",
@@ -90,7 +91,8 @@
       "sink": "immutable guest slice",
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48493403221: stock Flux crashed on original as_slice associated Pointee::Pointer for [u8], fold_unfold.rs:567:26; no proof/mutation accepted"
     },
     {
       "id": "W08",

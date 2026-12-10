@@ -1,0 +1,51 @@
+{
+  "claim": "First M1 original-body obligations only; no complete fd_write theorem",
+  "source_revision": "e75e8257c6cff17a953f5af7525ecd24fb6e5cb9",
+  "checker": "unmodified pinned Flux; strict overflow; raw dereference forbidden",
+  "external_specs": "unchanged inherited File/Range specs only",
+  "data_contract_limit": "slice length <= isize::MAX alone does not establish selected allocation identity or exact extent",
+  "as_slice_contract_limit": "slice-backed bound only; Ranges extent and exact payload length remain open",
+  "witness": "untrusted assertion data().len() == len(); no assumed relationship",
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "status": "running",
+  "cases": [
+    {
+      "name": "memory-data",
+      "package": "wasmtime",
+      "features": [
+        "--no-default-features",
+        "--features",
+        "runtime,component-model,async"
+      ],
+      "production_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+      "snapshot_source_sha256": "59d1a4fee3defdae5930dc11db854b9034a83096759ff1de9ec87653e0a98988",
+      "witness_appended": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_ordinary"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "infrastructure-ordinary-failed"
+    }
+  ]
+}

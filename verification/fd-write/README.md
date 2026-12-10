@@ -12,6 +12,12 @@ runtime tests covering 19 scenarios, and fresh ABI capture. Production proof
 milestones remain open. Digest-verified artifacts and analysis are recorded in
 [STATUS.md](STATUS.md).
 
+The [first completed M1 probe](https://github.com/sji005/wasmtime/actions/runs/48493403221)
+reached original bodies but stopped on stock Flux's associated-pointer crash
+in as_slice. Ordinary compilation and binding integration passed. No M1
+contract group or mutation gate passed; M1 remains open. See
+[M1_REVIEW.md](M1_REVIEW.md) before adopting a workaround.
+
 Read [PLAN.md](PLAN.md) for the theorem and milestones,
 [COMPONENTS.md](COMPONENTS.md) for the actual dependency path,
 [TRUST.md](TRUST.md) for assumptions, [STATUS.md](STATUS.md) for results, and

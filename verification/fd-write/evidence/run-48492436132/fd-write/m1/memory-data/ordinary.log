@@ -1,0 +1,157 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded async-trait v0.1.89
+  Downloaded embedded-io v0.6.1
+  Downloaded find-msvc-tools v0.1.4
+  Downloaded anyhow v1.0.103
+  Downloaded cobs v0.3.0
+  Downloaded cfg-if v1.0.0
+  Downloaded bitflags v2.11.1
+  Downloaded memfd v0.6.5
+  Downloaded embedded-io v0.4.0
+  Downloaded equivalent v1.0.1
+  Downloaded errno v0.3.14
+  Downloaded itoa v1.0.14
+  Downloaded id-arena v2.3.0
+  Downloaded leb128fmt v0.1.0
+  Downloaded foldhash v0.2.0
+  Downloaded heck v0.5.0
+  Downloaded shlex v1.3.0
+  Downloaded thiserror v2.0.17
+  Downloaded wasm-metadata v0.263.0
+  Downloaded cc v1.2.41
+  Downloaded quote v1.0.41
+  Downloaded thiserror-impl v2.0.17
+  Downloaded target-lexicon v0.13.5
+  Downloaded semver v1.0.27
+  Downloaded ryu v1.0.9
+  Downloaded log v0.4.28
+  Downloaded postcard v1.1.3
+  Downloaded serde_core v1.0.228
+  Downloaded smallvec v1.15.1
+  Downloaded unicode-ident v1.0.24
+  Downloaded allocator-api2 v0.2.20
+  Downloaded serde_derive v1.0.228
+  Downloaded proc-macro2 v1.0.101
+  Downloaded wasm-encoder v0.263.0
+  Downloaded serde v1.0.228
+  Downloaded indexmap v2.14.0
+  Downloaded memchr v2.7.6
+  Downloaded bumpalo v3.20.4
+  Downloaded serde_json v1.0.140
+  Downloaded hashbrown v0.17.0
+  Downloaded libm v0.2.16
+  Downloaded wit-parser v0.263.0
+  Downloaded syn v3.0.5
+  Downloaded wasmparser v0.263.0
+  Downloaded syn v2.0.106
+  Downloaded wit-component v0.263.0
+  Downloaded object v0.40.0
+  Downloaded rustix v1.1.6
+  Downloaded libc v0.2.190
+  Downloaded encoding_rs v0.8.31
+  Downloaded linux-raw-sys v0.12.1
+   Compiling proc-macro2 v1.0.101
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.41
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling anyhow v1.0.103
+   Compiling foldhash v0.2.0
+   Compiling libm v0.2.16
+   Compiling hashbrown v0.17.0
+   Compiling syn v2.0.106
+   Compiling syn v3.0.5
+   Compiling wasmtime-internal-core v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/core)
+   Compiling equivalent v1.0.1
+   Compiling indexmap v2.14.0
+   Compiling bitflags v2.11.1
+   Compiling semver v1.0.27
+   Compiling serde_json v1.0.140
+   Compiling wasmparser v0.263.0
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.4
+   Compiling serde_derive v1.0.228
+   Compiling cc v1.2.41
+   Compiling wasmtime-internal-versioned-export-macros v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/versioned-export-macros)
+   Compiling itoa v1.0.14
+   Compiling ryu v1.0.9
+   Compiling target-lexicon v0.13.5
+   Compiling leb128fmt v0.1.0
+   Compiling memchr v2.7.6
+   Compiling id-arena v2.3.0
+   Compiling log v0.4.28
+   Compiling thiserror v2.0.17
+   Compiling object v0.40.0
+   Compiling smallvec v1.15.1
+   Compiling cranelift-bitset v0.139.0-dev (/home/runner/work/wasmtime/wasmtime/cranelift/bitset)
+   Compiling cranelift-entity v0.139.0-dev (/home/runner/work/wasmtime/wasmtime/cranelift/entity)
+   Compiling cranelift-bforest v0.139.0-dev (/home/runner/work/wasmtime/wasmtime/cranelift/bforest)
+   Compiling thiserror-impl v2.0.17
+   Compiling rustix v1.1.6
+   Compiling wasmtime-internal-component-util v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/component-util)
+   Compiling wasm-encoder v0.263.0
+   Compiling wit-parser v0.263.0
+   Compiling wasm-metadata v0.263.0
+   Compiling wasmtime-internal-fiber v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/fiber)
+   Compiling libc v0.2.190
+   Compiling linux-raw-sys v0.12.1
+   Compiling encoding_rs v0.8.31
+   Compiling wasmtime-internal-unwinder v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/unwinder)
+   Compiling heck v0.5.0
+   Compiling wit-component v0.263.0
+   Compiling wasmtime-environ v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/environ)
+   Compiling cobs v0.3.0
+   Compiling wasmtime v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/wasmtime)
+   Compiling wasmtime-internal-wit-bindgen v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/wit-bindgen)
+   Compiling pulley-macros v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/pulley/macros)
+   Compiling cfg-if v1.0.0
+   Compiling pulley-interpreter v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/pulley)
+   Compiling wasmtime-internal-component-macro v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/component-macro)
+   Compiling postcard v1.1.3
+   Compiling memfd v0.6.5
+   Compiling async-trait v0.1.89
+   Compiling bumpalo v3.20.4
+warning: unexpected `cfg` condition name: `fd_write_m1_witness`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1/memory-data/wasmtime/src/runtime/memory.rs:1793:7
+     |
+1793 | #[cfg(fd_write_m1_witness)]
+     |       ^^^^^^^^^^^^^^^^^^^
+     |
+     = help: expected names are: `arc_try_new`, `asan`, `default_target_pulley`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `has_custom_fiber`, `has_custom_sync`, `has_host_compiler_backend`, `has_mmu_interruption_runtime`, `has_native_signals`, `has_virtual_memory`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fd_write_m1_witness)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fd_write_m1_witness)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+     = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1/memory-data/wasmtime/src/runtime/memory.rs:1746:16
+     |
+1746 |     #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> &[u8]{n: n <= isize::MAX}))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1/memory-data/wasmtime/src/runtime/memory.rs:1772:16
+     |
+1772 |     #[cfg_attr(flux, flux::sig(fn(MemoryRanges, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wasmtime` (lib) generated 3 warnings
+    Finished `dev` profile [unoptimized] target(s) in 34.50s

@@ -1,5 +1,63 @@
 # fd_write execution checkpoint
 
+## M1 reached original bodies; stopped at the associated-pointer checker crash
+
+[Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221),
+source a2a08be3b15906703e882429abd73243d944dd14, completed the corrected
+probe. The environment job failed at M1; the independent integration job
+passed. Both M1 snapshots compiled as ordinary Rust and HIR discovery worked.
+No positive M1 contract group passed and no mutation was attempted.
+
+| Check | Result |
+| --- | --- |
+| Source preservation | Passed: 29 production inputs, 200 inherited verification files, 14 ledger edges, exactly two new Flux attributes |
+| M0 controls and baseline identity | Passed with unchanged driver hash and the same solver binary accepted in M0 |
+| Original Wasmtime group | Ordinary compilation passed; stock Flux reported open refinements in the selected mutable sibling into_range_mut |
+| Original Wiggle group | Ordinary compilation passed; stock Flux crashed on the original immutable as_slice body |
+| Binding integration | Successful job: package checks, existing fd_write regressions and fresh expansion completed |
+
+All three binding tests passed again (19 scenarios). The runner's formatting
+patch was empty and fresh ABI capture reported a clean working tree.
+
+### Exact diagnostics and interpretation
+
+The Wasmtime name selector explicitly included all six methods of the
+MemoryRanges impl plus the untrusted extent witness. Flux emitted E0999 at
+memory.rs:1783 for the pointer-add capacity precondition and at 1782 for the
+mutable slice's exact returned length in into_range_mut. These are the
+inherited mutable-helper obligations. No separate accepted result for
+immutable data(), its isize::MAX bound or the same-receiver extent assertion
+can be claimed from this failing group. In particular, absence of an emitted
+diagnostic at a particular method is not a passing contract result.
+
+The Wiggle selectors included as_slice, as_slice_mut (a prefix sibling) and
+validate_range. The crash is located at the original immutable as_slice,
+lib.rs:141-149, in Flux ghost_statements/fold_unfold.rs:567:26:
+
+```text
+implicit downcast of non-struct:
+Alias (Projection, Pointee::Pointer, <[u8]>)
+```
+
+This reproduces the associated tuple-pointer representation limitation
+observed in the frozen fd_read experiment. It is a checker failure, not a
+refinement rejection or a demonstrated runtime defect. The attempt stopped
+on that crash, preserving exact source snapshots, commands and logs. No
+compiler patch, raw-dereference relaxation, new external specification,
+trusted local body or production refactor was adopted.
+
+The final environment archive matches GitHub's published SHA-256
+2d55b7504394361368a57b6cb48ea9df2bd24b5e5f2994fb7d56d2da1da608b5.
+Artifacts and selected logs are retained under
+[evidence/run-48493403221](evidence/run-48493403221/).
+The integration archive also matches published SHA-256
+9a1fbe745639620b2100422ad18ca1ae54d146b447de88a851a34a9626a117cc.
+
+M1 remains open, including metadata reads and the generated result store.
+Before another production/body/machinery workaround, review the concrete
+choices in [M1_REVIEW.md](M1_REVIEW.md). The two earlier launches below were
+pre-Flux harness failures; they establish no production verification result.
+
 ## Second M1 launch: HIR-reference deduplication before Flux
 
 [Run 48492436132](https://github.com/sji005/wasmtime/actions/runs/48492436132),

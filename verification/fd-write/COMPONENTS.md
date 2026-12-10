@@ -46,3 +46,15 @@ Both linkers use the selected caller memory and the unshared Ranges variant.
 Only the ABI Ok branch writes Size through arg3, after awaiting the hostcall;
 the Err branch does not store that result. These are inspected source facts.
 All production proof obligations above remain open.
+
+## First M1 original-body diagnostics
+
+[Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221)
+reached stock Flux on the annotated original bodies after ordinary Rust
+compilation passed. The MemoryRanges selector included the whole small impl;
+its mutable sibling into_range_mut still failed pointer-add capacity and
+slice-length obligations. This is not an isolated result for immutable data.
+The Wiggle group crashed at original as_slice on the associated tuple pointer
+representation, fold_unfold.rs:567:26. No positive group or mutation passed.
+See [STATUS.md](STATUS.md) for exact locations and [M1_REVIEW.md](M1_REVIEW.md)
+for unimplemented next-step proposals. M1 remains open; integration passed.

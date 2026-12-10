@@ -1,0 +1,52 @@
+{
+  "claim": "First M1 original-body obligations only; no complete fd_write theorem",
+  "source_revision": "3c984ccf3cb916994b37becebeb3ddee9319a571",
+  "checker": "unmodified pinned Flux; strict overflow; raw dereference forbidden",
+  "external_specs": "unchanged inherited File/Range specs only",
+  "data_contract_limit": "slice length <= isize::MAX alone does not establish selected allocation identity or exact extent",
+  "as_slice_contract_limit": "slice-backed bound only; Ranges extent and exact payload length remain open",
+  "witness": "untrusted assertion data().len() == len(); no assumed relationship",
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "status": "infrastructure-failed",
+  "cases": [
+    {
+      "name": "memory-data",
+      "package": "wasmtime",
+      "features": [
+        "--no-default-features",
+        "--features",
+        "runtime,component-model,async"
+      ],
+      "production_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+      "snapshot_source_sha256": "ccfbc98e4f4ea307134c2e481d48865ea226920600003529fe94c7a3f65ec38c",
+      "witness_appended": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_ordinary"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "running"
+    }
+  ],
+  "reason": "RuntimeError('Missing unique extent-witness HIR owner')"
+}

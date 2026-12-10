@@ -1,0 +1,204 @@
+{
+  "claim": "First M1 original-body obligations only; no complete fd_write theorem",
+  "source_revision": "a2a08be3b15906703e882429abd73243d944dd14",
+  "checker": "unmodified pinned Flux; strict overflow; raw dereference forbidden",
+  "external_specs": "unchanged inherited File/Range specs only",
+  "data_contract_limit": "slice length <= isize::MAX alone does not establish selected allocation identity or exact extent",
+  "as_slice_contract_limit": "slice-backed bound only; Ranges extent and exact payload length remain open",
+  "witness": "untrusted assertion data().len() == len(); no assumed relationship",
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "status": "stopped-on-checker-crash",
+  "cases": [
+    {
+      "name": "memory-data",
+      "package": "wasmtime",
+      "features": [
+        "--no-default-features",
+        "--features",
+        "runtime,component-model,async"
+      ],
+      "production_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+      "snapshot_source_sha256": "ccfbc98e4f4ea307134c2e481d48865ea226920600003529fe94c7a3f65ec38c",
+      "witness_appended": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "hir",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_hir",
+            "-Zunpretty=hir-tree"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "selectors": [
+        "MemoryRanges",
+        "fd_write_m1_extent_witness"
+      ],
+      "matched_hir_owners": [
+        "runtime::memory::fd_write_m1_extent_witness",
+        "runtime::memory::{impl#13}::data",
+        "runtime::memory::{impl#13}::data_range",
+        "runtime::memory::{impl#13}::data_range_mut",
+        "runtime::memory::{impl#13}::into_range_mut",
+        "runtime::memory::{impl#13}::is_empty",
+        "runtime::memory::{impl#13}::len"
+      ],
+      "selector_limit": "Stock Flux uses substring matching; prefix siblings remain explicitly included",
+      "summaries": []
+    },
+    {
+      "name": "guest-as-slice",
+      "package": "wiggle",
+      "features": [
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime,wasmtime/std"
+      ],
+      "production_source_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
+      "snapshot_source_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
+      "witness_appended": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "hir",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_hir",
+            "-Zunpretty=hir-tree"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "checker-crash",
+      "selectors": [
+        "as_slice",
+        "validate_range"
+      ],
+      "matched_hir_owners": [
+        "{impl#2}::as_slice",
+        "{impl#2}::as_slice_mut",
+        "{impl#2}::validate_range"
+      ],
+      "selector_limit": "Stock Flux uses substring matching; prefix siblings remain explicitly included",
+      "summaries": []
+    }
+  ]
+}
