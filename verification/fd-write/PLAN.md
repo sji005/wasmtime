@@ -30,6 +30,79 @@ and propose the smallest remedy for user discussion. This preserves the
 fd_read continuation rule; the unimplemented raw-slice constructor proposal
 is not an approved specification. No new primitive contracts are added here.
 
+## Continuation checkpoint: December 10, 2026
+
+Current state: M0 and the independent binding integration gate pass. Run
+`48493403221` reached original M1 bodies: the MemoryRanges probe found open
+mutable-sibling obligations, and the Wiggle probe crashed on the associated
+pointer representation in the unchanged `as_slice` body. No M1 positive or
+mutation gate passed. M1-M4 remain open, and W01-W13 in `coverage.json`
+remain open or excluded. The worktree is clean.
+
+The immediate continuation is diagnostic only. Do not add contracts, patch
+the checker, relax raw-dereference restrictions or change production control
+flow until a diagnostic result passes ordinary compilation and establishes a
+valid positive gate.
+
+1. **Isolate exact M1 original bodies.**
+   - Establish the pinned checker's exact-owner/include behavior and isolate
+     `MemoryRanges::len`, `MemoryRanges::data` and the verification-only
+     extent witness from `data_range`, `data_range_mut` and `into_range_mut`.
+   - Treat no diagnostic from an unselected sibling as neither pass nor fail;
+     record the exact HIR and Flux-selected owner set.
+   - If exact selection cannot isolate the original bodies, stop and record
+     that limitation without broadening trust or changing production source.
+   - Separate an immutable `data`/`len` result from exact VM allocation,
+     selected export/store identity and exact payload length.
+
+2. **Diagnose associated-pointer handling in an isolated snapshot.**
+   - In a runner-only snapshot, try the concrete `slice_parts` accessor shape
+     proposed in `M1_REVIEW.md`; keep the snapshot's accessor observable,
+     checked and separate from the original body.
+   - First require ordinary Rust compilation and a positive Flux check.
+   - Only after a positive snapshot pass, add Rust-compilable mutations that
+     remove identity guards or alter offset/length input. Rejecting a snapshot
+     mutation may validate that snapshot shape only, never the unchanged
+     original body.
+   - Do not apply an accessor refactor to production in this step.
+
+3. **Gate M1 only after positive original/snapshot composition.**
+   - Prove or explicitly leave open selected-memory export/store/extent
+     forwarding, complete Ciovec field reads and iteration, first-nonempty
+     selection, metadata-pointer arithmetic/alignment and the generated
+     four-byte `nwritten` store.
+   - For each body, record expected and selected HIR owners, positive result,
+     mutation result, checked/trusted/ignored counts and exact diagnostics.
+   - If M1 cannot pass under stock Flux, stop and classify this as an
+     infrastructure/checker limitation or a new open refinement obligation,
+     not an unsafe finding.
+
+4. **Resume the remaining milestones incrementally.**
+   - M2: immutable `as_slice`/raw constructor, direct file and append
+     adapter; establish narrow OS slice/count contracts before composition.
+   - M3: worker-owned capture and stdout/stderr owned 4096-byte loop.
+   - M4: compose metadata, payload, result-store, aliases and error/control
+     exits only after M1-M3 have separate evidence.
+   - M5 remains excluded until the Linux x86-64 unshared theorem is complete.
+
+Acceptance for the current phase is a green M0 plus an isolated M1 result:
+one exact positive owner set, mutation gates for any claimed helper, and no
+silent addition of VM, pointer, primitive or Option success assumptions.
+
+## Staged runner implementation
+
+The M1 runner now creates two explicit runner-only diagnostic snapshots:
+
+- MemoryRanges snapshots retain immutable `len`/`data` and the extent witness
+  while removing mutable range methods from the snapshot.
+- Wiggle snapshots retain `as_slice` and `validate_range`, remove
+  `as_slice_mut`, and add only a runner-only tuple accessor before testing.
+
+These snapshots are not production bodies or trust specifications. Their
+source hashes, exact selectors and ordinary/Flux outcomes remain separate
+from the original-body report. The current run still needs to pass ordinary
+compilation and Flux before mutations are attempted.
+
 ## Actual path and effects
 
 ```text

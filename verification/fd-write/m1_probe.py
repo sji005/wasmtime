@@ -38,6 +38,70 @@ pub fn fd_write_m1_extent_witness(memory: &MemoryRanges<'_>) {
 """
 
 
+def isolate_memory_snapshot(source):
+    """Remove unrelated mutable siblings only in the runner snapshot.
+
+    This permits an isolated positive check for immutable len/data and the
+    extent witness. It does not change the original source or claim that any
+    removed method was verified.
+    """
+    text = source.read_text()
+    for anchor in (
+        "    pub fn data_range_mut(&mut self, range: Range<usize>)",
+        "    pub fn data_range(&self, range: Range<usize>)",
+        "    fn into_range_mut(self, range: Range<usize>)",
+    ):
+        start = text.find(anchor)
+        if start < 0:
+            raise RuntimeError("Missing MemoryRanges isolation anchor: " + anchor)
+        end = text.find("\n    }\n", start)
+        if end < 0:
+            raise RuntimeError("Missing MemoryRanges isolation end: " + anchor)
+        text = text[:start] + text[end + len("\n    }\n"):]
+    for cfg in (
+        '    #[cfg_attr(flux, flux::sig(fn(MemoryRanges, Range<usize>[@r])',
+    ):
+        start = text.find(cfg)
+        if start >= 0:
+            end = text.find("\n", start)
+            text = text[:start] + text[end + 1:]
+    source.write_text(text)
+
+
+def isolate_wiggle_snapshot(source):
+    """Add a diagnostic accessor and remove the mutable as_slice sibling."""
+    text = source.read_text()
+    start = text.find("    pub fn as_slice_mut(")
+    if start < 0:
+        raise RuntimeError("Missing wiggle as_slice_mut isolation anchor")
+    end = text.find("    fn validate_range", start)
+    if end < 0:
+        raise RuntimeError("Missing wiggle validate_range isolation anchor")
+    text = text[:start] + text[end:]
+    text = text.replace(
+        "        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;\n"
+        "        match self {",
+        "        let (offset, len) = ptr.slice_parts();\n"
+        "        let range = self.validate_range::<u8>(offset, len)?;\n"
+        "        match self {",
+        1,
+    )
+    anchor = "impl<T> GuestPtr<[T]> {\n"
+    if text.count(anchor) != 1:
+        raise RuntimeError("Ambiguous GuestPtr<[u8]> snapshot")
+    text = text.replace(
+        anchor,
+        anchor
+        + "\n"
+        + "    /// Runner-only diagnostic accessor for checking the associated tuple pointer.\n"
+        + "    fn slice_parts(self) -> (u32, u32) {\n"
+        + "        self.pointer\n"
+        + "    }\n",
+        1,
+    )
+    source.write_text(text)
+
+
 def sha(data):
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
@@ -116,12 +180,19 @@ def discover(hir, package, methods):
         if len(witness) != 1:
             raise RuntimeError("Missing unique extent-witness HIR owner")
         all_paths = [re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1] for x in owners]
-        # HIR debug paths use impl numbers, whereas def_path_str (used by
-        # stock Flux) prints the inherent self type. Select that type's whole
-        # small impl explicitly, and record all its method owners as coverage.
-        matched = sorted({path for path in all_paths if path.startswith(prefix + "::")}
-                         | set(witness))
-        return ["MemoryRanges", "fd_write_m1_extent_witness"], matched
+        exact_impl_owner = impls[0]
+        matched = sorted({
+            path for path in all_paths
+            if path.startswith(exact_impl_owner + "::")
+            and path.rsplit("::", 1)[-1] in ("len", "data")
+        } | set(witness))
+        # Def names use the normal inherent impl's self type, not the HIR impl
+        # number. Select only len, data and the verification witness.
+        return [
+            "runtime::memory::MemoryRanges::len",
+            "runtime::memory::MemoryRanges::data",
+            "runtime::memory::fd_write_m1_extent_witness",
+        ], matched
     # Wiggle method names are unique in the original crate. Include the range
     # validator's body as well as its caller; dependency contracts stay explicit.
     selectors = []
@@ -190,10 +261,15 @@ def main():
         source = snapshot / relative
         original = source.read_text()
         if package == "wasmtime":
-            source.write_text(original + WITNESS)
+            isolate_memory_snapshot(source)
+            source.write_text(source.read_text() + WITNESS)
+        else:
+            isolate_wiggle_snapshot(source)
         case = {"name": name, "package": package, "features": features,
                 "production_source_sha256": sha(original.encode()),
                 "snapshot_source_sha256": sha(source.read_bytes()),
+                "isolated_snapshot_source_sha256": sha(source.read_bytes()),
+                "snapshot_mode": "isolated runner-only diagnostic snapshot",
                 "witness_appended": package == "wasmtime", "runs": [], "status": "running"}
         report["cases"].append(case)
         env = dict(os.environ, RUSTUP_TOOLCHAIN="nightly-2026-10-22",

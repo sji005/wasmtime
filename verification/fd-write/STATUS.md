@@ -1,5 +1,14 @@
 # fd_write execution checkpoint
 
+## December 10, 2026: isolated M1 runner staged
+
+The M1 runner is updated to create runner-only immutable snapshots:
+MemoryRanges removes mutable range siblings, while Wiggle removes
+`as_slice_mut` and adds a diagnostic `slice_parts` accessor for testing.
+No production body, Flux machinery, primitive specification or trust boundary
+has changed. The next Actions run will determine whether these isolated
+snapshots establish a positive gate. No M1 or fd_write proof is claimed.
+
 ## M1 reached original bodies; stopped at the associated-pointer checker crash
 
 [Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221),
