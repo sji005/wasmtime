@@ -55,6 +55,21 @@ Each requires an ordinary Rust positive and exactly one checked body before a
 specific oversized-copy or zero-capacity mutation is tried. These examples
 do not prove the generic original body or any guest allocation facts.
 
+[Run 48617820582](https://github.com/sji005/wasmtime/actions/runs/48617820582)
+checked the standalone `UnsafeCell<u8>`-slice to mutable-slice copy (one
+checked, zero trusted, zero ignored, four constraints); an oversized-copy
+mutation compiled and was rejected at both source and destination validity.
+The standalone borrowed-slice to newly allocated `Vec<u8>` example compiled
+as Rust, but failed the destination-validity `ptr::copy` precondition; its
+mutation was skipped. The pinned Flux Vec refinement tracks length, not
+capacity, and its Vec extern specification has no `with_capacity` contract
+(verified `lib/flux-alloc/src/vec/mod.rs` Git blob
+`2d1b69b4de5b27fe8129a1ccd2f37e2eae8bb72c`).
+Four integration tests passed. The environment job failed at the existing
+original-copy checker crash, before the later M1 frontier step. These results
+do not prove VM identity, generic layout, initialization or M2. Full
+digest-verified [evidence](evidence/run-48617820582/) is retained.
+
 ## Guest range validator diagnostic
 
 The next runner-only full Wiggle snapshot selects the original-text

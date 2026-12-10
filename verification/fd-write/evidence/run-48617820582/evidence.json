@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48617820582",
+  "source_revision": "ea8c568fe7c42814827b0ae2ce0e6d9acb3b0431",
+  "environment": "standalone UnsafeCell source and mutable slice copy checked with oversized-copy rejection; Vec destination validity remained open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16439722839,
+      "sha256": "4693f98ba142c1b302df8b79f2cf7e8aa7f2751b10eb9d9d9976375aba92daf5"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16438173732,
+      "sha256": "3b259835453b05d2cb2642eb520eb06dedb3760b7296fd93d0a0d53dad3022c8"
+    }
+  ]
+}
