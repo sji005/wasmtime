@@ -1,5 +1,29 @@
 # fd_write execution checkpoint
 
+## First constructor controls: numeric positives pass; redundant control corrected
+
+[Run 48623821936](https://github.com/sji005/wasmtime/actions/runs/48623821936),
+source `2b0744b4eeedac78bf4cbc40057ac2af95e2c919`, passed unchanged M0 and
+compiled the new external primitive. Bounded u8, u16, unit/ZST and generic T
+callers each checked one body, zero trusted/ignored; generic T solved four
+constraints. Wrong length and wrong ZST element count were rejected by
+postcondition; omitting capacity, alignment, non-nullness or isize bound was
+rejected by constructor precondition. Every generated case compiled as Rust.
+
+The environment job stopped because the harness incorrectly required omission
+of the explicit nonwrapping premise to fail. That case passed one checked
+body / one constraint. Pinned Flux already assumes `p.addr + p.size <=
+usize::MAX` for all raw pointers; together with byte capacity this implies
+nonwrapping. Its source/blob and invariant tests were read and hashed. This
+corrects the earlier review's suspected as_ptr gap, with no spec change.
+
+The retry replaces that invalid negative expectation with a positive implication
+and a false strict-upper-bound control, then resumes remaining lower-bound,
+byte-unit, empty/ZST and borrowed controls. The specification and strict flags
+are unchanged. Later M1 checks were skipped in the first run. Integration
+passed independently. Full archives and the original stopped report are retained
+under `evidence/run-48623821936/`. M1 remains open.
+
 ## Authorized immutable constructor extension: acceptance run pending
 
 The user authorized proceeding with the reviewed narrow immutable primitive.

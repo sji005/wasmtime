@@ -1,0 +1,61 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48623821936",
+  "source_revision": "2b0744b4eeedac78bf4cbc40057ac2af95e2c919",
+  "environment": "failure: invalid negative expectation for redundant explicit nonwrapping premise",
+  "integration": "success; see original runtime log",
+  "analysis": "Existing raw pointer invariant addr + size <= usize::MAX plus byte capacity proves no-wrap. Specification unchanged; correct the control expectation and add independent implication/false strict-bound controls.",
+  "spec_source_sha256": "82e665dca683d6b027b670ef21fb773341fa609d54488b63e7b7554ea16ce3a0",
+  "limitations": "Acceptance incomplete: remaining controls and borrowed reconstruction skipped; M1 open.",
+  "artifacts": [
+    {
+      "id": 16444921348,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ0NDkyMTM0OA==",
+      "name": "fd-write-environment",
+      "size_in_bytes": 239099,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16444921348",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16444921348/zip",
+      "expired": false,
+      "digest": "sha256:26c881364b0ffa76b8f7b179150429cdf6cf5981541f28d504b6cfd619fbccc9",
+      "created_at": "2026-12-10T19:05:28Z",
+      "updated_at": "2026-12-10T19:05:28Z",
+      "expires_at": "2027-03-10T19:04:45Z",
+      "workflow_run": {
+        "id": 48623821936,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "2b0744b4eeedac78bf4cbc40057ac2af95e2c919"
+      },
+      "archive": "environment.zip",
+      "digest_verified": true
+    },
+    {
+      "id": 16443227564,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ0MzIyNzU2NA==",
+      "name": "fd-write-integration",
+      "size_in_bytes": 614826,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16443227564",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16443227564/zip",
+      "expired": false,
+      "digest": "sha256:39fcf7b327878f9cc3b43088b246481ba839f2720cadb91683c64e9dd32c3b59",
+      "created_at": "2026-12-10T19:08:51Z",
+      "updated_at": "2026-12-10T19:08:51Z",
+      "expires_at": "2027-03-10T19:04:45Z",
+      "workflow_run": {
+        "id": 48623821936,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "2b0744b4eeedac78bf4cbc40057ac2af95e2c919"
+      },
+      "archive": "integration.zip",
+      "digest_verified": true
+    }
+  ],
+  "pinned_flux_source": {
+    "revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+    "rty_blob": "9fd0bb3d7f8e3895adfb7816247ccc5338f8aa33",
+    "positive_test_blob": "36391180862d477d181c682d7b0f79482d82d720",
+    "negative_test_blob": "e5912cdd939c527f910f0035ce5bf19cd085dc0b"
+  }
+}

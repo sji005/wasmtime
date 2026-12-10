@@ -35,6 +35,15 @@ pub fn rebuild(source: &[u8]) -> &[u8] {
     unsafe { core::slice::from_raw_parts(source.as_ptr(), source.len()) }
 }
 """
+NO_WRAP = """#[cfg(flux)]
+extern crate flux_core;
+
+// Stock raw-pointer invariant: p.addr + p.size <= usize::MAX.
+#[cfg_attr(flux, flux::sig(fn(start: *const[@p] u8, width: usize)
+    requires width <= p.size
+    ensures p.addr + width <= usize::MAX))]
+pub fn no_wrap(_start: *const u8, _width: usize) {}
+"""
 
 
 def bounded(element, premises=None, count="width"):
@@ -112,7 +121,7 @@ def main():
         })
         persist()
 
-        def case(name, text, expected, loaded=True):
+        def case(name, text, expected, loaded=True, anchor="core::slice::from_raw_parts"):
             output = OUTPUT / name
             output.mkdir(exist_ok=True)
             path = output / "probe.rs"
@@ -154,7 +163,7 @@ def main():
                 else:
                     message = ("a postcondition cannot be proved" if expected == "postcondition"
                                else "a precondition cannot be proved")
-                    if not code or "error[E0999]: refinement type error" not in log or message not in log or "core::slice::from_raw_parts" not in log:
+                    if not code or "error[E0999]: refinement type error" not in log or message not in log or (anchor and anchor not in log):
                         current["status"] = "unexpected-control-result"
                         persist()
                         raise RuntimeError(name + ": expected constructor refinement rejection missing")
@@ -171,12 +180,20 @@ def main():
             case("bounded-" + label, bounded(element), "positive")
         case("bounded-wrong-length", bounded("u8", count="0"), "postcondition")
         case("zst-wrong-element-count", bounded("()", count="0"), "postcondition")
+        # No-wrap is implied by capacity plus the existing pointer invariant.
+        # The first run incorrectly expected its omission to fail. Check the
+        # actual implication and reject a stronger, false strict upper bound.
+        case("pointer-capacity-implies-no-wrap", NO_WRAP, "positive", loaded=False)
+        case("pointer-capacity-false-strict-bound", NO_WRAP.replace(
+            "ensures p.addr + width <= usize::MAX", "ensures p.addr + width < usize::MAX"),
+            "postcondition", loaded=False, anchor=None)
+        case("redundant-explicit-nonwrapping", bounded("u16", [p for p in PREMISES if p !=
+             "p.addr + width * ELEM::size_of() <= usize::MAX"]), "positive")
         controls = [
             ("missing-capacity", "width * ELEM::size_of() <= p.size"),
             ("missing-alignment", "p.addr % ELEM::align_of() == 0"),
             ("missing-non-null", "p.addr > 0"),
             ("missing-isize-limit", "width * ELEM::size_of() <= isize::MAX"),
-            ("missing-nonwrapping", "p.addr + width * ELEM::size_of() <= usize::MAX"),
             ("missing-allocation-lower-bound", "p.base <= p.addr"),
         ]
         for name, removed in controls:
@@ -194,8 +211,8 @@ def main():
              "p.addr % ELEM::align_of() == 0"]).replace("width: usize", "width: usize[0]", 1), "precondition")
         case("zst-missing-non-null", bounded("()", PREMISES[1:]), "precondition")
 
-        # Preserve the known additional as_ptr/nonwrapping frontier. No
-        # strengthening of as_ptr or weakening of the constructor is allowed.
+        # Do not strengthen as_ptr or weaken the constructor. The stock pointer
+        # invariant may already supply the previously suspected no-wrap gap.
         try:
             case("borrowed-reconstruction", BORROWED, "positive")
         except RuntimeError:

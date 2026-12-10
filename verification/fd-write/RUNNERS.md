@@ -75,9 +75,11 @@ The user-authorized immutable constructor continuation first runs
 its own acceptance controls. It records source/binary hashes, ordinary Rust
 compilation, exact checked counts, generic byte-unit controls, omitted-premise
 rejections and empty/ZST cases under `immutable-slice-spec/`. No generated
-probe is executed. Borrowed reconstruction may expose the reviewed as_ptr
-nonwrapping gap; that remains open without weakening the constructor or
-extending as_ptr. All later existing checks still load inherited specs only.
+probe is executed. The first run exposed a redundant negative control: stock
+raw-pointer invariants already bound address plus remaining capacity. The
+retry checks that implication and rejects a false strict upper bound before
+attempting borrowed reconstruction. No as_ptr extension is needed for this
+fact. All later existing checks still load inherited specs only.
 
 Upload the complete `artifacts/fd-write` tree plus shared installer and
 metadata arithmetic output under `artifacts/fd-read`. Each run must identify its Git SHA,
