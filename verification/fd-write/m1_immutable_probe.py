@@ -137,7 +137,7 @@ def main():
         # Neither unsafe mutant is executed. Ordinary Rust must accept each;
         # only a genuine refinement rejection counts as a control result.
         for name, key, before, after in (
-            ("false-witness", "witness", "assert!(bytes.len() == expected);", "assert!(false);"),
+            ("inequality-witness", "witness", "assert!(bytes.len() == expected);", "assert!(bytes.len() != expected);"),
             ("wrong-width", "data", "definition.current_length())", "definition.current_length() + 1)"),
         ):
             path = files[key]
