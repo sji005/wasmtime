@@ -1,9 +1,10 @@
 # M1 limitations and proposed next decisions
 
-The accessor/refactor proposals below remain unimplemented. The user approved
-isolating immutable MemoryRanges checks using existing capabilities; the
-file-glob snapshot probe is described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
-See [STATUS.md](STATUS.md) for exact runner evidence.
+Production accessor/refactor proposals remain unimplemented. Newer remote
+commits tried the accessor in a diagnostic snapshot (see STATUS.md); those
+results do not prove the original body. The current continuation isolates
+immutable MemoryRanges checks using existing file-glob capabilities, as
+described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
 
 ## Associated pointer representation in original as_slice
 

@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48493403221: ordinary Rust passed; group includes mutable siblings with open capacity/length refinements; no isolated immutable accessor proof"
+      "latest_evidence": "Run 48505669317: isolated immutable len/data snapshot compiled ordinarily and HIR-discovered; witness-only stock Flux result passed, while a Rust-compilable current-length mutation was not rejected"
     },
     {
       "id": "W03",
@@ -92,7 +92,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48493403221: stock Flux crashed on original as_slice associated Pointee::Pointer for [u8], fold_unfold.rs:567:26; no proof/mutation accepted"
+      "latest_evidence": "Run 48505669317: runner-only slice_parts snapshot ordinary Rust/HIR passed and resolved the associated-pointer crash; stock Flux emitted open E0999 at memory.data()[range] slice indexing"
     },
     {
       "id": "W08",
