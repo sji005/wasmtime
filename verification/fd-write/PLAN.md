@@ -50,12 +50,14 @@ unimplemented and is not an available trust-expanding continuation.
 
 ## Continuation checkpoint: December 10, 2026
 
-Application to M1: stop the known associated-pointer checker failure and review
-the concrete production tuple accessor in M1_REVIEW.md and
-M1_PRODUCTION_WORKAROUND.patch. No production workaround is implemented or
-approved yet. Ordinary VM constructor-precondition failures remain open proof
-obligations; the accessor does not discharge them. Do not rerun the known
-checker crash or try a patched verifier while this review is pending.
+Application to M1: the user approved the concrete production tuple accessor in
+M1_REVIEW.md and M1_PRODUCTION_WORKAROUND.patch. It is applied with a checked
+exact-pair identity annotation and precise source-guard registration. The
+next Actions run checks the actual production helper, then wrong-offset/length
+controls, then exact caller/range text in a labeled selection snapshot. Stop
+any new unexpected failure without weakening the identity contract. The known
+generic add sort failure is not retried. Ordinary VM constructor-precondition
+failures remain open obligations; the accessor does not discharge them.
 
 Current continuation: the reviewed immutable `from_raw_parts` primitive passed
 all 22 isolated acceptance controls in run 48626134548. Exact borrowed length

@@ -12,13 +12,29 @@ evidence. Keep annotations first. Stop on unexpected Flux failure, preserve and
 show its exact diagnostic, and propose a behavior-preserving production-code
 workaround for user review before implementation. Do not relax restrictions,
 weaken contracts or broaden trust. Known checker failures are not retried while
-their workaround review is pending. The M1 review currently requires no new run.
+their workaround review is pending. The user has now approved the byte-slice
+accessor workaround; its focused production check is authorized. The unresolved
+generic add checker failure remains stopped and is not rerun.
 
 AGENTS.md is explicitly allowed as a rules-document change by the source-scope
 guard. The 29 frozen production inputs, 200 frozen inherited verification files
 and exact production-annotation whitelist remain unchanged. This documentation
-allowance authorizes no production patch; such a patch needs explicit review
-and precise preservation registration before a subsequent runner invocation.
+allowance authorizes no production patch. The separately approved accessor is
+registered by baseline, exact unified runtime diff/hash, runtime result hash
+and a separately validated checked identity annotation. Every other production
+byte and all inherited verification files remain checked against the baseline.
+
+The current focused environment sequence runs unchanged M0, fixed constructor
+controls, inherited primitives/metadata and the original-text fuel guard, then
+`m1_accessor_probe.py`. Its first check selects only def:slice_parts in the
+actual approved production source arrangement. After that positive, full-crate
+temporary wrong-offset/length copies must fail the exact postcondition. These
+copies are compiled, never executed. The combined caller diagnostic relocates
+byte-identical as_slice text only for file selection, retains every other
+method, and selects the helper, range validator and caller. Its result remains
+a snapshot result. Record complete counts and stop any unexpected failure;
+do not treat a default-contract pass or an unselected body as identity proof.
+The workflow no longer dispatches the old generic-add or original crash probes.
 
 ## Independent jobs
 

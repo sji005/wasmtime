@@ -1,10 +1,12 @@
 # M1 continuation review: production tuple accessor
 
-Status: proposed for user review; not approved or implemented. The exact
+Status: user approved the concrete proposal with "yes"; the runtime patch and
+checked identity annotation are applied. Runner verification is pending. The exact
 runtime diff is [M1_PRODUCTION_WORKAROUND.patch](M1_PRODUCTION_WORKAROUND.patch),
 with baseline/proposed hashes in its [receipt](M1_PRODUCTION_WORKAROUND.json).
-No production source, Flux contract, proof restriction or trust boundary changes
-in this review. The current rule supersedes older snapshot-only continuations.
+The patch adds only the approved accessor and call; its new identity contract
+must be checked. Existing contracts, proof restrictions and trust are unchanged.
+The current rule supersedes older snapshot-only continuations.
 
 ## Rule applied to the actual failure
 
@@ -87,8 +89,13 @@ identity contract, validate the production patch or close M1.
    boundary. Stop and report any further unexpected failure. A normal remaining
    slice-bound/VM obligation stays open; no new assumption may close it.
 
-No new run is needed to review this proposal. No production implementation or
-checker retry is authorized by this document itself.
+The user's subsequent approval authorizes this exact production workaround and
+its checks. `m1_accessor_probe.py` checks the actual production helper first,
+then temporary wrong-offset/length copies, then the exact-text caller snapshot.
+The source guard reconstructs the original annotated baseline, checks the exact
+approved unified diff/hash, and inserts the separately registered identity
+annotation. No broad production-edit exception is added. Any new unexpected
+Flux failure stops for another review under the continuation rule.
 
 ## Other M1 failures remain separate
 

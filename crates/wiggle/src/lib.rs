@@ -139,7 +139,8 @@ impl<'a> GuestMemory<'a> {
     /// not valid to read from.
     #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&[u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]
     pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {
-        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;
+        let (offset, len) = ptr.slice_parts();
+        let range = self.validate_range::<u8>(offset, len)?;
         match self {
             GuestMemory::Unshared(slice) => Ok(Some(&slice[range])),
             GuestMemory::Shared(_) => Ok(None),
@@ -562,6 +563,14 @@ impl<T> GuestPtr<[T]> {
         } else {
             None
         }
+    }
+}
+
+impl GuestPtr<[u8]> {
+    /// Returns the byte offset and element count stored in this guest pointer.
+    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[p.pointer.0], u32[p.pointer.1])))]
+    fn slice_parts(self) -> (u32, u32) {
+        self.pointer
     }
 }
 

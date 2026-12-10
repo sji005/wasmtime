@@ -9,6 +9,11 @@
     {
       "anchor": "    pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {",
       "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&[u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]\n"
+    },
+    {
+      "phase": "after-workaround",
+      "anchor": "    fn slice_parts(self) -> (u32, u32) {",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[p.pointer.0], u32[p.pointer.1])))]\n"
     }
   ]
 }

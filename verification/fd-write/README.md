@@ -10,8 +10,9 @@ Continuation rule: never modify Flux; historical modified-compiler results are
 invalid proof evidence. Keep annotations first. Stop unexpected Flux failures,
 show exact diagnostics and review a behavior-preserving production workaround
 before applying it. Never relax restrictions, weaken contracts or broaden trust.
-M1's concrete accessor proposal and unapplied patch are in
-[M1_REVIEW.md](M1_REVIEW.md); production changes await user review.
+M1's concrete accessor patch in [M1_REVIEW.md](M1_REVIEW.md) is user-approved
+and applied with an exact identity annotation and source-guard registration.
+Its focused Actions proof/mutation/caller gates are pending.
 
 M1 now has 33 passing original-binding scenarios and an isolated original-text
 fuel subtraction check with a genuine missing-guard arithmetic rejection.

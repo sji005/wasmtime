@@ -32,6 +32,7 @@ def main():
                           for p in sorted([*HERE.iterdir(), ROOT / ".github/workflows/flux-fd-write.yml",
                                            ROOT / "crates/wasi/tests/fd_write_memory.rs"]) if p.is_file()},
         "checked_production_bodies": [],
+        "approved_production_workaround": json.loads((HERE / "M1_PRODUCTION_WORKAROUND.json").read_text()),
         "new_trusted_specifications": [{
             "primitive": "core::slice::from_raw_parts",
             "scope": "isolated acceptance controls and acceptance-gated original data() snapshot; see per-probe reports",

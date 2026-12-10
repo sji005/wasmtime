@@ -8,6 +8,11 @@ workaround for user review before applying it. Never relax proof restrictions,
 weaken contracts or broaden this trust boundary. Earlier discussion clauses
 do not create an exception to these prohibitions.
 
+The user-approved private byte-slice tuple accessor is a production proof
+target with an exact identity annotation, not a trusted helper. Its runtime
+patch and annotation are registered separately and must pass Actions checks.
+The production refactor introduces no new assumption or primitive contract.
+
 These are the declared proof boundaries. The reviewed immutable constructor
 specification passed its isolated acceptance controls in run 48626134548.
 The explicitly gated original-text data() snapshot loaded the same hash-matched

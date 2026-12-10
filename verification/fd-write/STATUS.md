@@ -1,5 +1,26 @@
 # fd_write execution checkpoint
 
+## Approved production tuple accessor applied; Actions gates pending
+
+The user approved M1_REVIEW.md's concrete proposal with "yes". The exact runtime
+patch is applied to immutable as_slice and a private GuestPtr<[u8]> accessor;
+the accessor has an exact offset/count identity annotation. Existing contracts,
+strict flags, Flux and trust boundaries are unchanged. No proof is claimed yet.
+
+The source guard now reconstructs the frozen parent plus existing annotations,
+checks the approved runtime diff/hash and then the registered identity
+annotation. It checks all other production/inherited inputs as before. This is
+a precise patch registration, not a blanket exception or new trusted helper.
+
+The focused runner will check actual production helper identity first, require
+Rust-compilable wrong-offset/length mutations to fail refinement, then check
+helper/range plus exact relocated as_slice text together. The caller stage is
+explicitly snapshot-only. Any unexpected Flux failure stops for review. The
+workflow no longer reruns the unresolved generic add sort error or old crash.
+M0, fixed constructor controls, metadata arithmetic, original-text fuel guard
+and independent package/integration tests repeat on Actions. No compiler,
+solver or test is run locally. Results are pending; M1 remains open.
+
 ## Continuation rule tightened; M1 production workaround awaiting review
 
 The user now requires: never modify Flux; all historical modified-compiler

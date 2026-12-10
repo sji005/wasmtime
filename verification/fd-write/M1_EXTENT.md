@@ -4,8 +4,9 @@ The continuation rule in PLAN.md supersedes historical next-step language here:
 never modify Flux; modified-compiler results are invalid proof evidence. Keep
 annotations first, stop unexpected failures and submit a behavior-preserving
 production workaround for user review. No restriction/contract weakening or
-trust expansion is allowed. M1_REVIEW.md contains the current unapplied accessor
-proposal; it does not discharge the VM obligations below.
+trust expansion is allowed. M1_REVIEW.md contains the now-approved production
+accessor patch and its pending verification gates; it does not discharge the
+VM obligations below.
 
 ## Current checkpoint: accepted constructor, open original caller
 
