@@ -1,5 +1,43 @@
 # Execution checkpoint
 
+## OpenMode runtime checks passed; stopped at stock-Flux PathFlags failure
+
+[Run 48532259866](https://github.com/sji005/wasmtime/actions/runs/48532259866)
+tested source 13cf79e5a2c00e9065b5f5393a2e9a4e3facae4f, which contains the exact
+approved OpenMode implementation and empty annotation-registry entry.
+Source scope passed (31 frozen inputs, 34 edges, 59 attributes, three approved
+runtime refactors). Identity checks matched the unchanged pinned driver and
+11 standard artifacts, and rejected all six guard controls. M0 and existing
+slice-constructor positives/negative controls passed. All four production
+Wiggle tests and both generated P1 runtime tests passed. The actual P1 library
+also compiled as ordinary Rust for the ReadBuffer positive gate.
+
+The production Flux positive then failed at filesystem.rs:413, the next
+bitflags declaration, PathFlags:
+
+```text
+error[E0999]: assertion might fail: possible out-of-bounds access
+error: internal compiler error: crates/flux-refineck/src/type_env/place_ty.rs:917:47:
+Query(Bug { location: "crates/flux-infer/src/infer.rs:1142:22",
+msg: "incompatible base types: `InternalBitFlags` - `<PathFlags as PublicFlags>::Internal`" })
+```
+
+The bounds diagnostic originates in __impl_public_bitflags; the ICE originates
+in __impl_public_bitflags_forward. This repeats L12's macro mechanisms on a
+different type. The previous OpenMode diagnostic is absent in this run, but
+the aborted invocation supplies no completed OpenMode or ReadBuffer proof.
+The first positive exits 101; its five semantic mutation cases and all later
+verification steps were skipped. No new runtime or checker workaround was
+applied after the failure. Flux, proof flags, trust and contracts are unchanged.
+
+Complete artifact, job log, exact ordinary/Flux invocation, identity record
+and failed-positive report are retained in evidence/run-48532259866.
+Artifact 16399656869 SHA-256:
+`f5c2478b73e213990987538adab5a2e5b5e4b668584d4630cb0d7827b33251b4`.
+PATHFLAGS_FAILURE_REVIEW.md explains the component and the proposed next
+production representation. The proposal is not applied or Flux-verified;
+the user must review it before another production repair.
+
 ## Empty registration entry approved and applied; source guard passed
 
 The user approved OPENMODE_REGISTRATION_REVIEW.patch. The exact empty

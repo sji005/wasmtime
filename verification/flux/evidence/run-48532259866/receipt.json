@@ -1,0 +1,34 @@
+{
+  "run_id": 48532259866,
+  "job_id": 149102392236,
+  "artifact_id": 16399656869,
+  "url": "https://github.com/sji005/wasmtime/actions/runs/48532259866",
+  "source_revision": "13cf79e5a2c00e9065b5f5393a2e9a4e3facae4f",
+  "archive_sha256": "f5c2478b73e213990987538adab5a2e5b5e4b668584d4630cb0d7827b33251b4",
+  "file_sha256": {
+    "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+    "compiler-invocation.json": "ae6da03bc789a809fe6bd30df22da9eddb4bf7872f6c51813a4ca74d9e8efd48",
+    "complete-artifact.zip": "f5c2478b73e213990987538adab5a2e5b5e4b668584d4630cb0d7827b33251b4",
+    "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+    "flux.log": "79a059f99d3131b28ad2d8d4663752bacc1e2487a4f0563ba20bef9d838d1b3c",
+    "job.log": "a219849b87dfb770909c2bbbe69393c72496e60d335f570a6cb9352ccb200e2a",
+    "jobs.json": "80e4a5169825df2d0974279c96005b29ce3abd7f778ad50523b082e52c67b596",
+    "ordinary-compiler-invocation.json": "870f8d7df5d0b590f0a402aa8505b87ec0535f68bf5880d7822ead549b8b3cc5",
+    "read-buffer-result.json": "b7134d72ad1ad1a45f47a2367c0eb512a596215759ca254a71023bb5a3b5dd34"
+  },
+  "passed": [
+    "source scope",
+    "pinned compiler and standard metadata identity",
+    "baseline guard controls",
+    "M0 controls",
+    "synchronous runtime tests",
+    "existing primitive specification loading",
+    "slice constructor controls",
+    "4 production Wiggle runtime tests",
+    "2 generated P1 runtime tests",
+    "production P1 ordinary Rust compile for ReadBuffer gate"
+  ],
+  "failed": "first production ReadBuffer Flux positive: PathFlags macro bounds obligation and associated Internal type ICE at filesystem.rs:413",
+  "skipped": "five ReadBuffer semantic mutations and every later verification step",
+  "conclusion": "stop for user review; no ReadBuffer proof; no production repair or Flux changes after failure"
+}

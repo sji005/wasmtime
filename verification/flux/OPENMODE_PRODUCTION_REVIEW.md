@@ -2,7 +2,9 @@
 
 Prepared at `8e91d248054995894b847e9a8482fd0dcd231d80`. **The user approved
 this exact patch, including removal of the hidden PublicFlags hook. It is now
-applied; production Rust/Flux validation is pending. Flux is unchanged.**
+applied; ordinary Rust and six production runtime tests passed in run
+48532259866. Flux then stopped at PathFlags; no completed proof is claimed.
+Flux is unchanged.**
 The user requested review before application. The complete one-file change is
 [OPENMODE_PRODUCTION_REVIEW.patch](OPENMODE_PRODUCTION_REVIEW.patch), with
 source/dependency hashes in [the receipt](OPENMODE_PRODUCTION_REVIEW.json).

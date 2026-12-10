@@ -1,5 +1,5 @@
 {
-  "status": "USER-APPROVED exact production patch and empty registry entry applied; source guard passed; production Rust/Flux validation pending",
+  "status": "exact approved OpenMode and registry patches applied; runtime passed; stopped at stock-Flux PathFlags macro failure",
   "baseline_revision": "8e91d248054995894b847e9a8482fd0dcd231d80",
   "target": "crates/wasi/src/filesystem.rs",
   "production_sha256_lf": "59a0dd0965e02e7e11afeab3a9d8ea92fda65a337a90f7eed80ab6bcc550730a",
@@ -36,11 +36,36 @@
     "applied_without_implementation_changes": true,
     "production_sha256_lf": "8103c65076ee0aae78266cbbf69afc6243f3f85ba418fb934c4e00633ba6b66f",
     "flux_unchanged": true,
-    "production_validation": "source guard passed after approved empty annotation-registry entry; production Rust/Flux pending",
+    "production_validation": "passed ordinary Rust and six production runtime regressions; positive Flux crashed at PathFlags",
     "failure": "AssertionError: unregistered production change: crates/wasi/src/filesystem.rs",
     "registration_fix": "OPENMODE_REGISTRATION_REVIEW.patch; user-approved exact empty annotation-registry entry applied",
     "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
-    "new_flux_runs": "none",
-    "commit_or_push": "none"
+    "new_flux_runs": [
+      48532259866
+    ],
+    "commit_or_push": "13cf79e5a2c00e9065b5f5393a2e9a4e3facae4f pushed to user fork branch"
+  },
+  "applied_validation": {
+    "run_id": 48532259866,
+    "job_id": 149102392236,
+    "artifact_id": 16399656869,
+    "url": "https://github.com/sji005/wasmtime/actions/runs/48532259866",
+    "source_revision": "13cf79e5a2c00e9065b5f5393a2e9a4e3facae4f",
+    "archive_sha256": "f5c2478b73e213990987538adab5a2e5b5e4b668584d4630cb0d7827b33251b4",
+    "passed": [
+      "source scope",
+      "pinned compiler and standard metadata identity",
+      "baseline guard controls",
+      "M0 controls",
+      "synchronous runtime tests",
+      "existing primitive specification loading",
+      "slice constructor controls",
+      "4 production Wiggle runtime tests",
+      "2 generated P1 runtime tests",
+      "production P1 ordinary Rust compile for ReadBuffer gate"
+    ],
+    "failed": "first production ReadBuffer Flux positive: PathFlags macro bounds obligation and associated Internal type ICE at filesystem.rs:413",
+    "skipped": "five ReadBuffer semantic mutations and every later verification step",
+    "conclusion": "stop for user review; no ReadBuffer proof; no production repair or Flux changes after failure"
   }
 }
