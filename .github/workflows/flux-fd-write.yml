@@ -105,6 +105,10 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/fd-write/m1_guest_add_probe.py
+      - name: Diagnose original guest range validator
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/m1_range_probe.py
       - name: Diagnose immutable raw-slice constructor length
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT

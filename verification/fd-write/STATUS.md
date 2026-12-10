@@ -1,5 +1,13 @@
 # fd_write execution checkpoint
 
+## Guest range validator diagnostic
+
+The next runner-only full Wiggle snapshot selects the original-text
+`GuestMemory::validate_range` body and its existing annotation. It adds no
+trusted specification. A positive must check exactly one body before an
+empty-range mutation is attempted; a passing mutation gate would not prove
+the selected VM extent, actual loads or M1.
+
 ## Checked stream remainder decrease
 
 [Run 48546670596](https://github.com/sji005/wasmtime/actions/runs/48546670596)
