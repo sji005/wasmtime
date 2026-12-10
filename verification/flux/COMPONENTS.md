@@ -21,15 +21,6 @@ Full std remains open. Attempts at
 exact tuple identity/count hit the pinned tuple-sort limitation (L10–L11).
 That stronger goal stays open in explicit capability probes; it is not replaced
 by an identity assumption. No further trust or proof-flag changes are included.
-The user subsequently authorized the isolated checker experiment described
-component by component in [TUPLE_CHECKER_REVIEW.md](TUPLE_CHECKER_REVIEW.md).
-It uses a separate driver and rebuilt metadata; production acceptance stays
-open until the listed semantic controls and original-body checks pass.
-The standalone tuple/GuestPtr gate passed in run 48481615888. Run 48482478668
-then checked exact identity/count on an annotation-only copy of the slice-backed
-accessor and rejected two Rust-valid mutations. Wasmtime-enabled candidate
-composition and original-production promotion remain open. The tested two
-annotations are retained as an unapplied patch; runtime code is unchanged.
 
 ## Reading the path
 
@@ -110,12 +101,17 @@ a runtime defect or an unsupported compiler feature.
 | L07 | [allocation contract diagnostics](evidence/run-48445725645/flux.log): E0999 `parameter definition cannot be determined` | An equality on an existential map did not determine the selected definition index. | The accepted model carries a first-order generation token directly in the store field and derives the selected entry by token/instance/index. No runtime body or verifier restriction changes. |
 | L08 | [higher-order diagnostics](evidence/run-48447012177/flux.log): E0999 `illegal use of refinement parameter` of function sort | Passing the function-valued allocation map through these field/output positions is unsupported by pinned Flux. | First-order generation token and an uninterpreted lookup with no axioms preserve the approved relation. Four trusted observations remain unchanged. |
 | L09 | [selector diagnostics](evidence/run-48446300923/flux.log): Rust AST-lowering ICE querying a synthetic opaque lifetime | Source-position include matching reached a HIR node absent from its parent's children. | Existing name-based selection avoids this matcher. A mandatory four-body count and five mutations guard coverage. The pinned checker was not patched. |
-| L10 | [production tuple contract diagnostic](evidence/run-48450572442/flux.log): E0999 no field 0/1 on the Pointee::Pointer sort | Pinned GuestPtr<[u8]>'s refinement index retains the generic associated sort in this annotation position. | The isolated candidate instantiates dependent sort templates. Five standalone GuestPtr bodies and four mutations passed in run 48481615888. Production exact identity remains pending; the baseline probe still correctly records its limitation. |
-| L11 | [associated-refinement diagnostic](evidence/run-48451318658/flux.log): E0999 mismatched sorts, expected unit | Pinned sort_of.rs maps Rust tuples to unit; a whole tuple behind the associated type does not become a pair of logical value indices. | Candidate tuple sorts and component correspondence passed six whole-tuple bodies and seven mutations in run 48481615888. This supports the direct identity route; the alternate associated-refinement route and exact production accessor count are not claimed. No trust or flag relaxation. |
-| L12 | [isolated candidate metadata build](evidence/run-48480547959/build.log): unsupported Index::Output and SliceIndex::Output projections in array/slice logical sorts | Applying fail-closed type normalization to sort-only queries prevents unchanged standard-spec metadata from rebuilding. | Fixed in the candidate by confining rustc normalization to sort shape and retaining fail-closed value-type normalization. Rebuilt standard metadata and both strict M0 gates passed in run 48481615888. |
-| L13 | [tuple write crash](evidence/run-48481327232/positive-flux.log): place_ty.rs invalid field projection on the second assignment in a swap | Rebuilding a tuple through a fresh existential violates the indexed place environment invariant. | Candidate constructs the aggregate index directly from known component indices. Tuple field-write, incomplete-swap and false-after-write controls passed in run 48481615888; the crash is retained and never counted as a proof rejection. |
+| L10 | [production tuple contract diagnostic](evidence/run-48450572442/flux.log): E0999 no field 0/1 on the Pointee::Pointer sort | Even GuestPtr<[u8]>'s refinement index retains an abstract associated sort in this annotation position. Direct tuple projection cannot express the exact helper contract there. | The associated-refinement attempt also failed at L11. Both exact targets are retained in pointer_identity.rs as open capability probes, not accepted production specifications or rejected semantic mutations. |
+| L11 | [associated-refinement diagnostic](evidence/run-48451318658/flux.log): E0999 mismatched sorts, expected unit | Pinned sort_of.rs maps Rust tuples to unit; a whole tuple behind the associated type does not become a pair of logical value indices. | Exact identity/count is unproved. Concrete per-component tuple controls are a separate capability test. See POINTER_IDENTITY_REVIEW.md for the source receipt and next checker/representation boundary; no additional trust or flag change has been adopted. |
 
 ## Continuation rule agreed December 9, 2026
+
+The user explicitly reaffirmed: **never change the Flux compiler**, including
+isolated candidates. The later tuple compiler experiment was reverted; its
+candidate results do not satisfy this rule. Use production Wasmtime code and
+annotations for workarounds while preserving proof restrictions and trust.
+See AGENTS.md and the latest STATUS.md checkpoint. This standing constraint
+supersedes any historical proposal to patch compiler/specification machinery.
 
 The first resumed runner hit an infrastructure block before Flux: the moving
 Fixpoint nightly download failed its pinned checksum, and the original asset
@@ -137,9 +133,10 @@ checks and forwarding now check in the no-std diagnostic configuration.
 Try annotations on unchanged production bodies first. Keep stock pinned Flux,
 strict overflow and raw-dereference restrictions. Keep unchecked bodies open.
 For a compiler limitation, save the source, exact diagnostic, target/features,
-command, checker identity and proposed remedy. Before changing production
-control flow, checker/specification machinery, trusted assumptions or proof
-restrictions, report the concrete limitation and proposed change to the user.
+command, checker identity and proposed production remedy. Never change Flux,
+its proof restrictions or accepted trust to work around the limitation.
+Before changing production control flow or representation, report the concrete
+limitation and proposed change to the user.
 The user has asked to discuss such workarounds; no general relaxation is granted.
 
 Maintain this map when a major component is discovered or its status changes.

@@ -1,7 +1,0 @@
-error[E0999]: syntax error
-  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/tuple-checker/positive.rs:39:52
-   |
-39 | #[cfg_attr(flux, flux::sig(fn(Nested[@p]) -> u32[p.0.1]))]
-   |                                                    ^^^ unexpected token, expected `identifier`
-
-Error: process exited unsuccessfully: exit status: 1
