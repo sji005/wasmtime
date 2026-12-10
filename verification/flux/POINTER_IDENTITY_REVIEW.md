@@ -50,8 +50,10 @@ Changing unit to a tuple sort alone is not established as a sound solution.
 Acceptance would require the minimal whole-index identity targets, swapped-
 component rejection, the actual production helper/accessor's exact count
 contract, all original M0 controls and the existing VM/constructor mutations.
-The unmodified pinned driver remains the reference. No such checker change has
-been made or authorized by the tuple-accessor runtime approval.
+The unmodified pinned driver remains the reference. The tuple-accessor runtime
+approval did not authorize checker changes. The user subsequently authorized
+a separate isolated experiment; see [TUPLE_CHECKER_REVIEW.md](TUPLE_CHECKER_REVIEW.md).
+Production acceptance remains subject to these gates.
 
 A refined concrete pointer representation is another possible design, but
 changing Pointee::Pointer's tuple representation would affect generic APIs and

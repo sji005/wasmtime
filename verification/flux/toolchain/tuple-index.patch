@@ -1,0 +1,182 @@
+diff --git a/crates/flux-infer/src/infer.rs b/crates/flux-infer/src/infer.rs
+index 87f784a..6597c1e 100644
+--- a/crates/flux-infer/src/infer.rs
++++ b/crates/flux-infer/src/infer.rs
+@@ -571,6 +571,17 @@ pub struct Unpacker<'a, 'infcx, 'genv, 'tcx> {
+ }
+ 
+ impl HoisterDelegate for Unpacker<'_, '_, '_, '_> {
++    fn hoist_tuple(&mut self, fields: &rty::List<Ty>, index: &Expr) {
++        // Link the tuple value to its components. Field writes reconstruct the
++        // aggregate index so that this relation cannot retain stale contents.
++        let indices: Option<Vec<_>> = fields.iter().map(|ty| {
++            if let TyKind::Indexed(_, idx) = ty.kind() { Some(idx.clone()) } else { None }
++        }).collect();
++        if let Some(indices) = indices {
++            self.infcx.assume_pred(Expr::eq(index, Expr::tuple(indices.into())));
++        }
++    }
++
+     fn hoist_exists(&mut self, ty_ctor: &TyCtor) -> Ty {
+         let ty = ty_ctor.replace_bound_refts_with(|sort, _, kind| {
+             let kind = if let Some(name) = self.name { BoundReftKind::Named(name) } else { kind };
+diff --git a/crates/flux-infer/src/projections.rs b/crates/flux-infer/src/projections.rs
+index f3c2a66..f56536f 100644
+--- a/crates/flux-infer/src/projections.rs
++++ b/crates/flux-infer/src/projections.rs
+@@ -97,17 +97,15 @@ impl<'a, 'infcx, 'genv, 'tcx> Normalizer<'a, 'infcx, 'genv, 'tcx> {
+             .unwrap_or_else(|err| tracked_span_bug!("{err:?}"));
+         self.assemble_candidates_from_impls(obligation, &mut candidates)?;
+         if candidates.is_empty() {
+-            // TODO: This is a temporary hack that uses rustc's trait selection when FLUX fails;
+-            //       The correct thing, e.g for `trait09.rs` is to make sure FLUX's param_env mirrors RUSTC,
+-            //       by suitably chasing down the super-trait predicates,
+-            //       see https://github.com/flux-rs/flux/issues/737
+-            let (changed, ty_ctor) = normalize_projection_ty_with_rustc(
+-                self.genv(),
++            // Rust-only normalization erases refinements here. Keep unresolved
++            // type projections open instead of accepting that loss of evidence.
++            return Err(QueryErr::unsupported(
+                 self.def_id(),
+-                self.infcx.region_infcx,
+-                obligation,
+-            )?;
+-            return Ok((changed, ty_ctor));
++                flux_rustc_bridge::lowering::UnsupportedErr {
++                    descr: format!("unresolved projection; refinement-erasing fallback disabled: {obligation:?}"),
++                    span: None,
++                },
++            ));
+         }
+         if candidates.len() > 1 {
+             bug!("ambiguity when resolving `{obligation:?}` in {:?}", self.def_id());
+diff --git a/crates/flux-middle/src/rty/canonicalize.rs b/crates/flux-middle/src/rty/canonicalize.rs
+index 73c0ca9..674c242 100644
+--- a/crates/flux-middle/src/rty/canonicalize.rs
++++ b/crates/flux-middle/src/rty/canonicalize.rs
+@@ -65,6 +65,7 @@ pub struct Hoister<D> {
+ pub trait HoisterDelegate {
+     fn hoist_exists(&mut self, ty_ctor: &TyCtor) -> Ty;
+     fn hoist_constr(&mut self, pred: Expr);
++    fn hoist_tuple(&mut self, _fields: &List<Ty>, _index: &Expr) {}
+ }
+ 
+ impl<D> Hoister<D> {
+@@ -168,7 +169,13 @@ fn is_indexed_slice(ty: &Ty) -> bool {
+ impl<D: HoisterDelegate> TypeFolder for Hoister<D> {
+     fn fold_ty(&mut self, ty: &Ty) -> Ty {
+         match ty.kind() {
+-            TyKind::Indexed(bty, idx) => Ty::indexed(bty.fold_with(self), idx.clone()),
++            TyKind::Indexed(bty, idx) => {
++                let bty = bty.fold_with(self);
++                if self.in_tuples && let BaseTy::Tuple(fields) = &bty {
++                    self.delegate.hoist_tuple(fields, idx);
++                }
++                Ty::indexed(bty, idx.clone())
++            }
+             TyKind::Exists(ty_ctor) if self.existentials => {
+                 // Avoid hoisting useless parameters for unit sorts. This is important for
+                 // canonicalization because we assume mutable references won't be under a
+diff --git a/crates/flux-middle/src/rty/mod.rs b/crates/flux-middle/src/rty/mod.rs
+index 9fd0bb3..075b196 100644
+--- a/crates/flux-middle/src/rty/mod.rs
++++ b/crates/flux-middle/src/rty/mod.rs
+@@ -1638,6 +1638,17 @@ impl TyCtor {
+ pub struct Ty(Interned<TyKind>);
+ 
+ impl Ty {
++    /// Logical value sort through wrappers; computes tuple index sorts without
++    /// erasing component types or predicates.
++    pub fn value_sort(&self) -> Sort {
++        match self.kind() {
++            TyKind::Indexed(bty, _) => bty.sort(),
++            TyKind::Exists(ctor) => ctor.skip_binder_ref().value_sort(),
++            TyKind::Constr(_, ty) => ty.value_sort(),
++            _ => Sort::unit(),
++        }
++    }
++
+     pub fn kind(&self) -> &TyKind {
+         &self.0
+     }
+diff --git a/crates/flux-middle/src/sort_of.rs b/crates/flux-middle/src/sort_of.rs
+index 00d3867..cedd018 100644
+--- a/crates/flux-middle/src/sort_of.rs
++++ b/crates/flux-middle/src/sort_of.rs
+@@ -55,9 +55,18 @@ impl GlobalEnv<'_, '_> {
+                 }
+             }
+             ty::TyKind::RawPtr(..) => Some(rty::Sort::RawPtr),
++            ty::TyKind::Tuple(fields) => {
++                let mut sorts = vec![];
++                for field in *fields {
++                    let Some(sort) = self.sort_of_rust_ty(def_id, field)? else {
++                        return Ok(None);
++                    };
++                    sorts.push(sort);
++                }
++                Some(rty::Sort::tuple(sorts))
++            }
+             ty::TyKind::Float(_)
+             | ty::TyKind::Ref(..)
+-            | ty::TyKind::Tuple(_)
+             | ty::TyKind::Array(..)
+             | ty::TyKind::Alias(..)
+             | ty::TyKind::Never => Some(rty::Sort::unit()),
+@@ -107,12 +116,14 @@ impl rty::BaseTy {
+                     rty::AliasTy::new(alias_ty.kind, alias_ty.args.clone(), List::empty());
+                 rty::Sort::Alias(alias_ty)
+             }
++            rty::BaseTy::Tuple(fields) => {
++                rty::Sort::tuple(fields.iter().map(rty::Ty::value_sort).collect::<Vec<_>>())
++            }
+             rty::BaseTy::Float(_)
+             | rty::BaseTy::RawPtrMetadata(..) // TODO(RJ): This should be `int` for slice?
+             | rty::BaseTy::Ref(..)
+             | rty::BaseTy::FnPtr(..)
+             | rty::BaseTy::FnDef(..)
+-            | rty::BaseTy::Tuple(_)
+             | rty::BaseTy::Array(_, _)
+             | rty::BaseTy::Closure(..)
+             | rty::BaseTy::Coroutine(..)
+diff --git a/crates/flux-refineck/src/type_env/place_ty.rs b/crates/flux-refineck/src/type_env/place_ty.rs
+index 0112e4d..90ff94a 100644
+--- a/crates/flux-refineck/src/type_env/place_ty.rs
++++ b/crates/flux-refineck/src/type_env/place_ty.rs
+@@ -527,10 +527,10 @@ impl<'a, 'infcx, 'genv, 'tcx> Unfolder<'a, 'infcx, 'genv, 'tcx> {
+ 
+     fn field(&mut self, ty: &Ty, f: FieldIdx) -> InferResult<Ty> {
+         let ty = match ty.kind() {
+-            TyKind::Indexed(BaseTy::Tuple(fields), idx) => {
++            TyKind::Indexed(BaseTy::Tuple(fields), _) => {
+                 let mut fields = fields.to_vec();
+                 fields[f.as_usize()] = fields[f.as_usize()].try_fold_with(self)?;
+-                Ty::indexed(BaseTy::Tuple(fields.into()), idx.clone())
++                Ty::tuple(fields)
+             }
+             TyKind::Indexed(BaseTy::Closure(def_id, upvar_tys, args, no_panic), idx) => {
+                 let mut upvar_tys = upvar_tys.to_vec();
+@@ -681,9 +681,10 @@ where
+ 
+     fn field(self, ty: &Ty, f: FieldIdx) -> Ty {
+         match ty.kind() {
+-            TyKind::Indexed(BaseTy::Tuple(fields), idx) => {
++            TyKind::Indexed(BaseTy::Tuple(fields), _) => {
+                 let fields = self.fold_field_at(fields, f);
+-                Ty::indexed(BaseTy::Tuple(fields), idx.clone())
++                // A component update changes the aggregate value index.
++                Ty::tuple(fields)
+             }
+             TyKind::Indexed(BaseTy::Closure(def_id, upvar_tys, args, no_panic), idx) => {
+                 let upvar_tys = self.fold_field_at(upvar_tys, f);
+@@ -922,9 +923,7 @@ fn fold(
+                 Ok(ty_.clone())
+             }
+         }
+-        TyKind::Indexed(BaseTy::Tuple(fields), idx) => {
+-            debug_assert_eq!(idx, &Expr::unit());
+-
++        TyKind::Indexed(BaseTy::Tuple(fields), _) => {
+             let fields = fields
+                 .iter()
+                 .map(|ty| fold(bindings, infcx, ty, is_strg))

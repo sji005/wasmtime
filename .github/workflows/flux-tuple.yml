@@ -1,0 +1,88 @@
+name: Isolated Flux tuple checker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['flux/fd-read-memory-isolation']
+    paths:
+      - 'verification/flux/toolchain/tuple-index.patch'
+      - 'verification/flux/toolchain/build_tuple.sh'
+      - 'verification/flux/tuple_checker.rs'
+      - 'verification/flux/check_tuple_checker.py'
+      - '.github/workflows/flux-tuple.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  tuple-candidate:
+    if: github.repository == 'sji005/wasmtime'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check source scope and candidate harness syntax
+        run: |
+          python3 verification/flux/check_sources.py
+          python3 -m py_compile verification/flux/check_tuple_checker.py
+          bash -n verification/flux/toolchain/build_tuple.sh
+      - name: Install pinned Rust compiler
+        run: |
+          rustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools
+          rustup default nightly-2026-10-22
+      - name: Restore unmodified baseline and solvers
+        id: baseline-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.flux/sysroot
+            ~/.cargo/bin/flux
+            ~/.cargo/bin/cargo-flux
+            ~/.cargo/bin/z3
+            ~/.cargo/bin/fixpoint
+            ~/.cache/fd-read-toolchain
+          key: flux-fd-read-ubuntu24-x64-${{ hashFiles('verification/flux/install.sh', 'verification/flux/pins.json', 'verification/flux/build_fixpoint.py', 'verification/flux/check_fixpoint_build.py') }}
+      - name: Require established baseline cache
+        run: test '${{ steps.baseline-cache.outputs.cache-hit }}' = 'true'
+      - name: Record baseline identity and run strict M0 controls
+        run: |
+          unset FLUX_DRIVER FLUX_SYSROOT FLUX_COMPAT_RECEIPT
+          mkdir -p artifacts/fd-read/tuple-toolchain
+          find ~/.flux/sysroot -type f -print0 | sort -z | xargs -0 sha256sum > artifacts/fd-read/tuple-toolchain/baseline-before.sha256
+          python3 verification/flux/check_environment.py --output-dir artifacts/fd-read/environment-baseline
+      - name: Restore candidate build cache only
+        id: candidate-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/fd-read-flux-tuple-target
+          key: flux-tuple-dev-v1-${{ hashFiles('verification/flux/toolchain/tuple-index.patch') }}
+          restore-keys: flux-tuple-dev-v1-
+      - name: Build separately selected candidate and standard metadata
+        run: bash verification/flux/toolchain/build_tuple.sh
+      - name: Save candidate build cache including failed compiler builds
+        if: always() && steps.candidate-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/fd-read-flux-tuple-target
+          key: ${{ steps.candidate-cache.outputs.cache-primary-key }}
+      - name: Candidate strict M0 positive and negative controls
+        run: python3 verification/flux/check_environment.py --output-dir artifacts/fd-read/environment-tuple-candidate
+      - name: Check tuples and reject Rust-valid projection, construction and write mutations
+        run: python3 verification/flux/check_tuple_checker.py
+      - name: Confirm baseline sysroot was unchanged
+        if: always()
+        run: |
+          find ~/.flux/sysroot -type f -print0 | sort -z | xargs -0 sha256sum > artifacts/fd-read/tuple-toolchain/baseline-after.sha256
+          diff -u artifacts/fd-read/tuple-toolchain/baseline-before.sha256 artifacts/fd-read/tuple-toolchain/baseline-after.sha256
+      - name: Retain candidate diagnostics and receipts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: isolated-tuple-checker
+          path: artifacts/fd-read
+          if-no-files-found: warn
