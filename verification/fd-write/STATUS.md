@@ -45,6 +45,18 @@ bridge assumes rather than proves allocation identity, extent, provenance,
 initialization and lifetime; the transformed accessor is not the original
 body and cannot close M1.
 
+[Run 48558104945](https://github.com/sji005/wasmtime/actions/runs/48558104945)
+checked the transformed accessor under the approved bridge and immutable
+constructor contract (one checked, 4,326 excluded/trusted, zero ignored,
+four constraints). Replacing the constructor length with `usize::MAX`
+compiled as Rust and was rejected at the constructor precondition. Four
+integration tests passed. This is conditional on the unverified bridge,
+not a proof of the original accessor, allocator or M1. Full digest-verified
+[evidence](evidence/run-48558104945/) is retained.
+The next instrumented case checks the returned slice length against the
+bridge-provided length, with a zero-length constructor mutation. It does
+not establish equality with `MemoryRanges::len()` or prove the bridge.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)

@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48558104945",
+  "source_revision": "d4b4373175aaad04d8b99969a6c6a449a10e38e6",
+  "environment": "transformed accessor checked conditionally on the trusted VM bridge and constructor; oversized constructor rejected; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16413011507,
+      "sha256": "d7e69a27f38b6ed2a3b4ef9f1c7fef8f2d83cb767762af40b934772ffd464d89"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16412360235,
+      "sha256": "b962b62b441cbf524b3146335439a12adb8d12d1e51b2561325eaadbd97c042d"
+    }
+  ]
+}

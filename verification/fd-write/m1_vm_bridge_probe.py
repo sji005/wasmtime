@@ -108,10 +108,11 @@ def main():
                     FD_WRITE_M1_IMMUTABLE_SPEC_MANIFEST=str(CONSTRUCTOR),
                     FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(data.relative_to(ROOT))]))
 
-    def attempt(name):
+    def attempt(name, expected=1):
         output = OUTPUT / name
         output.mkdir(exist_ok=True)
-        case = {"name": name, "source_sha256": sha(data.read_bytes()), "runs": []}
+        case = {"name": name, "source_sha256": sha(data.read_bytes()),
+                "expected_checked": expected, "runs": []}
         report["cases"].append(case)
         for mode in ("ordinary", "flux"):
             env = dict(base_env, FD_WRITE_M1_MODE=mode, FD_WRITE_M1_CASE_OUTPUT=str(output))
@@ -122,7 +123,7 @@ def main():
             if mode == "ordinary" and code:
                 raise RuntimeError(name + ": ordinary Rust compilation failed")
             if mode == "flux":
-                case["status"] = classify(code, log, 1)
+                case["status"] = classify(code, log, expected)
                 case["summaries"] = SUMMARY.findall(log)
                 if CRASH.search(log) or case["status"] not in (
                     "positive-checked-mutations-required", "open-refinement-obligation"
@@ -150,6 +151,31 @@ def main():
                     or "slice::from_raw_parts(extent.ptr, usize::MAX)" not in log):
                 raise RuntimeError("Oversized constructor length was not rejected")
             report["status"] = "transformed-accessor-conditional-M1-open"
+            constructor_call = "        unsafe { slice::from_raw_parts(extent.ptr, extent.len) }"
+            checked_call = ("        let bytes = unsafe { slice::from_raw_parts(extent.ptr, extent.len) };\n"
+                            "        fd_write_vm_assert(bytes.len() == extent.len);\n"
+                            "        bytes")
+            helper = ("\n#[cfg_attr(flux, flux::sig(fn(bool[true])))]\n"
+                      "fn fd_write_vm_assert(_: bool) {}\n")
+            if transformed.count(constructor_call) != 1:
+                raise RuntimeError("Missing constructor comparison anchor")
+            instrumented = transformed.replace(constructor_call, checked_call, 1) + helper
+            data.write_text(instrumented)
+            exact, _ = attempt("exact-length", expected=2)
+            if exact["status"] == "positive-checked-mutations-required":
+                data.write_text(instrumented.replace(
+                    "slice::from_raw_parts(extent.ptr, extent.len)",
+                    "slice::from_raw_parts(extent.ptr, 0)", 1
+                ))
+                wrong, log = attempt("zero-length", expected=2)
+                if (wrong["status"] != "open-refinement-obligation"
+                        or "a precondition cannot be proved" not in log
+                        or "fd_write_vm_assert(bytes.len() == extent.len)" not in log):
+                    raise RuntimeError("Zero-length constructor was not rejected at the helper")
+                report["exact_length"] = "instrumented equality checked under bridge and constructor"
+            else:
+                report["exact_length"] = "instrumented equality remains open"
+            data.write_text(transformed)
         else:
             report["status"] = "transformed-accessor-open"
             report["mutation"] = "not attempted: positive did not pass"
