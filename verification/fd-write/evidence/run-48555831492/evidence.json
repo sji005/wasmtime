@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48555831492",
+  "source_revision": "b4a6a5367a700ab7266436e84f5d9c727ab1bbce",
+  "environment": "untrusted numeric carrier checked one body; missing-capacity construction rejected; no VM bridge or M1 proof",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16409888955,
+      "sha256": "2e08d47d07ce1db9ce1955cbb6515b9d58ce3c447d5f5da6c3770826f271028e"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16411161098,
+      "sha256": "b0d1b8b7ed1931234735469e13f238baa17f2941a97de120b250dcbbb3e817ab"
+    }
+  ]
+}

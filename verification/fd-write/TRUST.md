@@ -40,6 +40,15 @@ contract makes no allocation, capacity, provenance, lifetime or identity
 claim. Its control gate and specification hash must pass before it is loaded
 into the separate original-text diagnostic cases.
 
+The user approved testing a separate diagnostic-only VM allocation bridge.
+The planned snapshot bridge assumes its store/instance/index lookup supplies
+the live, initialized, stable unshared allocation and extent for the borrowed
+receiver. It also assumes the associated numeric pointer and size conditions.
+The bridge is trusted rather than verified, is not used in production, and
+does not establish that the original accessor or allocator satisfies these
+obligations. Its numeric-carrier and immutable-constructor controls must
+pass before the transformed accessor is checked.
+
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem
 confinement are excluded. This is a scoped memory-isolation investigation.

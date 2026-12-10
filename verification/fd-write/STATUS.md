@@ -34,6 +34,17 @@ represent a pointer and its matching byte length together in a refined
 carrier. A positive must check before a missing-capacity construction is
 tried. This numeric experiment establishes no VM identity or Rust validity.
 
+[Run 48555831492](https://github.com/sji005/wasmtime/actions/runs/48555831492)
+checked the untrusted carrier construction (one checked, zero trusted, zero
+ignored, zero constraints). Removing its capacity premise compiled as Rust
+and failed E0999 at carrier construction. Four integration tests passed.
+[Evidence](evidence/run-48555831492/) has the digest-verified artifacts.
+The next separate snapshot tests the approved trusted bridge around the actual
+store/instance/index lookup, with an oversized-constructor mutation. The
+bridge assumes rather than proves allocation identity, extent, provenance,
+initialization and lifetime; the transformed accessor is not the original
+body and cannot close M1.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)

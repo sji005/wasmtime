@@ -1,0 +1,16 @@
+warning: fields `ptr` and `len` are never read
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/missing-capacity/probe.rs:6:5
+  |
+3 | pub struct Extent {
+  |            ------ fields in this struct
+...
+6 |     ptr: *const u8,
+  |     ^^^
+7 |     #[cfg_attr(flux, flux::field(usize[n]))]
+8 |     len: usize,
+  |     ^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

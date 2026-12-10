@@ -1,0 +1,115 @@
+{
+  "claim": "Numeric carrier representation only; no trusted bridge or VM proof",
+  "source_revision": "b4a6a5367a700ab7266436e84f5d9c727ab1bbce",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "limitations": "No allocation identity, provenance, initialization, lifetime, store ownership or unshared-memory relationship is established.",
+  "status": "numeric-carrier-controlled-VM-open",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "4e012912704d3ee45ab5912ca5502759d7a0833fb30ae1d7b563a36e3196ce6d",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/positive/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "exit_code": 0,
+      "refinement_rejection": false
+    },
+    {
+      "name": "missing-capacity",
+      "source_sha256": "992b7faa4dd66bfc5177e8e952160fecb1eed73ef9ff528fa525833ddbb1d20b",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/missing-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/missing-capacity/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/missing-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/missing-capacity/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vm-bridge-shape/missing-capacity/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "summaries": [],
+      "exit_code": 1,
+      "refinement_rejection": true
+    }
+  ]
+}

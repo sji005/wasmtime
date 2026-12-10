@@ -6,7 +6,7 @@ import os
 import platform
 import subprocess
 
-from m1_probe import CRASH, FLAGS, ROOT, SUMMARY, TARGET, run, save, sha
+from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, run, save, sha
 
 OUTPUT = ROOT / "artifacts/fd-write/vm-bridge-shape"
 SOURCE = """
@@ -44,6 +44,7 @@ def main():
         "source_revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
+        "probe_sha256": sha((HERE / "check_vm_bridge_shape.py").read_bytes()),
         "flags": FLAGS,
         "limitations": "No allocation identity, provenance, initialization, lifetime, "
                        "store ownership or unshared-memory relationship is established.",
