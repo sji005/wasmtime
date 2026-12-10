@@ -1,0 +1,9 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-constructor/positive/probe.rs:12:14
+   |
+12 |     unsafe { std::slice::from_raw_parts(start, width) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,27 +1,48 @@
 # fd_write execution checkpoint
 
-## M1 constructor and VM extent frontiers remain open
+## Constructor and VM-forwarding gaps separated; 33 binding scenarios pass
 
 [Run 48520900450](https://github.com/sji005/wasmtime/actions/runs/48520900450),
-source `755f33ad12d7e7a3f721e69335d7cfb01063a91b`, passed M0 and independent
-integration (four tests, including 14 additional metadata/fuel/result-ordering
-cases). The runner's rustfmt patch was nonempty and has been applied separately.
+source 755f33ad12d7e7a3f721e69335d7cfb01063a91b, passed preservation, M0,
+inherited specialized metadata arithmetic/controls and independent integration.
+All four regression tests passed, covering 33 scenarios. The 14 new M1 cases
+confirmed metadata/result alignment, zero-count behavior, first-nonempty
+stopping, bad-descriptor/error ordering, fuel exhaustion and exact fuel.
+The runner formatting patch is archived and applied in the continuation.
 
-The borrowed-slice identity checked one body, with zero trusted or ignored,
-and Flux rejected its Rust-compilable wrong-length mutation. The immutable
-constructor's weak isize bound checked one body, with zero trusted or ignored;
-no negative control established its strength. Its exact source-length
-postcondition failed E0999 at `core::slice::from_raw_parts(...)`, despite the
-input borrow supplying Rust validity and lifetime. The exact-length mutation
-was not attempted.
+| Diagnostic | Observed result |
+| --- | --- |
+| Exact borrowed-slice identity | 1 checked, 0 trusted, 0 ignored; wrong-length Rust control rejected by Flux |
+| Borrow-based immutable reconstruction, weak isize bound | 1 checked, 0 trusted, 0 ignored; 1 constraint; no negative control |
+| Same reconstruction, exact input length | Ordinary Rust passed; E0999 at from_raw_parts result postcondition |
+| Original-text VM lookup comparison, without slice construction | Ordinary Rust passed; E0999 at expected == definition.current_length() |
+| Generic GuestPtr::add annotation | Mismatched sorts: associated Pointee::Pointer sort is not resolved to the arithmetic sort |
 
-The VM forwarding snapshot compiled as Rust; its four-body combined group
-failed E0999 at `expected == definition.current_length()` and produced no
-passing checked-body summary. This is separate from the constructor gap; no
-atomic stability, VM identity, or local helper was assumed. The environment
-job remains failed and M1 remains open. See [M1_EXTENT.md](M1_EXTENT.md).
-Both archives and selected logs were digest-verified and retained in
-[evidence/run-48520900450](evidence/run-48520900450/).
+The reconstruction takes a real &[u8] and ties the output lifetime to it, so
+the constructor diagnostic does not depend on manufacturing validity from a
+numeric address. Its exact positive failed; no constructor mutation was run.
+The separate VM snapshot selected len, internal_data_size, current_length
+and an untrusted comparison caller. The failing group has no passing summary;
+do not claim four accepted bodies. Neither experiment crashed the checker.
+
+Thus adding only a constructor length specification could not establish the
+matching stable VM extent. Conversely, VM forwarding alone cannot recover
+the missing primitive result relation. Generic-pointer sort resolution is a
+third, separate specification/checker obstacle, not an arithmetic rejection.
+All production bodies and trusted boundaries remain unchanged. M1 is open.
+
+Full digest-verified archives and selected sources/logs are retained in
+[evidence/run-48520900450](evidence/run-48520900450/). SHA-256: environment
+902a0969aa44f55462d80d70e1911ade6408d514026a8e816704cd942dcfc233;
+integration 05eeee55011d279c17cdcfcce9d1eab47dd4cc60987360d22fe491ee66e02548.
+The immutable primitive proposal is written in
+[IMMUTABLE_SLICE_CONTRACT_REVIEW.md](IMMUTABLE_SLICE_CONTRACT_REVIEW.md);
+it is unimplemented and would require the plan's boundary discussion.
+
+The next independent M1 check isolates the exact original consume_fuel body
+in a full WASI snapshot and tests its subtraction guard. It adds no production
+annotation or trusted specification. A missing-guard mutation runs only after
+the positive passes and must be Rust-compilable and rejected for underflow.
 
 ## Generic GuestPtr addition diagnostic: associated sort remains open
 

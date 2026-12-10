@@ -65,7 +65,8 @@
       "sink": "GuestMemory::read",
       "trust": "T-CORE",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48520900450: original-binding fuel, metadata alignment/error ordering and first-nonempty stopping cases pass; universal original-loop proof remains open"
     },
     {
       "id": "W06",
@@ -79,7 +80,7 @@
       "trust": "T-CORE,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Runs 48519947627 and 48520697322: generic GuestPtr::add snapshot annotations fail mismatched associated-pointer sorts before body checking, even with method bounds repeated on impl. Earlier specialized arithmetic checked; exact success, generic iterator, generated reader and typed loads remain open"
+      "latest_evidence": "Run 48520900450: inherited specialized arithmetic/controls pass and generated Ciovec layout matches; generic GuestPtr::add annotation has mismatched associated-pointer sort; generated typed-reader composition remains open"
     },
     {
       "id": "W07",
@@ -171,7 +172,8 @@
       "sink": "atomic store",
       "trust": "T-CORE,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48520900450: original-binding exact-fit/misaligned result, zero-count and errno-with-invalid-result cases pass with whole-memory comparisons; generated typed store proof remains open"
     },
     {
       "id": "W14",

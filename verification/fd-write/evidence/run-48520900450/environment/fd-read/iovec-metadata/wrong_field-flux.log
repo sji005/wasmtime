@@ -1,0 +1,15 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_field.rs:41:5
+   |
+41 |     Some((start as usize..second as usize, start as usize..end))
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_field.rs:32:155
+   |
+32 | ... r.end == start + 4 && r.end <= len}, Range<usize>{r: r.start == start + 4 && r.end == start + 8 && r.end <= len})>[start % 4 == ...
+   |                                                          ^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

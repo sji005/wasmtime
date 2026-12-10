@@ -39,7 +39,7 @@ Four integration tests, including 14 additional original-binding boundary
 cases, passed. No new primitive/trust specification is authorized or added.
 Both frontiers remain open; see [STATUS.md](STATUS.md) for the exact scope.
 
-Latest checkpoint: run 48513013948 completed the immutable isolation request
+Earlier checkpoint: run 48513013948 completed the immutable isolation request
 using stock file globs on exact-text full-crate snapshots. M0 and independent
 P1 integration passed. len/data each completed their limited checks, while
 the explicit bool[true] comparison caller failed its postcondition normally.
