@@ -7,6 +7,14 @@ The complete hostcall theorem is open. This map groups all 33 inspected edges
 in [coverage.json](coverage.json); it is an inspection inventory, not a proof
 that the graph is complete. Source hashes are in [sources.json](sources.json).
 
+The selected VM allocation boundary was subsequently approved. Its exact four
+trusted observations and producer premise are inventoried in
+[vm_allocation_contract.json](vm_allocation_contract.json). The implementation
+is undergoing compiler and mutation checks; the earlier results below remain
+historical until new evidence is recorded. Components 2–4 and 10 are the active
+targets. No runtime body, shared-memory scope or proof flag changes with this
+approval.
+
 ## Reading the path
 
 ```text
@@ -96,7 +104,12 @@ constructor contract; runs 48440003420 and 48441399449 checked its positive and
 negative controls and a real slice/expect model. Components 3–4/L03 now reflect
 those results. [SLICE_CONTRACT_REVIEW.md](SLICE_CONTRACT_REVIEW.md) records the
 accepted primitive scope; [VM_ALLOCATION_CONTRACT_REVIEW.md](VM_ALLOCATION_CONTRACT_REVIEW.md)
-records the separate, unimplemented next boundary decision.
+records the separately approved VM allocation boundary. Its original forwarding
+and Wasmtime-enabled validator checks are now in progress. The machine model
+indexes the borrowed store's allocation map by instance identity and memory
+index. The map's stability/generation, allocation validity, and the producer
+that supplies this witness remain explicit assumptions. Local range checks and
+forwarding remain proof obligations.
 
 Try annotations on unchanged production bodies first. Keep stock pinned Flux,
 strict overflow and raw-dereference restrictions. Keep unchecked bodies open.

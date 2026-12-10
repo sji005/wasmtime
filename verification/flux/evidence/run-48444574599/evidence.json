@@ -1,0 +1,12 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48444574599",
+  "source_revision": "d0efeac5238a406ab2d98b51c2ddbff1c6634512",
+  "job_id": 148804757219,
+  "artifact_id": 16353408785,
+  "artifact_sha256": "4162bf7fca03497f05762a8e8f344c1cec97f2a0b65ce06ff434bb44d08afcce",
+  "result": "Source-scope and existing constructor controls passed. New contract stopped at a detached tuple-struct declaration semicolon syntax error in crates/environ/src/types.rs. No new forwarding proof or mutation result established.",
+  "correction": "Removed the semicolon; no contract, body or proof-flag change.",
+  "checker": "unmodified pinned Flux",
+  "runtime_body_changes": [],
+  "proof_flag_changes": []
+}

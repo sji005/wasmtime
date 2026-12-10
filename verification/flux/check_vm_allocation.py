@@ -39,6 +39,14 @@ def selectors(snapshot=None):
 def wrap(arguments):
     compiler, *args = arguments
     crate = args[args.index('--crate-name') + 1] if '--crate-name' in args else ''
+    # Flux-emitted dependency metadata references the injected spec crates.
+    # Ordinary downstream Rust invocations must be able to locate those same
+    # libraries; they do not acquire any new contract by adding search paths.
+    flux_sysroot = Path(os.environ.get('FLUX_SYSROOT', str(Path(os.environ.get('FLUX_HOME', str(Path.home()/'.flux')))/'sysroot')))
+    primitive = json.loads(Path(os.environ['FD_READ_PRIMITIVE_MANIFEST']).read_text())
+    search = sorted({flux_sysroot, Path(primitive['artifacts']['rmeta']).parent},key=str)
+    for directory in search:
+        args.extend(['-L','dependency='+str(directory)])
     if crate not in ('wasmtime_environ', 'wasmtime', 'wiggle'):
         return subprocess.run([compiler, *args], close_fds=False).returncode
     output = Path(os.environ['FD_READ_VM_OUTPUT']) / crate
@@ -48,17 +56,25 @@ def wrap(arguments):
         if len(matches) != 1:
             raise RuntimeError('Unexpected Wasmtime source-root invocation')
         args[matches[0]] = str(Path(os.environ['FD_READ_VM_SOURCE'])/'src/lib.rs')
+    if crate == 'wiggle' and 'FD_READ_SOURCE_COPY' in os.environ:
+        matches = [i for i,value in enumerate(args) if value.endswith('crates/wiggle/src/lib.rs')]
+        if len(matches) != 1:
+            raise RuntimeError('Unexpected Wiggle source-root invocation')
+        args[matches[0]] = str(Path(os.environ['FD_READ_SOURCE_COPY'])/'src/lib.rs')
+        if os.environ.get('FD_READ_PROBE_MODE') == 'ordinary':
+            command = [compiler,*args]
+            (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')
+            return subprocess.run(command,close_fds=False).returncode
     if crate == 'wasmtime' and os.environ.get('FD_READ_VM_MODE') == 'ordinary':
         command = [compiler, *args]
         (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')
         return subprocess.run(command,close_fds=False).returncode
     included = {'wasmtime_environ': 'def:__no_vm_origin_dependency_body_is_checked__',
                 'wasmtime': os.environ['FD_READ_VM_SELECTORS'],
-                'wiggle': 'def:validate_range'}[crate]
+                'wiggle': os.environ.get('FD_READ_PROBE_SELECTOR','def:validate_range')}[crate]
     command = ['flux', *args, *FLAGS, '-Ffull-compilation=on',
                *(f'-Finclude={s}' for s in included.splitlines()),
                '-Flog-dir=' + str(output / 'flux-log')]
-    primitive = json.loads(Path(os.environ['FD_READ_PRIMITIVE_MANIFEST']).read_text())
     command.append('-Zunstable-options')
     for kind in ('rmeta', 'rlib'):
         command.extend(['--extern', 'force:fd_read_file_primitive=' + primitive['artifacts'][kind]])
@@ -140,11 +156,16 @@ def main():
             log = result.stdout+result.stderr
             (OUTPUT/(mode+'.log')).write_text(log)
             report['runs'].append({'mode':mode,'command':command,'exit_code':result.returncode})
-            print('\n'.join(line for line in log.splitlines() if line.startswith(('error','summary.'))), flush=True)
+            lines = log.splitlines()
+            for i,line in enumerate(lines):
+                if line.startswith('error[E'):
+                    print('\n'.join(lines[max(0,i-1):i+14]),flush=True)
+                elif line.startswith('summary.'):
+                    print(line,flush=True)
             if result.returncode:
                 report['status'] = mode+'-failed'
                 return 3 if re.search('internal (?:compiler|flux) error|panicked at',log,re.I) else 1
-        summaries = re.findall(r'summary\.\s+(\d+) checked; (\d+) trusted; (\d+) ignored',log)
+        summaries = re.findall(r'summary\..*?(\d+) checked; (\d+) trusted; (\d+) ignored',log)
         report['positive_summaries'] = summaries
         if not any(int(checked) == 4 and int(ignored) == 0 for checked,_,ignored in summaries):
             raise RuntimeError('Expected all four original Wasmtime forwarding bodies to be checked')

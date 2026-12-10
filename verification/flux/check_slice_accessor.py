@@ -11,6 +11,7 @@ import subprocess
 from pathlib import Path
 
 from probe_original import HERE, ROOT, TARGET
+from check_vm_allocation import selectors as vm_selectors
 
 
 def main():
@@ -42,7 +43,8 @@ impl GuestPtr<[u8]> {
     wrapper = output / "rustc-wrapper"
     wrapper.write_text(
         "#!/usr/bin/env python3\nimport sys\nsys.path.insert(0, " + repr(str(HERE)) + ")\n"
-        "from probe_original import wrap\nsys.exit(wrap(sys.argv[1:]))\n",
+        + ("from check_vm_allocation import wrap\nsys.exit(wrap(sys.argv[1:]))\n" if args.with_wasmtime else
+         "from probe_original import wrap\nsys.exit(wrap(sys.argv[1:]))\n"),
         encoding="utf-8",
     )
     wrapper.chmod(0o755)
@@ -53,6 +55,8 @@ impl GuestPtr<[u8]> {
                FD_READ_PROBE_OUTPUT=str(output))
     env.pop("FLUX_DRIVER", None)
     env.pop("FLUX_COMPAT_RECEIPT", None)
+    if args.with_wasmtime:
+        env.update(FD_READ_VM_OUTPUT=str(output / 'dependencies'), FD_READ_VM_SELECTORS=vm_selectors())
     report = {
         "scope": f"Refactored Wiggle snapshot ({configuration}); dependency bodies unchecked",
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
