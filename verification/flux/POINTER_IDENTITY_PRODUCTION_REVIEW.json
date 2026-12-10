@@ -1,10 +1,21 @@
 {
-  "status": "user approved; exact reviewed production patch applied; verification pending",
+  "status": "user-approved exact patch applied; runtime tests passed; Flux stopped for user review at OpenMode macro crash",
   "application": {
     "approved": true,
     "patch_applied_without_implementation_changes": true,
     "compiler_unchanged": true,
     "source_guard": "passed: 31 frozen inputs, 59 attributes, 2 cumulative runtime-change records"
+  },
+  "applied_validation": {
+    "run_id": 48491984916,
+    "source_revision": "4fed5277f351268ab9ac8884650f0ed8f7cbc51b",
+    "baseline_identity_and_m0": "passed",
+    "wiggle_runtime_tests": "4 passed",
+    "generated_p1_runtime_tests": "2 passed",
+    "read_buffer_ordinary_rust": "passed",
+    "read_buffer_flux": "crash: InternalBitFlags versus <OpenMode as PublicFlags>::Internal at filesystem.rs:130",
+    "dependent_checks": "skipped",
+    "further_implementation_changes": "none; awaiting user review"
   },
   "validation": {
     "git_apply_check": "passed",

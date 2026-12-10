@@ -1,5 +1,34 @@
 # Execution checkpoint
 
+## Refactor applied; stopped at stock-Flux OpenMode failure
+
+[Run 48491984916](https://github.com/sji005/wasmtime/actions/runs/48491984916)
+tested source 4fed5277f351268ab9ac8884650f0ed8f7cbc51b. Compiler/standard
+metadata identity, strict M0 and existing constructor controls passed.
+All four Wiggle memory regressions passed, including explicit-helper empty,
+alignment, error-order and write-boundary cases. Both generated P1 tests
+passed, exercising stdin/metadata/result-alias cases and direct/worker reads.
+The full P1 crate also compiled as ordinary Rust for the ReadBuffer gate.
+
+The first production ReadBuffer Flux positive did not establish a proof.
+Flux reported a possible out-of-bounds access in the bitflags macro at
+crates/wasi/src/filesystem.rs:130, then crashed at
+flux-refineck/src/type_env/place_ty.rs:917:47 with an internal subtyping error:
+`InternalBitFlags` versus `<OpenMode as PublicFlags>::Internal`.
+This is recorded as a checker limitation, not a semantic mutation rejection
+or a demonstrated runtime defect. No ReadBuffer identity proof is claimed.
+
+The gate stopped immediately. Its five semantic mutations, subsequent VM,
+range/accessor and exact-count checks were skipped. No implementation change,
+compiler edit, flag relaxation or trust expansion followed the failure.
+The user was shown the diagnostic; another production workaround needs review.
+OpenMode is public and re-exported, so a replacement must preserve its public
+bitmask behavior/API; other bitflags definitions may share this limitation.
+
+Complete artifact and selected exact invocation/log/identity records are in
+evidence/run-48491984916; artifact SHA-256:
+`af9570e6ccc52a857aa7676c0f83d8cea488ec0ece8c6fc9fd991c7566741f95`.
+
 ## Approved scalar-payload production refactor applied; validation pending
 
 The user approved POINTER_IDENTITY_PRODUCTION_REVIEW.patch and instructed

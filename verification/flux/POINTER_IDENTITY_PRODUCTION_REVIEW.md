@@ -1,7 +1,7 @@
 # Proposed production workaround for payload pointer identity
 
 **The user approved this exact production patch and it is now applied.
-Verification is pending. Flux, standard specifications, proof flags and trust
+Verification stopped at the OpenMode macro failure recorded below. Flux, standard specifications, proof flags and trust
 boundaries remain unchanged.**
 
 The complete proposed change is
@@ -146,3 +146,16 @@ checks; successful standalone ReadBuffer tests alone do not verify fd_read.
 If any new positive Flux check fails, retain the diagnostic, stop dependent
 work and return to the user before changing the proposed runtime approach.
 Approval of this patch does not authorize changing Flux or proof restrictions.
+
+## First applied-code validation result
+
+Run 48491984916 passed compiler identity/M0/constructor controls, all four
+Wiggle memory regressions and both generated P1 tests. The actual P1 crate
+compiled as ordinary Rust. Flux then reported a macro-generated bounds
+obligation and crashed while comparing InternalBitFlags with
+<OpenMode as PublicFlags>::Internal at filesystem.rs:130.
+
+The ReadBuffer proof and mutations have not passed, and the accessor checks
+did not run. Implementation work stopped with the original approved patch
+intact. No further production workaround has been applied. See STATUS.md and
+evidence/run-48491984916 for the exact diagnostic and invocation.

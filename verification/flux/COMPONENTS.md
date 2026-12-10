@@ -11,8 +11,11 @@ The user-approved scalar-payload refactor is now applied exactly as reviewed.
 ReadBuffer (E34) carries concrete payload offset/count through fd_read, and
 Wiggle's new scalar helpers hold the original validation/copy operations.
 Two cumulative runtime changes and 59 Flux attributes are registered.
-Production verification and behavioral regressions are pending; earlier
-production bounds results describe the pre-refactor checkpoint.
+Four Wiggle and two generated P1 runtime tests passed in run 48491984916.
+The first production ReadBuffer Flux gate stopped at the OpenMode bitflags
+crash (L12); identity/mutation/accessor verification remains open. Earlier
+production bounds results describe the pre-refactor checkpoint. No further
+implementation change followed the failure.
 
 All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
@@ -118,6 +121,7 @@ a runtime defect or an unsupported compiler feature.
 | L09 | [selector diagnostics](evidence/run-48446300923/flux.log): Rust AST-lowering ICE querying a synthetic opaque lifetime | Source-position include matching reached a HIR node absent from its parent's children. | Existing name-based selection avoids this matcher. A mandatory four-body count and five mutations guard coverage. The pinned checker was not patched. |
 | L10 | [production tuple contract diagnostic](evidence/run-48450572442/flux.log): E0999 no field 0/1 on the Pointee::Pointer sort | Even GuestPtr<[u8]>'s refinement index retains an abstract associated sort in this annotation position. Direct tuple projection cannot express the exact helper contract there. | The associated-refinement attempt also failed at L11. Both exact targets are retained in pointer_identity.rs as open capability probes, not accepted production specifications or rejected semantic mutations. |
 | L11 | [associated-refinement diagnostic](evidence/run-48451318658/flux.log): E0999 mismatched sorts, expected unit | Pinned sort_of.rs maps Rust tuples to unit; a whole tuple behind the associated type does not become a pair of logical value indices. | Exact identity/count is unproved. Concrete per-component tuple controls are a separate capability test. See POINTER_IDENTITY_REVIEW.md for the source receipt and next checker/representation boundary; no additional trust or flag change has been adopted. |
+| L12 | [production ReadBuffer gate](evidence/run-48491984916/flux.log): filesystem.rs:130 bitflags OpenMode emits a bounds obligation and an ICE comparing InternalBitFlags with the PublicFlags::Internal associated type | Stock Flux did not complete the actual P1 crate check; ReadBuffer identity is not established. Ordinary Rust and six runtime regressions passed. | Stopped for user review. No new ignore/trust, feature exclusion, compiler patch or production repair. OpenMode is public/re-exported; a behavior/API-preserving production workaround needs separate review. |
 
 ## Continuation rule agreed December 9, 2026
 
