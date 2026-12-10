@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -18,9 +19,10 @@ from probe_original import ROOT, HERE, TARGET, FLAGS
 OUTPUT = ROOT / 'artifacts/fd-read/vm-allocation'
 
 
-def selectors():
-    source = 'crates/wasmtime/src/runtime/memory.rs'
-    text = (ROOT / source).read_text()
+def selectors(snapshot=None):
+    path = snapshot / 'src/runtime/memory.rs' if snapshot else ROOT / 'crates/wasmtime/src/runtime/memory.rs'
+    source = path.relative_to(ROOT).as_posix()
+    text = path.read_text()
     anchors = [
         '    pub(crate) fn internal_data_size(',
         '    pub fn len(&self) -> usize {',
@@ -41,6 +43,15 @@ def wrap(arguments):
         return subprocess.run([compiler, *args], close_fds=False).returncode
     output = Path(os.environ['FD_READ_VM_OUTPUT']) / crate
     output.mkdir(parents=True, exist_ok=True)
+    if crate == 'wasmtime' and 'FD_READ_VM_SOURCE' in os.environ:
+        matches = [i for i, value in enumerate(args) if value.endswith('crates/wasmtime/src/lib.rs')]
+        if len(matches) != 1:
+            raise RuntimeError('Unexpected Wasmtime source-root invocation')
+        args[matches[0]] = str(Path(os.environ['FD_READ_VM_SOURCE'])/'src/lib.rs')
+    if crate == 'wasmtime' and os.environ.get('FD_READ_VM_MODE') == 'ordinary':
+        command = [compiler, *args]
+        (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')
+        return subprocess.run(command,close_fds=False).returncode
     included = {'wasmtime_environ': 'def:__no_vm_origin_dependency_body_is_checked__',
                 'wasmtime': os.environ['FD_READ_VM_SELECTORS'],
                 'wiggle': 'def:validate_range'}[crate]
@@ -55,6 +66,55 @@ def wrap(arguments):
     (output/'compiler-invocation.json').write_text(json.dumps(command, indent=2)+'\n')
     result = subprocess.run(command, close_fds=False)
     return result.returncode
+
+
+def mutation_controls(env, report):
+    original = (ROOT/'crates/wasmtime/src/runtime/memory.rs').read_text()
+    mutations = [
+        ('removed-guard', 'if range.start > range.end || range.end > len {', 'if false {', 'into_range_mut'),
+        ('wrong-slice-length', '                range.len(),', '                range.len() / 2,', 'into_range_mut'),
+        ('wrong-memory', 'self.store[self.memory.instance].memory(self.memory.index)',
+         'self.store[self.memory.instance].memory(DefinedMemoryIndex::from_u32(0))', 'into_range_mut'),
+        ('wrong-observed-extent', 'self.memory.internal_data_size(self.store)',
+         'self.memory.internal_data_size(self.store) / 2', 'len'),
+        ('wrong-success', '        let definition = self.store[self.memory.instance].memory(self.memory.index);',
+         '        return Err(MemoryAccessError { _private: () });\n        let definition = self.store[self.memory.instance].memory(self.memory.index);', 'into_range_mut'),
+    ]
+    report['mutations'] = []
+    for name, before, after, method in mutations:
+        case_dir = OUTPUT/name
+        snapshot = case_dir/'wasmtime'
+        shutil.copytree(ROOT/'crates/wasmtime',snapshot,dirs_exist_ok=True)
+        start = original.index("impl<'a> MemoryRanges<'a> {")
+        if method == 'into_range_mut':
+            start = original.index('    fn into_range_mut(',start)
+        end = original.index('\n    }',start) if method == 'len' else len(original)
+        body = original[start:end]
+        assert body.count(before) == 1, 'Ambiguous mutation: '+name
+        mutated = original[:start]+body.replace(before,after)+original[end:]
+        (snapshot/'src/runtime/memory.rs').write_text(mutated)
+        (case_dir/'mutated-memory.rs').write_text(mutated)
+        case = {'name':name,'before':before,'after':after,'source_sha256_lf':hashlib.sha256(mutated.encode()).hexdigest(),'runs':[]}
+        report['mutations'].append(case)
+        mutant_env = dict(env,FD_READ_VM_SOURCE=str(snapshot),FD_READ_VM_OUTPUT=str(case_dir),FD_READ_VM_SELECTORS=selectors(snapshot))
+        for mode in ('ordinary','flux'):
+            mutant_env['FD_READ_VM_MODE'] = mode
+            command = ['cargo','rustc','--locked','--target',TARGET,'-p','wasmtime','--no-default-features',
+                       '--features','runtime,std','--lib','--','--cfg','fd_read_vm_' + name.replace('-','_')+'_'+mode]
+            run = subprocess.run(command,cwd=ROOT,env=mutant_env,text=True,capture_output=True,timeout=900)
+            log = run.stdout+run.stderr
+            (case_dir/(mode+'.log')).write_text(log)
+            case['runs'].append({'mode':mode,'command':command,'exit_code':run.returncode})
+            (OUTPUT/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+            if mode == 'ordinary' and run.returncode:
+                raise RuntimeError('Mutation must compile as ordinary Rust: '+name)
+            if mode == 'flux':
+                if re.search(r'unsupported|not supported|internal (?:compiler|flux) error|panicked at|timed out',log,re.I):
+                    raise RuntimeError('Checker limitation is not a mutation rejection: '+name)
+                if not run.returncode or 'error[E0999]: refinement type error' not in log:
+                    raise RuntimeError('Expected a refinement rejection: '+name)
+        case['status'] = 'rust-valid-refinement-rejection'
+        print(name+': '+case['status'],flush=True)
 
 
 def main():
@@ -84,7 +144,14 @@ def main():
             if result.returncode:
                 report['status'] = mode+'-failed'
                 return 3 if re.search('internal (?:compiler|flux) error|panicked at',log,re.I) else 1
-        report['status'] = 'positive-checked-controls-pending'
+        summaries = re.findall(r'summary\.\s+(\d+) checked; (\d+) trusted; (\d+) ignored',log)
+        report['positive_summaries'] = summaries
+        if not any(int(checked) == 4 and int(ignored) == 0 for checked,_,ignored in summaries):
+            raise RuntimeError('Expected all four original Wasmtime forwarding bodies to be checked')
+        if not any(int(checked) == 1 and int(ignored) == 0 for checked,_,ignored in summaries):
+            raise RuntimeError('Expected original Wasmtime-enabled validator to be checked')
+        mutation_controls(env,report)
+        report['status'] = 'original-forwarding-and-validator-checked-five-mutations-rejected'
         return 0
     finally:
         (OUTPUT/'result.json').write_text(json.dumps(report,indent=2)+'\n')

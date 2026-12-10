@@ -230,7 +230,7 @@
   "crates/environ/src/types.rs": [
     {
       "anchor": "pub struct DefinedMemoryIndex(u32);\n",
-      "annotation": "#[cfg_attr(flux, flux::specs {\n    #[refined_by(index: int)]\n    struct DefinedMemoryIndex(u32[index]);\n})]\n"
+      "annotation": "#[cfg_attr(flux, flux::specs {\n    #[refined_by(index: int)]\n    struct DefinedMemoryIndex(u32[index])\n})]\n"
     }
   ]
 }
