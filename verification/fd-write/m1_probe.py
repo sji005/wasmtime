@@ -220,7 +220,7 @@ def discover(hir, package, methods):
         if len(witness) != 1:
             raise RuntimeError("Missing unique extent-witness HIR owner")
         all_paths = [re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1] for x in owners]
-        exact_impl_owner = impls[0]
+        exact_impl_owner = impls[0].split("::", 1)[1]
         exact_paths = []
         for method in methods:
             candidates = sorted({
