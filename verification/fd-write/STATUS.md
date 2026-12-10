@@ -25,6 +25,13 @@ passed; the environment job remains failed with M1 open. Full digest-verified
 [evidence](evidence/run-48549783606/) is retained. No new Vec specification
 or copy-effect assumption was introduced.
 
+## Stream partition diagnostic
+
+The next runner-only snapshot checks that the two `split_at` result lengths
+partition the current input length. A duplicated-slice mutation must compile
+and fail at the untrusted Boolean helper after a positive. This adds no trust
+contract and does not establish contiguity, byte contents, ownership or M3.
+
 ## Approved VM bridge diagnostic
 
 The user approved designing and testing a diagnostic-only trusted bridge

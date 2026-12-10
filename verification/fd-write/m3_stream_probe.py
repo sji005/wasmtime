@@ -169,6 +169,26 @@ def main():
                     report["progress"] = "remainder decreases on each entered iteration; liveness remains open"
                 else:
                     report["progress"] = "strict decrease remains open"
+                partition = (
+                    "            fd_write_m3_assert(chunk.len() == bytes.len() - rest.len());\n"
+                )
+                partition_instrumented = text.replace(anchor, anchor + partition, 1) + helper
+                included.write_text(partition_instrumented)
+                partitioned, _ = attempt("partition-lengths", expected=2)
+                if partitioned["status"] == "positive-checked-mutations-required":
+                    included.write_text(partition_instrumented.replace(
+                        anchor, "            let (chunk, rest) = (bytes, bytes);\n", 1
+                    ))
+                    wrong, log = attempt("duplicate-partition", expected=2)
+                    if (wrong["status"] != "open-refinement-obligation"
+                            or "a precondition cannot be proved" not in log
+                            or "fd_write_m3_assert(chunk.len() == bytes.len() - rest.len())" not in log):
+                        raise RuntimeError("Duplicated partition was not rejected at the assertion")
+                    report["partition"] = (
+                        "split lengths partition the input; contiguity and copy effects remain open"
+                    )
+                else:
+                    report["partition"] = "split-length partition remains open"
                 copy = "Vec::from(chunk)"
                 assert text.count(copy) == 1
                 copy_expr = ("{ let owned = Vec::from(chunk); "
