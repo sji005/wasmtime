@@ -32,11 +32,12 @@ is not an approved specification. No new primitive contracts are added here.
 
 ## Continuation checkpoint: December 10, 2026
 
-The next experiment separates the two extent frontiers described in
-[M1_EXTENT.md](M1_EXTENT.md), using existing specifications and exact-text
-snapshot relocation only. It also exercises 14 additional original-binding
-metadata/fuel/result boundary cases. No new primitive/trust specification is
-authorized or added by this continuation. Runner outcomes are pending.
+Run 48520900450 separated the two extent frontiers described in
+[M1_EXTENT.md](M1_EXTENT.md). The borrowed-slice identity/control passed, but
+the exact immutable constructor and VM lookup witness each failed E0999.
+Four integration tests, including 14 additional original-binding boundary
+cases, passed. No new primitive/trust specification is authorized or added.
+Both frontiers remain open; see [STATUS.md](STATUS.md) for the exact scope.
 
 Latest checkpoint: run 48513013948 completed the immutable isolation request
 using stock file globs on exact-text full-crate snapshots. M0 and independent

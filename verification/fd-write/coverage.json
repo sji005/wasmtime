@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48513013948: file-isolated len/data each checked 1 body with 0 ignored under existing weak contracts; explicit bool[true] extent witness and combined group fail E0999 at data().len() == len(); no crash, no mutation, exact extent/provenance open"
+      "latest_evidence": "Run 48520900450: exact immutable constructor fails E0999 even from a borrowed slice; separate VM lookup witness fails E0999 at matching length equality. No exact positive, constructor mutation, VM identity or M1 proof"
     },
     {
       "id": "W03",

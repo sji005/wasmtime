@@ -1,14 +1,27 @@
 # fd_write execution checkpoint
 
-## Next M1 diagnostic frontiers prepared
+## M1 constructor and VM extent frontiers remain open
 
-The continuation separates the exact immutable raw-constructor result from
-same-memory VM extent forwarding. m1_frontier.py checks a borrowed-slice
-identity/control pair, weak/exact immutable reconstruction, and four selected
-original-text VM forwarding/caller bodies. No new trusted primitive, local
-trust attribute, production edit or checker change. The original-binding test
-adds 14 M1 metadata/fuel/result-ordering cases. All results are pending Actions;
-see [M1_EXTENT.md](M1_EXTENT.md) for the exact scope and acceptance rules.
+[Run 48520900450](https://github.com/sji005/wasmtime/actions/runs/48520900450),
+source `755f33ad12d7e7a3f721e69335d7cfb01063a91b`, passed M0 and independent
+integration (four tests, including 14 additional metadata/fuel/result-ordering
+cases). The runner's rustfmt patch was nonempty and has been applied separately.
+
+The borrowed-slice identity checked one body, with zero trusted or ignored,
+and Flux rejected its Rust-compilable wrong-length mutation. The immutable
+constructor's weak isize bound checked one body, with zero trusted or ignored;
+no negative control established its strength. Its exact source-length
+postcondition failed E0999 at `core::slice::from_raw_parts(...)`, despite the
+input borrow supplying Rust validity and lifetime. The exact-length mutation
+was not attempted.
+
+The VM forwarding snapshot compiled as Rust; its four-body combined group
+failed E0999 at `expected == definition.current_length()` and produced no
+passing checked-body summary. This is separate from the constructor gap; no
+atomic stability, VM identity, or local helper was assumed. The environment
+job remains failed and M1 remains open. See [M1_EXTENT.md](M1_EXTENT.md).
+Both archives and selected logs were digest-verified and retained in
+[evidence/run-48520900450](evidence/run-48520900450/).
 
 ## Generic GuestPtr addition diagnostic: associated sort remains open
 

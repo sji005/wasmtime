@@ -1,0 +1,23 @@
+{
+  "run": "https://github.com/sji005/wasmtime/actions/runs/48520900450",
+  "source_revision": "755f33ad12d7e7a3f721e69335d7cfb01063a91b",
+  "artifacts": {
+    "environment.zip": {
+      "id": 16393270508,
+      "sha256": "902a0969aa44f55462d80d70e1911ade6408d514026a8e816704cd942dcfc233"
+    },
+    "integration.zip": {
+      "id": 16393185858,
+      "sha256": "05eeee55011d279c17cdcfcce9d1eab47dd4cc60987360d22fe491ee66e02548"
+    }
+  },
+  "verification": "Downloaded GitHub artifact ZIP bytes were SHA-256 checked against GitHub artifact metadata.",
+  "selected_files": [
+    "frontier/result.json",
+    "frontier/borrowed-identity-flux.log",
+    "frontier/borrowed-identity-wrong-length-flux.log",
+    "frontier/immutable-constructor-bound-flux.log",
+    "frontier/immutable-constructor-exact-flux.log",
+    "frontier/vm-lookup-flux.log"
+  ]
+}

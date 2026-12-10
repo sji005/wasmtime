@@ -59,3 +59,14 @@ the independent integration job repeat. The environment job remains failed
 while M1 is open, even if diagnostic collection completes normally. Archive
 the full artifacts with published digest verification and propose any new
 primitive/trust remedy only after inspecting the actual diagnostics.
+
+## Result
+
+Run 48520900450 checked the borrowed identity and rejected its wrong-length
+control. The weak constructor bound checked, but the exact constructor
+postcondition failed E0999 at `from_raw_parts`; the exact mutation was skipped.
+The VM lookup combined witness also failed E0999 at the equality, independently
+of the slice constructor. Both snapshots compiled as ordinary Rust, and no
+passing checked-body summary is available for the VM group. Four original
+binding tests passed, including the 14 new cases. These observations leave
+both extent relationships and M1 open.
