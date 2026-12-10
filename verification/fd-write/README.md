@@ -1,0 +1,53 @@
+# Original fd_write memory-isolation investigation
+
+Branch: `codex/fd-write-memory-isolation`, created from fd_read checkpoint
+`25eeac815c` on December 9, 2026. Production is inherited unchanged, including
+the fd_read experiment's Flux attributes. No fd_write proof is claimed.
+
+Read [PLAN.md](PLAN.md) for the theorem and milestones,
+[COMPONENTS.md](COMPONENTS.md) for the actual dependency path,
+[TRUST.md](TRUST.md) for assumptions, [STATUS.md](STATUS.md) for results, and
+[RUNNERS.md](RUNNERS.md) for execution and evidence rules.
+
+The initial target is WASI Preview 1 (`p1`, which enables `p2`), unshared
+memory, x86-64 Linux. Metadata reads, payload reads and the generated four-byte
+`nwritten` store all belong to the theorem. The implementation selects only
+the first nonempty ciovec. Files support direct and owned-buffer worker paths,
+including append; stdout/stderr use owned chunks of at most 4096 bytes.
+
+The dedicated [Actions workflow](../../.github/workflows/flux-fd-write.yml)
+runs on the personal fork, on pushes to this branch and manual dispatch.
+Compilation, tests, Flux checks and ABI expansion run on Ubuntu Actions
+runners. Local work is limited to source inspection, editing, Git operations
+and collecting remote evidence. No local compiler/solver installation is
+required. No upstream PR, issue or comment is part of this workflow.
+
+## Reuse from fd_read
+
+The existing [tool pins](../flux/pins.json), installer, solver build receipt
+checks and three positive/negative smoke controls are reused without changes.
+The separate patched compatibility driver is not used. M0 output is saved
+under `artifacts/fd-write/`; the shared solver installer also writes bootstrap
+receipts under `artifacts/fd-read/`. Both are uploaded by the new workflow.
+The reused smoke report retains historical fd_read labels and baseline hashes;
+the new fd_write manifest records the current inputs separately.
+
+Historical fd_read results remain in [../flux/STATUS.md](../flux/STATUS.md).
+They are evidence about specific bodies/configurations, not an fd_write proof.
+The new source manifest freezes the annotated parent checkpoint, while the
+old manifest retains the original pre-annotation baseline. The new guard also
+freezes inherited verification tooling and checks registered additions against
+the parent Git objects. No new production attributes are registered yet.
+
+## Current gates
+
+| Gate | What a pass establishes |
+| --- | --- |
+| Source scope | Frozen parent inputs and registered production attributes match |
+| Checker controls | Unmodified pinned Flux accepts three good functions and rejects three Rust-compilable mutations |
+| Ordinary compilation | Wiggle and WASI P1 compile for the chosen configuration |
+| ABI capture | Fresh P1 fd_write wrapper, Ciovec reader and both linker closures are preserved with source hashes |
+| Boundary regressions | Concrete original-binding effects agree with expected memory/output bytes |
+
+None of these gates establishes a production fd_write contract. All entries
+in the initial [coverage ledger](coverage.json) remain open or excluded.

@@ -1,0 +1,139 @@
+name: Original fd_write memory isolation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/fd-write-memory-isolation']
+    paths:
+      - 'verification/fd-write/**'
+      - 'crates/wasi/tests/fd_write_memory.rs'
+      - 'crates/wiggle/**'
+      - 'crates/wasi/src/**'
+      - 'crates/wasmtime/src/runtime/**'
+      - '.github/workflows/flux-fd-write.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fd-write-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  environment:
+    if: github.repository == 'sji005/wasmtime'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Preserve parent sources and record fd_write provenance
+        run: |
+          mkdir -p artifacts/fd-write
+          python3 verification/fd-write/check_sources.py | tee artifacts/fd-write/source-guard.log
+          python3 verification/fd-write/record_run.py
+          python3 -m py_compile verification/fd-write/*.py
+      - name: Install pinned Rust compiler
+        run: |
+          rustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools
+          rustup default nightly-2026-10-22
+      - name: Restore unmodified Flux and solvers
+        id: flux-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.flux/sysroot
+            ~/.cargo/bin/flux
+            ~/.cargo/bin/cargo-flux
+            ~/.cargo/bin/z3
+            ~/.cargo/bin/fixpoint
+            ~/.cache/fd-read-toolchain
+          key: flux-fd-read-ubuntu24-x64-${{ hashFiles('verification/flux/install.sh', 'verification/flux/pins.json', 'verification/flux/build_fixpoint.py', 'verification/flux/check_fixpoint_build.py') }}
+      - name: Bootstrap unchanged pinned checker on cache miss
+        if: steps.flux-cache.outputs.cache-hit != 'true'
+        run: bash verification/flux/install.sh
+      - name: Save toolchain and source-build receipts
+        if: steps.flux-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.flux/sysroot
+            ~/.cargo/bin/flux
+            ~/.cargo/bin/cargo-flux
+            ~/.cargo/bin/z3
+            ~/.cargo/bin/fixpoint
+            ~/.cache/fd-read-toolchain
+          key: ${{ steps.flux-cache.outputs.cache-primary-key }}
+      - name: Verify solver receipt and baseline driver identity
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/flux/check_fixpoint_build.py
+          find ~/.flux/sysroot -type f -name flux-driver -exec sha256sum {} \; > artifacts/fd-write/driver.sha256
+          test -s artifacts/fd-write/driver.sha256
+      - name: M0 unchanged positive and negative checker controls
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/flux/check_environment.py --output-dir artifacts/fd-write/environment
+      - name: Retain environment evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fd-write-environment
+          path: |
+            artifacts/fd-write
+            artifacts/fd-read/bootstrap
+          if-no-files-found: warn
+
+  integration:
+    if: github.repository == 'sji005/wasmtime'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - name: Preserve parent sources and record fd_write provenance
+        run: |
+          mkdir -p artifacts/fd-write
+          python3 verification/fd-write/check_sources.py | tee artifacts/fd-write/source-guard.log
+          python3 verification/fd-write/record_run.py
+      - name: Install matching compiler and Wasm targets
+        run: |
+          rustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt
+          rustup default nightly-2026-10-22
+          rustup target add wasm32-wasip1 wasm32-unknown-unknown
+      - name: Format fd_write regression source on the runner
+        run: |
+          rustfmt --edition 2024 crates/wasi/tests/fd_write_memory.rs
+          git diff -- crates/wasi/tests/fd_write_memory.rs > artifacts/fd-write/rustfmt.patch
+      - name: Compile original Wiggle and WASI P1 packages
+        run: |
+          cargo check --locked --target x86_64-unknown-linux-gnu -p wiggle --all-features 2>&1 | tee artifacts/fd-write/wiggle-check.log
+          cargo check --locked --target x86_64-unknown-linux-gnu -p wasmtime-wasi --no-default-features --features p1 2>&1 | tee artifacts/fd-write/wasi-check.log
+      - name: Run fd_write original-binding boundary regressions
+        run: |
+          cargo test --locked --target x86_64-unknown-linux-gnu -p wasmtime-wasi --no-default-features --features p1 --test fd_write_memory -- --nocapture 2>&1 | tee artifacts/fd-write/runtime-tests.log
+      - name: Capture fresh generated P1 fd_write glue
+        run: |
+          mkdir -p artifacts/fd-write/glue
+          cargo rustc --locked --target x86_64-unknown-linux-gnu -p wasmtime-wasi --no-default-features --features p1 --lib -- -Zunpretty=expanded > artifacts/fd-write/glue/wasi-expanded.rs 2> artifacts/fd-write/glue/expansion.log
+          python3 verification/fd-write/capture_glue.py artifacts/fd-write/glue/wasi-expanded.rs --output-dir artifacts/fd-write/glue
+      - name: Retain compilation, tests, expansion and formatting evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fd-write-integration
+          path: artifacts/fd-write
+          if-no-files-found: warn
