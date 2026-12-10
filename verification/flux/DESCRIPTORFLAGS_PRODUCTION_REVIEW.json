@@ -1,5 +1,5 @@
 {
-  "status": "USER-APPROVED exact DescriptorFlags patch applied; production verification pending",
+  "status": "exact approved DescriptorFlags patch applied; ordinary Rust/runtime passed; stopped at stock-Flux generated P0 Rights failure",
   "baseline_revision": "dfe7f3f662c043d47778c0b2de0f6ba0a34e5d7a",
   "target": "crates/wasi/src/filesystem.rs",
   "production_sha256_lf": "761039d1dc6ff2f7842d17d1d5fcd838a80202d605e53798cab92069016033c2",
@@ -52,8 +52,40 @@
     "production_sha256_lf": "cb657f5e9b870ac87cf207b2c62d335c3e655279c47576f9cddea893b668a558",
     "source_registration": "cumulative filesystem record extended; all earlier replacements and review hashes retained",
     "flux_unchanged": true,
-    "production_validation": "pending",
+    "production_validation": "ordinary Rust and six production runtime tests passed; stock Flux stopped at generated P0 Rights",
     "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
-    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+    "new_flux_runs": [
+      48547980431
+    ],
+    "commit_or_push": "003311e2a6d386c3eb87658d28ae7f0b9fc0f6d3 pushed to user fork branch"
+  },
+  "applied_validation": {
+    "run_id": 48547980431,
+    "job_id": 149157114656,
+    "artifact_id": 16407676355,
+    "url": "https://github.com/sji005/wasmtime/actions/runs/48547980431",
+    "source_revision": "003311e2a6d386c3eb87658d28ae7f0b9fc0f6d3",
+    "archive_sha256": "9c905a0f83dffe404a73117384d1d84bb5adbde93a57da0aaab91d030acee292",
+    "passed": [
+      "source scope: 31 frozen inputs, 34 edges, 59 attributes, 3 cumulative records",
+      "unchanged pinned driver and 11 standard artifacts",
+      "six baseline identity guard controls",
+      "M0 and slice-constructor positive/negative controls",
+      "synchronous runtime tests",
+      "4 production Wiggle runtime tests",
+      "2 generated P1 runtime tests",
+      "actual P1 ordinary Rust compilation for ReadBuffer positive"
+    ],
+    "failed": "first production ReadBuffer Flux positive: generated P0 Rights macro bounds obligation and associated Internal type ICE at p0.rs:26",
+    "skipped": "all five ReadBuffer mutation cases and every later verification step",
+    "proof_flags": [
+      "-Fcheck-overflow=strict",
+      "-Fallow-raw-deref=none",
+      "-Fstd-extern-specs=on",
+      "-Ffixpoint-timeout=30"
+    ],
+    "inspected_generator_sha256": "8c3aa3717b47b1a80d15c0b8ea63158add32e78c23fe2b0b9ee8cd23a2619a4b",
+    "conclusion": "stopped for user review; no completed production gate or ReadBuffer proof; no production, generator, checker or restriction change after failure"
   }
 }

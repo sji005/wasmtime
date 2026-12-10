@@ -28,6 +28,10 @@ The user then approved the exact OpenFlags patch, applied in 3455ae4. All six
 runtime tests and ordinary Rust compilation passed in run 48540287872;
 stock Flux now stops at DescriptorFlags (L15). No implementation change
 followed the new failure; the ReadBuffer proof remains open.
+The exact approved DescriptorFlags replacement is applied in 003311e.
+Ordinary Rust and six runtime tests passed in run 48547980431; stock Flux
+now fails in generated P0 Rights (L16). No generator or further runtime edit
+followed; no completed ReadBuffer proof.
 
 All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
@@ -190,9 +194,10 @@ unapplied concrete usize/mask-63 proposal. DESCRIPTORFLAGS_PRODUCTION_REVIEW.md
 contains the exact reviewed patch and isolated comparison: 339 values,
 114921 ordered pairs, 22 parser/name inputs and native metadata/const checks.
 All 64 known combinations are covered. The user subsequently approved this
-exact patch and hidden-hook removal. It is applied and registered with all
-earlier replacements/receipts preserved. Production verification is pending;
-no Flux or restriction change.
+exact patch and hidden-hook removal. It is applied in 003311e with earlier
+replacements/receipts preserved. Ordinary Rust and six runtime tests passed
+in run 48547980431. Stock Flux failed at generated P0 Rights (L16); no
+completed DescriptorFlags or ReadBuffer proof. No Flux/restriction change.
 
 ### 25. Platform descriptor-status adapters
 
@@ -203,6 +208,26 @@ REQUESTED_WRITE_SYNC. The DescriptorFlags proposal leaves these exact bodies,
 conditions and errors unchanged; preserving empty/set and bit values retains
 their output. This is compatibility inspection, not a Unix/Windows status
 verification theorem; the initial proof scope remains Linux/P1.
+
+### 26. Wiggle-generated WITX flags
+
+crates/wiggle/generate/src/types/flags.rs emits public flags with the WITX
+primitive representation and member-order bit constants through bitflags.
+It also emits Display, primitive/ABI TryFrom, From-to-primitive and GuestType
+size/align/read/write. Generated P0 Rights now causes L16. The generator was
+only inspected and hashed. GENERATED_FLAGS_FAILURE_REVIEW.md proposes concrete
+integer storage/direct masks with the complete API and guest ABI preserved.
+Broader public generated API and input freezing need separate review. No
+generator, trust, feature or compiler change was made.
+
+### 27. Preview 0 compatibility dependency in the P1 crate
+
+lib.rs includes p0 and p1 under the same p1 feature. P0's from_witx invocation
+at p0.rs:26 generates wasi_unstable types, including u64 Rights, and adapters
+to WasiP1Ctx. It is present in the actual P1 compilation and now blocks the
+ReadBuffer positive. It was not excluded. This is dependency/checking
+inventory, not a P0 theorem or expansion of the initial P1 proof scope.
+The recorded fd_read graph remains 34 edges.
 
 ## Error order, aliasing and lifetime obligations
 
@@ -240,7 +265,8 @@ a runtime defect or an unsupported compiler feature.
 | L12 | [production ReadBuffer gate](evidence/run-48491984916/flux.log): filesystem.rs:130 bitflags OpenMode emits a bounds obligation and an ICE comparing InternalBitFlags with the PublicFlags::Internal associated type | Stock Flux did not complete the actual P1 crate check; ReadBuffer identity is not established. Ordinary Rust and six runtime regressions passed. | The user separately approved the exact explicit OpenMode implementation and hidden-hook removal. It is applied in 13cf79e. Ordinary Rust and six production runtime tests passed; the next stock-Flux gate now fails at PathFlags (L13). No new ignore/trust, feature exclusion or compiler patch. |
 | L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-1 production replacement and hidden-hook removal. It is applied in 12936c5; ordinary Rust and six runtime tests passed. Stock Flux now stops at OpenFlags (L14). No Flux, trust or proof-flag change. |
 | L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-15 replacement and hidden-hook removal; applied in 3455ae4. Ordinary Rust and six runtime tests passed, then stock Flux failed at DescriptorFlags (L15). No Flux, trust or restriction change. |
-| L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms reported for the six-bit descriptor/status type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | Stopped; all five mutations and later checks skipped. DESCRIPTORFLAGS_PRODUCTION_REVIEW.md now records an exact unapplied mask-63 patch and differential ordinary-Rust evidence. No new runtime, checker, trust or restriction change. |
+| L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms reported for the six-bit descriptor/status type. Ordinary Rust and six runtime tests passed. No ReadBuffer proof. | User approved the exact mask-63 replacement and hidden-hook removal; applied in 003311e. Ordinary Rust/runtime checks passed, then stock Flux failed at generated P0 Rights (L16). No Flux/trust/restriction change. |
+| L16 | [ReadBuffer positive after approved DescriptorFlags repair](evidence/run-48547980431/flux.log): p0.rs:26 from_witx-generated Rights bounds obligation, then ICE comparing InternalBitFlags with Rights::PublicFlags::Internal | Same macro mechanisms now reported in a public generated u64 type. P0 is enabled by the current p1 gate. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No completed production gate. | Stopped; five mutations and later checks skipped. GENERATED_FLAGS_FAILURE_REVIEW.md records an unapplied production Wiggle generator proposal requiring broader API/guest-ABI review. No generator, Flux, trust or restriction change. |
 
 ## Continuation rule agreed December 9, 2026
 

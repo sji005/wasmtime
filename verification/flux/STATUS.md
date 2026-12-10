@@ -1,5 +1,43 @@
 # Execution checkpoint
 
+## DescriptorFlags runtime checks passed; stopped at generated P0 Rights failure
+
+[Run 48547980431](https://github.com/sji005/wasmtime/actions/runs/48547980431)
+tested source 003311e2a6d386c3eb87658d28ae7f0b9fc0f6d3 with all four exact
+approved filesystem flag replacements. Source scope passed: 31 frozen inputs,
+34 edges, 59 attributes and three cumulative records. Driver and 11 standard
+artifacts matched the pinned identity; six guard controls, M0, primitive
+loading and constructor controls passed. All four production Wiggle and both
+generated P1 runtime tests passed. The actual P1 library compiled as ordinary
+Rust for the ReadBuffer positive.
+
+Flux then failed in Rights emitted by wiggle::from_witx! at p0.rs:26:
+
+```text
+error[E0999]: assertion might fail: possible out-of-bounds access
+error: internal compiler error: crates/flux-refineck/src/type_env/place_ty.rs:917:47:
+Query(Bug { location: "crates/flux-infer/src/infer.rs:1142:22",
+msg: "incompatible base types: `InternalBitFlags` - `<Rights as PublicFlags>::Internal`" })
+```
+
+The same bitflags mechanisms now arise in generated bindings. The former
+DescriptorFlags error is absent, but this aborted invocation establishes no
+completed DescriptorFlags or ReadBuffer proof. The positive exits 101; all
+five mutations and subsequent verification were skipped. Implementation work
+stopped; only evidence/review documentation followed. Flux and restrictions
+remain unchanged.
+
+lib.rs includes p0 under the existing p1 feature. Its public Rights has WITX
+representation u64. crates/wiggle/generate/src/types/flags.rs emits bitflags
+plus Display, integer conversions and GuestType code. A production generator
+remedy needs separate public API/guest-ABI review; no feature exclusion,
+generator edit or trust/ignore workaround was adopted.
+
+Artifact 16407676355 and exact logs/invocations/identity/report records are
+retained in evidence/run-48547980431. Archive SHA-256:
+`9c905a0f83dffe404a73117384d1d84bb5adbde93a57da0aaab91d030acee292`.
+GENERATED_FLAGS_FAILURE_REVIEW.md records the broader unapplied proposal.
+
 ## Approved DescriptorFlags patch applied; verification pending
 
 The user approved the exact DESCRIPTORFLAGS_PRODUCTION_REVIEW.patch,

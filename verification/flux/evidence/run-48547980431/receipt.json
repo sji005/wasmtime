@@ -1,0 +1,39 @@
+{
+  "run_id": 48547980431,
+  "job_id": 149157114656,
+  "artifact_id": 16407676355,
+  "url": "https://github.com/sji005/wasmtime/actions/runs/48547980431",
+  "source_revision": "003311e2a6d386c3eb87658d28ae7f0b9fc0f6d3",
+  "archive_sha256": "9c905a0f83dffe404a73117384d1d84bb5adbde93a57da0aaab91d030acee292",
+  "file_sha256": {
+    "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+    "compiler-invocation.json": "ae6da03bc789a809fe6bd30df22da9eddb4bf7872f6c51813a4ca74d9e8efd48",
+    "complete-artifact.zip": "9c905a0f83dffe404a73117384d1d84bb5adbde93a57da0aaab91d030acee292",
+    "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+    "flux.log": "2346354ce821922646c66db3575eae8e1841eda4c93495f3286c6cbfd4403716",
+    "job.log": "96bba13ac6f0f4633d3ad6ed5ebbb4b2d51d06e64e672c7b360c605b39191433",
+    "jobs.json": "21427aef5eafdac9566656781b6a05a250d8b696654a61bb3f1c5d6831963b2a",
+    "ordinary-compiler-invocation.json": "870f8d7df5d0b590f0a402aa8505b87ec0535f68bf5880d7822ead549b8b3cc5",
+    "read-buffer-result.json": "2d6de2f62396454aaf45672d2f5d51777e80340bda7d250c38c1249f87694831"
+  },
+  "passed": [
+    "source scope: 31 frozen inputs, 34 edges, 59 attributes, 3 cumulative records",
+    "unchanged pinned driver and 11 standard artifacts",
+    "six baseline identity guard controls",
+    "M0 and slice-constructor positive/negative controls",
+    "synchronous runtime tests",
+    "4 production Wiggle runtime tests",
+    "2 generated P1 runtime tests",
+    "actual P1 ordinary Rust compilation for ReadBuffer positive"
+  ],
+  "failed": "first production ReadBuffer Flux positive: generated P0 Rights macro bounds obligation and associated Internal type ICE at p0.rs:26",
+  "skipped": "all five ReadBuffer mutation cases and every later verification step",
+  "proof_flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "inspected_generator_sha256": "8c3aa3717b47b1a80d15c0b8ea63158add32e78c23fe2b0b9ee8cd23a2619a4b",
+  "conclusion": "stopped for user review; no completed production gate or ReadBuffer proof; no production, generator, checker or restriction change after failure"
+}

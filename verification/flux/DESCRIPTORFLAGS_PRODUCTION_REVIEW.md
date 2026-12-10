@@ -2,7 +2,9 @@
 
 Prepared at `dfe7f3f662c043d47778c0b2de0f6ba0a34e5d7a`. **The user approved
 the exact patch, including hidden-hook removal. It is applied and registered;
-production verification is pending. Flux and restrictions remain unchanged.**
+ordinary Rust and six runtime tests passed in run 48547980431. Stock Flux then
+stopped at generated P0 Rights; no completed proof is claimed. Flux and
+restrictions remain unchanged.**
 The complete one-file change is [DESCRIPTORFLAGS_PRODUCTION_REVIEW.patch](DESCRIPTORFLAGS_PRODUCTION_REVIEW.patch).
 [The receipt](DESCRIPTORFLAGS_PRODUCTION_REVIEW.json) records its hashes and
 the unchanged caller-source hashes. Only the DescriptorFlags macro is replaced.
