@@ -53,6 +53,15 @@ encoded and checked. A numeric address alone cannot create these permissions.
 No local accessor, bounds helper, VM lookup or entire hostcall would become
 trusted under this proposal.
 
+The pinned slice as_ptr specification preserves alignment, non-nullness and
+byte capacity, but does not explicitly state an upper bound for address plus
+capacity. A sound constructor contract may therefore expose a further
+nonwrapping precondition even in the borrowed-slice diagnostic. Use an
+explicitly bounded isolated caller to test that premise; do not weaken the
+constructor contract to force the borrowed case green or silently strengthen
+as_ptr's trusted specification. Any separate primitive-spec extension needs
+its own recorded review.
+
 ## Acceptance before composition
 
 Require the exact borrowed-slice constructor to pass with the added primitive

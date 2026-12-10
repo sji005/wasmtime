@@ -1,5 +1,28 @@
 # fd_write execution checkpoint
 
+## Fuel path-normalization attempt: temporary-directory infrastructure failure
+
+[Run 48523987333](https://github.com/sji005/wasmtime/actions/runs/48523987333),
+source f0b9e8a6966a43d07dcb3aae25607f1a39732b63, passed ordinary compilation
+with compiler working directory `/`. Flux then panicked creating a temporary
+directory there: PermissionDenied at global_env.rs:80. This is an output-path
+infrastructure failure before the selection experiment produced a result,
+not a refinement rejection or recurrence of the bitflags type error. There
+was no positive fuel summary or mutation. Integration passed four tests /
+33 scenarios. Full digest-verified archives and logs are in
+[evidence/run-48523987333](evidence/run-48523987333/).
+
+The pinned flags source provides lean-dir, defaulting to `./`; global_env
+creates a temporary directory there even with Lean checking off. The next
+retry sets this existing output option to the absolute case artifact path.
+The source context, body, glob, checker and strict verification settings stay
+as in the last attempt. No permissions are changed. Ordinary compilation and
+the exact-count/underflow control gates still apply. See M1_EXTENT.md.
+
+SHA-256: environment
+1c4ebe7aa67d6a241d055ab9191dfb9db4d79f6507a769f56a2b0e25b3ebd56b;
+integration cc67b63c461a0c06e81006c042c83874b0c0b8097c335c9561d6fd74106bf4de.
+
 ## Full WASI fuel attempt stopped on unrelated macro selection
 
 [Run 48522957315](https://github.com/sji005/wasmtime/actions/runs/48522957315),

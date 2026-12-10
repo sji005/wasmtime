@@ -1,0 +1,138 @@
+{
+  "status": "built-controls-required",
+  "mode": "source-build",
+  "pins": {
+    "repository": "https://github.com/ucsd-progsys/liquid-fixpoint.git",
+    "revision": "0b924442ce26a8f270bffac18ba6295bc7411646",
+    "tree": "abb042f646e463088093342e0be091699fde7f71",
+    "stack_version": "3.7.1",
+    "stack_url": "https://github.com/commercialhaskell/stack/releases/download/v3.7.1/stack-3.7.1-linux-x86_64-bin",
+    "stack_sha256": "c9ba670e7efd3f3807528e60ad09667dd37eba3d941c7edf6ab09d938abc70a8",
+    "config_git_blobs": {
+      "stack.yaml": "f6ea86fa1849bb84478f666ead104098745a2aff",
+      "stack.yaml.lock": "19bdddd82389a2dbabbe084229556f089ee9c44f",
+      "cabal.project": "64ae3d9a2dc971467c60bc811a54f1500e5f1c12"
+    }
+  },
+  "commands": [
+    [
+      "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+      "--numeric-version"
+    ],
+    [
+      "git",
+      "init",
+      "--quiet",
+      "/tmp/fd-read-fixpoint-iowgzpm6/liquid-fixpoint"
+    ],
+    [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/ucsd-progsys/liquid-fixpoint.git"
+    ],
+    [
+      "git",
+      "fetch",
+      "--depth=1",
+      "origin",
+      "0b924442ce26a8f270bffac18ba6295bc7411646"
+    ],
+    [
+      "git",
+      "checkout",
+      "--detach",
+      "FETCH_HEAD"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    [
+      "git",
+      "hash-object",
+      "stack.yaml"
+    ],
+    [
+      "git",
+      "hash-object",
+      "stack.yaml.lock"
+    ],
+    [
+      "git",
+      "hash-object",
+      "cabal.project"
+    ],
+    [
+      "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+      "--no-terminal",
+      "--lock-file=error-on-write",
+      "build",
+      "--jobs=2",
+      "--copy-bins",
+      "--local-bin-path",
+      "/home/runner/.cargo/bin",
+      "liquid-fixpoint:exe:fixpoint"
+    ],
+    [
+      "git",
+      "status",
+      "--porcelain",
+      "--untracked-files=no"
+    ],
+    [
+      "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+      "--no-terminal",
+      "--lock-file=error-on-write",
+      "path",
+      "--compiler-exe"
+    ],
+    [
+      "/tmp/fd-read-fixpoint-iowgzpm6/stack-root/programs/x86_64-linux/ghc-tinfo6-9.10.1/bin/ghc-9.10.1",
+      "--numeric-version"
+    ],
+    [
+      "/tmp/fd-read-fixpoint-iowgzpm6/stack-root/programs/x86_64-linux/ghc-tinfo6-9.10.1/bin/ghc-9.10.1",
+      "--info"
+    ],
+    [
+      "/tmp/fd-read-fixpoint-iowgzpm6/stack",
+      "--no-terminal",
+      "--lock-file=error-on-write",
+      "ls",
+      "dependencies"
+    ],
+    [
+      "git",
+      "diff",
+      "--exit-code",
+      "HEAD"
+    ],
+    [
+      "/home/runner/.cargo/bin/fixpoint",
+      "--version"
+    ]
+  ],
+  "binary_equivalence_to_historical_archive": false,
+  "stack_version_output": "3.7.1",
+  "ghc_version": "9.10.1",
+  "ghc_sha256": "a344ccd0bdfe55a83af40dde707e5a9e55cc667080e599dd55851b76c78cf810",
+  "version_output": "Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.\nAll Rights Reserved.\n\nfixpoint 0.9.6.3.8 (0b924442ce26a8f270bffac18ba6295bc7411646)",
+  "solver_sha256": "bd4074c53e31972513a9fd6eb1caabf9d692e761a73a50c8f8c37b0ab610cd49",
+  "build_arguments": [
+    "--no-terminal",
+    "--lock-file=error-on-write",
+    "build",
+    "--jobs=2",
+    "--copy-bins"
+  ],
+  "target": "x86_64-unknown-linux-gnu",
+  "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+}

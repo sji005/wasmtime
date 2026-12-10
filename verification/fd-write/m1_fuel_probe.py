@@ -49,6 +49,7 @@ def main():
     wrapper.write_text("#!/usr/bin/env python3\nimport sys\nsys.path.insert(0, " + repr(str(HERE))
                        + ")\nfrom m1_probe import wrap\nsys.exit(wrap(sys.argv[1:]))\n")
     wrapper.chmod(0o755)
+    compiler_cwd = Path("/")
     report = {
         "claim": "Original-text consume_fuel subtraction guard only; full M1 remains open",
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -56,8 +57,8 @@ def main():
         "original_source_sha256": sha(original.encode()), "original_method_sha256": sha(method.encode()),
         "snapshot_source_sha256": sha(source.read_bytes()), "included_source_sha256": sha(included.read_bytes()),
         "selected_body": "WasiP1Ctx::consume_fuel", "expected_checked": 1,
-        "compiler_working_directory": "/",
-        "selection": "Stock file glob relative to /; absolute source/dependency/output paths. Foreign real-file macro definitions now normalize inside the working directory and must match the glob instead of being conservatively included.",
+        "compiler_working_directory": str(compiler_cwd),
+        "selection": "Stock file glob relative to / with absolute source/dependency/output paths and lean-dir in case artifacts. Real-file macro paths can normalize and must match the glob instead of being conservatively included.",
         "features": ["--no-default-features", "--features", "p1"],
         "production_runtime_changes": [], "new_trusted_specifications": [],
         "limitations": "Default contract only. Excluded callees remain unproved. No exact state-transition, array cost, error iff, pointer, guest-memory effect or full hostcall proof.",
@@ -69,8 +70,8 @@ def main():
     base_env = dict(os.environ, RUSTUP_TOOLCHAIN="nightly-2026-10-22", CARGO_INCREMENTAL="0",
                     CARGO_TERM_COLOR="never", RUSTC_WORKSPACE_WRAPPER=str(wrapper),
                     FD_WRITE_M1_CRATE="wasmtime_wasi", FD_WRITE_M1_SNAPSHOT=str(snapshot),
-                    FD_WRITE_M1_COMPILER_CWD="/",
-                    FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(included.relative_to(Path("/")))]))
+                    FD_WRITE_M1_COMPILER_CWD=str(compiler_cwd),
+                    FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(included.relative_to(compiler_cwd))]))
 
     def attempt(name):
         output = OUTPUT / name

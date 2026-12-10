@@ -90,3 +90,12 @@ the source-map working directory and excluded by the existing glob match.
 No checker code, trust attribute or production body changes. Require matching
 ordinary compilation, exactly one checked body, zero ignored and the normal
 missing-guard underflow control. Record actual compiler context separately.
+
+Run 48523987333 passed ordinary compilation with the explicit `/` context,
+but Flux attempted to create a temporary file there and stopped with
+PermissionDenied at global_env.rs:80. It yielded no fuel result or mutation.
+The retry retains the ordinary compiler context that already compiled and
+sets the stock lean-dir output path to the absolute case artifact directory,
+where Flux creates its temporary directory even when Lean checking is off.
+All source/dependency/output paths remain absolute and the glob is relative
+to `/`. This changes an output location, not verification mode or permissions.

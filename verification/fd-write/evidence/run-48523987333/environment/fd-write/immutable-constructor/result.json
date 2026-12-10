@@ -1,0 +1,49 @@
+{
+  "claim": "Isolated immutable constructor diagnostic, not a proof of Wasmtime or pointer validity",
+  "status": "open-constructor-postcondition",
+  "source_revision": "f0b9e8a6966a43d07dcb3aae25607f1a39732b63",
+  "source_sha256": "26e8659e678afb113a770e3bbcbf463485849804901744394a6ea35929b5cbe0",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "26e8659e678afb113a770e3bbcbf463485849804901744394a6ea35929b5cbe0",
+      "runs": [
+        {
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-constructor/positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-constructor/positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-constructor/positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-constructor/positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30"
+          ],
+          "exit_code": 1
+        }
+      ]
+    }
+  ],
+  "mutations": "not attempted: positive postcondition did not pass"
+}
