@@ -23,6 +23,10 @@ The Wiggle snapshot then overremoved methods between `as_slice_mut` and
 helpers. The isolation is now narrowed to remove only `as_slice_mut` and its
 associated docs/attribute, while retaining the rest of the implementation.
 
+The continuation run also exposed HIR owner-accounting ambiguity in the
+MemoryRanges snapshot. The next runner build requires exactly one isolated
+`len` and `data` owner plus the witness before it can count them as selected.
+
 ## December 10, 2026: isolated M1 run reached a normal refinement gate
 
 [Run 48505669317](https://github.com/sji005/wasmtime/actions/runs/48505669317)

@@ -221,11 +221,19 @@ def discover(hir, package, methods):
             raise RuntimeError("Missing unique extent-witness HIR owner")
         all_paths = [re.search(r" ~ ([^\n]+)\)$", x[0])[1].split("::", 1)[1] for x in owners]
         exact_impl_owner = impls[0]
-        matched = sorted({
-            path for path in all_paths
-            if path.startswith(exact_impl_owner + "::")
-            and path.rsplit("::", 1)[-1] in ("len", "data")
-        } | set(witness))
+        exact_paths = []
+        for method in methods:
+            candidates = sorted({
+                path for path in all_paths
+                if path.startswith(exact_impl_owner + "::")
+                and path.endswith("::" + method)
+            })
+            if len(candidates) != 1:
+                raise RuntimeError(
+                    f"Missing unique isolated MemoryRanges::{method} HIR owner: {candidates}"
+                )
+            exact_paths += candidates
+        matched = sorted(set(exact_paths) | set(witness))
         # Def names use the normal inherent impl's self type, not the HIR impl
         # number. Select only len, data and the verification witness.
         return [
