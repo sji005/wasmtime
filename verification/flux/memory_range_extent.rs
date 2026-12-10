@@ -78,3 +78,34 @@ pub unsafe fn raw_slice_constructor<'a>(start: *mut u8, width: usize) -> &'a mut
     // SAFETY: the caller supplies an initialized, exclusively borrowed region.
     unsafe { std::slice::from_raw_parts_mut(start, width) }
 }
+
+/// Conditional model of the original guard, pointer addition and Rust slice.
+/// # Safety
+/// The matching live, initialized allocation and exclusive borrow are supplied
+/// by the caller. This does not model or prove the production VM lookup.
+#[cfg(slice_success_probe)]
+#[cfg_attr(flux, flux::sig(fn(base: NonNull<u8>[@b, b, @n], len: usize{len == n && len <= isize::MAX}, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], ()>[r.start <= r.end && r.end <= len]))]
+pub unsafe fn memory_range_slice<'a>(
+    base: NonNull<u8>,
+    len: usize,
+    range: Range<usize>,
+) -> Result<&'a mut [u8], ()> {
+    if range.start > range.end || range.end > len {
+        return Err(());
+    }
+    let start = unsafe { base.as_ptr().add(range.start) };
+    unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+}
+
+/// # Safety
+/// The supplied snapshot describes the live exclusive allocation as above.
+#[cfg(slice_success_probe)]
+#[cfg_attr(flux, flux::sig(fn(&MemoryDefinitionSnapshot[@m], Range<usize>[@r]) -> usize[r.end - r.start] requires r.end <= m.extent && r.start <= r.end))]
+pub unsafe fn validated_slice_length(
+    definition: &MemoryDefinitionSnapshot,
+    range: Range<usize>,
+) -> usize {
+    let bytes = unsafe { memory_range_slice(definition.base, definition.current_length, range) }
+        .expect("range was validated");
+    bytes.len()
+}
