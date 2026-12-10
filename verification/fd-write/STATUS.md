@@ -1,6 +1,18 @@
 # fd_write execution checkpoint
 
-## December 10, 2026: isolated M1 runner staged
+## Immutable-only selection probe prepared
+
+The user authorized isolating immutable MemoryRanges checks using existing
+capabilities. The next Actions run uses stock file-glob selection on a labeled
+full-crate structural snapshot: exact len/data method text is relocated into
+included files, while all mutable methods remain present. Separate accessor,
+caller and combined invocations require exact checked counts. No production
+body, checker or trusted specification changes. See
+[M1_IMMUTABLE.md](M1_IMMUTABLE.md) for selection rationale and acceptance gates.
+The known Wiggle crash is not retried. Remote results are pending; no new
+passing contract or milestone is claimed.
+
+## Earlier December 10, 2026: isolated M1 runner staged
 
 The M1 runner is updated to create runner-only immutable snapshots:
 MemoryRanges removes mutable range siblings, while Wiggle removes

@@ -91,7 +91,14 @@ silent addition of VM, pointer, primitive or Option success assumptions.
 
 ## Staged runner implementation
 
-The M1 runner now creates two explicit runner-only diagnostic snapshots:
+The current workflow runs the file-glob immutable-only probe documented in
+[M1_IMMUTABLE.md](M1_IMMUTABLE.md). It retains every method in the copied
+crate and relocates exact len/data text to included files for stock selection.
+It separates each accessor, the caller and their combined group, requiring
+exact checked counts. The earlier removal/accessor diagnostic harness below
+is retained for reproducibility, but is not run by this continuation.
+
+The earlier M1 runner created two explicit runner-only diagnostic snapshots:
 
 - MemoryRanges snapshots retain immutable `len`/`data` and the extent witness
   while removing mutable range methods from the snapshot.
