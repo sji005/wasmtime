@@ -1,0 +1,84 @@
+{
+  "status": "APPLIED: user approved both exact patches including generated hidden-hook removal; stock-Flux verification pending",
+  "baseline_revision": "6bb6029e383feafe12080505be771612a6ae774b",
+  "source": "crates/wiggle/generate/src/types/flags.rs",
+  "original_source_sha256_lf": "8c3aa3717b47b1a80d15c0b8ea63158add32e78c23fe2b0b9ee8cd23a2619a4b",
+  "draft_source_sha256_lf": "6f37899d8ee59d0bf34a1f50ffe1890b1dfafbf163b963eb00fc44855966129f",
+  "patch_sha256": "b26e11b43a9af1f4d9af0909016644a1d8112d6908ce59a65616381cff96d1d6",
+  "scope": "only the emitted bitflags block; generator input/name/value construction and Display/conversion/GuestType suffix unchanged",
+  "inventory": {
+    "wasi_p0": 10,
+    "wasi_p1": 10,
+    "existing_wiggle_tests": 11,
+    "boundary_fixtures": 17,
+    "total_compared": 48,
+    "representations": [
+      "u8",
+      "u16",
+      "u32",
+      "u64"
+    ],
+    "p0_rights_members": 29,
+    "p1_rights_members": 30
+  },
+  "validation": {
+    "compiler": "nightly-2026-10-22: rustc 1.101.0-nightly (1a2c4797e 2026-10-21)",
+    "native_target": "x86_64-unknown-linux-gnu",
+    "real_generator_builds": "original and copied candidate passed",
+    "runtime": "48 real generated definition pairs passed using real Wiggle; unshared and shared memory, single-threaded",
+    "totals": {
+      "raw_value_comparisons": 14795,
+      "ordered_pair_comparisons": 4671443,
+      "text_cases": 1841,
+      "signed_abi_cases": 14249,
+      "guest_read_write_comparisons": 414260
+    },
+    "actual_wasi_p1_library_check": "passed with copied generator candidate and unchanged --locked root manifest",
+    "review_registry_packages_match_production_lock": 32,
+    "production_flux": "not invoked; no proof of Flux acceptance or fd_read",
+    "full_runtime_regression_suite": "not run for generator candidate; targeted comparison and actual P1 library type-check only",
+    "git_apply_checks": "both exact reviewed patches applied without modification",
+    "git_diff_check": "passed",
+    "production_and_verification_configuration_unchanged": false,
+    "current_source_guard": "PASS: 37 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 4 approved runtime refactor(s)",
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc"
+  },
+  "compatibility_boundary": {
+    "hidden_PublicFlags_hooks": "removed for WITX-generated types with explicit user approval",
+    "supported_API": "retained; constness, traits, conversions, iteration, formatting and GuestType checked",
+    "guest_ABI": "same primitive widths, layout delegation, endian bytes, signed conversion and validation order",
+    "Rust_layout": "same observed size/alignment on native target; no new stable Rust/C ABI guarantee",
+    "iterator_constructors": "same pinned hidden const constructors; dependency upgrade review required"
+  },
+  "proposed_additional_source_freeze": {
+    "crates/wiggle/generate/src/types/flags.rs": "8c3aa3717b47b1a80d15c0b8ea63158add32e78c23fe2b0b9ee8cd23a2619a4b",
+    "crates/wiggle/generate/src/names.rs": "91a892d41a37629794d39a71ccba65da5fedd124733b52037d8960e865a1270f",
+    "crates/wiggle/generate/src/types/mod.rs": "c2669be50e1d399209bdc3c9c600f2d18041c387280012ca94afd0ace02dc5f6",
+    "crates/wasi/src/p0.rs": "190c282f52c81aa1300a319e174381ca10f17d7c785fde65aef7a53e4496c49a",
+    "crates/wasi/witx/p0/wasi_unstable.witx": "c7c8cf05ca9e8025a93eb4ac838327f16e127c3f956f5b7a14edafe41e87c24c",
+    "crates/wasi/witx/p0/typenames.witx": "cfeb96a3a9c8ec5dcbc46bce89fc9d3c0ff4fae876f9c7f7a4741918a5da74e0"
+  },
+  "evidence_archive_sha256": "3cc07b00961e78961254bd3134dc8ab5452cbc6a2146d32d965140c44f3cafd9",
+  "evidence_archive_bytes": 64255,
+  "review_harness_sha256": {
+    "boundaries.witx": "9f44b41286bf9318651986d22c3ef0821db83a3a9c6730dc21e21cc9221dde41",
+    "Cargo.lock": "2340e356244b5f871f04db0552f78df901f590e7b7ac7b797e9a8a3238370a6d",
+    "Cargo.toml": "fee1e247ac4ab28b62dab3b263124221a4606403e26e068a876a360ad4cd8a11",
+    "checks.rs": "645513a2dea0855aa585dec3881dbc8bd7953506a1c1eaf686152c562491d6b9",
+    "README.md": "ec90069136119fcd3f4af70010650449575057a0aa7ac127e1787e4181266c21",
+    "rustc_wrapper.py": "8689be858642fae82363242b6d065be689a343b8a062ee69d9530951dc64324f",
+    "src/bin/compare.rs": "97836b847e3a49d58642d5431032df45e1d5a292ac6463adc3e8f1b4b3a008c4",
+    "src/bin/emit.rs": "67d9efe111f5c937f8e201d6919d18d0199ab836527b49fd083b044169730140"
+  },
+  "constraints": "Flux compiler, standard specs, proof flags, contracts, trust and source-guard logic unchanged; only approved production generator, exact registration and CI path filters applied",
+  "proposed_registration": {
+    "status": "APPLIED: exact reviewed registration patch with user approval",
+    "patch_sha256": "32bda670f4a7e9d464933ca95c814df892c4626e7eb892c6b698ff1b5fff65b9",
+    "resulting_frozen_inputs": 37,
+    "resulting_annotations": 59,
+    "resulting_runtime_records": 4,
+    "guard_logic": "unchanged; original frozen hashes retained, 6 exact new input hashes added",
+    "workflow": "path filters only; jobs, proof flags, checker, trust and check bodies unchanged",
+    "reconstruction": "passed exact original block -> proposed generator source"
+  }
+}

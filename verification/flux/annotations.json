@@ -273,5 +273,6 @@
       "anchor": "    fn prefix(&self, len: u32) -> Option<Self> {\n",
       "annotation": "    #[cfg_attr(flux, flux::sig(fn(&ReadBuffer[@p], len: u32) -> Option<ReadBuffer[p.offset, len]>{present: present == (len <= p.len)}))]\n"
     }
-  ]
+  ],
+  "crates/wiggle/generate/src/types/flags.rs": []
 }

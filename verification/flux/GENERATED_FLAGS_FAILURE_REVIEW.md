@@ -1,5 +1,11 @@
 # Generated P0 Rights failure and proposed production remedy
 
+The exact unapplied production/registration patches and passing native
+API/guest-ABI comparison are now prepared in
+[WIGGLE_FLAGS_GENERATOR_PRODUCTION_REVIEW.md](WIGGLE_FLAGS_GENERATOR_PRODUCTION_REVIEW.md).
+The failure/design discussion below records the earlier checkpoint. Neither
+production nor Flux has changed since the reported failure.
+
 Implementation work stopped after [run 48547980431](https://github.com/sji005/wasmtime/actions/runs/48547980431),
 source `003311e2a6d386c3eb87658d28ae7f0b9fc0f6d3`. The four separately
 approved filesystem flag replacements are applied. No generator, generated

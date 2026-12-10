@@ -1,5 +1,12 @@
 # The fd_read path, component by component
 
+Current generator checkpoint: the user approved and applied both exact Wiggle
+generator review patches, including hidden PublicFlags-hook removal. Components
+26–28 now use the reviewed concrete integer generator. Their pre-application
+comparison evidence remains finite compatibility evidence. Source scope passes
+37 inputs / 34 edges / 59 annotations / four runtime source records; actual
+production runtime and stock-Flux checks are pending. Flux and trust are unchanged.
+
 This is the reading map for `flux/fd-read-memory-isolation`, based on Wasmtime
 `7c83a428028b44e1a73b40aa6a912d6700983624`. The initial theorem targets Linux
 x86-64, Preview 1 with Preview 2 dependencies, and unshared guest memory.
@@ -215,10 +222,14 @@ crates/wiggle/generate/src/types/flags.rs emits public flags with the WITX
 primitive representation and member-order bit constants through bitflags.
 It also emits Display, primitive/ABI TryFrom, From-to-primitive and GuestType
 size/align/read/write. Generated P0 Rights now causes L16. The generator was
-only inspected and hashed. GENERATED_FLAGS_FAILURE_REVIEW.md proposes concrete
-integer storage/direct masks with the complete API and guest ABI preserved.
-Broader public generated API and input freezing need separate review. No
-generator, trust, feature or compiler change was made.
+inspected and a copied candidate was built with ordinary pinned Rust.
+WIGGLE_FLAGS_GENERATOR_PRODUCTION_REVIEW.md now records an exact unapplied
+generator patch and companion registration patch. Real generated output for
+48 definitions passed native API/format/conversion and real guest-memory
+comparisons; the actual P1 library also type-checked with the copied candidate.
+Display/conversion/GuestType bodies and name/value construction stay exactly
+unchanged. Broader hidden PublicFlags removals and six new frozen inputs need
+review. No production, trust, feature, guard-logic or Flux change was made.
 
 ### 27. Preview 0 compatibility dependency in the P1 crate
 
@@ -228,6 +239,18 @@ to WasiP1Ctx. It is present in the actual P1 compilation and now blocks the
 ReadBuffer positive. It was not excluded. This is dependency/checking
 inventory, not a P0 theorem or expansion of the initial P1 proof scope.
 The recorded fd_read graph remains 34 edges.
+
+### 28. Generated flags' integer and guest-memory boundary
+
+The generator converts the signed Wasm ABI integer to the unsigned WITX
+primitive before flag validation. GuestType reads the same primitive first,
+then checks unknown bits; writes extract all raw bits and use the unchanged
+primitive store. Size/alignment delegate to that primitive. The unapplied
+generator patch preserves those bodies exactly. Native comparison covered
+all four widths, empty/partial/full masks, signed/narrowing errors, invalid
+flags, alignment/bounds and byte footprints in real unshared/shared memory.
+These are finite compatibility tests, with shared cases single-threaded;
+they add no fd_read proof, concurrency theorem or trust assumption.
 
 ## Error order, aliasing and lifetime obligations
 
@@ -266,7 +289,7 @@ a runtime defect or an unsupported compiler feature.
 | L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-1 production replacement and hidden-hook removal. It is applied in 12936c5; ordinary Rust and six runtime tests passed. Stock Flux now stops at OpenFlags (L14). No Flux, trust or proof-flag change. |
 | L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-15 replacement and hidden-hook removal; applied in 3455ae4. Ordinary Rust and six runtime tests passed, then stock Flux failed at DescriptorFlags (L15). No Flux, trust or restriction change. |
 | L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms reported for the six-bit descriptor/status type. Ordinary Rust and six runtime tests passed. No ReadBuffer proof. | User approved the exact mask-63 replacement and hidden-hook removal; applied in 003311e. Ordinary Rust/runtime checks passed, then stock Flux failed at generated P0 Rights (L16). No Flux/trust/restriction change. |
-| L16 | [ReadBuffer positive after approved DescriptorFlags repair](evidence/run-48547980431/flux.log): p0.rs:26 from_witx-generated Rights bounds obligation, then ICE comparing InternalBitFlags with Rights::PublicFlags::Internal | Same macro mechanisms now reported in a public generated u64 type. P0 is enabled by the current p1 gate. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No completed production gate. | Stopped; five mutations and later checks skipped. GENERATED_FLAGS_FAILURE_REVIEW.md records an unapplied production Wiggle generator proposal requiring broader API/guest-ABI review. No generator, Flux, trust or restriction change. |
+| L16 | [ReadBuffer positive after approved DescriptorFlags repair](evidence/run-48547980431/flux.log): p0.rs:26 from_witx-generated Rights bounds obligation, then ICE comparing InternalBitFlags with Rights::PublicFlags::Internal | Same macro mechanisms reported in a public generated u64 type. P0 is enabled by the p1 gate. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No completed production gate. | Stopped; five mutations and later checks skipped. WIGGLE_FLAGS_GENERATOR_PRODUCTION_REVIEW.md now records exact unapplied code/registration patches and native API/guest-ABI comparisons on 48 real definitions. No production generator, Flux, trust or restriction change. |
 
 ## Continuation rule agreed December 9, 2026
 

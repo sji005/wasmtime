@@ -1,5 +1,46 @@
 # Execution checkpoint
 
+## Approved Wiggle generator patches applied; verification pending
+
+The user approved both exact reviewed patches, including removal of the
+hidden PublicFlags hooks for generated WITX flags. The production patch
+SHA-256 is b26e11b43a9af1f4d9af0909016644a1d8112d6908ce59a65616381cff96d1d6;
+the registration patch is
+32bda670f4a7e9d464933ca95c814df892c4626e7eb892c6b698ff1b5fff65b9.
+Both applied without modification. The source guard passes with 37 frozen
+inputs, 34 edges, 59 annotations and four cumulative runtime source records.
+Flux source is clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc.
+Proof restrictions, trust, contracts and checker logic remain unchanged.
+Production runtime checks and stock-Flux verification are pending. Stop on
+any unexpected Flux failure before further implementation changes.
+
+## Wiggle flags generator workaround prepared; production unchanged
+
+WIGGLE_FLAGS_GENERATOR_PRODUCTION_REVIEW.md records an exact unapplied
+production generator patch plus an unapplied registration/CI-path companion.
+Concrete integer flag storage and direct masks replace only the emitted
+bitflags block. Naming/value construction and the entire Display, conversion
+and GuestType suffix remain byte-for-byte unchanged. Supported public API and
+guest ABI are retained; hidden PublicFlags hooks would be removed for public
+WITX-generated flags and require separate approval.
+
+Real original and copied-candidate generators compiled with the pinned
+ordinary Rust nightly and emitted matching inventories of 48 definitions:
+20 WASI P0/P1, 11 existing test and 17 boundary types across all four unsigned
+widths. Native comparison passed 4671443 ordered pairs, 14249 signed ABI
+cases and 414260 real unshared/shared guest read/write comparisons. Shared
+cases are single-threaded. The actual P1 library type-check with the copied
+candidate also passed using unchanged --locked production dependencies.
+No Flux invocation, full runtime regression suite or hostcall proof occurred.
+
+Review artifacts/evidence only: production, compiler, specs, flags, contracts,
+trust and actual source registries remain unchanged. The companion would
+freeze six extra inputs and register the exact edit, keeping guard logic and
+59 annotations unchanged. Approval to apply both patches is pending.
+Both patches pass git apply --check. The actual unchanged source guard passes
+with 31 inputs, 34 edges, 59 attributes and three cumulative records. Flux
+source remains clean at the pinned revision; no Flux invocation occurred.
+
 ## DescriptorFlags runtime checks passed; stopped at generated P0 Rights failure
 
 [Run 48547980431](https://github.com/sji005/wasmtime/actions/runs/48547980431)

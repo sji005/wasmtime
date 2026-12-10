@@ -1,0 +1,19 @@
+[package]
+name = "wiggle-flags-review"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+wiggle = { path = "../../../crates/wiggle", default-features = false, features = ["wiggle_metadata"] }
+wiggle-generate = { path = "../../../crates/wiggle/generate" }
+witx = "=0.9.1"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.dev.package.wiggle-flags-review]
+opt-level = 1
