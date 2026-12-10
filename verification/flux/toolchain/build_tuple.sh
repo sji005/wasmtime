@@ -39,7 +39,7 @@ receipt = {
     'sysroot_sha256': {str(p.relative_to(sysroot)): sha(p) for p in sorted(sysroot.rglob('*')) if p.is_file()},
     'rustc': subprocess.check_output(['rustc', '+nightly-2026-10-22', '-vV'], text=True),
     'profile': 'dev, debug information disabled; CARGO_BUILD_JOBS=2',
-    'scope': 'tuple sorts, tuple value/component relation, tuple field update index reconstruction, fail-closed unresolved type projections',
+    'scope': 'tuple sorts, tuple value/component relation, tuple field update index reconstruction, generic associated sort templates, fail-closed unresolved type projections; rustc normalization only for sort shape',
     'standard_specs': 'unchanged source, rebuilt in isolated candidate sysroot; no primitive contract edits',
     'status': 'candidate only; requires strict M0 and semantic tuple controls',
 }

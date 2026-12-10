@@ -21,11 +21,20 @@ pair. The previous production bounds/result proof remains unchanged.
 | Isolated build and metadata | Build from the pinned revision plus tuple-index.patch; rebuild unchanged standard-spec source | Keep driver and metadata coherent; require baseline sysroot hashes before/after to match |
 | Candidate gate | Run strict M0, then construction, projection, branch, nesting and field-write controls | Rust failures, sort failures, crashes and timeouts never count as semantic mutation rejections |
 
-Generic associated-sort instantiation is a separate remaining component:
-GuestPtr<[u8]>'s associated pointer sort must be instantiated with the actual
-Rust type arguments. The first tuple-core candidate does not yet claim to
-fix that layer. Its source changes and diagnostics will be recorded before
-the candidate is extended.
+Generic associated-sort instantiation is a separate component. The extended
+candidate stores dependent sort templates as additional logical datatype
+parameters and instantiates them with the actual Rust type arguments, before
+normalizing sort shape. This changes Flux metadata, so the isolated rebuild
+is mandatory. Sort shape alone cannot distinguish u8 and [u8], although
+their Pointee::Pointer associated types differ.
+
+Run 48480547959 compiled the first candidate driver, passed baseline M0,
+and confirmed the baseline sysroot was unchanged. Its standard-spec build
+stopped at unresolved Index::Output and SliceIndex::Output sorts. The next
+candidate keeps rustc normalization confined to logical sort computation,
+as the existing SortNormalizer already does. Its value-type normalization
+still uses refined candidates and fails closed when none exist. No returned
+Rust-normalized type is used to discharge a value refinement.
 
 ## Unchanged restrictions and acceptance
 

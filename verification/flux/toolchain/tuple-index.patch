@@ -21,7 +21,7 @@ index 87f784a..6597c1e 100644
          let ty = ty_ctor.replace_bound_refts_with(|sort, _, kind| {
              let kind = if let Some(name) = self.name { BoundReftKind::Named(name) } else { kind };
 diff --git a/crates/flux-infer/src/projections.rs b/crates/flux-infer/src/projections.rs
-index f3c2a66..f56536f 100644
+index f3c2a66..530bf82 100644
 --- a/crates/flux-infer/src/projections.rs
 +++ b/crates/flux-infer/src/projections.rs
 @@ -97,17 +97,15 @@ impl<'a, 'infcx, 'genv, 'tcx> Normalizer<'a, 'infcx, 'genv, 'tcx> {
@@ -50,6 +50,22 @@ index f3c2a66..f56536f 100644
          }
          if candidates.len() > 1 {
              bug!("ambiguity when resolving `{obligation:?}` in {:?}", self.def_id());
+@@ -438,7 +436,14 @@ impl FallibleTypeFolder for Normalizer<'_, '_, '_, '_> {
+                     .try_fold_with(self)
+             }
+             Sort::Alias(alias_ty @ AliasTy { kind: AliasKind::Projection { .. }, .. }) => {
+-                let (changed, ctor) = self.normalize_projection_ty(&alias_ty.to_alias_term())?;
++                // Sorts carry type shape, not a value-refined type. As in
++                // SortNormalizer, rustc may normalize this shape; the resulting
++                // ctor is used ONLY for its sort. Type normalization below
++                // still fails closed instead of erasing value refinements.
++                let (changed, ctor) = normalize_projection_ty_with_rustc(
++                    self.genv(), self.def_id(), self.infcx.region_infcx,
++                    &alias_ty.to_alias_term(),
++                )?;
+                 let sort = ctor.sort();
+                 if changed { sort.try_fold_with(self) } else { Ok(sort) }
+             }
 diff --git a/crates/flux-middle/src/rty/canonicalize.rs b/crates/flux-middle/src/rty/canonicalize.rs
 index 73c0ca9..674c242 100644
 --- a/crates/flux-middle/src/rty/canonicalize.rs
@@ -78,10 +94,101 @@ index 73c0ca9..674c242 100644
                  // Avoid hoisting useless parameters for unit sorts. This is important for
                  // canonicalization because we assume mutable references won't be under a
 diff --git a/crates/flux-middle/src/rty/mod.rs b/crates/flux-middle/src/rty/mod.rs
-index 9fd0bb3..075b196 100644
+index 9fd0bb3..f6519a6 100644
 --- a/crates/flux-middle/src/rty/mod.rs
 +++ b/crates/flux-middle/src/rty/mod.rs
-@@ -1638,6 +1638,17 @@ impl TyCtor {
+@@ -143,6 +143,9 @@ struct AdtSortDefData {
+     ///
+     /// The length of this list corresponds to the number of sort variables bound by this definition.
+     params: Vec<ParamTy>,
++    /// Sort templates whose associated-type projections depend on Rust type
++    /// arguments. Sorts alone cannot distinguish e.g. u8 from [u8].
++    projection_sorts: List<Sort>,
+     /// A vec of variants of the ADT;
+     /// - a `struct` sort -- used for types with a `refined_by` has a single variant;
+     /// - a `reflected` sort -- used for `reflected` enums have multiple variants
+@@ -155,11 +158,36 @@ impl AdtSortDef {
+     pub fn new(
+         def_id: DefId,
+         params: Vec<ParamTy>,
+-        variants: IndexVec<VariantIdx, AdtSortVariant>,
++        mut variants: IndexVec<VariantIdx, AdtSortVariant>,
+         is_reflected: bool,
+         is_struct: bool,
+     ) -> Self {
+-        Self(Interned::new(AdtSortDefData { def_id, params, variants, is_reflected, is_struct }))
++        use self::fold::{TypeFolder, TypeSuperFoldable};
++        struct ProjectionParams {
++            start: usize,
++            templates: Vec<Sort>,
++        }
++        impl TypeFolder for ProjectionParams {
++            fn fold_sort(&mut self, sort: &Sort) -> Sort {
++                if matches!(sort, Sort::Alias(_)) {
++                    let pos = self.templates.iter().position(|it| it == sort).unwrap_or_else(|| {
++                        self.templates.push(sort.clone());
++                        self.templates.len() - 1
++                    });
++                    Sort::Var(ParamSort::from(self.start + pos))
++                } else {
++                    sort.super_fold_with(self)
++                }
++            }
++        }
++        let mut folder = ProjectionParams { start: params.len(), templates: vec![] };
++        for variant in &mut variants {
++            variant.sorts = variant.sorts.fold_with(&mut folder);
++        }
++        let projection_sorts = folder.templates.into();
++        Self(Interned::new(AdtSortDefData {
++            def_id, params, projection_sorts, variants, is_reflected, is_struct,
++        }))
+     }
+ 
+     pub fn did(&self) -> DefId {
+@@ -193,12 +221,20 @@ impl AdtSortDef {
+     }
+ 
+     pub fn to_sort(&self, args: &[GenericArg]) -> Sort {
+-        let sorts = self
++        let mut sorts: Vec<_> = self
+             .filter_generic_args(args)
+             .map(|arg| arg.expect_base().sort())
+             .collect();
+ 
+-        Sort::App(SortCtor::Adt(self.clone()), sorts)
++        // Keep substitution in the existing compiler context. Only sort
++        // templates are instantiated; no value refinements are discarded.
++        rustc_middle::ty::tls::with(|tcx| {
++            sorts.extend(self.0.projection_sorts.iter().map(|sort| {
++                EarlyBinder(sort).instantiate_ref(tcx, args, &[])
++            }));
++        });
++
++        Sort::App(SortCtor::Adt(self.clone()), sorts.into())
+     }
+ 
+     /// Given a list of generic args, returns an iterator of the generic arguments that should be
+@@ -210,12 +246,17 @@ impl AdtSortDef {
+     pub fn identity_args(&self) -> List<Sort> {
+         (0..self.0.params.len())
+             .map(|i| Sort::Var(ParamSort::from(i)))
++            .chain(self.0.projection_sorts.iter().cloned())
+             .collect()
+     }
+ 
+     /// Gives the number of sort variables bound by this definition.
+     pub fn param_count(&self) -> usize {
+-        self.0.params.len()
++        self.0.params.len() + self.0.projection_sorts.len()
++    }
++
++    pub fn has_projection_sorts(&self) -> bool {
++        !self.0.projection_sorts.is_empty()
+     }
+ }
+ 
+@@ -1638,6 +1679,17 @@ impl TyCtor {
  pub struct Ty(Interned<TyKind>);
  
  impl Ty {
@@ -100,10 +207,27 @@ index 9fd0bb3..075b196 100644
          &self.0
      }
 diff --git a/crates/flux-middle/src/sort_of.rs b/crates/flux-middle/src/sort_of.rs
-index 00d3867..cedd018 100644
+index 00d3867..3ee0a00 100644
 --- a/crates/flux-middle/src/sort_of.rs
 +++ b/crates/flux-middle/src/sort_of.rs
-@@ -55,9 +55,18 @@ impl GlobalEnv<'_, '_> {
+@@ -37,6 +37,16 @@ impl GlobalEnv<'_, '_> {
+             ty::TyKind::Adt(adt_def, args) => {
+                 let mut sort_args = vec![];
+                 let sort_def = self.adt_sort_def_of(adt_def.did())?;
++                if sort_def.has_projection_sorts() {
++                    use flux_rustc_bridge::lowering::Lower;
++                    use crate::{queries::QueryErr, rty::refining::Refiner};
++                    let args = args.lower(self.tcx()).map_err(|err| {
++                        QueryErr::unsupported(def_id, err.into_err())
++                    })?;
++                    let args = Refiner::default_for_item(self, def_id)?
++                        .refine_generic_args(adt_def.did(), &args)?;
++                    return Ok(Some(sort_def.to_sort(&args)));
++                }
+                 for arg in sort_def.filter_generic_args(args) {
+                     let Some(sort) = self.sort_of_rust_ty(def_id, arg.expect_ty())? else {
+                         return Ok(None);
+@@ -55,9 +65,18 @@ impl GlobalEnv<'_, '_> {
                  }
              }
              ty::TyKind::RawPtr(..) => Some(rty::Sort::RawPtr),
@@ -123,7 +247,7 @@ index 00d3867..cedd018 100644
              | ty::TyKind::Array(..)
              | ty::TyKind::Alias(..)
              | ty::TyKind::Never => Some(rty::Sort::unit()),
-@@ -107,12 +116,14 @@ impl rty::BaseTy {
+@@ -107,12 +126,14 @@ impl rty::BaseTy {
                      rty::AliasTy::new(alias_ty.kind, alias_ty.args.clone(), List::empty());
                  rty::Sort::Alias(alias_ty)
              }
