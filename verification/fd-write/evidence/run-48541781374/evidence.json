@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48541781374",
+  "source_revision": "d37d53e4a9e0a5535ef5ee7d786ca55817ecde1e",
+  "environment": "original split control passed; instrumented assertion and its wrong-result mutation both checked, so no 4096-byte bound is claimed",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16404186117,
+      "sha256": "dc2b6012211554146b75e818cd6f303c8b98c425cb9a2dce69b996dda09b308b"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16403967311,
+      "sha256": "b3f86938254838c3e3f62e613c985625633a0107d47b385717d3c73491f55dc7"
+    }
+  ]
+}

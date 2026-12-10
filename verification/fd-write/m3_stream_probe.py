@@ -79,10 +79,11 @@ def main():
                     FD_WRITE_M1_COMPILER_CWD=str(compiler_cwd),
                     FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(included.relative_to(compiler_cwd))]))
 
-    def attempt(name):
+    def attempt(name, expected=1):
         output = OUTPUT / name
         output.mkdir(exist_ok=True)
-        case = {"name": name, "source_sha256": sha(included.read_bytes()), "runs": []}
+        case = {"name": name, "source_sha256": sha(included.read_bytes()),
+                "expected_checked": expected, "runs": []}
         report["cases"].append(case)
         for mode in ("ordinary", "flux"):
             env = dict(base_env, FD_WRITE_M1_MODE=mode, FD_WRITE_M1_CASE_OUTPUT=str(output))
@@ -93,7 +94,7 @@ def main():
             if mode == "ordinary" and code:
                 raise RuntimeError(name + ": ordinary Rust compilation failed")
             if mode == "flux":
-                case["status"] = classify(code, log, 1)
+                case["status"] = classify(code, log, expected)
                 case["summaries"] = SUMMARY.findall(log)
                 print(name + ": " + case["status"], flush=True)
                 print("\n".join(line for line in log.splitlines()
@@ -121,18 +122,21 @@ def main():
                 raise RuntimeError("Oversized split was not rejected at the original split")
             report["status"] = "chunk-split-checked-M3-open"
 
-            assertion = "            assert!(len <= 4096);\n"
+            assertion = "            fd_write_m3_assert(len <= 4096);\n"
+            helper = ("\n#[cfg_attr(flux, flux::sig(fn(bool[true])))]\n"
+                      "fn fd_write_m3_assert(_: bool) {}\n")
             anchor = "            let (chunk, rest) = bytes.split_at(len);\n"
             assert text.count(anchor) == 1
-            instrumented = text.replace(anchor, assertion + anchor, 1)
+            instrumented = text.replace(anchor, assertion + anchor, 1) + helper
             included.write_text(instrumented)
             try:
-                bounded, _ = attempt("bounded-chunk-instrumented")
+                bounded, _ = attempt("bounded-chunk-instrumented", expected=2)
                 if bounded["status"] == "positive-checked-mutations-required":
                     included.write_text(instrumented.replace(before, "let len = bytes.len();", 1))
-                    wrong, log = attempt("unbounded-chunk-instrumented")
+                    wrong, log = attempt("unbounded-chunk-instrumented", expected=2)
                     if (wrong["status"] != "open-refinement-obligation"
-                            or "error[E0999]" not in log or "assert!(len <= 4096)" not in log):
+                            or "a precondition cannot be proved" not in log
+                            or "fd_write_m3_assert(len <= 4096)" not in log):
                         raise RuntimeError("Unbounded chunk was not rejected at the assertion")
                     report["instrumented"] = "4096-byte bound checked; original body remains distinct"
                 else:

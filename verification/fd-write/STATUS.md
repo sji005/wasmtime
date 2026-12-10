@@ -19,6 +19,15 @@ labeled snapshot inserts an untrusted assertion that each chunk is at most
 4096 bytes; if it checks, a mutation removing `min(4096)` must fail at that
 assertion.
 
+[Run 48541781374](https://github.com/sji005/wasmtime/actions/runs/48541781374)
+checked both the instrumented `assert!` and its unbounded mutation; the
+negative control failed, so it proves no 4096-byte bound. The original split
+control still passed, as did four integration tests. Digest-verified
+[evidence](evidence/run-48541781374/) is retained. The next instrumented
+snapshot replaces `assert!` with a separately selected, untrusted helper
+whose `bool[true]` argument makes the bound an explicit Flux precondition.
+Both bodies must be checked, and removing `min(4096)` must fail at that call.
+
 ## Address contract does not close the pointer chain
 
 [Run 48537144773](https://github.com/sji005/wasmtime/actions/runs/48537144773)

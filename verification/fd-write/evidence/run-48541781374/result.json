@@ -1,0 +1,244 @@
+{
+  "claim": "Original-text stream chunking diagnostic only; no M3 or fd_write theorem",
+  "source_revision": "d37d53e4a9e0a5535ef5ee7d786ca55817ecde1e",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "original_source_sha256": "c735fc98a6eaa582b4821c54fdb3a69b3d970c0ab8444a4709bb9ce2afd03093",
+  "original_method_sha256": "f0e12c0f91736940e85ee1df157a58c2ab354ae3b9a4e416693fb0af031c918c",
+  "snapshot_source_sha256": "093c18d78d4abf69f0f842831c12ad1ac57aa3adb354d9be5204de90225be8b9",
+  "included_source_sha256": "5161ce897ba9ff014db64ed85b76a55ecf4949a91022f21ba08b79347eb97737",
+  "selected_body": "BlockingMode::write",
+  "expected_checked": 1,
+  "compiler_working_directory": "/",
+  "selection": "stock relative file glob; excluded bodies remain unproved",
+  "features": [
+    "--no-default-features",
+    "--features",
+    "p1"
+  ],
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "limitations": "Default contract only; no guest source bounds, stream effects, allocation, liveness or complete hostcall proof",
+  "status": "diagnostic-failed",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "5161ce897ba9ff014db64ed85b76a55ecf4949a91022f21ba08b79347eb97737",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_positive_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_positive_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "5184",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "oversized-split",
+      "source_sha256": "488b9fc4ab9bc9440ae4d7f73fe7871817a9846f2e5c339dae98aee30e848941",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_oversized_split_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_oversized_split_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "bounded-chunk-instrumented",
+      "source_sha256": "be736369457f1059575d9a032c6e98158fe76de84f188c918a68b825c5cb03c1",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_bounded_chunk_instrumented_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_bounded_chunk_instrumented_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "5184",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "unbounded-chunk-instrumented",
+      "source_sha256": "9f120333e15776f36eef28af13fee01714fab763ec6cdb3cba223215eca827df",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_unbounded_chunk_instrumented_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m3_stream_unbounded_chunk_instrumented_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "5184",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "reason": "Unbounded chunk was not rejected at the assertion"
+}
