@@ -1,5 +1,14 @@
 # fd_write execution checkpoint
 
+## Guest-to-owned-vector copy diagnostic
+
+The next runner-only full Wiggle snapshot selects the original-text
+`GuestMemory::to_vec` body with no new contract or trusted specification.
+If the default-contract positive passes, a Rust-compilable oversized `set_len`
+mutation tests whether stock Flux rejects that specific capacity violation.
+Neither outcome establishes source validity, copy effects, initialization,
+allocation identity or M2.
+
 ## Guest range validator diagnostic
 
 The next runner-only full Wiggle snapshot selects the original-text
