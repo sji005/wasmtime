@@ -194,6 +194,24 @@ def wrap(args):
             command += [
                 "-L", "dependency=" + str(Path(immutable["spec_artifacts"]["rmeta"]).parent),
             ]
+        nonnull_manifest = os.environ.get("FD_WRITE_M1_NONNULL_SPEC_MANIFEST")
+        if nonnull_manifest:
+            nonnull = json.loads(Path(nonnull_manifest).read_text())
+            required = {"address-positive": "passed", "address-exact": "passed",
+                        "address-zero": "rejected-as-expected"}
+            cases = {case["name"]: case.get("status") for case in nonnull["cases"]}
+            if (nonnull["status"] != "diagnostic-controls-passed-M1-open"
+                    or nonnull["spec_sha256"] != sha((HERE / "nonnull_primitive_specs.rs").read_bytes())
+                    or any(cases.get(name) != status for name, status in required.items())):
+                raise RuntimeError("Address-preservation contract controls have not passed")
+            for kind in ("rmeta", "rlib"):
+                command += [
+                    "--extern",
+                    "force:fd_write_nonnull_primitive_spec=" + nonnull["spec_artifacts"][kind],
+                ]
+            command += [
+                "-L", "dependency=" + str(Path(nonnull["spec_artifacts"]["rmeta"]).parent),
+            ]
     compiler_cwd = os.environ.get("FD_WRITE_M1_COMPILER_CWD")
     if compiler_cwd is not None:
         assert Path(compiler_cwd).is_absolute()

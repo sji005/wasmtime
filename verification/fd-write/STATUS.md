@@ -32,6 +32,11 @@ is generic, and Flux requires the extern impl's generic parameters to match.
 This did not test either contract. The next gate tests only the independent
 address-preservation contract; it does not generalize positivity to signed
 `NonZero<T>` or assume the `NonZeroUsize::get` result.
+[Run 48536735945](https://github.com/sji005/wasmtime/actions/runs/48536735945)
+passed the separate address-preservation gate, including exact-address and
+nonnull positives and the zero-address wrong-result rejection. The next
+snapshot loads this approved contract only after those controls and a source
+hash check, and repeats the nonnull control and original pointer chain.
 
 ## VM pointer chain remains open
 

@@ -29,7 +29,10 @@ trusted assumptions or verification restrictions, record the exact diagnostic
 and propose the smallest remedy for user discussion. The user has now approved
 testing the immutable raw-slice constructor specification, including an
 isolated original-text accessor diagnostic after its controls pass. The
-mutable constructor and other changes remain unapproved.
+user also approved testing narrow `NonZeroUsize::get` positivity and
+exposed-provenance address-preservation contracts; the former is blocked by
+Flux's generic extern-impl matching. The mutable constructor and other trust
+changes remain unapproved.
 
 ## Continuation checkpoint: December 10, 2026
 

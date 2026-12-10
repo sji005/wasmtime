@@ -37,8 +37,8 @@ valid `NonZeroUsize::get` returns a positive value, and
 [nonnull_primitive_specs.rs](nonnull_primitive_specs.rs); the former is not
 implemented because Flux rejected its specialized generic impl. The address
 contract makes no allocation, capacity, provenance, lifetime or identity
-claim. Its control gate must pass before it is loaded into original-text
-diagnostics.
+claim. Its control gate and specification hash must pass before it is loaded
+into the separate original-text diagnostic cases.
 
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem

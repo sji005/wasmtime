@@ -12,6 +12,7 @@ from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, classify, run, s
 
 OUTPUT = ROOT / "artifacts/fd-write/m1-immutable-spec"
 SPEC_RESULT = ROOT / "artifacts/fd-write/immutable-slice-spec/result.json"
+NONNULL_RESULT = ROOT / "artifacts/fd-write/nonnull-primitive-spec/result.json"
 
 
 def main():
@@ -19,10 +20,12 @@ def main():
         raise RuntimeError("The diagnostic requires the pinned x86-64 Linux runner")
     gate = json.loads((ROOT / "artifacts/fd-write/environment/environment.json").read_text())
     spec = json.loads(SPEC_RESULT.read_text())
+    nonnull = json.loads(NONNULL_RESULT.read_text())
     required = {"borrowed-positive": "passed", "borrowed-wrong-length": "rejected-as-expected"}
     cases = {case["name"]: case.get("status") for case in spec["cases"]}
     if (gate["status"] != "passed" or gate["checker_variant"] != "unmodified pinned baseline"
             or spec["status"] != "diagnostic-controls-passed-M1-open"
+            or nonnull["status"] != "diagnostic-controls-passed-M1-open"
             or any(cases.get(name) != status for name, status in required.items())):
         raise RuntimeError("M0 and all immutable constructor controls must pass first")
     if os.environ.get("FLUX_DRIVER") or os.environ.get("FLUX_COMPAT_RECEIPT"):
@@ -42,6 +45,7 @@ def main():
         "flags": FLAGS,
         "snapshot": provenance,
         "constructor_spec_sha256": spec["spec_sha256"],
+        "nonnull_spec_sha256": nonnull["spec_sha256"],
         "trust": "Approved immutable constructor; provenance, initialized values, lifetime, VM identity and excluded callees remain unproved",
         "status": "running",
         "cases": [],
@@ -138,6 +142,24 @@ def main():
             attempt("data_with_vm_ptr", ["data", "vm_as_ptr"])
         else:
             report["pointer_controls"] = "not attempted: as_ptr positive did not pass"
+        env["FD_WRITE_M1_NONNULL_SPEC_MANIFEST"] = str(NONNULL_RESULT)
+        report["address_contract"] = (
+            "The following cases also trust exposed-provenance address preservation; "
+            "no allocation, capacity, provenance, lifetime or identity is assumed"
+        )
+        address_pointer = attempt("vm_as_ptr_with_address", ["vm_as_ptr"])
+        if address_pointer["status"] == "positive-checked-mutations-required":
+            before = "        self.as_non_null().as_ptr()"
+            assert text.count(before) == 1
+            pointer_file.write_text(text.replace(before, "        core::ptr::null_mut()", 1))
+            try:
+                attempt("vm-null-address-control", ["vm_as_ptr"], mutation=True)
+            finally:
+                pointer_file.write_text(text)
+            attempt("vm_ptr_chain_with_address", ["vm_as_ptr", "vm_as_non_null"])
+            attempt("data_with_address", ["data", "vm_as_ptr"])
+        else:
+            report["address_controls"] = "not attempted: as_ptr positive did not pass"
         report["status"] = "diagnostic-complete-M1-open"
         record()
     except Exception as error:
