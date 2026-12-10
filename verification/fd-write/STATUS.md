@@ -1,5 +1,35 @@
 # fd_write execution checkpoint
 
+## Approved accessor compiled; exact identity stopped on an abstract sort
+
+[Run 48636919385](https://github.com/sji005/wasmtime/actions/runs/48636919385),
+source `464f13059fc1d5e99a5d03d388d2a8c9d1da4124`, passed source preservation
+with the exact approved runtime patch and three registered production
+annotations. Unchanged M0, fixed constructor controls, inherited metadata and
+the original-text fuel guard passed. Ordinary Rust compiled the actual new
+production accessor.
+
+Stock Flux then rejected its exact identity annotation at lib.rs:571:73/91:
+
+```text
+error[E0999]: no field `0` on sort `<{b0. T } as Pointee>::Pointer::sort`
+error[E0999]: no field `1` on sort `<{b0. T } as Pointee>::Pointer::sort`
+```
+
+This is a sort/annotation limitation before body checking, with no positive
+summary. The attempt stopped under the continuation rule. No mutations or
+caller snapshot ran, and no contract, trust boundary, restriction or checker
+was changed after the failure. Independent integration passed all four tests /
+33 scenarios. The exact source/commands/diagnostics and verified artifact
+archives are retained under `evidence/run-48636919385/`.
+
+The first approved production refactor remains applied, with its identity
+contract intact but unproved. M1_REPRESENTATION_REVIEW.md contains a separate
+unapplied production candidate: a defaulted concrete representation type
+parameter and a non-owning zero-sized marker. It preserves the intended exact
+identity but requires API/layout/trait review and a separate approval before
+implementation or another Flux attempt. M1 remains open.
+
 ## Approved production tuple accessor applied; Actions gates pending
 
 The user approved M1_REVIEW.md's concrete proposal with "yes". The exact runtime

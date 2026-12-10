@@ -13,8 +13,10 @@ show its exact diagnostic, and propose a behavior-preserving production-code
 workaround for user review before implementation. Do not relax restrictions,
 weaken contracts or broaden trust. Known checker failures are not retried while
 their workaround review is pending. The user has now approved the byte-slice
-accessor workaround; its focused production check is authorized. The unresolved
-generic add checker failure remains stopped and is not rerun.
+accessor workaround was checked in run 48636919385 and stopped on a new exact
+identity annotation sort error. No retry is authorized while the separate
+M1_REPRESENTATION_REVIEW.md candidate awaits review. The unresolved generic add
+checker failure also remains stopped and is not rerun.
 
 AGENTS.md is explicitly allowed as a rules-document change by the source-scope
 guard. The 29 frozen production inputs, 200 frozen inherited verification files

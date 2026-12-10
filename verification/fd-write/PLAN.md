@@ -53,9 +53,12 @@ unimplemented and is not an available trust-expanding continuation.
 Application to M1: the user approved the concrete production tuple accessor in
 M1_REVIEW.md and M1_PRODUCTION_WORKAROUND.patch. It is applied with a checked
 exact-pair identity annotation and precise source-guard registration. The
-next Actions run checks the actual production helper, then wrong-offset/length
-controls, then exact caller/range text in a labeled selection snapshot. Stop
-any new unexpected failure without weakening the identity contract. The known
+Actions run 48636919385 compiled the production helper ordinarily, then Flux
+rejected its exact identity annotation because the associated pointer sort has
+no visible tuple fields. The attempt stopped before mutations/caller checks.
+M1_REPRESENTATION_REVIEW.md records the exact diagnostic and a separate unapplied
+production candidate requiring user review. Do not retry or weaken the identity
+contract while this review is pending. The known
 generic add sort failure is not retried. Ordinary VM constructor-precondition
 failures remain open obligations; the accessor does not discharge them.
 

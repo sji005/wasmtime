@@ -5,8 +5,10 @@ never modify Flux; modified-compiler results are invalid proof evidence. Keep
 annotations first, stop unexpected failures and submit a behavior-preserving
 production workaround for user review. No restriction/contract weakening or
 trust expansion is allowed. M1_REVIEW.md contains the now-approved production
-accessor patch and its pending verification gates; it does not discharge the
-VM obligations below.
+accessor patch. Run 48636919385 stopped at its exact identity annotation's
+abstract-sort error before mutations or caller checking. The separate candidate
+in M1_REPRESENTATION_REVIEW.md is unapplied; neither discharges the VM obligations
+below.
 
 ## Current checkpoint: accepted constructor, open original caller
 

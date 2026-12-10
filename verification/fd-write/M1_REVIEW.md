@@ -1,7 +1,10 @@
 # M1 continuation review: production tuple accessor
 
 Status: user approved the concrete proposal with "yes"; the runtime patch and
-checked identity annotation are applied. Runner verification is pending. The exact
+checked identity annotation are applied. Run 48636919385 passed ordinary Rust
+and integration, but Flux rejected the identity annotation's abstract associated
+sort. The attempt is stopped; see M1_REPRESENTATION_REVIEW.md for the exact new
+diagnostic and separate unapplied candidate. The exact
 runtime diff is [M1_PRODUCTION_WORKAROUND.patch](M1_PRODUCTION_WORKAROUND.patch),
 with baseline/proposed hashes in its [receipt](M1_PRODUCTION_WORKAROUND.json).
 The patch adds only the approved accessor and call; its new identity contract

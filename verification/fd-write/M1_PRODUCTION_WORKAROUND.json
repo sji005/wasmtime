@@ -1,10 +1,10 @@
 {
-  "status": "approved by user and applied; runner verification pending",
+  "status": "approved and applied; ordinary compilation/integration passed; exact identity stopped for review",
   "production_file": "crates/wiggle/src/lib.rs",
   "baseline_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
   "proposed_runtime_only_sha256": "7564a376896325355cebd7a10a704645be8790156cfe95bb4139d2690ee3443e",
   "patch_sha256": "80c1db04703e637a59bd5a70f6fa16e8fa70fae669e48e63e0619aaa1d01c279",
-  "claim": "Approved behavior-preserving production accessor and exact identity annotation applied. Ordinary/Flux results and caller composition remain pending; no proof claimed.",
+  "claim": "Approved production accessor and exact identity annotation applied. Ordinary Rust and 33 runtime scenarios passed. Flux rejected tuple-field projections on the abstract associated refinement sort before body checking; no identity proof, mutations or caller composition result.",
   "approval": "User replied yes to the concrete accessor production-workaround review.",
   "operations": [
     {
@@ -20,5 +20,6 @@
       "occurrence": 0
     }
   ],
-  "applied_annotated_sha256": "16822527d9c2fccefdbe99c49bc49e356e6509f395a4cd34b71335a319b4b87a"
+  "applied_annotated_sha256": "16822527d9c2fccefdbe99c49bc49e356e6509f395a4cd34b71335a319b4b87a",
+  "result_run": "https://github.com/sji005/wasmtime/actions/runs/48636919385"
 }

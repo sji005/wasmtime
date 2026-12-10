@@ -94,7 +94,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48505669317: runner-only slice_parts snapshot ordinary Rust/HIR passed and resolved the associated-pointer crash; stock Flux emitted open E0999 at memory.data()[range] slice indexing"
+      "latest_evidence": "Run 48636919385: approved production slice_parts accessor and exact identity annotation registered; ordinary Rust and 33 runtime scenarios pass. Flux rejects tuple-field projections on abstract Pointee::Pointer refinement sort before body checking; no positive summary, mutations or caller check. Stopped for separate production-representation review."
     },
     {
       "id": "W08",

@@ -1,9 +1,10 @@
 # Original fd_write memory-isolation investigation
 
 Branch: `flux/fd-write-memory-isolation`, created from fd_read checkpoint
-`25eeac815c` on December 9, 2026. Production is inherited unchanged, including
-the fd_read experiment's Flux attributes. Two fd_write attributes now state
-preliminary immutable-access obligations on unchanged bodies. No fd_write
+`25eeac815c` on December 9, 2026. The production baseline and inherited fd_read
+verification files remain frozen. One explicitly approved production accessor
+refactor is applied, with its exact runtime diff and three registered fd_write
+annotations. Its identity gate is stopped on the diagnostic below. No fd_write
 proof is claimed.
 
 Continuation rule: never modify Flux; historical modified-compiler results are
@@ -12,7 +13,10 @@ show exact diagnostics and review a behavior-preserving production workaround
 before applying it. Never relax restrictions, weaken contracts or broaden trust.
 M1's concrete accessor patch in [M1_REVIEW.md](M1_REVIEW.md) is user-approved
 and applied with an exact identity annotation and source-guard registration.
-Its focused Actions proof/mutation/caller gates are pending.
+Its ordinary compilation and 33 runtime scenarios passed in run 48636919385,
+but the identity annotation hit an abstract-sort diagnostic before body checking.
+The attempt stopped; [the next production candidate](M1_REPRESENTATION_REVIEW.md)
+is unapplied and awaits separate review.
 
 M1 now has 33 passing original-binding scenarios and an isolated original-text
 fuel subtraction check with a genuine missing-guard arithmetic rejection.

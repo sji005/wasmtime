@@ -1,0 +1,102 @@
+{
+  "claim": "Approved production accessor identity and limited exact-text caller diagnostic; full M1 open",
+  "source_revision": "464f13059fc1d5e99a5d03d388d2a8c9d1da4124",
+  "production_source_sha256": "16822527d9c2fccefdbe99c49bc49e356e6509f395a4cd34b71335a319b4b87a",
+  "approved_workaround": {
+    "status": "approved by user and applied; runner verification pending",
+    "production_file": "crates/wiggle/src/lib.rs",
+    "baseline_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
+    "proposed_runtime_only_sha256": "7564a376896325355cebd7a10a704645be8790156cfe95bb4139d2690ee3443e",
+    "patch_sha256": "80c1db04703e637a59bd5a70f6fa16e8fa70fae669e48e63e0619aaa1d01c279",
+    "claim": "Approved behavior-preserving production accessor and exact identity annotation applied. Ordinary/Flux results and caller composition remain pending; no proof claimed.",
+    "approval": "User replied yes to the concrete accessor production-workaround review.",
+    "operations": [
+      {
+        "before": "        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;",
+        "after": "        let (offset, len) = ptr.slice_parts();\n        let range = self.validate_range::<u8>(offset, len)?;",
+        "expected_count": 2,
+        "occurrence": 0
+      },
+      {
+        "before": "impl GuestPtr<str> {",
+        "after": "impl GuestPtr<[u8]> {\n    /// Returns the byte offset and element count stored in this guest pointer.\n    fn slice_parts(self) -> (u32, u32) {\n        self.pointer\n    }\n}\n\nimpl GuestPtr<str> {",
+        "expected_count": 1,
+        "occurrence": 0
+      }
+    ],
+    "applied_annotated_sha256": "16822527d9c2fccefdbe99c49bc49e356e6509f395a4cd34b71335a319b4b87a"
+  },
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "new_trusted_specifications": [],
+  "trusted_local_helpers": [],
+  "features": [
+    "--no-default-features",
+    "--features",
+    "wasmtime,wasmtime/runtime,wasmtime/std"
+  ],
+  "cases": [
+    {
+      "name": "production-identity",
+      "scope": "Actual approved production file; no copy or relocation",
+      "source_sha256": "16822527d9c2fccefdbe99c49bc49e356e6509f395a4cd34b71335a319b4b87a",
+      "selectors": [
+        "def:slice_parts"
+      ],
+      "expected_checked": 1,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_accessor_production_identity_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_accessor_production_identity_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-compiler-or-specification-diagnostic",
+      "summaries": []
+    }
+  ],
+  "status": "stopped-unexpected-production-identity-failure",
+  "limitations": "Excluded bodies are counted as trusted by Flux and are not proved. Helper identity alone gives no guest bounds, VM extent or generated access theorem. Combined caller is a file-relocated snapshot, not original source arrangement proof.",
+  "mutations": "not attempted: identity positive did not pass",
+  "next": "Show exact diagnostic and propose a behavior-preserving production workaround for user review; do not modify Flux, weaken contracts or expand trust"
+}

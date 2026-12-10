@@ -1,0 +1,39 @@
+--- a/crates/wiggle/src/lib.rs
++++ b/crates/wiggle/src/lib.rs
+@@ -424,10 +424,11 @@
+ /// writing `unsafe` code when working with a `GuestPtr` if you're not using one
+ /// of the already-attached helper methods.
+ #[repr(transparent)]
+-#[cfg_attr(flux, flux::refined_by(pointer: <T as Pointee>::Pointer))]
+-pub struct GuestPtr<T: ?Sized + Pointee> {
+-    #[cfg_attr(flux, flux::field(T::Pointer[pointer]))]
+-    pointer: T::Pointer,
++#[cfg_attr(flux, flux::refined_by(pointer: P))]
++pub struct GuestPtr<T: ?Sized + Pointee, P = <T as Pointee>::Pointer> {
++    #[cfg_attr(flux, flux::field(P[pointer]))]
++    pointer: P,
++    _marker: std::marker::PhantomData<fn(*const T) -> *const T>,
+ }
+ 
+ impl<T: ?Sized + Pointee> GuestPtr<T> {
+@@ -438,7 +439,10 @@
+     /// `pointer` is a `(u32, u32)` offset/length pair.
+     #[cfg_attr(flux, flux::sig(fn(T::Pointer[@p]) -> GuestPtr<T>[GuestPtr { pointer: p }]))]
+     pub fn new(pointer: T::Pointer) -> GuestPtr<T> {
+-        GuestPtr { pointer }
++        GuestPtr {
++            pointer,
++            _marker: std::marker::PhantomData,
++        }
+     }
+ 
+     /// Returns the offset of this pointer in guest memory.
+@@ -568,7 +572,7 @@
+ 
+ impl GuestPtr<[u8]> {
+     /// Returns the byte offset and element count stored in this guest pointer.
+-    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[p.pointer.0], u32[p.pointer.1])))]
++    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8], (u32, u32)>[@p]) -> (u32[p.pointer.0], u32[p.pointer.1])))]
+     fn slice_parts(self) -> (u32, u32) {
+         self.pointer
+     }

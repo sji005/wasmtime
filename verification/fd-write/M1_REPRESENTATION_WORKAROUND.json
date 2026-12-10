@@ -1,0 +1,8 @@
+{
+  "status": "proposal only; not approved, applied or compiled",
+  "production_file": "crates/wiggle/src/lib.rs",
+  "baseline_sha256": "16822527d9c2fccefdbe99c49bc49e356e6509f395a4cd34b71335a319b4b87a",
+  "proposed_source_sha256": "9754baa1c2a5eacc7bc4d15a906df223dfd7afe8c0e574c3c8a6079c9765911a",
+  "patch_sha256": "3011fcad8dbcccc162949469580c68a5132ba5aeb6c1286a6e055b73198965f5",
+  "intent": "Preserve existing GuestPtr<T> runtime behavior and default representation while exposing a concrete storage type to Flux. Public API, layout, auto traits and variance require review and runner validation. Exact identity formula is unchanged."
+}

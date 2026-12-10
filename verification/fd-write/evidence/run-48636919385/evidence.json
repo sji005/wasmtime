@@ -1,0 +1,57 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48636919385",
+  "source_revision": "464f13059fc1d5e99a5d03d388d2a8c9d1da4124",
+  "environment": "failure: exact production identity annotation rejected before body checking; stopped under continuation rule",
+  "integration": "success: four tests / 33 scenarios; empty formatting patch",
+  "source_guard": "29 frozen baselines, one exact approved runtime patch, 200 inherited verification files, three registered new production annotations",
+  "accepted_prior_controls": "Unmodified M0, fixed 22 constructor controls, inherited metadata and original-text fuel guard passed",
+  "production_identity": "Ordinary Rust accepted actual production source. Flux E0999 no field 0 / no field 1 on <{b0. T } as Pointee>::Pointer::sort at lib.rs:571:73/91. No passing summary.",
+  "mutations_and_caller": "not attempted: production identity positive did not pass",
+  "response": "No retry, weakened annotation, relaxed proof restriction, Flux modification or trust expansion. Separate concrete representation-parameter candidate is unapplied and requires user review.",
+  "artifacts": [
+    {
+      "id": 16452121694,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ1MjEyMTY5NA==",
+      "name": "fd-write-environment",
+      "size_in_bytes": 863111,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16452121694",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16452121694/zip",
+      "expired": false,
+      "digest": "sha256:3aaab73303acf64658ea70abbb63c04c244ffc39c37134674226518ec0bc9da2",
+      "created_at": "2026-12-10T20:13:42Z",
+      "updated_at": "2026-12-10T20:13:42Z",
+      "expires_at": "2027-03-10T20:11:03Z",
+      "workflow_run": {
+        "id": 48636919385,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "464f13059fc1d5e99a5d03d388d2a8c9d1da4124"
+      },
+      "archive": "environment.zip",
+      "digest_verified": true
+    },
+    {
+      "id": 16449704935,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ0OTcwNDkzNQ==",
+      "name": "fd-write-integration",
+      "size_in_bytes": 615945,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16449704935",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16449704935/zip",
+      "expired": false,
+      "digest": "sha256:150451ba536295c52a62fccae6b84b88abc7f44dd533b37b9a421745c1d67b98",
+      "created_at": "2026-12-10T20:15:32Z",
+      "updated_at": "2026-12-10T20:15:32Z",
+      "expires_at": "2027-03-10T20:11:03Z",
+      "workflow_run": {
+        "id": 48636919385,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "464f13059fc1d5e99a5d03d388d2a8c9d1da4124"
+      },
+      "archive": "integration.zip",
+      "digest_verified": true
+    }
+  ]
+}
