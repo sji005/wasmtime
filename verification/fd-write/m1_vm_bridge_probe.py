@@ -199,6 +199,48 @@ def main():
                 report["bridge_versus_len"] = "instrumented equality checked under bridge"
             else:
                 report["bridge_versus_len"] = "instrumented equality remains open"
+            equality_bridge = BRIDGE.replace(
+                "#[cfg_attr(flux, flux::trusted)]\nfn fd_write_vm_extent<'a>"
+                "(memory: &'a MemoryRanges<'_>)",
+                "#[cfg_attr(flux, flux::sig(fn(&MemoryRanges, usize[@n]) -> FdWriteVmExtent[n]))]\n"
+                "#[cfg_attr(flux, flux::trusted)]\nfn fd_write_vm_extent<'a>"
+                "(memory: &'a MemoryRanges<'_>, _observed_len: usize)",
+                1,
+            )
+            if equality_bridge == BRIDGE:
+                raise RuntimeError("Missing equality bridge signature anchor")
+            bridge.write_text(equality_bridge)
+            equality_call = ("        let selected_len = self.len();\n"
+                             "        let extent = fd_write_vm_extent(self, selected_len);\n"
+                             "        fd_write_vm_assert(extent.len == selected_len);\n")
+            equality_text = transformed.replace(
+                "        let extent = fd_write_vm_extent(self);\n", equality_call, 1
+            ) + helper
+            if equality_text.count("fd_write_vm_extent(") != 1:
+                raise RuntimeError("The equality bridge must have exactly one designated call")
+            report["equality_bridge"] = {
+                "sha256": sha(equality_bridge.encode()),
+                "trust": "Only the designated call passes the same receiver's len result. "
+                         "The trusted signature cannot express that requirement and would "
+                         "be unsound for arbitrary observed lengths; no other call is permitted. "
+                         "Equality and VM validity are assumed, not proved.",
+            }
+            data.write_text(equality_text)
+            equality, _ = attempt("assumed-selected-length", expected=3, include_len=True)
+            if equality["status"] == "positive-checked-mutations-required":
+                data.write_text(equality_text.replace(
+                    "fd_write_vm_assert(extent.len == selected_len)",
+                    "fd_write_vm_assert(0 == selected_len)", 1
+                ))
+                wrong, log = attempt("wrong-selected-length", expected=3, include_len=True)
+                if (wrong["status"] != "open-refinement-obligation"
+                        or "a precondition cannot be proved" not in log
+                        or "fd_write_vm_assert(0 == selected_len)" not in log):
+                    raise RuntimeError("Wrong selected length was not rejected at the helper")
+                report["assumed_selected_length"] = "equality checked only under explicit trust"
+            else:
+                report["assumed_selected_length"] = "conditional equality remains open"
+            bridge.write_text(BRIDGE)
             data.write_text(transformed)
         else:
             report["status"] = "transformed-accessor-open"

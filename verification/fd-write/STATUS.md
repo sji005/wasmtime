@@ -77,6 +77,12 @@ is an open refinement relationship, not a runtime finding. The approved
 bridge does not encode the relationship between its length and `len()`;
 assuming that equality would introduce an additional trust boundary.
 Full digest-verified [evidence](evidence/run-48562931433/) is retained.
+The user approved a separate diagnostic-only assumption that the bridge
+length equals the same receiver's `len()` result. The next snapshot tests
+this assumption with one designated call and a wrong-comparison control.
+The trusted signature cannot express the required relationship on arbitrary
+inputs: it is restricted to that call and is not a generally valid contract.
+Neither VM validity nor the equality is proved by that experiment.
 
 ## Checked stream output-slice bound
 

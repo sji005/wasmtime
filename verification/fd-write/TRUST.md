@@ -49,6 +49,13 @@ does not establish that the original accessor or allocator satisfies these
 obligations. Its numeric-carrier and immutable-constructor controls must
 pass before the transformed accessor is checked.
 
+The user also approved a separate diagnostic-only assumption that this
+bridge length equals `len()` on the same borrowed receiver. The experimental
+trusted signature cannot encode that its length argument is the result of
+that receiver's `len()`. It is only valid for the one guarded diagnostic call
+that supplies that result and must not be reused as a general contract.
+Neither the equality nor the getter or allocator is verified by assuming it.
+
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem
 confinement are excluded. This is a scoped memory-isolation investigation.
