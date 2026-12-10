@@ -1,0 +1,30 @@
+error[E0999]: refinement type error
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive/probe.rs:6:14
+  |
+6 |     unsafe { std::ptr::copy(src.as_ptr().cast(), dst.as_mut_ptr(), src.len()) };
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+  |
+note: this is the condition that cannot be proved
+ --> lib/flux-core/src/ptr/mod.rs:305:42
+
+error[E0999]: refinement type error
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive/probe.rs:6:14
+  |
+6 |     unsafe { std::ptr::copy(src.as_ptr().cast(), dst.as_mut_ptr(), src.len()) };
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+  |
+note: this is the condition that cannot be proved
+ --> lib/flux-core/src/ptr/mod.rs:305:4
+
+error[E0999]: refinement type error
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive/probe.rs:6:14
+  |
+6 |     unsafe { std::ptr::copy(src.as_ptr().cast(), dst.as_mut_ptr(), src.len()) };
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+  |
+note: this is the condition that cannot be proved
+ --> lib/flux-core/src/ptr/mod.rs:306:4
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

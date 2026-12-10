@@ -73,6 +73,16 @@ The next standalone case tests the same slice-to-slice source shape with a
 generic `T: Copy`, keeping both borrowed slices at the same element length.
 It adds no trusted contract and cannot establish the guest or Vec boundaries.
 
+[Run 48621555483](https://github.com/sji005/wasmtime/actions/runs/48621555483)
+compiled the generic slice-to-slice case as Rust, but stock Flux failed three
+`ptr::copy` preconditions: source validity and alignment and destination
+validity. No generic mutation ran. The byte-specific slice case again
+checked and rejected the oversized-copy mutation; the Vec destination
+remained open. Four integration tests passed; the environment job failed at
+the original-copy checker crash. These are isolated diagnostics, not proofs
+of the generic production copy or M2.
+Full digest-verified [evidence](evidence/run-48621555483/) is retained.
+
 ## Guest range validator diagnostic
 
 The next runner-only full Wiggle snapshot selects the original-text

@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48621555483",
+  "source_revision": "2f5a87e69c7b58a4f254a9b27cfa2912696c3239",
+  "environment": "generic standalone UnsafeCell-to-slice copy has three open validity/alignment preconditions; the byte-specific control passed",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16444691175,
+      "sha256": "b946c7264d1aa637802c0c6fb46d555ff84417772d81e2668c2d6228eebcd5f4"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16444285268,
+      "sha256": "f40ed9ceadbf7a9fffc617a55c64581025f965bd77f9b2d88963e7764728443f"
+    }
+  ]
+}

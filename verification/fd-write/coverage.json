@@ -123,7 +123,7 @@
       "trust": "T-VEC,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48617820582: standalone UnsafeCell<u8> to mutable slice copy checked and rejected oversized copy; Vec destination validity remained open. Run 48614484723: patched candidate avoided stock associated-pointer crash in original-text to_vec but failed four copy preconditions. VM identity, generic layout, initialization and M2 remain open"
+      "latest_evidence": "Run 48621555483: byte-specialized UnsafeCell to mutable slice copy checked and rejected oversized copy, but generic slice copy failed three validity/alignment preconditions and Vec destination validity remained open. Run 48614484723: patched candidate avoided stock associated-pointer crash in original-text to_vec but failed four copy preconditions. VM identity, initialization and M2 remain open"
     },
     {
       "id": "W10",

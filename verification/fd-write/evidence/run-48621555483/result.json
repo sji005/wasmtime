@@ -1,0 +1,209 @@
+{
+  "claim": "Standalone pointer-shape diagnostics only; not a to_vec or M2 proof",
+  "source_revision": "2f5a87e69c7b58a4f254a9b27cfa2912696c3239",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "limitations": "Standalone examples only; guest validation, VM identity, data initialization and actual copy effects remain open.",
+  "status": "diagnostics-complete-copy-safety-open",
+  "cases": [
+    {
+      "name": "cells-positive",
+      "source_sha256": "bb255c2d3a235da855c718683c985d98f93a7e86cb1569eb586daa01c8e2f7a3",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-positive/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "cells-negative",
+      "source_sha256": "3feacff5158ee7bb284eb0cb3e39b88c7e51c870af914c40649ea1922e4a5135",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-negative",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-negative/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-negative",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-negative/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/cells-negative/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "generic-cells-positive",
+      "source_sha256": "4a33c8a5e004589294b903f1feae57b5c0fdb60e52c8dece4856138b19ebb54d",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/generic-cells-positive/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "vector-positive",
+      "source_sha256": "080bfc05cea5b7095d694702f399f4e08bfa22ba693fe15004172b7d9fd00ab2",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/vector-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/vector-positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/vector-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/vector-positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/copy-parts/vector-positive/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ],
+  "cells": "controlled-standalone-check",
+  "generic-cells": "open-positive-open-refinement-obligation",
+  "vector": "open-positive-open-refinement-obligation"
+}
