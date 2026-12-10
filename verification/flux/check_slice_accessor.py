@@ -64,7 +64,7 @@ impl GuestPtr<[u8]> {
     if args.with_wasmtime:
         env.update(FD_READ_VM_OUTPUT=str(output / 'dependencies'), FD_READ_VM_SELECTORS=vm_selectors())
     report = {
-        "scope": f"Refactored Wiggle snapshot ({configuration}); dependency bodies unchecked",
+        "scope": f"Refactored Wiggle snapshot ({configuration}); four selected Wasmtime forwarding bodies rechecked when enabled, other dependency bodies unverified",
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "original_sha256_lf": hashlib.sha256(before.encode()).hexdigest(),
         "snapshot_sha256_lf": hashlib.sha256(after.encode()).hexdigest(),

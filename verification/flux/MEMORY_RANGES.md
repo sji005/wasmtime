@@ -3,8 +3,9 @@
 The generated Preview 1 linker constructs `GuestMemory::Ranges` for unshared
 memory. The following is a source-level argument for the original
 `MemoryRanges::into_range_mut` helper under the live-allocation assumption
-in [TRUST.md](TRUST.md). Flux still needs to represent that assumption across
-both lookups. This argument concerns one helper and its range, before any
+in [TRUST.md](TRUST.md). Run 48447833151 now checks the original mutable-range
+forwarding relative to the approved VM-origin contract in the no-std diagnostic
+configuration. This argument concerns one helper and its range, before any
 file or stream operation uses the returned slice.
 
 1. The linker selects the caller's exported `memory`. Its unshared branch
@@ -43,19 +44,22 @@ follow from the non-strict upper bound. Reversed ranges and empty ranges beyond
 the end return an error before pointer formation. The argument depends on
 liveness and provenance from the VM boundary as well as the integer guard.
 
-The Flux probe reaches the actual raw pointer addition and cannot prove its
-precondition with the current refinements. To close that obligation, the
-length and base must carry the same store, instance and memory selection
-through the two lookups. The next contracts must retain the relation through
-`VMMemoryDefinition::load`, its length accessor, and conversion of the
-VM pointer into the raw byte pointer. Exact width alone originally left the raw
-slice constructor obligation open. The approved constructor contract now checks
-exact length for an already-bounded pointer. A supplied-allocation model checks
-a real slice and expect, including the conditional Ok guarantee. The original
-VM lookup still must supply those pointer/extent premises; its production
-preconditions and caller success remain open. See [STATUS.md](STATUS.md) for
-the executable inventory and [VM_ALLOCATION_CONTRACT_REVIEW.md](VM_ALLOCATION_CONTRACT_REVIEW.md)
-for the unimplemented next boundary proposal.
+The original internal_data_size, len, into_range_mut and data_range_mut now
+check with 14 constraints, including raw pointer addition, actual mutable slice
+width and the exact conditional Ok result. Five Rust-valid body mutations were
+rejected. The store's generation token and the symbolic lookup by that token,
+instance identity and memory index tie the two observations together. The
+lookup, length observation and pointer representation are explicitly trusted
+at the four named VM observations; VMMemoryDefinition::load itself is not a
+checked provenance theorem. The selected producer and live/exclusive allocation
+remain premises. An arbitrary reconstructed address receives no capacity.
+
+The original Wasmtime-enabled validator also checks against this length. The
+expect passes in the existing temporary tuple-accessor snapshot. The unchanged
+original associated-tuple accessor still has its previously recorded compiler
+limitation; full std/pagemap and hostcall composition remain open. See
+[STATUS.md](STATUS.md) and the approved
+[VM contract](VM_ALLOCATION_CONTRACT_REVIEW.md) for exact evidence and scope.
 
 ## Zero-start subranges in copy-back
 

@@ -1,0 +1,12 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48447012177",
+  "source_revision": "62d12d14cf5495175cda66fb7e8a8822ce2dd81f",
+  "job_id": 148813201404,
+  "artifact_id": 16353309974,
+  "artifact_sha256": "a5afc3d72f4706945ffa35aa7826247dc565adfbf5b374aedd00da8c87470b62",
+  "result": "Flux reports illegal use of refinement parameters of function sort in the store field and Index output predicate. No production forwarding proof or mutation result.",
+  "annotation_remedy": "Represent the approved allocation map with a first-order generation token and a symbolic lookup keyed by generation, instance and memory index. No lookup axioms, new trusted observation, runtime body change or proof-flag relaxation.",
+  "checker": "unmodified pinned Flux",
+  "runtime_body_changes": [],
+  "proof_flag_changes": []
+}

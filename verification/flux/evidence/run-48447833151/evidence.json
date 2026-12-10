@@ -1,0 +1,21 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48447833151",
+  "source_revision": "41c24c1b2386149f18cc38fe2c133e61db2c328d",
+  "job_id": 148816039382,
+  "conclusion": "success",
+  "artifact_id": 16355591107,
+  "artifact_sha256": "11bb6906034f5df048200b36b1aac8516abe82e64331d94888c35b221e744cd2",
+  "wasmtime_forwarding": "4 original bodies checked; 14 constraints; 2931 excluded/trusted; 0 ignored",
+  "wasmtime_validator": "1 original body checked; 7 constraints; 101 excluded/trusted; 0 ignored",
+  "mutations": "All five compiled as Rust and failed Flux with refinement errors: removed guard, wrong slice length, wrong memory index, wrong observed extent and wrong success result",
+  "accessor_experiment": "Existing refactored Wiggle source snapshot: 3 checked, 12 constraints, 100 excluded/trusted, 0 ignored; includes the previously failing expect. Original associated-tuple body is not claimed checked.",
+  "configuration": "Linux x86-64; Wiggle with wasmtime and wasmtime/runtime; Wasmtime std disabled for recorded pagemap checker crash",
+  "trust": "Four explicitly trusted VM observations and selected producer/live/exclusive allocation premises under approved T-LINMEM; existing std constructor/Range contracts. Other unselected bodies remain unverified.",
+  "driver_sha256": "62b01678134af6140f98c3ee24ac407d42b3988cfc36e001936c64e4f3ec25f9",
+  "runtime_body_changes": [],
+  "proof_flag_changes": [],
+  "lookup_axioms_added": [],
+  "original_hostcall_workflow": "skipped by existing baseline-only marker",
+  "complete_fd_read_proof": false,
+  "remaining": ["original associated-tuple accessor compiler limitation", "full std/pagemap compiler crash", "selected producer and full generic/async/effect/ABI composition"]
+}

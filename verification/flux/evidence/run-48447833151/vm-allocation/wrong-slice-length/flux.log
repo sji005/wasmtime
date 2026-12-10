@@ -1,0 +1,460 @@
+FD_READ_VM_SIGNATURE_FILES: ["flux-log/wasmtime.runtime-vm-vmcontext-{impl#91}-current_length.generics.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-data_range_mut.rty", "flux-log/wasmtime.runtime-vm-vmcontext-{impl#91}-current_length.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-data_range_mut.generics.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-len.generics.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-len.rty"]
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/environ/src/types.rs:1626:12
+     |
+1626 | #[cfg_attr(flux, flux::specs {
+     |            ^^^^
+     |
+     = help: expected names are: `arc_try_new`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+     = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W unstable-features`
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: feature `custom_inner_attributes` is declared but not used
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default
+
+summary. 2633 functions processed: 22 checked; 2611 trusted; 0 ignored. 0 constraints solved. Finished in 8.78s
+warning: `wasmtime-environ` (lib) generated 4 warnings
+   Compiling wasmtime v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/wasmtime)
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/lib.rs:373:13
+    |
+373 | #![cfg_attr(flux, flux::defs {
+    |             ^^^^
+    |
+    = help: expected names are: `arc_try_new`, `asan`, `default_target_pulley`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `has_custom_fiber`, `has_custom_sync`, `has_host_compiler_backend`, `has_mmu_interruption_runtime`, `has_native_signals`, `has_virtual_memory`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:216:12
+    |
+216 | #[cfg_attr(flux, flux::refined_by(instance: int, index: int))]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1733:12
+     |
+1733 | #[cfg_attr(flux, flux::refined_by(instance: int, index: int, epoch: int))]
+     |            ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1734:12
+     |
+1734 | #[cfg_attr(flux, flux::invariant(crate::fd_read_vm_allocation(epoch, instance, index).valid))]
+     |            ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:219:16
+    |
+219 |     #[cfg_attr(flux, flux::field(StoreInstanceId[instance]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:223:16
+    |
+223 |     #[cfg_attr(flux, flux::field(DefinedMemoryIndex[index]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:623:16
+    |
+623 |     #[cfg_attr(flux, flux::sig(fn(&Memory[@m], &StoreOpaque[@epoch]) -> usize[crate::fd_read_vm_allocation(epoch, m.instance, m.ind...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1736:16
+     |
+1736 |     #[cfg_attr(flux, flux::field(Memory[instance, index]))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1738:16
+     |
+1738 |     #[cfg_attr(flux, flux::field(&mut StoreOpaque[epoch]))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1744:16
+     |
+1744 |     #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@instance, @index, @epoch]) -> usize[crate::fd_read_vm_allocation(epoch, instance,...
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1772:16
+     |
+1772 |     #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@instance, @index, @epoch], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.st...
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1781:16
+     |
+1781 |     #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@instance, @index, @epoch], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start],...
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/store.rs:443:12
+    |
+443 | #[cfg_attr(flux, flux::opaque)]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/store.rs:444:12
+    |
+444 | #[cfg_attr(flux, flux::refined_by(epoch: int))]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/store/data.rs:247:12
+    |
+247 | #[cfg_attr(flux, flux::opaque)]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/store/data.rs:248:12
+    |
+248 | #[cfg_attr(flux, flux::refined_by(identity: int))]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/store/data.rs:312:12
+    |
+312 | #[cfg_attr(flux, flux::assoc(fn output_pred(epoch: int, identity: int, out: vm::Instance) -> bool { out.identity == identity && out...
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/store/data.rs:317:16
+    |
+317 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/store/data.rs:318:16
+    |
+318 |     #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@epoch], StoreInstanceId[@identity]) -> &Self::Output{out: out.identity == identity ...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/instance.rs:91:12
+   |
+91 | #[cfg_attr(flux, flux::opaque)]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/instance.rs:92:12
+   |
+92 | #[cfg_attr(flux, flux::refined_by(identity: int, epoch: int))]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/instance.rs:485:16
+    |
+485 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/instance.rs:486:16
+    |
+486 |     #[cfg_attr(flux, flux::sig(fn(&Instance[@identity, @epoch], DefinedMemoryIndex[@index]) -> VMMemoryDefinition[crate::fd_read_vm...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/provenance.rs:91:12
+   |
+91 | #[cfg_attr(flux, flux::opaque)]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/provenance.rs:92:12
+   |
+92 | #[cfg_attr(flux, flux::refined_by(base: int, extent: int, valid: bool))]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/provenance.rs:119:16
+    |
+119 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/provenance.rs:120:16
+    |
+120 |     #[cfg_attr(flux, flux::sig(fn(&VmPtr<T>[@p]) -> *mut[p.base, p.base, p.extent] T requires p.valid))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/vmcontext.rs:485:12
+    |
+485 | #[cfg_attr(flux, flux::specs {
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/vmcontext.rs:503:16
+    |
+503 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/vm/vmcontext.rs:504:16
+    |
+504 |     #[cfg_attr(flux, flux::sig(fn(&VMMemoryDefinition[@m]) -> usize[m.extent]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+error[E0999]: refinement type error
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1791:13
+     |
+1791 | /             Ok(slice::from_raw_parts_mut(
+1792 | |                 definition.base.as_ptr().add(range.start),
+1793 | |                 range.len() / 2,
+1794 | |             ))
+     | |______________^ a postcondition cannot be proved
+
+error[E0999]: refinement type error
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1791:13
+     |
+1791 | /             Ok(slice::from_raw_parts_mut(
+1792 | |                 definition.base.as_ptr().add(range.start),
+1793 | |                 range.len() / 2,
+1794 | |             ))
+     | |______________^ a postcondition cannot be proved
+     |
+note: this is the condition that cannot be proved
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/vm-allocation/wrong-slice-length/wasmtime/src/runtime/memory.rs:1781:114
+     |
+1781 | ... @index, @epoch], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= crate...
+     |                                                            ^^^^^^^^^^^^^^^
+
+Error: process exited unsuccessfully: exit status: 1
+warning: `wasmtime` (lib) generated 32 warnings (2 duplicates)
+error: could not compile `wasmtime` (lib) due to 2 previous errors; 32 warnings emitted

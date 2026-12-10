@@ -1,16 +1,19 @@
 # Trust boundaries and open obligations
 
 The user approved the selected VM allocation contract proposed in
-VM_ALLOCATION_CONTRACT_REVIEW.md. Its implementation is now being checked;
-approval is not a proof result. The exact machine boundary is recorded in
+VM_ALLOCATION_CONTRACT_REVIEW.md. Its original forwarding and mutation checks
+passed in run 48447833151, in the no-std diagnostic configuration. The exact
+machine boundary is recorded in
 [vm_allocation_contract.json](vm_allocation_contract.json). Four production
 observations are explicitly trusted: StoreOpaque's Index<StoreInstanceId>,
 Instance::memory, VMMemoryDefinition::current_length and VmPtr::as_ptr.
 The last requires a valid selected-allocation witness. No arbitrary integer
 address or VmPtr receives an allocation capacity.
 
-The map carried by the store borrow is indexed by store-instance identity and
-defined memory index. Each result carries a base, logical extent and validity
+The store borrow carries a first-order generation token. The symbolic
+fd_read_vm_allocation lookup is indexed by that token, store-instance identity
+and defined memory index. It has no lookup axioms. Each result carries a base,
+logical extent and validity
 bit. A valid witness requires a non-null base, nonnegative isize-sized extent
 and no address wrap. MemoryRanges retains that same selected map entry across
 its length lookup and pointer lookup. Correct initialization, exclusivity,
@@ -18,9 +21,11 @@ allocation generation and stability during the store borrow are T-LINMEM/T-RUST
 assumptions. Memory::data_ranges_and_store_data_mut supplying this witness is
 an explicit producer assumption, not a checked producer-body theorem.
 
-Memory::internal_data_size, MemoryRanges::len, into_range_mut, data_range_mut
-and GuestMemory::validate_range remain checked targets. These bodies are not
-trusted. Standard Flux flags and runtime bodies remain unchanged. The original
+Memory::internal_data_size, MemoryRanges::len, into_range_mut and data_range_mut
+checked (four bodies, 14 constraints), as did the original Wasmtime-enabled
+GuestMemory::validate_range (one body, seven constraints). Five original-body
+mutations were rejected. These bodies are not explicitly trusted. Standard
+Flux flags and runtime bodies remain unchanged. The original
 loader's earlier zero-constraint probe is historical feasibility evidence;
 its body is not added to the checked range-forwarding claim.
 
@@ -72,9 +77,9 @@ negative Flux diagnostics must all pass before using this candidate checker.
 The four explicitly trusted production observations are listed above and in
 the contract inventory. There are no explicit ignore annotations. Flux counts
 functions excluded by an include selector as trusted; all such bodies remain
-unverified here. The local empty explicit-annotation inventory never means all
+unverified here. The M0 harness's empty explicit-annotation inventory never means all
 dependencies have been verified. In
-particular, `first_non_empty_iovec`, spatial validation, raw slice formation,
+particular, `first_non_empty_iovec`, typed spatial validation, general raw slice formation,
 atomics, the direct caller, Vec worker, streams, cancellation, selected memory
 identity across await and generated ABI stores are all open. Host-only descriptor
 initialization/lookup/fuel/error code needs narrow no-guest-effect accounting.
@@ -82,7 +87,8 @@ Scheduler internals and result forwarding are now assumed under T-TASK, as
 authorized in [the scheduling scope decision](SCHEDULING.md). Callback capture
 discipline, guest-memory validity across suspension and all guest accesses remain
 open. No broad ignore/trust annotation discharges those obligations. The new
-policy is documented; no production trusted annotation or new proof is added.
+policy adds no scheduler-body proof. The four VM observations above belong to
+the separately approved allocation boundary.
 
 A future successful helper proof requires well-typed temporary mutations of its
 original body, including removal of its bounds check and inflated access width or

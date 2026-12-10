@@ -1,0 +1,12 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48447540959",
+  "source_revision": "6ffcf5cd6aefe38969c6b1c958c88dfda2b3d3c2",
+  "job_id": 148815035895,
+  "artifact_id": 16354668041,
+  "artifact_sha256": "19d371609251144e442e22a35ab7cc163a522b2b4d6dffebb4a83a3bc5aa9b25",
+  "result": "First-order contract compiles. Original into_range_mut and internal_data_size checked: 2 bodies, 14 constraints. Original Wasmtime-enabled validate_range checked: 1 body, 7 constraints. The coverage gate failed because len and data_range_mut were not selected. Mutation gates did not run; no complete forwarding result is claimed.",
+  "correction": "Add exact name selector forms for the two missing methods. Keep the four-body coverage assertion.",
+  "checker": "unmodified pinned Flux",
+  "runtime_body_changes": [],
+  "proof_flag_changes": []
+}

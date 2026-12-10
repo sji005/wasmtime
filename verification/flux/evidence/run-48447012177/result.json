@@ -1,0 +1,91 @@
+{
+  "source_revision": "62d12d14cf5495175cda66fb7e8a8822ce2dd81f",
+  "boundary": {
+    "status": "user approved; implementation pending compiler checks",
+    "trust_id": "T-LINMEM",
+    "identity": "StoreOpaque allocation map for the current borrow, StoreInstanceId identity, DefinedMemoryIndex; each map value includes the selected allocation base and logical extent",
+    "lifetime": "The selected MemoryRanges exclusive store borrow fixes the allocation map/generation. This is an assumed runtime origin/lifetime correspondence, not a Flux temporal-safety theorem.",
+    "producer_assumption": "Memory::data_ranges_and_store_data_mut supplies MemoryRanges for the same selected Memory and exclusive StoreOpaque borrow. Its construction/selection is an explicit T-LINMEM premise; the producer body is not claimed checked.",
+    "trusted_observations": [
+      {
+        "source": "crates/wasmtime/src/runtime/store/data.rs",
+        "anchor": "    fn index(&self, id: StoreInstanceId) -> &Self::Output {\n",
+        "assumption": "normal return preserves the store allocation map and selects exactly the supplied store-instance identity"
+      },
+      {
+        "source": "crates/wasmtime/src/runtime/vm/instance.rs",
+        "anchor": "    pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {\n",
+        "assumption": "returns exactly the selected definition in the instance/store allocation map"
+      },
+      {
+        "source": "crates/wasmtime/src/runtime/vm/vmcontext.rs",
+        "anchor": "    pub fn current_length(&self) -> usize {\n",
+        "assumption": "observes the definition's logical extent; stable/exact only for the selected unshared allocation"
+      },
+      {
+        "source": "crates/wasmtime/src/runtime/vm/provenance.rs",
+        "anchor": "    pub fn as_ptr(&self) -> *mut T {\n",
+        "assumption": "only a valid allocation witness permits reconstructing its matching base and extent; arbitrary VmPtr or numeric addresses supply no capacity"
+      }
+    ],
+    "checked_targets": [
+      "Memory::internal_data_size",
+      "MemoryRanges::len",
+      "MemoryRanges::into_range_mut",
+      "MemoryRanges::data_range_mut",
+      "GuestMemory::validate_range"
+    ],
+    "unchanged": [
+      "production bodies",
+      "guest offsets and counts are arbitrary",
+      "strict overflow checking",
+      "raw dereference restriction",
+      "pinned Flux compiler"
+    ]
+  },
+  "status": "flux-failed",
+  "runs": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_vm_allocation_ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "mode": "flux",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_vm_allocation_flux"
+      ],
+      "exit_code": 101
+    }
+  ],
+  "annotation_manifest_sha256": "eecb6db673b8b23bc689dbda2828d7bcc1c1913caaab3a1c6caa1f33567f434e",
+  "claim": "Original selected MemoryRanges forwarding and validator relative to T-LINMEM. Other bodies, origin machinery and temporal safety are unverified."
+}

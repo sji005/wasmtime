@@ -1,6 +1,44 @@
 # Execution checkpoint
 
-## Approved selected VM contract: compiler checks in progress
+## Selected VM contract and original forwarding checked
+
+[Run 48447833151](https://github.com/sji005/wasmtime/actions/runs/48447833151),
+source `41c24c1b2386149f18cc38fe2c133e61db2c328d`, passed the diagnostic baseline.
+The original Memory::internal_data_size, MemoryRanges::len, into_range_mut and
+data_range_mut checked: four bodies, 14 constraints, 2931 other bodies
+excluded/trusted, zero ignored. The original Wasmtime-enabled validate_range
+checked: one body, seven constraints, 101 excluded/trusted. Removing the guard,
+halving the actual slice length, selecting memory index zero instead of the
+handle's index, halving the observed extent and returning Err on the success
+path all compiled as Rust and were rejected with refinement errors.
+
+The existing temporary concrete-tuple accessor experiment now checks with
+the Wasmtime dependency contracts: three Wiggle bodies, 12 constraints,
+100 excluded/trusted, zero ignored. This includes the formerly failing expect.
+It is a source snapshot experiment, not verification of the unchanged original
+associated-tuple accessor. Wasmtime std is disabled to isolate the recorded
+pagemap checker crash. The full fd_read theorem, full std configuration and
+original accessor projection remain open. The workflow for the full original
+hostcall was skipped by the existing baseline-only commit marker.
+The already-tested tuple workaround is saved, unapplied, in
+[SLICE_ACCESSOR_REFACTOR_REVIEW.patch](SLICE_ACCESSOR_REFACTOR_REVIEW.patch),
+with its scope and approval boundary in
+[SLICE_ACCESSOR_REFACTOR_REVIEW.md](SLICE_ACCESSOR_REFACTOR_REVIEW.md).
+
+The four explicitly trusted VM observations are inventoried in
+vm_allocation_contract.json. The producer of the selected live allocation,
+borrow/generation stability and Rust unsafe validity remain explicit premises.
+The first-order model uses a store-generation token and a symbolic lookup by
+token/instance/index; it adds no lookup axiom. Runtime bodies and strict
+overflow/raw-dereference flags are unchanged. The Flux driver SHA-256 still
+matches `62b01678134af6140f98c3ee24ac407d42b3988cfc36e001936c64e4f3ec25f9`.
+
+All existing constructor, sequential-worker, original slice-backed range,
+extent-model, iovec and runtime controls also passed. Source-scope checks passed.
+The complete artifact is archived under evidence/run-48447833151; SHA-256
+`11bb6906034f5df048200b36b1aac8516abe82e64331d94888c35b221e744cd2`.
+
+## VM contract implementation history
 
 The user approved the selected-allocation origin/representation boundary.
 The implementation adds four narrowly inventoried trusted observations and
@@ -19,6 +57,17 @@ place_ty.rs:917). The next candidate exports the index type, determines the
 allocation map directly from the store field, and reuses the existing no-std
 diagnostic configuration. Full std/pagemap remains open; no checker patch,
 ignore annotation, runtime rewrite or proof-flag relaxation is introduced.
+
+Run 48446300923 exposed function-field call syntax, trait Output structural
+compatibility and the pinned source-position selector's AST-lowering ICE.
+Run 48447012177 then reported unsupported function-sort refinement parameters
+in fields/output equality. The accepted encoding uses a first-order generation
+token, named lookup function and the existing Index::output_pred mechanism.
+Name selectors avoid the position matcher. Run 48447540959 checked the original
+constructor and internal size forwarding plus validator, but correctly failed
+the coverage gate because two methods were not selected. The final run checked
+all four and all mutations. Exact intermediate diagnostics and artifacts are
+retained under their run-number directories.
 
 ## Constructor and conditional slice-success proofs checked
 

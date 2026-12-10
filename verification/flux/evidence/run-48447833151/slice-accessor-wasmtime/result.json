@@ -1,0 +1,49 @@
+{
+  "scope": "Refactored Wiggle snapshot (wasmtime-enabled-without-std); dependency bodies unchecked",
+  "source_revision": "41c24c1b2386149f18cc38fe2c133e61db2c328d",
+  "original_sha256_lf": "618096f31c58d716367f858ccab6c8cba095f8d81c48356c54d308455b25fe78",
+  "snapshot_sha256_lf": "5fd4d149b3f05fed3b9567a791953e89f53064688973569b90d7c76b233d0c61",
+  "status": "accessor-slice-and-range-checked",
+  "runs": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_wasmtime_enabled_without_std_ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "mode": "flux",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_wasmtime_enabled_without_std_flux"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

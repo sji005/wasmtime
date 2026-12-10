@@ -1,7 +1,8 @@
 {
-  "status": "user approved; implementation pending compiler checks",
+  "status": "user approved; original forwarding and five mutations passed in run 48447833151 (without Wasmtime std)",
   "trust_id": "T-LINMEM",
-  "identity": "StoreOpaque allocation map for the current borrow, StoreInstanceId identity, DefinedMemoryIndex; each map value includes the selected allocation base and logical extent",
+  "identity": "First-order StoreOpaque borrow-generation token, StoreInstanceId identity and DefinedMemoryIndex; the uninterpreted fd_read_vm_allocation(token, instance, index) returns the selected base/extent/validity record without lookup axioms",
+  "pinned_index_spec": {"flux_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc", "path": "lib/flux-core/src/ops/index.rs", "git_blob": "552bb28fe2e9e9ddc64db1dc8aa55a5b99b63875", "usage": "Existing Index::output_pred mechanism; no library specification changed"},
   "lifetime": "The selected MemoryRanges exclusive store borrow fixes the allocation map/generation. This is an assumed runtime origin/lifetime correspondence, not a Flux temporal-safety theorem.",
   "producer_assumption": "Memory::data_ranges_and_store_data_mut supplies MemoryRanges for the same selected Memory and exclusive StoreOpaque borrow. Its construction/selection is an explicit T-LINMEM premise; the producer body is not claimed checked.",
   "trusted_observations": [

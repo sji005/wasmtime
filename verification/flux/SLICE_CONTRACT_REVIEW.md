@@ -1,4 +1,4 @@
-# Next proposed step: the raw slice constructor contract
+# Approved raw slice constructor contract
 
 Status: the user approved the annotation-and-contract path on December 9,
 2026. The narrow constructor specification and controls passed in runs
@@ -9,10 +9,12 @@ Four local constructor bodies checked with 18 constraints, and all six negative
 controls were rejected. The bounded-pointer constructor now checks. A
 supplied-allocation model also checks a real slice and expect (five bodies,
 23 constraints), with three mutation controls rejected. See [STATUS.md](STATUS.md).
-Production pointer/input requirements and expect success remain open; the next
-proposed boundary is [VM_ALLOCATION_CONTRACT_REVIEW.md](VM_ALLOCATION_CONTRACT_REVIEW.md).
+The separately approved [VM boundary](VM_ALLOCATION_CONTRACT_REVIEW.md) now
+checks the original mutable-range forwarding (four bodies, 14 constraints,
+five mutations rejected) and expect in the existing tuple-accessor experiment.
+Full std and the unchanged original associated-tuple accessor remain open.
 
-## Fresh compiler evidence
+## Earlier compiler evidence motivating the constructor contract
 
 With the rebuilt historical solver and the unmodified Flux driver,
 [run 48263914611](https://github.com/sji005/wasmtime/actions/runs/48263914611)
