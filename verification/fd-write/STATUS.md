@@ -1,5 +1,15 @@
 # fd_write execution checkpoint
 
+## Next M1 diagnostic frontiers prepared
+
+The continuation separates the exact immutable raw-constructor result from
+same-memory VM extent forwarding. m1_frontier.py checks a borrowed-slice
+identity/control pair, weak/exact immutable reconstruction, and four selected
+original-text VM forwarding/caller bodies. No new trusted primitive, local
+trust attribute, production edit or checker change. The original-binding test
+adds 14 M1 metadata/fuel/result-ordering cases. All results are pending Actions;
+see [M1_EXTENT.md](M1_EXTENT.md) for the exact scope and acceptance rules.
+
 ## Immutable isolation complete; exact extent comparison remains open
 
 [Run 48513013948](https://github.com/sji005/wasmtime/actions/runs/48513013948),

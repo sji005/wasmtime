@@ -37,6 +37,13 @@ See [M1_IMMUTABLE.md](M1_IMMUTABLE.md) for provenance, exact expected body count
 excluded/trusted dependencies, mutation gates and the snapshot-only claim.
 It avoids re-running the known Wiggle crash and does not patch the checker.
 
+The current continuation runs m1_frontier.py instead of repeating the known
+failed equality. It separates the immutable constructor from original VM
+extent forwarding and keeps both earlier harnesses reproducible. See
+[M1_EXTENT.md](M1_EXTENT.md). A completed diagnostic collection leaves the
+environment job failed while M1 remains open; individual results and logs
+carry the actual positive/open/checker/infrastructure classifications.
+
 `integration` separately checks the source manifest, installs matching Rust
 and Wasm targets, compiles Wiggle/WASI P1, executes the new original-binding
 fd_write regressions, and captures fresh expanded ABI code. Independent jobs

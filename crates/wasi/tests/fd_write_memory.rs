@@ -173,3 +173,61 @@ fn fd_write_direct_worker_and_append_boundaries() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn fd_write_m1_metadata_fuel_and_result_ordering() -> Result<()> {
+    // Errno discriminants from witx/p1/typenames.witx.
+    const BADF: u32 = 8;
+    const NOMEM: u32 = 48;
+    let engine = Engine::default();
+    let module = fd_write_module(&engine)?;
+    let mut linker = Linker::new(&engine);
+    add_to_linker_sync(&mut linker, |ctx| ctx)?;
+
+    // None means a trap; Some is the returned errno. Each case gets fresh
+    // memory and pipes. Whole-memory comparisons include the result sentinel.
+    for (name, fd, array, count, output, fuel, first_len, errno, emitted) in [
+        ("misaligned metadata", 1, 1, 1, 16, usize::MAX, 4, None, false),
+        ("metadata near address limit", 1, u32::MAX - 3, 2, 16, usize::MAX, 4, None, false),
+        ("zero count skips metadata", 1, u32::MAX, 0, 16, usize::MAX, 4, Some(0), false),
+        ("zero count still validates result", 1, u32::MAX, 0, PAGE as u32, usize::MAX, 4, None, false),
+        ("result exact fit", 1, 0, 1, (PAGE - 4) as u32, usize::MAX, 4, Some(0), true),
+        ("misaligned result follows output", 1, 0, 1, 17, usize::MAX, 4, None, true),
+        ("first nonempty skips later metadata", 1, (PAGE - 8) as u32, 2, 16, usize::MAX, 4, Some(0), true),
+        ("empty entry reaches later metadata", 1, (PAGE - 8) as u32, 2, 16, usize::MAX, 0, None, false),
+        ("bad fd precedes payload validation", 99, 0, 1, 16, usize::MAX, 4, Some(BADF), false),
+        ("metadata precedes bad fd", 99, (PAGE - 4) as u32, 1, 16, usize::MAX, 4, None, false),
+        ("metadata fuel precedes pointers", 1, u32::MAX, 1, PAGE as u32, 7, 4, Some(NOMEM), false),
+        ("payload fuel precedes output pointer", 1, 0, 1, PAGE as u32, 8, 4, Some(NOMEM), false),
+        ("exact metadata and payload fuel", 1, 0, 1, 16, 12, 4, Some(0), true),
+        ("bad fd skips invalid result store", 99, 0, 1, PAGE as u32, usize::MAX, 4, Some(BADF), false),
+    ] {
+        let stdout = MemoryOutputPipe::new(PAGE);
+        let ctx = WasiCtxBuilder::new().stdout(stdout.clone()).build_p1();
+        let mut store = Store::new(&engine, ctx);
+        store.set_hostcall_fuel(fuel);
+        let instance = linker.instantiate(&mut store, &module)?;
+        let memory = instance.get_memory(&mut store, "memory").unwrap();
+        let write = instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "write")?;
+        let mut expected = vec![SENTINEL; PAGE];
+        let metadata = if array == (PAGE - 8) as u32 { PAGE - 8 } else { 0 };
+        let payload = if fd == 99 { (PAGE + 1) as u32 } else { 64 };
+        ciovec(&mut expected, metadata, payload, first_len);
+        expected[64..68].copy_from_slice(b"m1ok");
+        memory.write(&mut store, 0, &expected)?;
+        let result = write.call(&mut store, (fd, array, count, output));
+        match errno {
+            None => assert!(result.is_err(), "{name}: {result:?}"),
+            Some(errno) => {
+                assert_eq!(result?, errno, "{name}");
+                if errno == 0 {
+                    let written = if emitted { 4u32 } else { 0 };
+                    expected[output as usize..output as usize + 4].copy_from_slice(&written.to_le_bytes());
+                }
+            }
+        }
+        assert!(memory.data(&store) == expected.as_slice(), "{name}: memory effects");
+        assert_eq!(stdout.contents().as_ref(), if emitted { &b"m1ok"[..] } else { b"" }, "{name}");
+    }
+    Ok(())
+}

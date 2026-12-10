@@ -32,6 +32,12 @@ is not an approved specification. No new primitive contracts are added here.
 
 ## Continuation checkpoint: December 10, 2026
 
+The next experiment separates the two extent frontiers described in
+[M1_EXTENT.md](M1_EXTENT.md), using existing specifications and exact-text
+snapshot relocation only. It also exercises 14 additional original-binding
+metadata/fuel/result boundary cases. No new primitive/trust specification is
+authorized or added by this continuation. Runner outcomes are pending.
+
 Latest checkpoint: run 48513013948 completed the immutable isolation request
 using stock file globs on exact-text full-crate snapshots. M0 and independent
 P1 integration passed. len/data each completed their limited checks, while
