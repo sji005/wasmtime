@@ -39,6 +39,22 @@ projection controls must pass before the candidate is used. It is not the
 pinned stock checker, and its results will not establish a stock-checker
 proof or eliminate the independent `ptr::copy` obligations.
 
+[Run 48614484723](https://github.com/sji005/wasmtime/actions/runs/48614484723)
+passed stock M0, the separate candidate M0 and the existing structural
+projection controls. The candidate avoided the stock crash on the
+original-text `to_vec`, but Flux failed E0999 on all four source/destination
+`ptr::copy` validity and alignment preconditions. There was no positive
+checked-body summary, so no mutation ran. The generic associated-field sort
+control also remained open. The candidate workflow's success means its
+diagnostic ran, not that the copy or M2 was proved. The candidate is not the
+stock checker and its normalization is not a soundness proof. Full
+digest-verified [evidence](evidence/run-48614484723/) is retained.
+The next stock-checker diagnostic separates a borrowed `UnsafeCell<u8>`
+source from a `Vec<u8>` destination using standalone byte-specialized examples.
+Each requires an ordinary Rust positive and exactly one checked body before a
+specific oversized-copy or zero-capacity mutation is tried. These examples
+do not prove the generic original body or any guest allocation facts.
+
 ## Guest range validator diagnostic
 
 The next runner-only full Wiggle snapshot selects the original-text

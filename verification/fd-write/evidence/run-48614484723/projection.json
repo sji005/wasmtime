@@ -1,0 +1,202 @@
+{
+  "scope": "checker regression only; no reimplementation of a Wasmtime helper is proved",
+  "runs": [
+    {
+      "name": "positive",
+      "kind": "rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/positive.rs"
+      ],
+      "exit_code": 0,
+      "log": "positive-rustc.log"
+    },
+    {
+      "name": "positive",
+      "kind": "baseline",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/flux-log",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/positive.rs"
+      ],
+      "exit_code": 1,
+      "log": "positive-baseline.log"
+    },
+    {
+      "name": "positive",
+      "kind": "candidate",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/flux-log",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/positive.rs"
+      ],
+      "exit_code": 0,
+      "log": "positive-candidate.log"
+    },
+    {
+      "name": "bad-postcondition",
+      "kind": "rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/bad_postcondition.rs"
+      ],
+      "exit_code": 0,
+      "log": "bad-postcondition-rustc.log"
+    },
+    {
+      "name": "bad-postcondition",
+      "kind": "candidate",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/flux-log",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/bad_postcondition.rs"
+      ],
+      "exit_code": 1,
+      "log": "bad-postcondition-candidate.log"
+    },
+    {
+      "name": "direct-sort",
+      "kind": "rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/direct_sort.rs"
+      ],
+      "exit_code": 0,
+      "log": "direct-sort-rustc.log"
+    },
+    {
+      "name": "direct-sort",
+      "kind": "candidate",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/flux-log",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/direct_sort.rs"
+      ],
+      "exit_code": 0,
+      "log": "direct-sort-candidate.log"
+    },
+    {
+      "name": "direct-wrong-result",
+      "kind": "rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/direct_wrong_result.rs"
+      ],
+      "exit_code": 0,
+      "log": "direct-wrong-result-rustc.log"
+    },
+    {
+      "name": "direct-wrong-result",
+      "kind": "candidate",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/flux-log",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/direct_wrong_result.rs"
+      ],
+      "exit_code": 1,
+      "log": "direct-wrong-result-candidate.log"
+    },
+    {
+      "name": "associated-sort",
+      "kind": "rustc",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/associated_sort.rs"
+      ],
+      "exit_code": 0,
+      "log": "associated-sort-rustc.log"
+    },
+    {
+      "name": "associated-sort",
+      "kind": "candidate",
+      "command": [
+        "flux",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--color=never",
+        "--out-dir",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection",
+        "--cfg",
+        "flux",
+        "-Fcheck-overflow=strict",
+        "-Fallow-raw-deref=none",
+        "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/flux-log",
+        "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/compat-projection/associated_sort.rs"
+      ],
+      "exit_code": 1,
+      "log": "associated-sort-candidate.log"
+    }
+  ],
+  "status": "passed",
+  "associated_field_sort": "open-checker-sort-instantiation"
+}

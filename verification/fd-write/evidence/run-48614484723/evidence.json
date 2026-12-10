@@ -1,0 +1,12 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48614484723",
+  "source_revision": "56d3710680bc9a811539bf9a2d795394017ecfd5",
+  "candidate": "M0 and projection controls passed; original to_vec avoided the stock checker crash but has four open ptr::copy preconditions",
+  "artifacts": [
+    {
+      "name": "candidate.zip",
+      "id": 16437617104,
+      "sha256": "0fc3e82c1f7929b733087cafc085daeac2325a71f0213c74d2cf1e52927342b7"
+    }
+  ]
+}

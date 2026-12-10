@@ -1,0 +1,12 @@
+{
+  "base_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+  "patches": {
+    "associated-field-normalization.patch": "5dd2d9b7cf48e5af504416af1e5ced18ac48e2fd19455123ea9512a5b03e1158",
+    "strict-type-projections.patch": "b5184ec3c226a3aa303186942d1dbc14db6a7b0fff3e8c1353c690dc10d4651c"
+  },
+  "driver_sha256": "f728e3c13dfccbe5b9d22e464d20046250edc10a0bfba48f94e77e91a236ba1d",
+  "rustc": "rustc 1.101.0-nightly (1a2c4797e 2026-10-21)\nbinary: rustc\ncommit-hash: 1a2c4797ef2570bd76ca5dee34449169bc7dc457\ncommit-date: 2026-10-21\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0-nightly\nLLVM version: 23.1.4\n",
+  "scope": "Diagnostic structural field normalization and fail-closed unresolved projections only",
+  "standard_specs": "Unmodified pinned baseline Flux sysroot",
+  "status": "candidate; M0 and projection controls required before use"
+}
