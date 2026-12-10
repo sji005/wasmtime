@@ -1,0 +1,14 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48446300923",
+  "source_revision": "72e640d765b17e5e535b6e647705156e6e4e5b5d",
+  "job_id": 148810705834,
+  "artifact_id": 16353937488,
+  "artifact_sha256": "ac95dde0f920e32acaa2fdc3e1a59164ee858183f729989239cb487574eadd57",
+  "result": "No forwarding theorem. The direct map fixed the undetermined parameter, but Flux rejects calling a function-valued record field in this syntax and the concrete return type in a trait method whose Rust return is an associated Output projection. Position-based selection then hit a Rust AST-lowering ICE on a synthetic opaque lifetime.",
+  "annotation_remedy": "Bind the map as a separate signature parameter. Express the store-indexing relationship through the pinned Index::output_pred associated refinement and the original Self::Output projection.",
+  "selection_remedy": "Use existing name-based include selectors; retain the unmodified pinned driver. Source-position selection is not used in the next original-body driver.",
+  "configuration": "Wasmtime-enabled Wiggle without Wasmtime std; full std/pagemap remains open",
+  "checker": "unmodified pinned Flux",
+  "runtime_body_changes": [],
+  "proof_flag_changes": []
+}

@@ -370,6 +370,9 @@
 //!
 //! [manifest]: https://github.com/bytecodealliance/wasmtime/blob/main/crates/wasmtime/Cargo.toml
 
+#![cfg_attr(flux, flux::defs {
+    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;
+})]
 #![deny(missing_docs)]
 #![doc(test(attr(deny(warnings))))]
 #![doc(test(attr(allow(dead_code, unused_variables, unused_mut))))]

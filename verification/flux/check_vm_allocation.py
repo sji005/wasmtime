@@ -159,6 +159,8 @@ def main():
                     print('\n'.join(lines[max(0,i-1):i+14]),flush=True)
                 elif line.startswith('summary.'):
                     print(line,flush=True)
+                elif line.startswith('FD_READ_VM_SIGNATURE_FILES:'):
+                    print(line,flush=True)
             if result.returncode:
                 report['status'] = mode+'-failed'
                 return 3 if re.search('internal (?:compiler|flux) error|panicked at',log,re.I) else 1

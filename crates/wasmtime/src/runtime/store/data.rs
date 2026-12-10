@@ -309,13 +309,13 @@ impl StoreInstanceId {
     }
 }
 
-#[cfg_attr(flux, flux::assoc(fn output_pred(memories: (int, int) -> vm::VMMemoryDefinition, identity: int, out: vm::Instance) -> bool { out.identity == identity && out.memories == memories }))]
+#[cfg_attr(flux, flux::assoc(fn output_pred(epoch: int, identity: int, out: vm::Instance) -> bool { out.identity == identity && out.epoch == epoch }))]
 impl Index<StoreInstanceId> for StoreOpaque {
     type Output = vm::Instance;
 
     #[inline]
     #[cfg_attr(flux, flux::trusted)]
-    #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@memories], StoreInstanceId[@identity]) -> &Self::Output{out: out.identity == identity && out.memories == memories}))]
+    #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@epoch], StoreInstanceId[@identity]) -> &Self::Output{out: out.identity == identity && out.epoch == epoch}))]
     fn index(&self, id: StoreInstanceId) -> &Self::Output {
         id.get(self)
     }

@@ -25,6 +25,8 @@ def digest(data):
 
 def specification_only(annotation):
     text = annotation.strip()
+    if text.startswith("#![cfg_attr(flux, flux::defs"):
+        return text == "#![cfg_attr(flux, flux::defs {\n    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;\n})]"
     prefix = "#[cfg_attr(flux, flux::"
     if not text.startswith(prefix) or any(token in text for token in ('"', '//', '/*')):
         return False

@@ -20,7 +20,7 @@
     },
     {
       "anchor": "    Ranges(wasmtime::MemoryRanges<'a>),\n",
-      "annotation": "    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges[@instance, @index, @memories]) -> GuestMemory[memories(instance, index).extent, 2]))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges[@instance, @index, @epoch]) -> GuestMemory[wasmtime::fd_read_vm_allocation(epoch, instance, index).extent, 2]))]\n"
     },
     {
       "anchor": "pub struct GuestPtr<T: ?Sized + Pointee> {\n",
@@ -102,7 +102,7 @@
   "crates/wasmtime/src/runtime/memory.rs": [
     {
       "anchor": "    fn into_range_mut(self, range: Range<usize>) -> Result<&'a mut [u8], MemoryAccessError> {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@instance, @index, @memories], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= memories(instance, index).extent]))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@instance, @index, @epoch], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= crate::fd_read_vm_allocation(epoch, instance, index).extent]))]\n"
     },
     {
       "anchor": "pub struct Memory {\n",
@@ -118,11 +118,11 @@
     },
     {
       "anchor": "pub struct MemoryRanges<'a> {\n",
-      "annotation": "#[cfg_attr(flux, flux::refined_by(instance: int, index: int, memories: (int, int) -> vm::VMMemoryDefinition))]\n"
+      "annotation": "#[cfg_attr(flux, flux::refined_by(instance: int, index: int, epoch: int))]\n"
     },
     {
       "anchor": "pub struct MemoryRanges<'a> {\n",
-      "annotation": "#[cfg_attr(flux, flux::invariant(memories(instance, index).valid))]\n"
+      "annotation": "#[cfg_attr(flux, flux::invariant(crate::fd_read_vm_allocation(epoch, instance, index).valid))]\n"
     },
     {
       "anchor": "    memory: Memory,\n",
@@ -130,23 +130,23 @@
     },
     {
       "anchor": "    store: &'a mut StoreOpaque,\n",
-      "annotation": "    #[cfg_attr(flux, flux::field(&mut StoreOpaque[memories]))]\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(&mut StoreOpaque[epoch]))]\n",
       "expected_count": 2,
       "occurrence": 1
     },
     {
       "anchor": "    pub fn len(&self) -> usize {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@instance, @index, @memories]) -> usize[memories(instance, index).extent]))]\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@instance, @index, @epoch]) -> usize[crate::fd_read_vm_allocation(epoch, instance, index).extent]))]\n",
       "expected_count": 2,
       "occurrence": 1
     },
     {
       "anchor": "    pub(crate) fn internal_data_size(&self, store: &StoreOpaque) -> usize {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&Memory[@m], &StoreOpaque[@memories]) -> usize[memories(m.instance, m.index).extent]))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&Memory[@m], &StoreOpaque[@epoch]) -> usize[crate::fd_read_vm_allocation(epoch, m.instance, m.index).extent]))]\n"
     },
     {
       "anchor": "    pub fn data_range_mut(&mut self, range: Range<usize>) -> Result<&mut [u8], MemoryAccessError> {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@instance, @index, @memories], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= memories(instance, index).extent]))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@instance, @index, @epoch], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= crate::fd_read_vm_allocation(epoch, instance, index).extent]))]\n"
     }
   ],
   "crates/wasmtime/src/runtime/store/data.rs": [
@@ -164,11 +164,11 @@
     },
     {
       "anchor": "    fn index(&self, id: StoreInstanceId) -> &Self::Output {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@memories], StoreInstanceId[@identity]) -> &Self::Output{out: out.identity == identity && out.memories == memories}))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@epoch], StoreInstanceId[@identity]) -> &Self::Output{out: out.identity == identity && out.epoch == epoch}))]\n"
     },
     {
       "anchor": "impl Index<StoreInstanceId> for StoreOpaque {\n",
-      "annotation": "#[cfg_attr(flux, flux::assoc(fn output_pred(memories: (int, int) -> vm::VMMemoryDefinition, identity: int, out: vm::Instance) -> bool { out.identity == identity && out.memories == memories }))]\n"
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn output_pred(epoch: int, identity: int, out: vm::Instance) -> bool { out.identity == identity && out.epoch == epoch }))]\n"
     }
   ],
   "crates/wasmtime/src/runtime/store.rs": [
@@ -178,7 +178,7 @@
     },
     {
       "anchor": "pub struct StoreOpaque {\n",
-      "annotation": "#[cfg_attr(flux, flux::refined_by(memories: (int, int) -> vm::VMMemoryDefinition))]\n"
+      "annotation": "#[cfg_attr(flux, flux::refined_by(epoch: int))]\n"
     }
   ],
   "crates/wasmtime/src/runtime/vm/instance.rs": [
@@ -188,7 +188,7 @@
     },
     {
       "anchor": "pub struct Instance {\n",
-      "annotation": "#[cfg_attr(flux, flux::refined_by(identity: int, memories: (int, int) -> VMMemoryDefinition))]\n"
+      "annotation": "#[cfg_attr(flux, flux::refined_by(identity: int, epoch: int))]\n"
     },
     {
       "anchor": "    pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {\n",
@@ -196,7 +196,7 @@
     },
     {
       "anchor": "    pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&Instance[@identity, @memories], DefinedMemoryIndex[@index]) -> VMMemoryDefinition[memories(identity, index)]))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&Instance[@identity, @epoch], DefinedMemoryIndex[@index]) -> VMMemoryDefinition[crate::fd_read_vm_allocation(epoch, identity, index)]))]\n"
     }
   ],
   "crates/wasmtime/src/runtime/vm/provenance.rs": [
@@ -235,6 +235,12 @@
     {
       "anchor": "pub struct DefinedMemoryIndex(u32);\n",
       "annotation": "#[cfg_attr(flux, flux::specs {\n    #[refined_by(index: int)]\n    struct DefinedMemoryIndex(u32[index])\n    impl DefinedMemoryIndex {\n        fn from_u32(x: u32{x < u32::MAX}) -> DefinedMemoryIndex[x];\n    }\n})]\n"
+    }
+  ],
+  "crates/wasmtime/src/lib.rs": [
+    {
+      "anchor": "#![deny(missing_docs)]\n",
+      "annotation": "#![cfg_attr(flux, flux::defs {\n    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;\n})]\n"
     }
   ]
 }
