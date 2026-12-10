@@ -240,6 +240,27 @@ def main():
                 report["assumed_selected_length"] = "equality checked only under explicit trust"
             else:
                 report["assumed_selected_length"] = "conditional equality remains open"
+            combined_call = checked_call.replace(
+                "bytes.len() == extent.len", "bytes.len() == selected_len", 1
+            )
+            combined_text = equality_text.replace(constructor_call, combined_call, 1)
+            if combined_text == equality_text:
+                raise RuntimeError("Missing selected-length constructor anchor")
+            data.write_text(combined_text)
+            combined, _ = attempt("selected-slice-length", expected=3, include_len=True)
+            if combined["status"] == "positive-checked-mutations-required":
+                data.write_text(combined_text.replace(
+                    "slice::from_raw_parts(extent.ptr, extent.len)",
+                    "slice::from_raw_parts(extent.ptr, 0)", 1
+                ))
+                wrong, log = attempt("wrong-selected-slice-length", expected=3, include_len=True)
+                if (wrong["status"] != "open-refinement-obligation"
+                        or "a precondition cannot be proved" not in log
+                        or "fd_write_vm_assert(bytes.len() == selected_len)" not in log):
+                    raise RuntimeError("Wrong selected slice length was not rejected at the helper")
+                report["selected_slice_length"] = "instrumented composition checked under explicit trust"
+            else:
+                report["selected_slice_length"] = "instrumented composition remains open"
             bridge.write_text(BRIDGE)
             data.write_text(transformed)
         else:

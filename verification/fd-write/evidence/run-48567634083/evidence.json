@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48567634083",
+  "source_revision": "dda51095406bfa9b6f67fc4426ff3a5bb563c91d",
+  "environment": "selected bridge-length equality checked only under explicit trust; wrong comparison rejected; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16416453840,
+      "sha256": "a8d4a988896d25337fd12ec61eaaa258d713821457a82bfd57f8ac7d7e1e622f"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16414649701,
+      "sha256": "c0dfa3031383568c6e10621a137934edba46b53294b51c844771ae9907c71be7"
+    }
+  ]
+}

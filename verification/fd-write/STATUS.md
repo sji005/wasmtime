@@ -84,6 +84,19 @@ The trusted signature cannot express the required relationship on arbitrary
 inputs: it is restricted to that call and is not a generally valid contract.
 Neither VM validity nor the equality is proved by that experiment.
 
+[Run 48567634083](https://github.com/sji005/wasmtime/actions/runs/48567634083)
+checked the selected-length comparison under that explicit assumption
+(three checked, 4,325 excluded/trusted, zero ignored, five constraints);
+a wrong-comparison mutation compiled and was rejected. Four integration
+tests passed. The trusted signature is unsound for arbitrary supplied lengths
+and is limited to the designated call, which passes the same receiver's
+`len()` result. This checks only consumption of the assumption, not its
+truth, original-body composition or M1. Full digest-verified
+[evidence](evidence/run-48567634083/) is retained.
+The next case combines the selected-length assumption with the constructor
+and checks the resulting slice length using an untrusted assertion helper.
+It remains a transformed, conditional diagnostic.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)
