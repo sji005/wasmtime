@@ -203,12 +203,11 @@ def main():
         case("elements-compared-to-byte-capacity", bounded("u16", mistaken_units), "precondition")
         # Empty and ZST cases still require non-nullness/alignment, and report
         # element counts independently from byte counts.
-        empty = bounded("u16").replace("width: usize", "width: usize[0]", 1)
+        empty = bounded("u16", [*PREMISES, "width == 0"])
         case("empty-aligned", empty, "positive")
-        case("empty-missing-non-null", bounded("u16", PREMISES[1:]).replace(
-            "width: usize", "width: usize[0]", 1), "precondition")
-        case("empty-missing-alignment", bounded("u16", [p for p in PREMISES if p !=
-             "p.addr % ELEM::align_of() == 0"]).replace("width: usize", "width: usize[0]", 1), "precondition")
+        case("empty-missing-non-null", bounded("u16", [*PREMISES[1:], "width == 0"]), "precondition")
+        case("empty-missing-alignment", bounded("u16", [*[p for p in PREMISES if p !=
+             "p.addr % ELEM::align_of() == 0"], "width == 0"]), "precondition")
         case("zst-missing-non-null", bounded("()", PREMISES[1:]), "precondition")
 
         # Do not strengthen as_ptr or weaken the constructor. The stock pointer

@@ -1,5 +1,24 @@
 # fd_write execution checkpoint
 
+## No-wrap implication checked; empty-control annotation corrected
+
+[Run 48625493603](https://github.com/sji005/wasmtime/actions/runs/48625493603),
+source `4add231f26e58552cf6056caf2d9c9b049a80daf`, passed unchanged M0 and
+repeated the bounded constructor controls. The no-wrap implication checked
+without the new spec (one body / one constraint), while the false strict
+upper-bound postcondition was rejected. Constructor calls without an explicit
+no-wrap premise also passed through the existing capacity implication.
+Omitting allocation lower bound and comparing u16 element count directly
+with byte capacity were both rejected by constructor precondition.
+
+The empty positive then stopped on an annotation error: this pinned Flux does
+not bind a named `width` for later expressions when written `width: usize[0]`.
+Ordinary Rust passed. This is a diagnostic annotation issue, not a constructor
+proof failure or checker crash. The retry writes `width: usize` with an
+additional `width == 0` requirement, preserving the intended premise. The
+external specification remains byte-identical. Remaining empty/ZST and
+borrowed controls did not run; M1 remains open.
+
 ## First constructor controls: numeric positives pass; redundant control corrected
 
 [Run 48623821936](https://github.com/sji005/wasmtime/actions/runs/48623821936),
