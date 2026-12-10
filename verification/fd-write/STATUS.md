@@ -1,5 +1,22 @@
 # fd_write execution checkpoint
 
+## Immutable constructor diagnostic: nonwrapping control open
+
+[Run 48529095895](https://github.com/sji005/wasmtime/actions/runs/48529095895)
+compiled the user-approved diagnostic-only constructor specification. The u8,
+u16, zero-sized and empty positives checked one body each, and a wrong-length
+return was rejected. Removing nonnull, alignment, base, capacity or size
+premises caused constructor precondition failures. Removing the nonwrapping
+premise nevertheless checked, so the control gate failed and the specification
+has not been accepted for production-body probes.
+
+The next diagnostic separately checks whether the remaining premises are
+reachable and whether a wrapping address is expressible in Flux's pointer
+model. A passing model implication cannot establish real allocation
+provenance, initialized values or lifetime. The full digest-verified
+environment artifact is in
+[evidence/run-48529095895](evidence/run-48529095895/). M1 remains open.
+
 ## File-write alias and error ordering regressions
 
 [Run 48526072112](https://github.com/sji005/wasmtime/actions/runs/48526072112),

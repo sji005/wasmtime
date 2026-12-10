@@ -1,0 +1,10 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48529095895",
+  "source_revision": "3d43f879a298ceb332e1eb159a929da4bc2ce3fd",
+  "environment": "failure: omitted nonwrapping premise was accepted; remaining premises and the pointer model may imply it",
+  "artifact": {
+    "name": "environment.zip",
+    "id": 16395723834,
+    "sha256": "840c9a92921c79866b7a66af8a8e5c222044f50e793e54a77a8ccedad6477ffb"
+  }
+}

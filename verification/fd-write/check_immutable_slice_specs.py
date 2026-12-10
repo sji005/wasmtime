@@ -36,6 +36,22 @@ pub unsafe fn probe<'a>(data: *const {ty}, len: usize) -> &'a [{ty}] {{
 """
 
 
+def nowrap_reachability(violation):
+    premises = " && ".join(value for name, value in PREMISES.items() if name != "nowrap")
+    premises = premises.replace("T::size_of()", "1").replace("T::align_of()", "1")
+    if violation:
+        premises += " && p.addr + len > usize::MAX"
+    return f"""#[cfg(flux)]
+extern crate flux_core;
+
+#[cfg_attr(flux, flux::sig(fn(data: *const[@p] u8, len: usize) -> bool[true]
+    requires {premises}))]
+pub unsafe fn probe(data: *const u8, len: usize) -> bool {{
+    false
+}}
+"""
+
+
 def main():
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         raise RuntimeError("The diagnostic requires the pinned x86-64 Linux runner")
@@ -87,7 +103,7 @@ def main():
         report["spec_artifacts"] = artifacts
         record()
 
-        def case(name, text, expected):
+        def case(name, text, expected, anchor="core::slice::from_raw_parts(data,"):
             directory = OUTPUT / name
             directory.mkdir(exist_ok=True)
             source = directory / "probe.rs"
@@ -120,7 +136,7 @@ def main():
                             raise RuntimeError(f"{name}: expected one checked and zero ignored")
                     elif (not code or "error[E0999]: refinement type error" not in log
                           or expected not in log
-                          or "core::slice::from_raw_parts(data," not in log):
+                          or anchor not in log):
                         raise RuntimeError(f"{name}: expected a {expected} rejection at the constructor")
                     entry["status"] = "passed" if expected == "pass" else "rejected-as-expected"
                     record()
@@ -130,9 +146,17 @@ def main():
         case("zst-positive", probe("()"), "pass")
         case("empty-positive", probe("u8").replace("len: usize) ->", "len: usize{len == 0}) ->", 1), "pass")
         case("wrong-length", probe("u8", width="0"), "a postcondition cannot be proved")
-        for name in ("nonnull", "alignment", "base", "capacity", "size", "nowrap"):
+        for name in ("nonnull", "alignment", "base", "capacity", "size"):
             ty = "u16" if name == "alignment" else "u8"
             case("missing-" + name, probe(ty, omitted=name), "a precondition cannot be proved")
+        case("nowrap-premises-reachable", nowrap_reachability(False),
+             "a postcondition cannot be proved", anchor="false")
+        case("nowrap-violation-unreachable", nowrap_reachability(True), "pass")
+        case("missing-nowrap", probe("u8", omitted="nowrap"), "pass")
+        report["nowrap_control"] = (
+            "The other premises were reachable, but a wrapping address was unreachable "
+            "in this Flux pointer model; this does not independently validate real pointer provenance."
+        )
         report["status"] = "diagnostic-controls-passed-M1-open"
         record()
     except Exception as error:
