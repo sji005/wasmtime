@@ -1,5 +1,19 @@
 # fd_write execution checkpoint
 
+## First M1 launch: caller documentation failure before Flux
+
+[Run 48491924856](https://github.com/sji005/wasmtime/actions/runs/48491924856),
+source e75e8257c6, passed preservation, M0 controls and unchanged primitive
+specification compilation. The first M1 ordinary compilation then failed:
+`error: missing documentation for a function` at the appended verification
+caller, memory.rs:1794, due to the crate's existing deny(missing_docs) lint.
+No M1 Flux invocation or mutation occurred. This is a harness error, not a
+production proof failure. The snapshot caller's comments are changed to doc
+comments; the lint, production bodies, contracts and verifier settings stay
+unchanged. Infrastructure failures now also set the top-level report status.
+The environment archive digest was verified against GitHub's published
+SHA-256, 7c8dacecb7ce034607c6156a9a885af791cad6dc5f0cd62b9cf8d9fa3bd5e2a3.
+
 ## First M1 immutable-access experiment prepared
 
 Two registered Flux attributes are added to unchanged production bodies:

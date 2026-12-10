@@ -27,8 +27,8 @@ REJECTION = re.compile(r"error\[E0999\]: (?:refinement type error|arithmetic ope
 SUMMARY = re.compile(r"(\d+) checked; (\d+) trusted; (\d+) ignored\. (\d+) constraints solved")
 WITNESS = """
 
-// Verification-only caller; neither a model implementation nor a trusted body.
-// Invokes the unchanged production methods on the same borrowed receiver.
+/// Verification-only caller; neither a model implementation nor a trusted body.
+/// Invokes the unchanged production methods on the same borrowed receiver.
 #[cfg(fd_write_m1_witness)]
 pub fn fd_write_m1_extent_witness(memory: &MemoryRanges<'_>) {
     let expected = memory.len();
@@ -256,6 +256,7 @@ def main():
                     return 3
             elif code:
                 case["status"] = "infrastructure-" + mode + "-failed"
+                report["status"] = case["status"]
                 save(OUTPUT / "result.json", report)
                 return 2
             save(OUTPUT / "result.json", report)
@@ -272,4 +273,10 @@ if __name__ == "__main__":
     except Exception as error:
         OUTPUT.mkdir(parents=True, exist_ok=True)
         (OUTPUT / "infrastructure-error.txt").write_text(repr(error) + "\n")
+        result = OUTPUT / "result.json"
+        if result.is_file():
+            report = json.loads(result.read_text())
+            report["status"] = "infrastructure-failed"
+            report["reason"] = repr(error)
+            save(result, report)
         raise
