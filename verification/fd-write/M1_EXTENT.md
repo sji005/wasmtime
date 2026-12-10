@@ -1,5 +1,12 @@
 # Separate the two missing extent relationships
 
+The continuation rule in PLAN.md supersedes historical next-step language here:
+never modify Flux; modified-compiler results are invalid proof evidence. Keep
+annotations first, stop unexpected failures and submit a behavior-preserving
+production workaround for user review. No restriction/contract weakening or
+trust expansion is allowed. M1_REVIEW.md contains the current unapplied accessor
+proposal; it does not discharge the VM obligations below.
+
 ## Current checkpoint: accepted constructor, open original caller
 
 Run 48626134548 passed the reviewed immutable primitive's 22 isolated controls,

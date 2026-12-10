@@ -6,6 +6,20 @@ Push the branch `flux/fd-write-memory-isolation` to `sji005/wasmtime`; its
 push trigger starts the workflow. Manual dispatch can also select this branch.
 Do not open upstream PRs or publish reviews/issues/comments.
 
+The continuation rule in PLAN.md and the root AGENTS.md governs every run:
+never modify Flux; all historical modified-compiler results are invalid proof
+evidence. Keep annotations first. Stop on unexpected Flux failure, preserve and
+show its exact diagnostic, and propose a behavior-preserving production-code
+workaround for user review before implementation. Do not relax restrictions,
+weaken contracts or broaden trust. Known checker failures are not retried while
+their workaround review is pending. The M1 review currently requires no new run.
+
+AGENTS.md is explicitly allowed as a rules-document change by the source-scope
+guard. The 29 frozen production inputs, 200 frozen inherited verification files
+and exact production-annotation whitelist remain unchanged. This documentation
+allowance authorizes no production patch; such a patch needs explicit review
+and precise preservation registration before a subsequent runner invocation.
+
 ## Independent jobs
 
 `environment` checks frozen sources and Python syntax, restores or builds
@@ -103,6 +117,7 @@ queued, failed or unobserved run successful. Tests, expansion inspection and
 smoke controls do not close a production proof milestone by themselves.
 
 Keep proof failures distinct from unsupported constructs, solver timeouts,
-missing tools, runner restrictions and source-distribution failures. Stop a
-crashing proof attempt, preserve diagnostics and discuss remedies before
-changing machinery, production bodies, trust or strict verifier settings.
+missing tools, runner restrictions and source-distribution failures. Stop an
+unexpected Flux failure, show the exact diagnostic and propose a
+behavior-preserving production workaround for review. Do not modify Flux,
+change strict verifier settings, weaken contracts or expand trust.

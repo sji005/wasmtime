@@ -19,20 +19,43 @@ actual half-open policy, exact fits, empty cases, conversion widths and
 alignment. Numerical bounds do not prove provenance, lifetime or exclusivity.
 Keep memory identity tied to the caller's selected export and store.
 
-Keep original production bodies and control flow unchanged. Try annotations
-first. Temporary mutations and transformed snapshots must stay in runner
-artifacts and be labeled separately from original-body results. Never assume
-an unchecked local bounds helper safe to make its caller pass.
+## Continuation rule
 
-Before changing production control flow, checker/specification machinery,
-trusted assumptions or verification restrictions, record the exact diagnostic
-and propose the smallest remedy for user discussion. This preserves the
-fd_read continuation rule; the unimplemented raw-slice constructor proposal
-was initially unapproved. The subsequent user-authorized immutable-only
-extension and its limits are recorded in IMMUTABLE_SLICE_CONTRACT_REVIEW.md.
-The inherited mutable proposal remains unimplemented.
+Never modify Flux. All historical modified-compiler results are invalid as
+verification evidence, including inherited fd_read results. Preserve the
+archives for diagnostic history only; do not reuse their passing summaries,
+contracts or coverage as proofs. Use the stock pinned verifier for accepted
+results and keep annotations as the first approach.
+
+On unexpected Flux failure, stop, show the exact diagnostic and propose a
+behavior-preserving production-code workaround for user review. Do not apply
+the workaround until reviewed and approved. Do not relax proof restrictions,
+weaken contracts or broaden trust. Discussion is not permission to make those
+forbidden changes. This rule supersedes any older paragraph suggesting a
+checker patch, restriction change or trust expansion could be a continuation.
+
+Preserve production bodies until a specific workaround is approved. Then
+preserve the baseline, exact reviewed patch and before/after hashes. Check the
+actual revised production bodies and callers on Actions, with unchanged proof
+obligations and restrictions. A transformed diagnostic snapshot remains only
+snapshot evidence until connected to those production bodies. Never assume an
+unchecked helper safe. Register an approved production patch precisely in the
+source guard; do not replace preservation checks with a blanket exception.
+
+The immutable-only primitive approved before this rule is part of the current
+fixed trust boundary, with its source hash and full premises recorded in
+IMMUTABLE_SLICE_CONTRACT_REVIEW.md. This rule authorizes no further primitive
+contract, VM bridge or other assumption. The inherited mutable proposal remains
+unimplemented and is not an available trust-expanding continuation.
 
 ## Continuation checkpoint: December 10, 2026
+
+Application to M1: stop the known associated-pointer checker failure and review
+the concrete production tuple accessor in M1_REVIEW.md and
+M1_PRODUCTION_WORKAROUND.patch. No production workaround is implemented or
+approved yet. Ordinary VM constructor-precondition failures remain open proof
+obligations; the accessor does not discharge them. Do not rerun the known
+checker crash or try a patched verifier while this review is pending.
 
 Current continuation: the reviewed immutable `from_raw_parts` primitive passed
 all 22 isolated acceptance controls in run 48626134548. Exact borrowed length
@@ -68,10 +91,10 @@ pointer representation in the unchanged `as_slice` body. No M1 positive or
 mutation gate passed. M1-M4 remain open, and W01-W13 in `coverage.json`
 remain open or excluded. The worktree is clean.
 
-The immediate continuation is diagnostic only. Do not add contracts, patch
-the checker, relax raw-dereference restrictions or change production control
-flow until a diagnostic result passes ordinary compilation and establishes a
-valid positive gate.
+The older diagnostic-only steps below remain historical. Never patch the
+checker or relax restrictions, even after a positive gate. Further production
+changes follow the review rule above; contracts and trust cannot be weakened
+or broadened to obtain a positive gate.
 
 1. **Isolate exact M1 original bodies.**
    - Establish the pinned checker's exact-owner/include behavior and isolate

@@ -57,7 +57,8 @@ def main():
     for path in changed:
         assert (path.startswith("verification/fd-write/") or path in annotations
                 or path in (".github/workflows/flux-fd-write.yml",
-                            "crates/wasi/tests/fd_write_memory.rs")), f"out of scope: {path}"
+                            "crates/wasi/tests/fd_write_memory.rs",
+                            "AGENTS.md")), f"out of scope: {path}"
     coverage = json.loads((HERE / "coverage.json").read_text())["edges"]
     assert len({row["id"] for row in coverage}) == len(coverage)
     for row in coverage:

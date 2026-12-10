@@ -6,6 +6,13 @@ the fd_read experiment's Flux attributes. Two fd_write attributes now state
 preliminary immutable-access obligations on unchanged bodies. No fd_write
 proof is claimed.
 
+Continuation rule: never modify Flux; historical modified-compiler results are
+invalid proof evidence. Keep annotations first. Stop unexpected Flux failures,
+show exact diagnostics and review a behavior-preserving production workaround
+before applying it. Never relax restrictions, weaken contracts or broaden trust.
+M1's concrete accessor proposal and unapplied patch are in
+[M1_REVIEW.md](M1_REVIEW.md); production changes await user review.
+
 M1 now has 33 passing original-binding scenarios and an isolated original-text
 fuel subtraction check with a genuine missing-guard arithmetic rejection.
 The constructor and matching VM lookup diagnostics expose separate exact-

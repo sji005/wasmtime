@@ -1,5 +1,34 @@
 # fd_write execution checkpoint
 
+## Continuation rule tightened; M1 production workaround awaiting review
+
+The user now requires: never modify Flux; all historical modified-compiler
+results are invalid proof evidence; keep annotations first; on unexpected Flux
+failure stop, show the exact diagnostic and propose a behavior-preserving
+production-code workaround for review. Do not relax restrictions, weaken
+contracts or broaden trust. This overrides earlier discussion language that
+could suggest such changes might be authorized as a continuation.
+
+The rule is recorded in root AGENTS.md, PLAN.md, TRUST.md and RUNNERS.md.
+Historical archives stay intact, but modified-compiler results cannot support
+M1 coverage or contracts. The accepted immutable primitive and fuel evidence
+used unmodified pinned Flux and retain only their previously recorded claims;
+their trust/contract boundaries are unchanged.
+
+Applied to M1: the original as_slice checker crash is stopped for review.
+M1_REVIEW.md quotes its exact fold_unfold.rs:567:26 associated-pointer diagnostic
+and proposes a private concrete byte-slice tuple accessor, with an exact
+unapplied production diff in M1_PRODUCTION_WORKAROUND.patch. The earlier snapshot
+only supports trying that source shape; production identity, caller composition
+and mutations still need checks after approval. The generic add sort limitation
+and ordinary VM precondition gaps remain separately open.
+
+No workaround is applied, no Flux run is restarted, and no production body,
+contract, restriction or trusted assumption changes in this checkpoint. The
+source guard adds only AGENTS.md as a rules-document path; all frozen production
+and inherited-tooling checks remain intact. This simple path registration has
+been inspected but not executed locally; runner validation follows review.
+
 ## Accepted primitive applied: original VM caller premises remain open
 
 [Run 48627875894](https://github.com/sji005/wasmtime/actions/runs/48627875894),

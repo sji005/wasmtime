@@ -1,0 +1,8 @@
+{
+  "status": "proposal only; not applied or approved",
+  "production_file": "crates/wiggle/src/lib.rs",
+  "baseline_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
+  "proposed_runtime_only_sha256": "7564a376896325355cebd7a10a704645be8790156cfe95bb4139d2690ee3443e",
+  "patch_sha256": "80c1db04703e637a59bd5a70f6fa16e8fa70fae669e48e63e0619aaa1d01c279",
+  "claim": "Behavior-preserving source-shape proposal. Checked identity annotations and original production caller verification remain required; no proof claimed."
+}

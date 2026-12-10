@@ -1,5 +1,13 @@
 # fd_write trusted boundaries and open obligations
 
+Continuation rule: never modify Flux. All historical modified-compiler results
+are invalid verification evidence, including inherited fd_read results. Keep
+archives as diagnostics only. Try annotations first; on unexpected Flux failure,
+stop, show the exact diagnostic and submit a behavior-preserving production-code
+workaround for user review before applying it. Never relax proof restrictions,
+weaken contracts or broaden this trust boundary. Earlier discussion clauses
+do not create an exception to these prohibitions.
+
 These are the declared proof boundaries. The reviewed immutable constructor
 specification passed its isolated acceptance controls in run 48626134548.
 The explicitly gated original-text data() snapshot loaded the same hash-matched
@@ -27,7 +35,8 @@ The [fd_read mutable constructor proposal](../flux/SLICE_CONTRACT_REVIEW.md)
 remains unimplemented. The separate user-authorized immutable primitive is
 described in [its review](IMMUTABLE_SLICE_CONTRACT_REVIEW.md). No trusted VM or
 pointer bridge, checker patch or proof restriction relaxation is introduced.
-Discuss concrete diagnostics/remedies before changing another boundary.
+No further trust expansion is authorized. A production workaround must preserve
+these boundaries and all existing proof obligations.
 
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem
