@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48543186529",
+  "source_revision": "864c4f010fbfe7fbc4ae2643b669588315d9b2a3",
+  "environment": "original split control and instrumented chunk-length bound control passed; M1 and M3 remain open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16404607444,
+      "sha256": "0520259d36673f7ee1cbc011d9934136c1e78dc94c506ec60ec837e0c2c04408"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16404162492,
+      "sha256": "704dc821ae461fc8698d74141e3722ce2a0b325afb3e3fe526f39e643b589d90"
+    }
+  ]
+}

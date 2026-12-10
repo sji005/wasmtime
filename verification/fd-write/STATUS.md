@@ -1,5 +1,19 @@
 # fd_write execution checkpoint
 
+## Checked stream chunk-length bound
+
+[Run 48543186529](https://github.com/sji005/wasmtime/actions/runs/48543186529)
+checked both the instrumented stream body and its untrusted Boolean
+precondition helper (two checked, 5,184 excluded/trusted, zero ignored,
+two constraints). Removing `min(4096)` compiled as Rust and was rejected at
+the helper call. The exact original split also passed its oversized mutation
+control, and four integration tests passed. This is not a full stream or
+guest-memory proof. Full digest-verified
+[evidence](evidence/run-48543186529/) is retained.
+
+The next separate instrumented case checks the resulting `chunk.len()` rather
+than just the split index, with the same unbounded-split negative control.
+
 ## Independent stream-body diagnostic
 
 While M1 remains open, the runner also isolates the exact original-text

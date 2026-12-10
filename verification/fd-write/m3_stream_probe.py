@@ -141,6 +141,20 @@ def main():
                     report["instrumented"] = "4096-byte bound checked; original body remains distinct"
                 else:
                     report["instrumented"] = "4096-byte assertion remains open"
+                output_assertion = "            fd_write_m3_assert(chunk.len() <= 4096);\n"
+                output_instrumented = text.replace(anchor, anchor + output_assertion, 1) + helper
+                included.write_text(output_instrumented)
+                output_bound, _ = attempt("bounded-split-output", expected=2)
+                if output_bound["status"] == "positive-checked-mutations-required":
+                    included.write_text(output_instrumented.replace(before, "let len = bytes.len();", 1))
+                    wrong, log = attempt("unbounded-split-output", expected=2)
+                    if (wrong["status"] != "open-refinement-obligation"
+                            or "a precondition cannot be proved" not in log
+                            or "fd_write_m3_assert(chunk.len() <= 4096)" not in log):
+                        raise RuntimeError("Unbounded output was not rejected at the assertion")
+                    report["split_output"] = "4096-byte slice bound checked; original body remains distinct"
+                else:
+                    report["split_output"] = "4096-byte slice bound remains open"
             finally:
                 included.write_text(text)
         else:

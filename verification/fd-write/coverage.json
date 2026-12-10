@@ -148,7 +148,7 @@
       "trust": "T-STREAM,T-VEC,T-TASK",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48541781374: original split control passed, but both an instrumented assert! and its unbounded mutation checked; no 4096-byte bound claimed. Source bounds, stream effects and M3 remain open"
+      "latest_evidence": "Run 48543186529: instrumented stream split index <= 4096 checked with a selected helper and rejected removal of min; original split bounds control passed. Resulting slice length, source bounds, stream effects and M3 remain open"
     },
     {
       "id": "W12",
