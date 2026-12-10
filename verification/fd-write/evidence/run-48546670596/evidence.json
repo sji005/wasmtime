@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48546670596",
+  "source_revision": "8ec456be4d7f89996ae3399fbbfe4f5c77991704",
+  "environment": "instrumented strict remainder decrease checked and zero-progress mutation rejected; M1 and M3 remain open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16406307498,
+      "sha256": "617eb9fd1807c4916ef8a3867a71363f2ca741c357a27cad670b2a2819c041d2"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16406866365,
+      "sha256": "e43a661dbc555f79f7bcd2dd75f8796ac56e1fd04d9aba51ec1558505f1e02de"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48544992998",
+  "source_revision": "d26ff36e9c6af8f758fc5f63e28a1ace8cf7f73a",
+  "environment": "positioned adapter compiled as Rust; Flux could not prove the successful count bound; M2 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16406355861,
+      "sha256": "1f6c4a3d403c50643e1c4cf655a08410a01f4f53645d1b8f58fcd496a9b5cde0"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16405659277,
+      "sha256": "8ad85558c7e35139023037d2f8f47bb86e13361b2ecdb43d1fcd8baeee2eab72"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "claim": "Positioned adapter success-count diagnostic only; no OS effect or M2 proof",
+  "source_revision": "d26ff36e9c6af8f758fc5f63e28a1ace8cf7f73a",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "original_source_sha256": "471b8d0a4b8ed7115c0aea7a1b15479fa7fe0eb67866723700531843e2a8e384",
+  "original_method_sha256": "9f77ebaa3b396ee8f182d8cfd9f07a73018a9fc103d942b095701845c6c0f480",
+  "snapshot_source_sha256": "de6da35fa313f846056a7b074dafb25288aafbb92c137866b1c4f517dcdf3a88",
+  "included_source_sha256": "35aedd84e4e02ca065280f8a44fbc9529edc1aa48543444fef129ddd2d1c714b",
+  "annotation": "#[cfg_attr(flux, flux::sig(fn(&File, &[u8][@n], u64) -> Result<usize{v: v <= n}, io::Error>))]",
+  "selected_body": "write_at_cursor_unspecified",
+  "expected_checked": 1,
+  "compiler_working_directory": "/",
+  "features": [
+    "--no-default-features",
+    "--features",
+    "p1"
+  ],
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "limitations": "The original body is checked against an untrusted annotation; excluded callees, OS input-read confinement and error effects remain unproved",
+  "status": "open-adapter-open-refinement-obligation",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "35aedd84e4e02ca065280f8a44fbc9529edc1aa48543444fef129ddd2d1c714b",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m2_file_positive_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime-wasi",
+            "--no-default-features",
+            "--features",
+            "p1",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m2_file_positive_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ],
+  "mutations": "not attempted: positive did not pass"
+}

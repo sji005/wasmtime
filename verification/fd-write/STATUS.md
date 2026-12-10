@@ -1,5 +1,19 @@
 # fd_write execution checkpoint
 
+## Checked stream remainder decrease
+
+[Run 48546670596](https://github.com/sji005/wasmtime/actions/runs/48546670596)
+checked the instrumented stream body and Boolean helper for
+`rest.len() < bytes.len()` on each entered iteration (two checked, 5,184
+excluded/trusted, zero ignored, two constraints). A zero-length split
+compiled as Rust and was rejected at the helper. Four integration tests
+passed. This numeric progress fact does not prove asynchronous completion,
+stream effects or guest-memory confinement. M1 and M3 remain open.
+Full digest-verified [evidence](evidence/run-48546670596/) is retained.
+The next separate snapshot checks whether stock Flux relates the owned
+`Vec::from(chunk)` length to the source chunk; if positive, a zero-length
+copy mutation must be rejected. This does not assume or prove copy effects.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)
@@ -19,6 +33,15 @@ annotation that a successful count cannot exceed the input slice length. It
 adds no OS contract, checks ordinary Rust and exactly one Flux body, and
 requires a Rust-compilable wrong-count rejection before claiming even that
 local relation. OS read confinement, excluded callees and M2 remain open.
+
+[Run 48544992998](https://github.com/sji005/wasmtime/actions/runs/48544992998)
+compiled the annotated original-text adapter as Rust, but Flux failed E0999
+at `file.write_at(data, pos)` because it could not prove the successful count
+is at most `data.len()`. The wrong-count control was not attempted because
+the positive failed. This is not a runtime finding. Four integration tests
+passed. Full digest-verified [evidence](evidence/run-48544992998/) is retained.
+An OS result-count and read-confinement contract remains a distinct,
+not-yet-approved trusted boundary.
 
 ## Checked stream chunk-length bound
 

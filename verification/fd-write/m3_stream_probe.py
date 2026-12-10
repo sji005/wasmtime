@@ -169,6 +169,24 @@ def main():
                     report["progress"] = "remainder decreases on each entered iteration; liveness remains open"
                 else:
                     report["progress"] = "strict decrease remains open"
+                copy = "Vec::from(chunk)"
+                assert text.count(copy) == 1
+                copy_expr = ("{ let owned = Vec::from(chunk); "
+                             "fd_write_m3_assert(owned.len() == chunk.len()); owned }")
+                copy_instrumented = text.replace(copy, copy_expr, 1) + helper
+                included.write_text(copy_instrumented)
+                copied, _ = attempt("owned-copy-length", expected=2)
+                if copied["status"] == "positive-checked-mutations-required":
+                    included.write_text(copy_instrumented.replace("Vec::from(chunk)",
+                                                                 "Vec::from(&chunk[..0])", 1))
+                    wrong, log = attempt("empty-owned-copy", expected=2)
+                    if (wrong["status"] != "open-refinement-obligation"
+                            or "a precondition cannot be proved" not in log
+                            or "fd_write_m3_assert(owned.len() == chunk.len())" not in log):
+                        raise RuntimeError("Empty owned copy was not rejected at the assertion")
+                    report["copy_length"] = "owned copy length checked; copy effects remain open"
+                else:
+                    report["copy_length"] = "owned copy length remains open"
             finally:
                 included.write_text(text)
         else:
