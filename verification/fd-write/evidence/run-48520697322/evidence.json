@@ -1,0 +1,19 @@
+{
+  "run": "https://github.com/sji005/wasmtime/actions/runs/48520697322",
+  "source_revision": "1f70873b35e8e62d07ac84139a547037215d8447",
+  "artifacts": {
+    "environment.zip": {
+      "id": 16390959810,
+      "sha256": "2610caac192c8534a82e11c06fc1119e92f657d71f4ec50c51b865dd4b6eb65d"
+    },
+    "integration.zip": {
+      "id": 16392556082,
+      "sha256": "092cdb053a785c251959dcff31bae352d54fd30d5171a25b4559c987a07f07de"
+    }
+  },
+  "verification": "Downloaded GitHub artifact ZIP bytes were SHA-256 checked against GitHub artifact metadata.",
+  "selected_files": [
+    "guest-add/result.json",
+    "guest-add/positive-flux.log"
+  ]
+}
