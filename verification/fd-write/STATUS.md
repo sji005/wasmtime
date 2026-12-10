@@ -17,7 +17,15 @@ and adds an untrusted, conditional success-value annotation. The diagnostic
 checks the original arithmetic under the existing `GuestType` layout
 relationship, without requiring `Ok` or modifying production code. Checked
 count and excluded dependencies are recorded; wrong-base and wrong-stride
-mutations run only after a positive. Results are pending.
+mutations run only after a positive.
+
+Run 48519947627 compiled the snapshot as Rust, but Flux rejected the annotation
+with E0999 `mismatched sorts`: `p.pointer` remained an abstract
+`<T as Pointee>::Pointer::sort` rather than an integer. It did not check the
+body; no mutations ran. A follow-up snapshot repeats the method's existing
+`GuestType + Pointee<Pointer = u32>` bounds on its enclosing impl, leaving
+the method text and body unchanged. This is a separate structural snapshot,
+not a proof of the original impl arrangement. Follow-up results are pending.
 
 ## Metadata arithmetic and Ciovec layout checks
 

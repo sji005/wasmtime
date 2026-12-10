@@ -35,7 +35,9 @@ def prepare(snapshot):
         raise RuntimeError("GuestPtr::add signature anchor changed")
     annotated = method.replace(anchor, SIGNATURE + anchor, 1)
     included = source.with_name("fd_write_m1_guest_add.rs")
-    included.write_text("impl<T: ?Sized + Pointee> GuestPtr<T> {\n" + annotated + "\n}\n")
+    included.write_text(
+        "impl<T: GuestType + Pointee<Pointer = u32>> GuestPtr<T> {\n" + annotated + "\n}\n"
+    )
     source.write_text(original[:start] + original[end:] + '\ninclude!("fd_write_m1_guest_add.rs");\n')
     for path in (ROOT / "crates/wiggle").rglob("*"):
         relative = path.relative_to(ROOT / "crates/wiggle")
@@ -49,6 +51,7 @@ def prepare(snapshot):
         "included_source_sha256": sha(included.read_bytes()),
         "source_start_line": original[:start].count("\n") + 1,
         "method_body_unchanged": True,
+        "snapshot_impl": "Method's existing GuestType and Pointee<Pointer = u32> bounds are also on the enclosing impl",
     }
 
 
@@ -77,7 +80,7 @@ def main():
         "features": ["--no-default-features", "--features", "wasmtime,wasmtime/runtime,wasmtime/std"],
         "snapshot": provenance,
         "selected_body": "GuestPtr::add",
-        "limitations": "Unselected local dependencies are excluded/trusted, not checked; no Ok/Err discriminant or generated Ciovec contract is claimed.",
+        "limitations": "Snapshot impl repeats the method bounds; unselected local dependencies are excluded/trusted, not checked. No Ok/Err discriminant or generated Ciovec contract is claimed.",
         "cases": [],
         "status": "running",
     }
