@@ -2,8 +2,9 @@
 
 All compiler, test, expansion and Flux work runs in the personal fork's
 `Original fd_write memory isolation` workflow on Ubuntu 24.04 x86-64.
-Push the branch `flux/fd-write-memory-isolation` to `sji005/wasmtime`; its
-push trigger starts the workflow. Manual dispatch can also select this branch.
+Push either `flux/fd-write-memory-isolation` or
+`flux/fd-write-memory-isolation-continuation` to `sji005/wasmtime`; their push
+triggers start the workflow. Manual dispatch can also select either branch.
 Do not open upstream PRs or publish reviews/issues/comments.
 
 ## Independent jobs

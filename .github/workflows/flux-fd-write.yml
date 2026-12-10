@@ -3,7 +3,7 @@ name: Original fd_write memory isolation
 on:
   workflow_dispatch:
   push:
-    branches: ['flux/fd-write-memory-isolation']
+    branches: ['flux/fd-write-memory-isolation', 'flux/fd-write-memory-isolation-continuation']
     paths:
       - 'verification/fd-write/**'
       - 'crates/wasi/tests/fd_write_memory.rs'
