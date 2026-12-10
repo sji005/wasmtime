@@ -7,8 +7,8 @@
 extern crate flux_core;
 #[cfg(flux)]
 extern crate flux_rs;
-#[cfg(flux)]
-mod sequential_vec_specs;
+// The unchanged T-VEC specifications are loaded once through the existing
+// fd_read_file_primitive package, also used for actual production checks.
 
 #[cfg(unix)]
 use std::os::unix::fs::FileExt;

@@ -1,0 +1,33 @@
+--- a/crates/wasmtime/src/runtime/component/resource_table.rs
++++ b/crates/wasmtime/src/runtime/component/resource_table.rs
+@@ -34,16 +34,7 @@
+ 
+ impl core::error::Error for ResourceTableError {}
+ 
+-/// The `ResourceTable` type maps a `Resource<T>` to its `T`.
+-pub struct ResourceTable<D: DeleteWithTombstone = DefaultTombstone> {
+-    entries: Vec<Entry>,
+-    free_head: Option<usize>,
+-    // Number of reusable slots on the free list, excluding debug tombstones.
+-    free_count: usize,
+-    max_capacity: usize,
+-    live: usize,
+-    _tombstone: PhantomData<D>,
+-}
++include!("resource_table/definition.rs");
+ 
+ #[derive(Debug)]
+ enum Entry {
+--- /dev/null
++++ b/crates/wasmtime/src/runtime/component/resource_table/definition.rs
+@@ -0,0 +1,10 @@
++/// The `ResourceTable` type maps a `Resource<T>` to its `T`.
++pub struct ResourceTable<D: DeleteWithTombstone = DefaultTombstone> {
++    entries: Vec<Entry>,
++    free_head: Option<usize>,
++    // Number of reusable slots on the free list, excluding debug tombstones.
++    free_count: usize,
++    max_capacity: usize,
++    live: usize,
++    _tombstone: PhantomData<D>,
++}

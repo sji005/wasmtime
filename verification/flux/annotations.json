@@ -8,6 +8,10 @@
   ],
   "crates/wiggle/src/lib.rs": [
     {
+      "anchor": "    pub fn is_shared_memory(&self) -> bool {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m]) -> bool[m.kind == 1]))]\n"
+    },
+    {
       "anchor": "pub enum GuestMemory<'a> {\n",
       "annotation": "#[cfg_attr(flux, flux::refined_by(slice_len: int, kind: int))]\n"
     },
@@ -24,46 +28,6 @@
       "annotation": "    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges[@instance, @index, @epoch]) -> GuestMemory[wasmtime::fd_read_vm_allocation(epoch, instance, index).extent, 2]))]\n"
     },
     {
-      "anchor": "pub struct GuestPtr<T: ?Sized + Pointee> {\n",
-      "annotation": "#[cfg_attr(flux, flux::refined_by(pointer: <T as Pointee>::Pointer))]\n"
-    },
-    {
-      "anchor": "    pointer: T::Pointer,\n",
-      "annotation": "    #[cfg_attr(flux, flux::field(T::Pointer[pointer]))]\n"
-    },
-    {
-      "anchor": "    pub fn new(pointer: T::Pointer) -> GuestPtr<T> {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(T::Pointer[@p]) -> GuestPtr<T>[GuestPtr { pointer: p }]))]\n"
-    },
-    {
-      "anchor": "    pub fn offset(&self) -> T::Pointer {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p]) -> T::Pointer[p.pointer]))]\n"
-    },
-    {
-      "anchor": "    pub fn cast<U>(&self) -> GuestPtr<U>\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p]) -> GuestPtr<U>[GuestPtr { pointer: p.pointer }]))]\n"
-    },
-    {
-      "anchor": "    pub fn as_array(&self, elems: u32) -> GuestPtr<[T]>\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p], elems: u32) -> GuestPtr<[T]>[GuestPtr { pointer: (p.pointer, elems) }]))]\n"
-    },
-    {
-      "anchor": "    pub fn offset_base(&self) -> u32 {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> u32[p.pointer.0]))]\n",
-      "expected_count": 2,
-      "occurrence": 0
-    },
-    {
-      "anchor": "    pub fn len(&self) -> u32 {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> u32[p.pointer.1]))]\n",
-      "expected_count": 2,
-      "occurrence": 0
-    },
-    {
-      "anchor": "    pub fn as_ptr(&self) -> GuestPtr<T> {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> GuestPtr<T>[GuestPtr { pointer: p.pointer.0 }]))]\n"
-    },
-    {
       "anchor": "    fn validate_range<T>(&self, offset: u32, len: u32) -> Result<Range<usize>, GuestError>\n",
       "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, len: u32) -> Result<Range<usize>{r: r.start == offset && r.start <= r.end && r.end - r.start <= u32::MAX && r.end <= m.slice_len && (<T as GuestType>::guest_size_matches_layout() => r.end - r.start == len * T::size_of())}, GuestError>))]\n"
     },
@@ -74,6 +38,126 @@
     {
       "anchor": "    pub fn as_slice_mut_at(\n",
       "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1) && (m.kind != 2 => present == (m.kind == 0))}, GuestError>))]\n"
+    },
+    {
+      "anchor": "pub struct GuestPtr<T: ?Sized + Pointee, R =",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(pointer: R))]\n"
+    },
+    {
+      "anchor": "    pointer: R,\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(R[pointer]))]\n"
+    },
+    {
+      "anchor": "    pub fn new(pointer: T::Pointer) -> GuestPtr<T, R> {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(T::Pointer[@p]) -> GuestPtr<T, R>{out: <T::Pointer as private::Storage<R>>::represents(out.pointer, p)}))]\n"
+    },
+    {
+      "anchor": "    pub fn offset(&self) -> T::Pointer {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, R>[@p]) -> T::Pointer{raw: <T::Pointer as private::Storage<R>>::represents(p.pointer, raw)}))]\n"
+    },
+    {
+      "anchor": "    pub fn cast<U>(&self) -> GuestPtr<U, R>\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, R>[@p]) -> GuestPtr<U, R>[GuestPtr { pointer: p.pointer }]))]\n"
+    },
+    {
+      "anchor": "    pub fn as_array(&self, elems: u32) -> GuestPtr<[T], GuestSliceParts>\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, u32>[@p], elems: u32) -> GuestPtr<[T], GuestSliceParts>[GuestPtr { pointer: GuestSliceParts { offset: p.pointer, len: elems } }]))]\n"
+    },
+    {
+      "anchor": "    pub fn from_parts(offset: u32, len: u32) -> Self {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(offset: u32, len: u32) -> GuestPtr<[T], GuestSliceParts>[GuestPtr { pointer: GuestSliceParts { offset: offset, len: len } }]))]\n"
+    },
+    {
+      "anchor": "    pub fn offset_base(&self) -> u32 {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T], GuestSliceParts>[@p]) -> u32[p.pointer.offset]))]\n",
+      "expected_count": 2,
+      "occurrence": 0
+    },
+    {
+      "anchor": "    pub fn len(&self) -> u32 {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T], GuestSliceParts>[@p]) -> u32[p.pointer.len]))]\n",
+      "expected_count": 2,
+      "occurrence": 0
+    },
+    {
+      "anchor": "    pub fn as_ptr(&self) -> GuestPtr<T, u32> {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T], GuestSliceParts>[@p]) -> GuestPtr<T, u32>[GuestPtr { pointer: p.pointer.offset }]))]\n"
+    },
+    {
+      "anchor": "    fn slice_parts(self) -> (u32, u32) {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8], GuestSliceParts>[@p]) -> (u32[p.pointer.offset], u32[p.pointer.len])))]\n"
+    },
+    {
+      "anchor": "pub struct GuestSliceParts {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(offset: int, len: int))]\n"
+    },
+    {
+      "anchor": "    offset: u32,\n    len: u32,\n}\n\nmod private",
+      "annotation": "    #[cfg_attr(flux, flux::field(u32[offset]))]\n"
+    },
+    {
+      "anchor": "    len: u32,\n}\n\nmod private",
+      "annotation": "    #[cfg_attr(flux, flux::field(u32[len]))]\n"
+    },
+    {
+      "anchor": "    pub trait Storage<R: Copy + PartialEq>: Sized + Copy + PartialEq {\n",
+      "annotation": "    #[cfg_attr(flux, flux::assoc(fn represents(storage: R, pointer: Self) -> bool))]\n"
+    },
+    {
+      "anchor": "        fn store(pointer: Self) -> R;\n",
+      "annotation": "        #[cfg_attr(flux, flux::sig(fn(Self[@p]) -> R{r: <Self as Storage<R>>::represents(r, p)}))]\n"
+    },
+    {
+      "anchor": "        fn restore(storage: R) -> Self;\n",
+      "annotation": "        #[cfg_attr(flux, flux::sig(fn(R[@s]) -> Self{p: <Self as Storage<R>>::represents(s, p)}))]\n"
+    },
+    {
+      "anchor": "    impl Storage<u32> for u32 {\n",
+      "annotation": "    #[cfg_attr(flux, flux::assoc(fn represents(storage: int, pointer: int) -> bool { storage == pointer }))]\n"
+    },
+    {
+      "anchor": "        fn store(pointer: u32) -> u32 { pointer }\n",
+      "annotation": "        #[cfg_attr(flux, flux::sig(fn(p: u32) -> u32[p]))]\n"
+    },
+    {
+      "anchor": "        fn restore(storage: u32) -> u32 { storage }\n",
+      "annotation": "        #[cfg_attr(flux, flux::sig(fn(s: u32) -> u32[s]))]\n"
+    },
+    {
+      "anchor": "    impl Storage<GuestSliceParts> for (u32, u32) {\n",
+      "annotation": "    #[cfg_attr(flux, flux::assoc(fn represents(storage: GuestSliceParts, pointer: Self) -> bool { true }))]\n"
+    },
+    {
+      "anchor": "        fn store(pointer: (u32, u32)) -> GuestSliceParts {\n",
+      "annotation": "        #[cfg_attr(flux, flux::sig(fn((u32[@offset], u32[@len])) -> GuestSliceParts[offset, len]))]\n"
+    },
+    {
+      "anchor": "        fn restore(storage: GuestSliceParts) -> (u32, u32) {\n",
+      "annotation": "        #[cfg_attr(flux, flux::sig(fn(GuestSliceParts[@s]) -> (u32[s.offset], u32[s.len])))]\n"
+    },
+    {
+      "anchor": "    fn read_unshared_bytes(\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, &mut [u8][@n], alignment: usize{v: v > 0}) -> Result<(), GuestError> requires m.kind != 1))]\n"
+    },
+    {
+      "anchor": "    pub fn read<T>(&self, ptr: GuestPtr<T>) -> Result<T, GuestError>\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<T>) -> Result<T, GuestError> requires m.kind != 1))]\n"
+    },
+    {
+      "anchor": "    pub fn add(&self, amt: u32) -> Result<GuestPtr<T, u32>, GuestError>\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, u32>[@p], amt: u32) -> Result<GuestPtr<T, u32>{out: <T as GuestType>::guest_size_matches_layout() => out.pointer == p.pointer + amt * T::size_of()}, GuestError>))]\n"
+    },
+    {
+      "anchor": "    pub fn copy_from_bytes_at(\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], &[u8], u32, u32) -> Result<(), GuestError> requires m.kind != 1))]\n"
+    },
+    {
+      "anchor": "    fn write_unshared_bytes(\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], u32, &[u8][@n], alignment: usize{v: v > 0}) -> Result<(), GuestError> requires m.kind != 1))]\n"
+    },
+    {
+      "anchor": "    pub fn write<T>(&mut self, ptr: GuestPtr<T>, val: T) -> Result<(), GuestError>\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<T>, T) -> Result<(), GuestError> requires m.kind != 1))]\n"
     }
   ],
   "crates/wiggle/src/guest_type.rs": [
@@ -102,6 +186,28 @@
       "annotation": "        #[cfg_attr(flux, flux::assoc(fn guest_size_matches_layout() -> bool { true }))]\n",
       "expected_count": 2,
       "occurrence": 0
+    },
+    {
+      "anchor": "    fn read(mem: &GuestMemory, ptr: GuestPtr<Self>) -> Result<Self, GuestError>;\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<Self>) -> Result<Self, GuestError> requires m.kind != 1))]\n"
+    },
+    {
+      "anchor": "            fn read(mem: &GuestMemory, ptr: GuestPtr<Self>) -> Result<Self, GuestError> {\n",
+      "annotation": "            #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<Self>) -> Result<Self, GuestError> requires m.kind != 1))]\n",
+      "expected_count": 2,
+      "occurrence": 0
+    },
+    {
+      "anchor": "    fn read(mem: &GuestMemory, ptr: GuestPtr<Self>) -> Result<Self, GuestError> {\n        let offset = u32::read(mem, ptr.cast())?;\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<Self>) -> Result<Self, GuestError> requires m.kind != 1))]\n"
+    },
+    {
+      "anchor": "    fn write(mem: &mut GuestMemory, ptr: GuestPtr<Self>, val: Self) -> Result<(), GuestError>;\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<Self>, Self) -> Result<(), GuestError> requires m.kind != 1))]\n"
+    },
+    {
+      "anchor": "            fn write(mem: &mut GuestMemory, ptr: GuestPtr<Self>, val: Self) -> Result<(), GuestError> {\n",
+      "annotation": "            #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<Self>, Self) -> Result<(), GuestError> requires m.kind != 1))]\n"
     }
   ],
   "crates/wasmtime/src/runtime/memory.rs": [
@@ -152,6 +258,10 @@
     {
       "anchor": "    pub fn data_range_mut(&mut self, range: Range<usize>) -> Result<&mut [u8], MemoryAccessError> {\n",
       "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@instance, @index, @epoch], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= crate::fd_read_vm_allocation(epoch, instance, index).extent]))]\n"
+    },
+    {
+      "anchor": "    pub fn data_ptr(&self) -> *const u8 {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@instance, @index, @epoch]) -> *const[crate::fd_read_vm_allocation(epoch, instance, index).base, crate::fd_read_vm_allocation(epoch, instance, index).base, crate::fd_read_vm_allocation(epoch, instance, index).extent] u8 ensures crate::fd_read_vm_allocation(epoch, instance, index).base > 0 && crate::fd_read_vm_allocation(epoch, instance, index).extent >= 0))]\n"
     }
   ],
   "crates/wasmtime/src/runtime/store/data.rs": [
@@ -244,11 +354,19 @@
   ],
   "crates/wasmtime/src/lib.rs": [
     {
-      "anchor": "#![deny(missing_docs)]\n",
-      "annotation": "#![cfg_attr(flux, flux::defs {\n    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;\n})]\n"
+      "anchor": "const _: () = ();\n",
+      "annotation": "#[cfg_attr(flux, flux::defs {\n    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;\n})]\n"
     }
   ],
   "crates/wasi/src/p1.rs": [
+    {
+      "anchor": "impl ReadBuffer {\n",
+      "annotation": "#[cfg_attr(flux, flux::specs {\n    mod types {\n        #[refined_by(offset: int, len: int)]\n        struct Iovec {\n            buf: wiggle::GuestPtr<u8>[wiggle::GuestPtr { pointer: offset }],\n            buf_len: u32[len],\n        }\n        impl wiggle::GuestType for Iovec {\n            #[reft] fn guest_size_matches_layout() -> bool { true }\n            fn guest_size() -> u32[8];\n            fn guest_align() -> usize[4];\n            fn read(&wiggle::GuestMemory[@m], wiggle::GuestPtr<Self>) -> Result<Self, wiggle::GuestError> requires m.kind != 1;\n        }\n    }\n})]\n"
+    },
+    {
+      "anchor": "    fn first_non_empty_iovec_parts(\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut WasiP1Ctx, &GuestMemory[@m], types::IovecArray) -> Result<ReadBuffer{p: p.len != 0 || p.offset == 0}> requires m.kind != 1))]\n"
+    },
     {
       "anchor": "struct ReadBuffer {\n",
       "annotation": "#[cfg_attr(flux, flux::refined_by(offset: int, len: int))]\n"
@@ -272,7 +390,14 @@
     {
       "anchor": "    fn prefix(&self, len: u32) -> Option<Self> {\n",
       "annotation": "    #[cfg_attr(flux, flux::sig(fn(&ReadBuffer[@p], len: u32) -> Option<ReadBuffer[p.offset, len]>{present: present == (len <= p.len)}))]\n"
+    },
+    {
+      "anchor": "fn read_fd_buffer(\n",
+      "annotation": "#[cfg_attr(flux, flux::sig(fn(&std::fs::File, buffer: &strg Vec<u8>[@old], u64) -> Result<(), std::io::Error> ensures buffer: Vec<u8>{v: v.len <= old}))]\n"
     }
   ],
-  "crates/wiggle/generate/src/types/flags.rs": []
+  "crates/wiggle/generate/src/types/flags.rs": [],
+  "crates/wasmtime/src/runtime/vm/sys/unix/pagemap.rs": [],
+  "crates/wasmtime/src/runtime/component/resource_table.rs": [],
+  "crates/wasmtime/src/runtime/component/resource_table/definition.rs": []
 }

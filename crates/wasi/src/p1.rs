@@ -155,6 +155,21 @@ struct ReadBuffer {
     len: u32,
 }
 
+#[cfg_attr(flux, flux::specs {
+    mod types {
+        #[refined_by(offset: int, len: int)]
+        struct Iovec {
+            buf: wiggle::GuestPtr<u8>[wiggle::GuestPtr { pointer: offset }],
+            buf_len: u32[len],
+        }
+        impl wiggle::GuestType for Iovec {
+            #[reft] fn guest_size_matches_layout() -> bool { true }
+            fn guest_size() -> u32[8];
+            fn guest_align() -> usize[4];
+            fn read(&wiggle::GuestMemory[@m], wiggle::GuestPtr<Self>) -> Result<Self, wiggle::GuestError> requires m.kind != 1;
+        }
+    }
+})]
 impl ReadBuffer {
     #[cfg_attr(flux, flux::sig(fn(offset: u32, len: u32) -> ReadBuffer[offset, len]))]
     fn new(offset: u32, len: u32) -> Self {
@@ -179,6 +194,19 @@ impl ReadBuffer {
     fn into_guest_ptr(self) -> GuestPtr<[u8]> {
         GuestPtr::new((self.offset, self.len))
     }
+}
+
+// The worker owns its Vec; this synchronous helper borrows only that host
+// buffer and the file. Allocation and error conversion remain in the caller.
+#[cfg_attr(flux, flux::sig(fn(&std::fs::File, buffer: &strg Vec<u8>[@old], u64) -> Result<(), std::io::Error> ensures buffer: Vec<u8>{v: v.len <= old}))]
+fn read_fd_buffer(
+    file: &std::fs::File,
+    buffer: &mut Vec<u8>,
+    position: u64,
+) -> std::io::Result<()> {
+    let count = sys::read_at_cursor_unspecified(file, buffer, position)?;
+    buffer.truncate(count);
+    Ok(())
 }
 
 impl WasiP1Ctx {
@@ -244,6 +272,7 @@ impl WasiP1Ctx {
         Ok(self.first_non_empty_iovec_parts(memory, iovs)?.into_guest_ptr())
     }
 
+    #[cfg_attr(flux, flux::sig(fn(&mut WasiP1Ctx, &GuestMemory[@m], types::IovecArray) -> Result<ReadBuffer{p: p.len != 0 || p.offset == 0}> requires m.kind != 1))]
     fn first_non_empty_iovec_parts(
         &mut self,
         memory: &GuestMemory<'_>,
@@ -1748,15 +1777,13 @@ impl wasi_snapshot_preview1::WasiSnapshotPreview1 for WasiP1Ctx {
                         let mut buf = vec![0; iov.len() as usize];
                         let buf = file
                             .run_blocking(move |file| -> Result<_, types::Error> {
-                                let bytes_read =
-                                    sys::read_at_cursor_unspecified(file, &mut buf, pos)
-                                        .map_err(|e| StreamError::LastOperationFailed(e.into()))?;
-                                buf.truncate(bytes_read);
+                                read_fd_buffer(file, &mut buf, pos)
+                                    .map_err(|e| StreamError::LastOperationFailed(e.into()))?;
                                 Ok(buf)
                             })
                             .await?;
                         let iov = iov.prefix(u32::try_from(buf.len())?).unwrap();
-                        memory.copy_from_slice_at(&buf, iov.offset, iov.len)?;
+                        memory.copy_from_bytes_at(&buf, iov.offset, iov.len)?;
                         buf.len()
                     }
                 };
@@ -1778,7 +1805,7 @@ impl wasi_snapshot_preview1::WasiSnapshotPreview1 for WasiP1Ctx {
                     return Err(types::Errno::Range.into());
                 }
                 let iov = iov.prefix(u32::try_from(read.len())?).unwrap();
-                memory.copy_from_slice_at(&read, iov.offset, iov.len)?;
+                memory.copy_from_bytes_at(&read, iov.offset, iov.len)?;
                 let n = read.len().try_into()?;
                 Ok(n)
             }

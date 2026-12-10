@@ -1,0 +1,34 @@
+--- a/crates/wasi/src/p1.rs
++++ b/crates/wasi/src/p1.rs
+@@ -173,6 +173,18 @@
+     fn into_guest_ptr(self) -> GuestPtr<[u8]> {
+         GuestPtr::new((self.offset, self.len))
+     }
++}
++
++// The worker owns its Vec; this synchronous helper borrows only that host
++// buffer and the file. Allocation and error conversion remain in the caller.
++fn read_fd_buffer(
++    file: &std::fs::File,
++    buffer: &mut Vec<u8>,
++    position: u64,
++) -> std::io::Result<()> {
++    let count = sys::read_at_cursor_unspecified(file, buffer, position)?;
++    buffer.truncate(count);
++    Ok(())
+ }
+ 
+ impl WasiP1Ctx {
+@@ -1742,10 +1754,8 @@
+                         let mut buf = vec![0; iov.len() as usize];
+                         let buf = file
+                             .run_blocking(move |file| -> Result<_, types::Error> {
+-                                let bytes_read =
+-                                    sys::read_at_cursor_unspecified(file, &mut buf, pos)
+-                                        .map_err(|e| StreamError::LastOperationFailed(e.into()))?;
+-                                buf.truncate(bytes_read);
++                                read_fd_buffer(file, &mut buf, pos)
++                                    .map_err(|e| StreamError::LastOperationFailed(e.into()))?;
+                                 Ok(buf)
+                             })
+                             .await?;

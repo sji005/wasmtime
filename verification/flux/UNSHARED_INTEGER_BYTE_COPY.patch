@@ -1,0 +1,40 @@
+--- a/crates/wiggle/src/lib.rs
++++ b/crates/wiggle/src/lib.rs
+@@ -391,6 +391,37 @@
+         }
+     }
+ 
++    // Integer readers use a byte copy for unshared memory. This avoids forming
++    // an intermediate typed/UnsafeCell slice while preserving the old range,
++    // host-address alignment and little-endian interpretation checks.
++    fn read_unshared_bytes(
++        &self,
++        offset: u32,
++        bytes: &mut [u8],
++        alignment: usize,
++    ) -> Result<(), GuestError> {
++        let count = bytes.len();
++        let len = u32::try_from(count)?;
++        let range = self.validate_range::<u8>(offset, len)?;
++        let source = match self {
++            GuestMemory::Unshared(memory) => unsafe { memory.as_ptr().add(range.start) },
++            #[cfg(feature = "wasmtime")]
++            GuestMemory::Ranges(memory) => unsafe { memory.data_ptr().add(range.start) },
++            GuestMemory::Shared(_) => unreachable!("shared integer reads use the atomic path"),
++        };
++        if source as usize % alignment != 0 {
++            return Err(GuestError::PtrNotAligned(
++                Region { start: offset, len },
++                alignment as u32,
++            ));
++        }
++        // SAFETY: validate_range checked every source byte. The destination
++        // is a valid mutable byte slice. ptr::copy permits overlap, and both
++        // pointers are aligned for u8. The memory borrow keeps the source live.
++        unsafe { std::ptr::copy(source, bytes.as_mut_ptr(), count) };
++        Ok(())
++    }
++
+     /// Returns whether this is a shared memory or not.
+     pub fn is_shared_memory(&self) -> bool {
+         match self {

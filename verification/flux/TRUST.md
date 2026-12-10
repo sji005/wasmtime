@@ -7,13 +7,25 @@ can establish retained contracts. The external trust boundaries below remain
 unchanged; this invalidation grants no new assumptions.
 
 The user separately approved the private concrete tuple-accessor refactor.
-It is the sole registered runtime change in runtime_changes.json. slice_parts
+That was the first registered runtime change; the current cumulative changes
+are recorded in runtime_changes.json. Historical evidence below used slice_parts
 is checked with its default tuple contract, not trusted. Production bounds
 checks and two mutation controls passed in run 48452374872: three Wiggle bodies,
 12 constraints, 100 excluded/trusted and zero ignored. An attempted exact input
 tuple/count contract hit the pinned tuple-sort limitation and remains unproved
 in explicit capability probes; no identity assumption was added. The earlier
 snapshot proof alone is not treated as a production proof.
+
+The latest autonomous continuation permits behavior-preserving production
+refactors while retaining these boundaries. Named GuestPtr slice storage now
+checks concrete tuple conversions, named construction and scalar/array methods
+with stock Flux: exact 18-body component coverage and seven Rust-valid semantic
+mutation rejections. Generic whole-tuple logical identity is not inferred from
+the conversion abstraction. Existing tuple API, layouts, values and auto traits
+are checked separately for compatibility. The selector, typed reads/copy and
+caller composition remain open until their actual contracts/controls pass.
+No scheduling implementation, local worker or guest-memory access acquired a
+new trusted annotation. See POINTER_STORAGE_REVIEW.md.
 
 The user approved the selected VM allocation contract proposed in
 VM_ALLOCATION_CONTRACT_REVIEW.md. Its original forwarding and mutation checks

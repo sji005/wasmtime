@@ -1,0 +1,276 @@
+--- a/crates/wiggle/src/lib.rs
++++ b/crates/wiggle/src/lib.rs
+@@ -2,6 +2,8 @@
+ use std::cell::UnsafeCell;
+ use std::fmt;
+ use std::mem;
++use std::marker::PhantomData;
++use private::Storage as _;
+ use std::ops::Range;
+ use std::str;
+ use wasmtime_environ::error::{Result, bail};
+@@ -134,7 +136,7 @@
+     /// An error is returned if `ptr` is out of bounds, misaligned, or otherwise
+     /// not valid to read from.
+     pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {
+-        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;
++        let range = self.validate_range::<u8>(ptr.pointer.offset, ptr.pointer.len)?;
+         match self {
+             GuestMemory::Unshared(slice) => Ok(Some(&slice[range])),
+             GuestMemory::Shared(_) => Ok(None),
+@@ -187,7 +189,7 @@
+     where
+         T: GuestTypeTransparent + Copy,
+     {
+-        let guest = self.validate_size_align::<T>(ptr.pointer.0, ptr.pointer.1)?;
++        let guest = self.validate_size_align::<T>(ptr.pointer.offset, ptr.pointer.len)?;
+         let mut host = Vec::with_capacity(guest.len());
+ 
+         // SAFETY: The `guest_slice` variable is already a valid pointer into
+@@ -223,7 +225,7 @@
+     where
+         T: GuestTypeTransparent + Copy,
+     {
+-        let (offset, len) = ptr.pointer;
++        let GuestSliceParts { offset, len } = ptr.pointer;
+         self.copy_from_slice_at(slice, offset, len)
+     }
+ 
+@@ -447,18 +449,22 @@
+ /// writing `unsafe` code when working with a `GuestPtr` if you're not using one
+ /// of the already-attached helper methods.
+ #[repr(transparent)]
+-pub struct GuestPtr<T: ?Sized + Pointee> {
+-    pointer: T::Pointer,
+-}
+-
+-impl<T: ?Sized + Pointee> GuestPtr<T> {
++pub struct GuestPtr<T: ?Sized + Pointee, R = <<T as Pointee>::Pointer as private::DefaultStorage>::Repr> {
++    pointer: R,
++    marker: PhantomData<fn(*const T) -> *const T>,
++}
++
++impl<T: ?Sized + Pointee, R: Copy + PartialEq> GuestPtr<T, R>
++where
++    T::Pointer: private::Storage<R>,
++{
+     /// Creates a new `GuestPtr` from the given `mem` and `pointer` values.
+     ///
+     /// Note that for sized types like `u32`, `GuestPtr<T>`, etc, the `pointer`
+     /// value is a `u32` offset into guest memory. For slices and strings,
+     /// `pointer` is a `(u32, u32)` offset/length pair.
+-    pub fn new(pointer: T::Pointer) -> GuestPtr<T> {
+-        GuestPtr { pointer }
++    pub fn new(pointer: T::Pointer) -> GuestPtr<T, R> {
++        GuestPtr { pointer: T::Pointer::store(pointer), marker: PhantomData }
+     }
+ 
+     /// Returns the offset of this pointer in guest memory.
+@@ -466,7 +472,7 @@
+     /// Note that for sized types this returns a `u32`, but for slices and
+     /// strings it returns a `(u32, u32)` pointer/length pair.
+     pub fn offset(&self) -> T::Pointer {
+-        self.pointer
++        T::Pointer::restore(self.pointer)
+     }
+ 
+     /// Casts this `GuestPtr` type to a different type.
+@@ -475,20 +481,22 @@
+     /// parameter on this `GuestPtr`. Note that this is a safe method, where
+     /// again there's no guarantees about alignment, validity, in-bounds-ness,
+     /// etc of the returned pointer.
+-    pub fn cast<U>(&self) -> GuestPtr<U>
++    pub fn cast<U>(&self) -> GuestPtr<U, R>
+     where
+         U: Pointee<Pointer = T::Pointer> + ?Sized,
+     {
+-        GuestPtr::new(self.pointer)
+-    }
+-
++        GuestPtr { pointer: self.pointer, marker: PhantomData }
++    }
++}
++
++impl<T: Pointee<Pointer = u32>> GuestPtr<T, u32> {
+     /// Performs pointer arithmetic on this pointer, moving the pointer forward
+     /// `amt` slots.
+     ///
+     /// This will either return the resulting pointer or `Err` if the pointer
+     /// arithmetic calculation would overflow around the end of the address
+     /// space.
+-    pub fn add(&self, amt: u32) -> Result<GuestPtr<T>, GuestError>
++    pub fn add(&self, amt: u32) -> Result<GuestPtr<T, u32>, GuestError>
+     where
+         T: GuestType + Pointee<Pointer = u32>,
+     {
+@@ -504,33 +512,38 @@
+ 
+     /// Returns a `GuestPtr` for an array of `T`s using this pointer as the
+     /// base.
+-    pub fn as_array(&self, elems: u32) -> GuestPtr<[T]>
++    pub fn as_array(&self, elems: u32) -> GuestPtr<[T], GuestSliceParts>
+     where
+         T: GuestType + Pointee<Pointer = u32>,
+     {
+-        GuestPtr::new((self.pointer, elems))
+-    }
+-}
+-
+-impl<T> GuestPtr<[T]> {
++        GuestPtr::<[T]>::from_parts(self.pointer, elems)
++    }
++}
++
++impl<T> GuestPtr<[T], GuestSliceParts> {
++    /// Creates a guest array pointer from its base offset and element count.
++    pub fn from_parts(offset: u32, len: u32) -> Self {
++        GuestPtr { pointer: GuestSliceParts { offset, len }, marker: PhantomData }
++    }
++
+     /// For slices, specifically returns the relative pointer to the base of the
+     /// array.
+     ///
+     /// This is similar to `<[T]>::as_ptr()`
+     pub fn offset_base(&self) -> u32 {
+-        self.pointer.0
++        self.pointer.offset
+     }
+ 
+     /// For slices, returns the length of the slice, in elements.
+     pub fn len(&self) -> u32 {
+-        self.pointer.1
++        self.pointer.len
+     }
+ 
+     /// Returns an iterator over interior pointers.
+     ///
+     /// Each item is a `Result` indicating whether it overflowed past the end of
+     /// the address space or not.
+-    pub fn iter(&self) -> impl ExactSizeIterator<Item = Result<GuestPtr<T>, GuestError>> + '_
++    pub fn iter(&self) -> impl ExactSizeIterator<Item = Result<GuestPtr<T, u32>, GuestError>> + '_
+     where
+         T: GuestType,
+     {
+@@ -540,7 +553,7 @@
+ 
+     /// Returns a `GuestPtr` pointing to the base of the array for the interior
+     /// type `T`.
+-    pub fn as_ptr(&self) -> GuestPtr<T> {
++    pub fn as_ptr(&self) -> GuestPtr<T, u32> {
+         GuestPtr::new(self.offset_base())
+     }
+ 
+@@ -584,42 +597,78 @@
+     /// For strings, returns the relative pointer to the base of the string
+     /// allocation.
+     pub fn offset_base(&self) -> u32 {
+-        self.pointer.0
++        self.pointer.offset
+     }
+ 
+     /// Returns the length, in bytes, of the string.
+     pub fn len(&self) -> u32 {
+-        self.pointer.1
++        self.pointer.len
+     }
+ 
+     /// Returns a raw pointer for the underlying slice of bytes that this
+     /// pointer points to.
+     pub fn as_bytes(&self) -> GuestPtr<[u8]> {
+-        GuestPtr::new(self.pointer)
+-    }
+-}
+-
+-impl<T: ?Sized + Pointee> Clone for GuestPtr<T> {
++        GuestPtr { pointer: self.pointer, marker: PhantomData }
++    }
++}
++
++impl<T: ?Sized + Pointee, R: Copy> Clone for GuestPtr<T, R> {
+     fn clone(&self) -> Self {
+         *self
+     }
+ }
+ 
+-impl<T: ?Sized + Pointee> Copy for GuestPtr<T> {}
++impl<T: ?Sized + Pointee, R: Copy> Copy for GuestPtr<T, R> {}
+ 
+ impl<T: ?Sized + Pointee> fmt::Debug for GuestPtr<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+-        T::debug(self.pointer, f)
+-    }
+-}
+-
+-impl<T: ?Sized + Pointee> PartialEq for GuestPtr<T> {
++        T::debug(self.offset(), f)
++    }
++}
++
++impl<T: ?Sized + Pointee, R: PartialEq> PartialEq for GuestPtr<T, R> {
+     fn eq(&self, other: &Self) -> bool {
+         self.pointer == other.pointer
+     }
+ }
+ 
++/// Internal storage for a guest slice's unchanged offset/length pair.
++#[doc(hidden)]
++#[derive(Copy, Clone, PartialEq)]
++#[repr(C)]
++pub struct GuestSliceParts {
++    offset: u32,
++    len: u32,
++}
++
+ mod private {
++    use super::GuestSliceParts;
++
++    pub trait DefaultStorage: Sized + Copy + PartialEq {
++        type Repr: Copy + PartialEq + Send + Sync + Unpin
++            + std::panic::UnwindSafe + std::panic::RefUnwindSafe;
++    }
++
++    pub trait Storage<R: Copy + PartialEq>: Sized + Copy + PartialEq {
++        fn store(pointer: Self) -> R;
++        fn restore(storage: R) -> Self;
++    }
++
++    impl DefaultStorage for u32 { type Repr = u32; }
++    impl Storage<u32> for u32 {
++        fn store(pointer: u32) -> u32 { pointer }
++        fn restore(storage: u32) -> u32 { storage }
++    }
++    impl DefaultStorage for (u32, u32) { type Repr = GuestSliceParts; }
++    impl Storage<GuestSliceParts> for (u32, u32) {
++        fn store(pointer: (u32, u32)) -> GuestSliceParts {
++            GuestSliceParts { offset: pointer.0, len: pointer.1 }
++        }
++        fn restore(storage: GuestSliceParts) -> (u32, u32) {
++            (storage.offset, storage.len)
++        }
++    }
++
+     pub trait Sealed {}
+     impl<T> Sealed for T {}
+     impl<T> Sealed for [T] {}
+@@ -632,7 +681,7 @@
+ /// `str` and `[T]` which have special implementations.
+ pub trait Pointee: private::Sealed {
+     #[doc(hidden)]
+-    type Pointer: Copy + PartialEq;
++    type Pointer: private::DefaultStorage + private::Storage<<Self::Pointer as private::DefaultStorage>::Repr>;
+     #[doc(hidden)]
+     fn debug(pointer: Self::Pointer, f: &mut fmt::Formatter) -> fmt::Result;
+ }
+@@ -695,8 +744,8 @@
+     }
+ }
+ 
+-impl GuestPtr<[u8]> {
++impl GuestPtr<[u8], GuestSliceParts> {
+     fn slice_parts(self) -> (u32, u32) {
+-        self.pointer
+-    }
+-}
++        (self.pointer.offset, self.pointer.len)
++    }
++}

@@ -1,0 +1,72 @@
+{
+  "claim": "Actual selected production bodies; exact target contracts and coverage must be reviewed separately",
+  "source_revision": "eafc354ad72e281afa5d06a8c62f9f85db9c400e",
+  "compiler_identity": {
+    "sysroot": "/home/siji/.flux/sysroot",
+    "flux_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+    "rust_toolchain": "nightly-2026-10-22",
+    "target": "x86_64-unknown-linux-gnu",
+    "provenance": "Unmodified baseline installation; identity recorded before the discarded tuple experiment; production baseline workflow 48480547818 passed independently.",
+    "files_sha256": {
+      "flux-driver": "62b01678134af6140f98c3ee24ac407d42b3988cfc36e001936c64e4f3ec25f9",
+      "libflux_alloc.fluxmeta": "dab077b59848eeca9e7fad5d64035a5b86d6f57acc06de79b7c5d224d64904d8",
+      "libflux_alloc.rlib": "b456ad5b9566ee4789f005ad2ef7a59bb2f25db9de309b23931633d85352d99d",
+      "libflux_alloc.rmeta": "eb7f69571743f1802569a13b91d46e1fb2d9d50f62a2478d87958d0d84ad5619",
+      "libflux_attrs.so": "33b49c2b7efec801b2b626d6532b7593f65e9333672c76b6609bc22d87f06f10",
+      "libflux_core.fluxmeta": "582a5316f869d0688d9e931215202d9bfe0804f3f03f5ad4b1645d5b06dcd35c",
+      "libflux_core.rlib": "2accb1287daef92d4cdf5761c096a8759c5be0c46c199349b042a14b2a772481",
+      "libflux_core.rmeta": "3b3a6454eac46f7544bdbd6803bf4e28b20aa82fbfda89cb70952772a1203e91",
+      "libflux_rs.fluxmeta": "d7c813a3e26a7c3d08d501821ac0d225cf0bac2977c9774a6849ef2dbe16be13",
+      "libflux_rs.rlib": "fb08eae97964846b613bfa937939cba1b5c285bfbe7993e17299f5721f5181c0",
+      "libflux_rs.rmeta": "d5ddbc2bb5548ced540abd467ca5298c9f9bfb57f1fd436e8d2507367b3ab52f",
+      "sysroot.toml": "ea99e16b50e2077ce1ea81792c193f3668b5a0d8a63d68594cd20752a78c50d1"
+    },
+    "policy": "Reject overrides or artifact mismatches. A rebuilt binary with a different digest requires provenance review, not automatic acceptance."
+  },
+  "selector": "def:first_non_empty_iovec_parts",
+  "wiggle_declaration_selector": "def:is_shared_memory",
+  "unchecked": "All unselected dependency bodies; accepted VM/OS/Rust assumptions remain unchanged",
+  "runs": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wasmtime-wasi",
+        "--no-default-features",
+        "--features",
+        "p1",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_path_ordinary_85963c61493d"
+      ],
+      "exit_code": 0
+    },
+    {
+      "mode": "flux",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wasmtime-wasi",
+        "--no-default-features",
+        "--features",
+        "p1",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_path_flux_85963c61493d"
+      ],
+      "exit_code": 101
+    }
+  ],
+  "status": "flux-failed"
+}

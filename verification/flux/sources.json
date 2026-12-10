@@ -38,6 +38,12 @@
     "crates/wiggle/generate/src/types/mod.rs": "c2669be50e1d399209bdc3c9c600f2d18041c387280012ca94afd0ace02dc5f6",
     "crates/wasi/src/p0.rs": "190c282f52c81aa1300a319e174381ca10f17d7c785fde65aef7a53e4496c49a",
     "crates/wasi/witx/p0/wasi_unstable.witx": "c7c8cf05ca9e8025a93eb4ac838327f16e127c3f956f5b7a14edafe41e87c24c",
-    "crates/wasi/witx/p0/typenames.witx": "cfeb96a3a9c8ec5dcbc46bce89fc9d3c0ff4fae876f9c7f7a4741918a5da74e0"
-  }
+    "crates/wasi/witx/p0/typenames.witx": "cfeb96a3a9c8ec5dcbc46bce89fc9d3c0ff4fae876f9c7f7a4741918a5da74e0",
+    "crates/wasmtime/src/runtime/vm/sys/unix/pagemap.rs": "bad9174fa19caeba57ad881854abe3ea347ee69d6a3d97dfc65c2a91eeae6a6d",
+    "crates/wasmtime/src/runtime/component/resource_table.rs": "67ec9ad4fd35dc57eae8ba1f55b3c444316a9dd0d199d37e367b30353ca354fa",
+    "crates/wasmtime/src/runtime/component/resource_table/definition.rs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_files": [
+    "crates/wasmtime/src/runtime/component/resource_table/definition.rs"
+  ]
 }

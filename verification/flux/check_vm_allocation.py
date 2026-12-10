@@ -74,6 +74,8 @@ def wrap(arguments):
                *(f'-Finclude={s}' for s in included.splitlines()),
                '-Flog-dir=' + str(output / 'flux-log')]
     command.append('-Fdump-rty=on')
+    if os.environ.get('FD_READ_PROBE_TIMINGS') == '1':
+        command.append('-Ftimings=on')
     command.append('-Zunstable-options')
     for kind in ('rmeta', 'rlib'):
         command.extend(['--extern', 'force:fd_read_file_primitive=' + primitive['artifacts'][kind]])

@@ -43,8 +43,10 @@ def main():
             "usize identity Clone and Range<Idx> fieldwise Clone preserving Idx::cloned",
             "ExactSizeIterator::len for Range<usize>",
             "core::slice::from_raw_parts_mut exact element length under spatial and Rust unsafe validity/lifetime premises",
+            "existing T-VEC: Vec from_elem exact length and truncate min(old, requested), using unchanged sequential_vec_specs.rs",
         ],
         "source_sha256_lf": hashlib.sha256((HERE / "file_read_specs.rs").read_text().encode()).hexdigest(),
+        "vector_specs_sha256_lf": hashlib.sha256((HERE / "sequential_vec_specs.rs").read_text().encode()).hexdigest(),
         "slice_constructor_source": {
             "rust_revision": "1a2c4797ef2570bd76ca5dee34449169bc7dc457",
             "path": "library/core/src/slice/raw.rs",

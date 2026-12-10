@@ -1,6 +1,50 @@
 # The fd_read path, component by component
 
-Current accepted checkpoint: run 48567978456 is green after the approved
+Autonomous continuation (December 10): latest user authorization permits minimal
+behavior-preserving production refactors and trusts scheduling under existing
+T-TASK. Flux and proof restrictions remain fixed. The current working scope is
+40 frozen inputs, 37 edges, 89 attributes and ten cumulative runtime source
+records. A full-std dependency check now checks the original selector and its
+two fuel support methods plus ReadBuffer::new under their isolation-oriented
+contracts. This is not a first-selection/fuel-accounting theorem. The applied
+named-storage remedy is described in
+[POINTER_STORAGE_REVIEW.md](POINTER_STORAGE_REVIEW.md). The production pointer
+component checks 18 exact bodies with zero ignored bodies and eight Rust-valid refinement
+rejections. The isolated positive/five mutations and ordinary old/new API
+comparison remain separately labeled evidence.
+
+The actual generated P1 Iovec reader and size/alignment methods now check with
+exact three-method coverage; its 2522 tracing initializers are counted separately.
+Actual unshared byte-copy/u32 helpers check and reject four spatial mutations.
+The new VM base-pointer accessor and four prior forwarding methods check using
+the existing allocation witness/observations. Eight Wiggle regressions pass,
+including 78144 comparisons with the retained shared atomic path. See
+[TYPED_READ_COMPONENTS.md](TYPED_READ_COMPONENTS.md) and
+`evidence/local-typed-read-checkpoint/receipt.json`. Conditional pointer stride
+and Iovec layout consistency also check. Caller composition and the full
+hostcall remain open.
+
+The actual owned-buffer worker and Unix read adapter check as two bodies.
+The byte-write/copy-back component checks six bodies: write_unshared_bytes,
+copy_from_bytes_at, GuestMemory::write, u32::write, as_slice_mut_at and
+validate_range. Four spatial mistakes remain ordinary-Rust-valid but are
+refinement-rejected. Shared memory and 32-bit hosts retain their original
+write/copy paths. These are sink/component checks, not a proof of the entire
+async caller or generated ABI result-store callsite. The evidence receipt is
+`evidence/local-byte-write-checkpoint/receipt.json`.
+
+Additional components encountered during integration are the unchanged VM ghost
+declaration's container, Linux pagemap Categories flags, imported GuestMemory
+variant metadata, and pointer constructors/converters/iterator metadata. The
+first required moving the same logical declaration to a private unit constant;
+Categories required concrete flags storage preserving supported API and ioctl
+layout; the memory-kind predicate required an equivalent exhaustive match.
+Actual full-std VM forwarding checked four methods (plus four tracing statics),
+14 constraints; the memory-kind predicate checked one method, three constraints.
+These extend component evidence; caller composition remains open. The previous
+accepted CI checkpoint and historical restrictions follow below.
+
+Earlier committed CI checkpoint: run 48567978456 is green after the approved
 annotation-only strengthening. ReadBuffer's three contracts/five mutations,
 VM forwarding/five mutations, range/worker controls and both four-body production
 accessor configurations passed; the no-std Wasmtime accessor's three mutations
@@ -34,8 +78,9 @@ All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
 independent unmodified-Flux reruns can establish retained contracts. The local
 compiler source and both workflows now use the pinned unmodified version;
-baseline_checker.py guards compiler and standard-metadata identity. Every
-unexpected Flux failure requires user review before any production workaround.
+baseline_checker.py guards compiler and standard-metadata identity. Record and
+explain unexpected Flux failures; the latest user instruction authorizes minimal
+behavior-preserving production workarounds without repeated approval.
 
 The selected VM allocation boundary was subsequently approved. Its exact four
 trusted observations and producer premise are inventoried in
@@ -354,7 +399,10 @@ command, checker identity and proposed production remedy. Never change Flux,
 its proof restrictions or accepted trust to work around the limitation.
 Before changing production control flow or representation, report the concrete
 limitation and proposed change to the user.
-The user has asked to discuss such workarounds; no general relaxation is granted.
+The latest user authorization permits proceeding autonomously with minimal
+behavior-preserving production workarounds after reviewing and recording the
+failure; repeated approval is no longer required. Flux, strict flags, accepted
+trust, existing guarantees and controls remain fixed. See AGENTS.md.
 
 Maintain this map when a major component is discovered or its status changes.
 Use STATUS.md for run-by-run evidence and TRUST.md for assumptions. Models and

@@ -11,6 +11,9 @@ on:
       - 'verification/flux/check_slice_accessor.py'
       - 'verification/flux/check_read_buffer.py'
       - 'verification/flux/test_read_buffer_coverage.py'
+      - 'verification/flux/test_source_scope.py'
+      - 'verification/flux/check_fd_read_path.py'
+      - 'verification/flux/check_categories_compat.py'
       - 'verification/flux/check_pointer_identity.py'
       - 'verification/flux/baseline_checker.py'
       - 'verification/flux/baseline_checker.json'
@@ -75,6 +78,8 @@ jobs:
           python3 -m py_compile verification/flux/check_pointer_identity.py
           python3 -m py_compile verification/flux/check_read_buffer.py
           python3 -m unittest discover -s verification/flux -p test_read_buffer_coverage.py
+          python3 -m unittest discover -s verification/flux -p test_source_scope.py
+          python3 -m py_compile verification/flux/check_fd_read_path.py verification/flux/check_categories_compat.py
           python3 -m py_compile verification/flux/baseline_checker.py
           bash -n verification/flux/install.sh
       - name: Install pinned Rust compiler
@@ -139,6 +144,8 @@ jobs:
           cargo test --locked --target x86_64-unknown-linux-gnu -p wasmtime-wasi --no-default-features --features p1 --test fd_read_memory
       - name: Check production ReadBuffer identity and prefix with five semantic mutations
         run: python3 verification/flux/check_read_buffer.py
+      - name: Compare concrete page-map flags with the original macro
+        run: python3 verification/flux/check_categories_compat.py
       - name: Check original VM forwarding without std using the approved allocation contract
         run: python3 verification/flux/check_vm_allocation.py
       - name: Check sequential worker and reject an extra returned byte
@@ -162,9 +169,7 @@ jobs:
       - name: Record the unresolved whole-tuple index limitation separately from the bounds proof
         run: python3 verification/flux/check_pointer_identity.py
       - name: Probe the actual scalar iovec selector before adding a contract
-        env:
-          FD_READ_PROBE_TIMINGS: '1'
-        run: python3 verification/flux/probe_original.py --case iovec-selector-parts --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/selector-original
+        run: python3 verification/flux/check_fd_read_path.py
       - name: Retain complete diagnostics including failures
         if: always()
         uses: actions/upload-artifact@v7

@@ -1,0 +1,693 @@
+FD_READ_VM_SIGNATURE_FILES: ["flux-log/wasmtime.runtime-component-resource_table-{impl#10}-len.generics.rty", "flux-log/wasmtime.runtime-component-resource_table-{impl#10}-len.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-data_range_mut.generics.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-data_range_mut.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-len.generics.rty", "flux-log/wasmtime.runtime-memory-{impl#13}-len.rty", "flux-log/wasmtime.runtime-vm-vmcontext-{impl#117}-current_length.generics.rty", "flux-log/wasmtime.runtime-vm-vmcontext-{impl#117}-current_length.rty"]
+   Compiling wasmtime-environ v52.0.0-dev (/mnt/c/Users/Jim/Documents/ChatGPT/WASM verification/wasmtime/crates/environ)
+   Compiling wasmtime v52.0.0-dev (/mnt/c/Users/Jim/Documents/ChatGPT/WASM verification/wasmtime/crates/wasmtime)
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/environ/src/types.rs:1626:12
+     |
+1626 | #[cfg_attr(flux, flux::specs {
+     |            ^^^^
+     |
+     = help: expected names are: `arc_try_new`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+     = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W unstable-features`
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 568.09ms
+Functions checked:                                        22
+Min:                                                 54.75µs
+Max:                                                105.14ms
+Mean:                                                 7.16ms
+Std. Dev.:                                           21.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …:DefinedMemoryIndex as core::hash::Hash>::hash   105.14ms
+• …ryIndex as core::cmp::PartialOrd>::partial_cmp    19.06ms
+• …e> for types::DefinedMemoryIndex>::deserialize    12.93ms
+• …efinedMemoryIndex as core::cmp::PartialEq>::eq     7.03ms
+• …finedMemoryIndex as core::clone::Clone>::clone     4.80ms
+────────────────────────────────────────────────────────────
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 457.44ms
+Functions checked:                                        22
+Min:                                                 46.44µs
+Max:                                                 99.90ms
+Mean:                                                 5.86ms
+Std. Dev.:                                           20.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …:DefinedMemoryIndex as core::hash::Hash>::hash    99.90ms
+• …e> for types::DefinedMemoryIndex>::deserialize    10.08ms
+• …efinedMemoryIndex as core::cmp::PartialEq>::eq     6.98ms
+• …ryIndex as core::cmp::PartialOrd>::partial_cmp     5.54ms
+• …or<'de> as serde::de::Visitor<'de>>::visit_seq     2.32ms
+────────────────────────────────────────────────────────────
+warning: feature `custom_inner_attributes` is declared but not used
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default
+
+summary. 2633 functions processed: 22 checked; 2611 trusted; 0 ignored. 0 constraints solved. Finished in 6.04s
+warning: `wasmtime-environ` (lib) generated 4 warnings (1 duplicate)
+   Compiling wasmtime-internal-fiber v52.0.0-dev (/mnt/c/Users/Jim/Documents/ChatGPT/WASM verification/wasmtime/crates/fiber)
+summary. 4558 functions processed: 22 checked; 4536 trusted; 0 ignored. 0 constraints solved. Finished in 8.12s
+warning: `wasmtime-environ` (lib) generated 4 warnings (3 duplicates)
+   Compiling wasmtime-internal-unwinder v52.0.0-dev (/mnt/c/Users/Jim/Documents/ChatGPT/WASM verification/wasmtime/crates/unwinder)
+   Compiling wiggle-generate v52.0.0-dev (/mnt/c/Users/Jim/Documents/ChatGPT/WASM verification/wasmtime/crates/wiggle/generate)
+   Compiling wiggle-macro v52.0.0-dev (/mnt/c/Users/Jim/Documents/ChatGPT/WASM verification/wasmtime/crates/wiggle/macro)
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/lib.rs:505:12
+    |
+505 | #[cfg_attr(flux, flux::defs {
+    |            ^^^^
+    |
+    = help: expected names are: `arc_try_new`, `asan`, `default_target_pulley`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `has_custom_fiber`, `has_custom_sync`, `has_host_compiler_backend`, `has_mmu_interruption_runtime`, `has_native_signals`, `has_virtual_memory`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/memory.rs:216:12
+    |
+216 | #[cfg_attr(flux, flux::refined_by(instance: int, index: int))]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1733:12
+     |
+1733 | #[cfg_attr(flux, flux::refined_by(instance: int, index: int, epoch: int))]
+     |            ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1734:12
+     |
+1734 | #[cfg_attr(flux, flux::invariant(crate::fd_read_vm_allocation(epoch, instance, index).valid))]
+     |            ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/memory.rs:219:16
+    |
+219 |     #[cfg_attr(flux, flux::field(StoreInstanceId[instance]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/memory.rs:223:16
+    |
+223 |     #[cfg_attr(flux, flux::field(DefinedMemoryIndex[index]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/memory.rs:623:16
+    |
+623 |     #[cfg_attr(flux, flux::sig(fn(&Memory[@m], &StoreOpaque[@epoch]) -> usize[crate::fd_read_vm_allocation(epoc...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1736:16
+     |
+1736 |     #[cfg_attr(flux, flux::field(Memory[instance, index]))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1738:16
+     |
+1738 |     #[cfg_attr(flux, flux::field(&mut StoreOpaque[epoch]))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1744:16
+     |
+1744 |     #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@instance, @index, @epoch]) -> usize[crate::fd_read_vm_allocat...
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1772:16
+     |
+1772 |     #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@instance, @index, @epoch], Range<usize>[@r]) -> Result<&m...
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1781:16
+     |
+1781 |     #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@instance, @index, @epoch], Range<usize>[@r]) -> Result<&mut [u...
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/store.rs:443:12
+    |
+443 | #[cfg_attr(flux, flux::opaque)]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/store.rs:444:12
+    |
+444 | #[cfg_attr(flux, flux::refined_by(epoch: int))]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/store/data.rs:247:12
+    |
+247 | #[cfg_attr(flux, flux::opaque)]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/store/data.rs:248:12
+    |
+248 | #[cfg_attr(flux, flux::refined_by(identity: int))]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/store/data.rs:312:12
+    |
+312 | #[cfg_attr(flux, flux::assoc(fn output_pred(epoch: int, identity: int, out: vm::Instance) -> bool { out.identit...
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/store/data.rs:317:16
+    |
+317 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/store/data.rs:318:16
+    |
+318 |     #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@epoch], StoreInstanceId[@identity]) -> &Self::Output{out: out.i...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> crates/wasmtime/src/runtime/vm/instance.rs:91:12
+   |
+91 | #[cfg_attr(flux, flux::opaque)]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> crates/wasmtime/src/runtime/vm/instance.rs:92:12
+   |
+92 | #[cfg_attr(flux, flux::refined_by(identity: int, epoch: int))]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/vm/instance.rs:485:16
+    |
+485 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/vm/instance.rs:486:16
+    |
+486 |     #[cfg_attr(flux, flux::sig(fn(&Instance[@identity, @epoch], DefinedMemoryIndex[@index]) -> VMMemoryDefiniti...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> crates/wasmtime/src/runtime/vm/provenance.rs:91:12
+   |
+91 | #[cfg_attr(flux, flux::opaque)]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> crates/wasmtime/src/runtime/vm/provenance.rs:92:12
+   |
+92 | #[cfg_attr(flux, flux::refined_by(base: int, extent: int, valid: bool))]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/vm/provenance.rs:119:16
+    |
+119 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/vm/provenance.rs:120:16
+    |
+120 |     #[cfg_attr(flux, flux::sig(fn(&VmPtr<T>[@p]) -> *mut[p.base, p.base, p.extent] T requires p.valid))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/vm/vmcontext.rs:485:12
+    |
+485 | #[cfg_attr(flux, flux::specs {
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/vm/vmcontext.rs:503:16
+    |
+503 |     #[cfg_attr(flux, flux::trusted)]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> crates/wasmtime/src/runtime/vm/vmcontext.rs:504:16
+    |
+504 |     #[cfg_attr(flux, flux::sig(fn(&VMMemoryDefinition[@m]) -> usize[m.extent]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: multiple associated items are never used
+   --> crates/wasmtime/src/runtime/vm/sys/unix/pagemap.rs:449:22
+    |
+406 |     impl Categories {
+    |     --------------- associated items in this implementation
+...
+449 |         pub const fn bits(&self) -> u64 {
+    |                      ^^^^
+...
+455 |         pub const fn from_bits(bits: u64) -> Option<Self> {
+    |                      ^^^^^^^^^
+...
+471 |         pub const fn from_bits_retain(bits: u64) -> Self {
+    |                      ^^^^^^^^^^^^^^^^
+...
+477 |         pub fn from_name(name: &str) -> Option<Self> {
+    |                ^^^^^^^^^
+...
+492 |         pub const fn is_empty(&self) -> bool {
+    |                      ^^^^^^^^
+...
+497 |         pub const fn is_all(&self) -> bool {
+    |                      ^^^^^^
+...
+502 |         pub const fn intersects(&self, other: Self) -> bool {
+    |                      ^^^^^^^^^^
+...
+507 |         pub const fn contains(&self, other: Self) -> bool {
+    |                      ^^^^^^^^
+...
+527 |         pub fn set(&mut self, other: Self, value: bool) {
+    |                ^^^
+...
+575 |         pub const fn iter_names(&self) -> bitflags::iter::IterNames<Self> {
+    |                      ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1738:17
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:127:20
+    |
+127 |             entry: Box::new(entry),
+    |                    ^^^^^^^^^^^^^^^
+    |
+    = note: unsupported unsize cast from `Box<T[a2]>` to `std::boxed::Box<dyn runtime::component::resource_table::AnyWithTypeName, core::marker::Send + '?2, std::alloc::Global>`
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:290:13
+    |
+290 |             self.free_count -= 1;
+    |             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:286:32
+    |
+286 |             match &self.entries[ix] {
+    |                                ^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:320:34
+    |
+320 |                 &mut self.entries[ix],
+    |                                  ^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:312:25
+    |
+312 |                         self.live -= 1;
+    |                         ^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:305:34
+    |
+305 |                 &mut self.entries[ix],
+    |                                  ^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:330:13
+    |
+330 |             self.free_count += 1;
+    |             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:331:13
+    |
+331 |             self.live -= 1;
+    |             ^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:341:25
+    |
+341 |             self.entries[free] = Entry::Occupied { entry: e };
+    |                         ^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:343:16
+    |
+343 |             Ok(free.try_into().unwrap())
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/result.rs:91:27
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:342:13
+    |
+342 |             self.live += 1;
+    |             ^^^^^^^^^^^^^^
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:354:13
+    |
+354 |             self.live += 1;
+    |             ^^^^^^^^^^^^^^
+
+error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1738:17
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:481:42
+    |
+481 |         let entry: Box<dyn Any + Send> = entry.entry;
+    |                                          ^^^^^^^^^^^
+    |
+    = note: unsupported unsize cast from `Box<dyn AnyWithTypeName + Send + '?36>` to `std::boxed::Box<dyn core::any::Any, core::marker::Send + '?17, std::alloc::Global>`
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:505:33
+    |
+505 |                 let (_, tail) = mem::take(&mut rest).split_at_mut(k - offset);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/slice/mod.rs:95:40
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:506:37
+    |
+506 |                 let (entry, tail) = tail.split_first_mut().unwrap();
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:504:27
+    |
+504 |             let item = if k - offset < rest.len() {
+    |                           ^^^^^^^^^^
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:505:33
+    |
+505 |                 let (_, tail) = mem::take(&mut rest).split_at_mut(k - offset);
+    |                                 ^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+
+error[E0999]: arithmetic operation may overflow
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:505:67
+    |
+505 |                 let (_, tail) = mem::take(&mut rest).split_at_mut(k - offset);
+    |                                                                   ^^^^^^^^^^
+
+error[E0999]: refinement of unsupported method
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:520:5
+    |
+520 | /     pub fn iter_children<T>(
+521 | |         &self,
+522 | |         parent: &Resource<T>,
+523 | |     ) -> Result<impl Iterator<Item = &ResourceTableEntry> + use<'_, T, D>, ResourceTableError>
+524 | |     where
+525 | |         T: 'static,
+    | |___________________^ this method contains unsupported features
+    |
+    = note: unsupported generic bound: `Use([Lifetime(Lifetime { hir_id: HirId(DefId(0:8245 ~ wasmtime[0275]::runtime::component::resource_table::{impl#10}::iter_children).91), ident: '_#0, kind: Param(DefId(0:23191 ~ wasmtime[0275]::runtime::component::resource_table::{impl#10}::iter_children::'_)), source: PreciseCapturing, syntax: ExplicitAnonymous }), Param(PreciseCapturingNonLifetimeArg { hir_id: HirId(DefId(0:8245 ~ wasmtime[0275]::runtime::component::resource_table::{impl#10}::iter_children).92), ident: T#0, res: Def(TyParam, DefId(0:8246 ~ wasmtime[0275]::runtime::component::resource_table::{impl#10}::iter_children::T)) }), Param(PreciseCapturingNonLifetimeArg { hir_id: HirId(DefId(0:8245 ~ wasmtime[0275]::runtime::component::resource_table::{impl#10}::iter_children).93), ident: D#0, res: Def(TyParam, DefId(0:8208 ~ wasmtime[0275]::runtime::component::resource_table::{impl#10}::D)) })], crates/wasmtime/src/runtime/component/resource_table.rs:523:61: 523:74 (#0))`
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:546:27
+    |
+546 |                     Some((u32::try_from(rep).unwrap(), entry))
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/result.rs:91:27
+
+error[E0999]: refinement type error
+   --> crates/wasmtime/src/runtime/component/resource_table.rs:564:27
+    |
+564 |                     Some((u32::try_from(rep).unwrap(), ResourceTableEntryMut { entry }))
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/result.rs:91:27
+
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                    4.22s
+Functions checked:                                        48
+Min:                                                 55.34µs
+Max:                                                448.96ms
+Mean:                                                65.54ms
+Std. Dev.:                                          127.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …source_table::ResourceTable::<D>::iter_entries   448.96ms
+• runtime::memory::Memory::internal_data_size       365.44ms
+• …me::memory::MemoryRanges::<'a>::into_range_mut   350.41ms
+• …ResourceTableError as core::fmt::Display>::fmt   327.20ms
+• …resource_table::ResourceTable::<D>::free_entry   322.86ms
+────────────────────────────────────────────────────────────
+Error: process exited unsuccessfully: exit status: 1
+warning: `wasmtime` (lib) generated 33 warnings (2 duplicates)
+error: could not compile `wasmtime` (lib) due to 21 previous errors; 33 warnings emitted

@@ -1,0 +1,91 @@
+--- a/crates/wiggle/src/lib.rs
++++ b/crates/wiggle/src/lib.rs
+@@ -391,6 +391,52 @@
+         }
+     }
+ 
++    /// Copies guest bytes with an explicit destination offset and byte count.
++    /// Length mismatches and empty copies retain the existing copy API's order.
++    pub fn copy_from_bytes_at(
++        &mut self,
++        bytes: &[u8],
++        offset: u32,
++        len: u32,
++    ) -> Result<(), GuestError> {
++        #[cfg(target_pointer_width = "64")]
++        if !self.is_shared_memory() {
++            if usize::try_from(len)? != bytes.len() {
++                return Err(GuestError::SliceLengthsDiffer);
++            }
++            if bytes.is_empty() {
++                return Ok(());
++            }
++            return self.write_unshared_bytes(offset, bytes, 1);
++        }
++        self.copy_from_slice_at(bytes, offset, len)
++    }
++
++    #[cfg(target_pointer_width = "64")]
++    fn write_unshared_bytes(
++        &mut self,
++        offset: u32,
++        bytes: &[u8],
++        alignment: usize,
++    ) -> Result<(), GuestError> {
++        let count = bytes.len();
++        let len = u32::try_from(count)?;
++        let destination = self
++            .as_slice_mut_at(offset, len)?
++            .expect("unshared memory returns a mutable byte slice");
++        if destination.as_ptr() as usize % alignment != 0 {
++            return Err(GuestError::PtrNotAligned(
++                Region { start: offset, len },
++                alignment as u32,
++            ));
++        }
++        // SAFETY: the accessor checked the complete destination range; both
++        // borrowed slices are valid for count bytes. u8 has alignment one,
++        // and ptr::copy permits overlapping regions.
++        unsafe { std::ptr::copy(bytes.as_ptr(), destination.as_mut_ptr(), count) };
++        Ok(())
++    }
++
+     // 64-bit integer readers use a byte copy for unshared memory. This avoids forming
+     // an intermediate typed/UnsafeCell slice while preserving the old range,
+     // host-address alignment and little-endian interpretation checks.
+--- a/crates/wiggle/src/guest_type.rs
++++ b/crates/wiggle/src/guest_type.rs
+@@ -95,7 +95,12 @@
+ 
+             #[inline]
+             fn write(mem: &mut GuestMemory, ptr: GuestPtr<Self>, val: Self) -> Result<(), GuestError> {
+-                // See `read` above for various checks here.
++                #[cfg(target_pointer_width = "64")]
++                if !mem.is_shared_memory() {
++                    let bytes = val.to_le_bytes();
++                    return mem.write_unshared_bytes(ptr.offset(), &bytes, Self::guest_align());
++                }
++                // Keep the original shared/non-64-bit atomic store path.
+                 let val = val.to_le();
+                 let offset = ptr.offset();
+                 let host_ptr = mem.validate_size_align_mut::<Self>(offset, 1)?;
+--- a/crates/wasi/src/p1.rs
++++ b/crates/wasi/src/p1.rs
+@@ -1760,7 +1760,7 @@
+                             })
+                             .await?;
+                         let iov = iov.prefix(u32::try_from(buf.len())?).unwrap();
+-                        memory.copy_from_slice_at(&buf, iov.offset, iov.len)?;
++                        memory.copy_from_bytes_at(&buf, iov.offset, iov.len)?;
+                         buf.len()
+                     }
+                 };
+@@ -1782,7 +1782,7 @@
+                     return Err(types::Errno::Range.into());
+                 }
+                 let iov = iov.prefix(u32::try_from(read.len())?).unwrap();
+-                memory.copy_from_slice_at(&read, iov.offset, iov.len)?;
++                memory.copy_from_bytes_at(&read, iov.offset, iov.len)?;
+                 let n = read.len().try_into()?;
+                 Ok(n)
+             }

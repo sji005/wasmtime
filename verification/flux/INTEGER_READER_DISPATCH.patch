@@ -1,0 +1,14 @@
+--- a/crates/wiggle/src/guest_type.rs
++++ b/crates/wiggle/src/guest_type.rs
+@@ -74,6 +74,11 @@
+                 // indicating that the memory is valid, and next safety checks
+                 // are required to access it.
+                 let offset = ptr.offset();
++                if !mem.is_shared_memory() {
++                    let mut bytes = [0; mem::size_of::<Self>()];
++                    mem.read_unshared_bytes(offset, &mut bytes, Self::guest_align())?;
++                    return Ok(Self::from_le_bytes(bytes));
++                }
+                 let host_ptr = mem.validate_size_align::<Self>(offset, 1)?;
+ 
+                 // If the accessed memory is shared, we need to load the bytes

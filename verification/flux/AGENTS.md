@@ -1,5 +1,25 @@
 # Standing user constraints for fd_read verification
 
+Latest scope clarification: the user wants **memory isolation only** across
+the full fd_read path. Prove complete-width reads/writes/copies stay in the
+selected guest memory or valid owned host buffers, with valid origin, bounds,
+overflow handling and the existing error/cancellation/framing conditions.
+Do not pursue independent functional proofs of first-vector selection, payload
+contents, file cursor updates, fuel accounting, filesystem/descriptor
+authorization or termination.
+Pointer/length relationships are required only to establish memory confinement.
+Preserving runtime behavior remains a condition on every production refactor;
+use source review and focused regressions for that condition. Previously proved
+auxiliary guarantees and all existing controls remain retained.
+
+WAVE is the required policy reference, not a newly invented generic bounds-only
+goal. Read WAVE_MEMORY_CONTRACT.md and PLAN.md section 3 for the supplied
+predicate and recorded half-open endpoint distinction. Full completion needs
+correct calling-guest allocation identity and all actual memory/OS effects,
+including errors, connected to trace safety or an explicit equivalent argument.
+Host scratch buffers are not blanket authorization to access host memory.
+Do not claim the literal strict WAVE predicate from the recorded <= adaptation.
+
 Latest user continuation instruction (December 10, 2026): work autonomously
 through the full fd_read path without repeated approval requests. Prefer
 annotations, but minimal behavior-preserving runtime refactors (helpers,

@@ -1,0 +1,8 @@
+{
+  "patch_sha256": "46a70f0ef267a9d28e27c14ad41b60293377ac742948dad02725aaa9abb4352b",
+  "original_source_sha256_lf": "bad9174fa19caeba57ad881854abe3ea347ee69d6a3d97dfc65c2a91eeae6a6d",
+  "updated_source_sha256_lf": "b5c105632e57773c06613d7ddd26d75b069288202e4b0cd25c96f6f74234e796",
+  "comparison": "Pinned ordinary Rust x86_64 Linux; 689 values, 474721 ordered pairs, 21 text cases; const API/traits/layout and unchanged custom Debug/Display compared",
+  "scope": "Compatibility evidence only, not an fd_read proof; no kernel pagemap syscall test in this comparison",
+  "flux": "Pinned compiler unchanged; retry of full dependency metadata pending"
+}

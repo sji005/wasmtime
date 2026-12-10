@@ -7,6 +7,157 @@ use wiggle::{GuestError, GuestMemory, GuestPtr, GuestType};
 struct Aligned([u8; 32]);
 
 #[test]
+fn named_pointer_storage_preserves_public_values_layout_and_traits() {
+    use wiggle::Pointee;
+    fn construct<T: ?Sized + Pointee>(raw: T::Pointer) -> GuestPtr<T> {
+        GuestPtr::new(raw)
+    }
+    fn raw<T: ?Sized + Pointee>(pointer: &GuestPtr<T>) -> T::Pointer {
+        pointer.offset()
+    }
+    fn cast<T: ?Sized + Pointee, U: ?Sized + Pointee<Pointer = T::Pointer>>(
+        pointer: GuestPtr<T>,
+    ) -> GuestPtr<U> {
+        pointer.cast()
+    }
+    fn auto_traits<T: Send + Sync + Unpin + std::panic::UnwindSafe + std::panic::RefUnwindSafe>() {}
+    auto_traits::<GuestPtr<std::rc::Rc<u8>>>();
+    auto_traits::<GuestPtr<[std::rc::Rc<u8>]>>();
+    auto_traits::<GuestPtr<str>>();
+    assert_eq!(std::mem::size_of::<GuestPtr<u8>>(), 4);
+    assert_eq!(std::mem::size_of::<GuestPtr<[u8]>>(), 8);
+    assert_eq!(std::mem::size_of::<GuestPtr<str>>(), 8);
+    assert_eq!(std::mem::align_of::<GuestPtr<[u8]>>(), std::mem::align_of::<(u32, u32)>());
+    for offset in [0, 1, 4, u32::MAX / 2, u32::MAX] {
+        let scalar = construct::<u8>(offset);
+        assert_eq!(raw(&scalar), offset);
+        assert_eq!(format!("{scalar:?}"), format!("*guest {offset:#x}"));
+        for len in [0, 1, 7, u32::MAX] {
+            let pointer = construct::<[u8]>((offset, len));
+            assert_eq!(raw(&pointer), (offset, len));
+            assert_eq!(pointer, GuestPtr::<[u8]>::from_parts(offset, len));
+            assert_eq!(pointer.offset_base(), offset);
+            assert_eq!(pointer.len(), len);
+            assert_eq!(pointer.as_ptr().offset(), offset);
+            assert_eq!(scalar.as_array(len), pointer);
+            let text: GuestPtr<str> = cast(pointer);
+            assert_eq!(text.offset(), (offset, len));
+            assert_eq!(text.as_bytes(), pointer);
+            assert_eq!(format!("{text:?}"), format!("*guest {offset:#x}/{len}"));
+        }
+    }
+    let pointers = GuestPtr::<[u32]>::new((u32::MAX - 4, 3));
+    let mut iter = pointers.iter();
+    assert_eq!(iter.len(), 3);
+    assert_eq!(iter.next().unwrap().unwrap().offset(), u32::MAX - 4);
+    assert_eq!(iter.next().unwrap().unwrap().offset(), u32::MAX);
+    assert!(matches!(iter.next().unwrap(), Err(GuestError::PtrOverflow)));
+    assert!(iter.next().is_none());
+}
+
+#[test]
+fn integer_reads_preserve_shared_values_alignment_and_error_order() {
+    #[repr(align(8))]
+    struct Cells([std::cell::UnsafeCell<u8>; 48]);
+    let pattern: [u8; 48] = std::array::from_fn(|i| (i as u8).wrapping_mul(37).wrapping_add(0x81));
+    macro_rules! check {
+        ($ty:ty) => {{
+            for base in 0..8 {
+                for len in 0..=32 {
+                    let shared = Cells(std::array::from_fn(|i| std::cell::UnsafeCell::new(pattern[i])));
+                    let mut unshared = AlignedRead(pattern);
+                    let shared_memory = GuestMemory::Shared(&shared.0[base..base + len]);
+                    let unshared_memory = GuestMemory::Unshared(&mut unshared.0[base..base + len]);
+                    for offset in 0..=36u32 {
+                        let ordinary = unshared_memory.read::<$ty>(GuestPtr::new(offset));
+                        // The original shared atomic path provides the reference
+                        // behavior for the same aligned backing, range and bytes.
+                        let atomic = shared_memory.read::<$ty>(GuestPtr::new(offset));
+                        assert_eq!(format!("{ordinary:?}"), format!("{atomic:?}"),
+                                   "{} base={base} len={len} offset={offset}", stringify!($ty));
+                    }
+                    assert_eq!(unshared.0, pattern);
+                }
+            }
+        }};
+    }
+    #[repr(align(8))]
+    struct AlignedRead([u8; 48]);
+    check!(u8);
+    check!(u16);
+    check!(u32);
+    check!(u64);
+    check!(i8);
+    check!(i16);
+    check!(i32);
+    check!(i64);
+}
+
+#[test]
+fn integer_writes_preserve_shared_bytes_alignment_and_error_order() {
+    #[repr(align(8))]
+    struct Cells([std::cell::UnsafeCell<u8>; 48]);
+    #[repr(align(8))]
+    struct Bytes([u8; 48]);
+    let pattern: [u8; 48] = std::array::from_fn(|i| (i as u8).wrapping_mul(37).wrapping_add(0x81));
+    macro_rules! check {
+        ($ty:ty) => {{
+            for base in 0..8 {
+                for len in 0..=32 {
+                    for offset in 0..=36u32 {
+                        let shared = Cells(std::array::from_fn(|i| std::cell::UnsafeCell::new(pattern[i])));
+                        let mut unshared = Bytes(pattern);
+                        let mut old = GuestMemory::Shared(&shared.0[base..base + len]);
+                        let mut new = GuestMemory::Unshared(&mut unshared.0[base..base + len]);
+                        let value = 0x0123456789abcdefu64 as $ty;
+                        let ordinary = new.write(GuestPtr::<$ty>::new(offset), value);
+                        let atomic = old.write(GuestPtr::<$ty>::new(offset), value);
+                        assert_eq!(format!("{ordinary:?}"), format!("{atomic:?}"),
+                                   "{} base={base} len={len} offset={offset}", stringify!($ty));
+                        drop(new);
+                        drop(old);
+                        // No thread accesses these live initialized cells after
+                        // the synchronous store has completed.
+                        let atomic_bytes: [u8; 48] = std::array::from_fn(|i| unsafe { *shared.0[i].get() });
+                        assert_eq!(unshared.0, atomic_bytes);
+                    }
+                }
+            }
+        }};
+    }
+    check!(u8);
+    check!(u16);
+    check!(u32);
+    check!(u64);
+    check!(i8);
+    check!(i16);
+    check!(i32);
+    check!(i64);
+}
+
+#[test]
+fn byte_copy_preserves_empty_mismatch_errors_and_memory_footprint() {
+    for offset in [0, 1, 31, 32, 33, u32::MAX] {
+        for len in [0, 1, 2, 31, 32, 33, u32::MAX] {
+            for source_len in [0, 1, 2, 31, 32, 33] {
+                let source = vec![0x77; source_len];
+                let mut old_bytes = Aligned([0xa5; 32]);
+                let mut new_bytes = Aligned([0xa5; 32]);
+                let mut old = GuestMemory::Unshared(&mut old_bytes.0);
+                let mut new = GuestMemory::Unshared(&mut new_bytes.0);
+                let old_result = old.copy_from_slice_at(&source, offset, len);
+                let new_result = new.copy_from_bytes_at(&source, offset, len);
+                assert_eq!(format!("{old_result:?}"), format!("{new_result:?}"),
+                           "offset={offset} len={len} source_len={source_len}");
+                drop(old);
+                drop(new);
+                assert_eq!(old_bytes.0, new_bytes.0);
+            }
+        }
+    }
+}
+
+#[test]
 fn explicit_offset_helpers_preserve_empty_ranges_and_error_order() {
     let mut bytes = Aligned([0xa5; 32]);
     let mut memory = GuestMemory::Unshared(&mut bytes.0);

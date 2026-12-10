@@ -40,6 +40,7 @@ pub trait GuestType: Sized {
     /// Typically if you're implementing this by hand you'll want to delegate to
     /// other safe implementations of this trait (e.g. for primitive types like
     /// `u32`) rather than writing lots of raw code yourself.
+    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<Self>) -> Result<Self, GuestError> requires m.kind != 1))]
     fn read(mem: &GuestMemory, ptr: GuestPtr<Self>) -> Result<Self, GuestError>;
 
     /// Writes a value to `ptr` after verifying that `ptr` is indeed valid to
@@ -47,6 +48,7 @@ pub trait GuestType: Sized {
     ///
     /// Similar to `read`, you'll probably want to implement this in terms of
     /// other primitives.
+    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<Self>, Self) -> Result<(), GuestError> requires m.kind != 1))]
     fn write(mem: &mut GuestMemory, ptr: GuestPtr<Self>, val: Self) -> Result<(), GuestError>;
 }
 
@@ -73,19 +75,21 @@ macro_rules! integer_primitives {
             fn guest_align() -> usize { mem::align_of::<Self>() }
 
             #[inline]
+            #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<Self>) -> Result<Self, GuestError> requires m.kind != 1))]
             fn read(mem: &GuestMemory, ptr: GuestPtr<Self>) -> Result<Self, GuestError> {
-                // Use `validate_size_align` to validate offset and alignment
-                // internally. The `host_ptr` type will be `&UnsafeCell<Self>`
-                // indicating that the memory is valid, and next safety checks
-                // are required to access it.
+                // Use a checked byte copy for unshared memory on 64-bit
+                // hosts. Other hosts retain the original typed/atomic path.
                 let offset = ptr.offset();
+                #[cfg(target_pointer_width = "64")]
+                if !mem.is_shared_memory() {
+                    let mut bytes = [0; mem::size_of::<Self>()];
+                    mem.read_unshared_bytes(offset, &mut bytes, Self::guest_align())?;
+                    return Ok(Self::from_le_bytes(bytes));
+                }
                 let host_ptr = mem.validate_size_align::<Self>(offset, 1)?;
 
-                // If the accessed memory is shared, we need to load the bytes
-                // with the correct memory consistency. We could check if the
-                // memory is shared each time, but we expect little performance
-                // difference between an additional branch and a relaxed memory
-                // access and thus always do the relaxed access here.
+                // Shared memory needs a relaxed atomic load. Non-64-bit hosts
+                // also retain this original validation and load path.
                 let host_ptr: &$ty_atomic = unsafe {
                     let host_ptr: &UnsafeCell<Self> = &host_ptr[0];
                     &*((host_ptr as *const UnsafeCell<Self>).cast::<$ty_atomic>())
@@ -98,8 +102,14 @@ macro_rules! integer_primitives {
             }
 
             #[inline]
+            #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<Self>, Self) -> Result<(), GuestError> requires m.kind != 1))]
             fn write(mem: &mut GuestMemory, ptr: GuestPtr<Self>, val: Self) -> Result<(), GuestError> {
-                // See `read` above for various checks here.
+                #[cfg(target_pointer_width = "64")]
+                if !mem.is_shared_memory() {
+                    let bytes = val.to_le_bytes();
+                    return mem.write_unshared_bytes(ptr.offset(), &bytes, Self::guest_align());
+                }
+                // Keep the original shared/non-64-bit atomic store path.
                 let val = val.to_le();
                 let offset = ptr.offset();
                 let host_ptr = mem.validate_size_align_mut::<Self>(offset, 1)?;
@@ -163,6 +173,7 @@ impl<T> GuestType for GuestPtr<T> {
         u32::guest_align()
     }
 
+    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<Self>) -> Result<Self, GuestError> requires m.kind != 1))]
     fn read(mem: &GuestMemory, ptr: GuestPtr<Self>) -> Result<Self, GuestError> {
         let offset = u32::read(mem, ptr.cast())?;
         Ok(GuestPtr::new(offset))

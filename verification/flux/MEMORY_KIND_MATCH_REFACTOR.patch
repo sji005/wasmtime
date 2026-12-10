@@ -1,0 +1,16 @@
+--- a/crates/wiggle/src/lib.rs
++++ b/crates/wiggle/src/lib.rs
+@@ -399,7 +399,12 @@
+     /// Returns whether this is a shared memory or not.
+     #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m]) -> bool[m.kind == 1]))]
+     pub fn is_shared_memory(&self) -> bool {
+-        matches!(self, GuestMemory::Shared(_))
++        match self {
++            GuestMemory::Unshared(_) => false,
++            GuestMemory::Shared(_) => true,
++            #[cfg(feature = "wasmtime")]
++            GuestMemory::Ranges(_) => false,
++        }
+     }
+ }
+ 

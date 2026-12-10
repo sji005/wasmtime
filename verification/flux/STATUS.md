@@ -1,5 +1,141 @@
 # Execution checkpoint
 
+## Scope reaffirmed: full path, memory isolation only
+
+The user explicitly wants memory isolation only. Stop extending independent
+functional selection/fuel/cursor properties. Retain the auxiliary guarantees
+already checked and all controls; continue only the origin/complete-width/bounds
+and confinement obligations through fd_read, while preserving runtime behavior.
+
+The byte-write/copy-back component now checks six exact production bodies:
+write_unshared_bytes, copy_from_bytes_at, GuestMemory::write, u32::write,
+as_slice_mut_at and validate_range. Four ordinary-Rust-valid spatial mutations
+are rejected by Flux: an extra copied byte, a shifted source, a shifted
+destination and validating an empty destination before a nonempty copy.
+Eight runtime regressions pass, including old/new integer writes and byte-copy
+footprints/error ordering. These checks cover actual sinks; the async caller,
+generated result-store callsite and whole WAVE-derived effects argument remain
+open. No Flux, proof-flag or trust change was made. See
+`evidence/local-byte-write-checkpoint/receipt.json`.
+
+Since the typed-reader checkpoint, exact conditional pointer displacement and
+Iovec layout consistency checked with annotations only; an eighth pointer
+mutation (ignoring displacement) was rejected. Declaration-only ResourceTable
+metadata now permits checking the original selector and its two fuel support
+methods plus ReadBuffer::new: four actual bodies, four constraints, zero ignored,
+with tracing statics separately counted. This is not a first-selection or fuel
+accounting theorem. The type declaration was included token-for-token at its
+original lexical scope, without changing its API/fields/methods or adding trust.
+Five scope-guard tests cover the exact logical declaration and baseline absence
+of newly created files. The unrelated table-method diagnostic remains open.
+
+The actual synchronous worker read/truncate work is extracted with allocation
+before dispatch and owned capture/error conversion retained in the closure.
+Its buffer-length contract and original Unix adapter check (two bodies, two
+constraints), using the unchanged, already accepted T-VEC definitions now loaded
+once by the primitive package. The prior sequential model and extra-byte control
+still pass. Scheduling/result forwarding and caller composition remain separate.
+
+A portability review found the draft byte-read branch could change 32-bit
+overflow behavior. It is now gated to 64-bit hosts; the exact original typed/
+atomic path remains on 32-bit hosts and for shared memory. This is a production
+behavior-preservation correction, with no change to the agreed Linux x86-64
+proof target. Current source scope: 40 inputs, 37 edges, 89 attributes and ten
+cumulative runtime source records. All full-hostcall claims remain open.
+
+## Actual typed reads and generated Iovec methods checked
+
+The original generated P1 `Iovec::{read, guest_size, guest_align}` check passes.
+Exact timings show those three methods plus 2522 tracing initializers, not 2525
+verified methods. The root has zero ignored functions; all other unselected
+bodies remain unverified. Size 8/alignment 4 are checked detached contracts.
+Selector/caller and whole-hostcall composition remain open. Evidence is at
+`evidence/local-typed-read-checkpoint/receipt.json` and its hashed ZIP.
+
+The first typed-read attempt could not show that the validated typed slice
+contained an element. An annotation-only exact-length proposal then reached
+`MemoryRanges::data`, whose immutable raw-slice length could not be established
+with the fixed existing specs. Both failed proposals were withdrawn after their
+diagnostics were saved; they are not assumed by any retained proof.
+
+The applied production workaround copies unshared integer bytes into a local
+array using the pinned pointer-copy rule and then decodes little endian. The
+original shared atomic path is retained. Bounds precede alignment checks, and
+public tuple APIs, record/guest ABI and existing error behavior are preserved.
+A checked MemoryRanges pointer accessor forwards the same approved allocation
+witness and exports derived non-nullness/nonnegative extent. No trusted
+observation was added. Typed-reader contracts explicitly state the already
+agreed unshared theorem domain; shared runtime behavior remains present.
+
+Actual byte-copy/u32 bodies check and four Rust-valid spatial mutations are
+refinement-rejected. Five VM forwarding/accessor methods check with the same
+four existing trusted observations, plus four known static initializers. Six
+actual Wiggle runtime regressions pass, including 78144 comparisons between
+unshared reads and the retained shared atomics across eight integer widths,
+base alignment, truncated ranges and error order. The generated-reader and
+retained ReadBuffer coverage guards pass eleven regression tests. Current scope:
+38 inputs, 37 inspected edges, 82 attributes, eight runtime source records.
+Flux remains unchanged.
+
+Next is exact checked pointer displacement for Iovec stride/field addresses.
+Original selector context metadata still needs integration: selecting
+ResourceTable by name included unrelated methods and reproduced recorded
+cast/bounds/counter limitations. That run is not a table proof. The worker,
+copy-back, async composition, final result store and effect framing remain open.
+
+## Named pointer storage applied; production proof pending
+
+The next original dependency check failed at `GuestPtr<[T]>::as_ptr`: Flux
+cannot project field 0 from the associated `Pointee::Pointer` sort. Exact
+diagnostics are in `evidence/local-selector-associated-tuple/`. An isolated
+named-storage design passed and rejected five Rust-valid semantic mutations
+with stock Flux. Those checks do not establish a production theorem.
+
+The behavior-preserving production refactor is applied and registered in
+POINTER_STORAGE_PRODUCTION_REFACTOR.patch. The public tuple constructor/offset,
+default type spelling, casts, scalar/slice/string sizes, alignment, auto traits
+and iterator overflow behavior were compared against the previous production
+bodies: both passed 324 offset/length pairs and 144 iterator cases. The actual
+Wiggle regression suite and production Flux retry are in progress. Details and
+the remaining generic tuple limitation are in POINTER_STORAGE_REVIEW.md.
+The independent actual production component retry now passes exact coverage of
+18 bodies, zero ignored bodies, and seven Rust-valid refinement rejections.
+Explicit equivalent type arguments were required in array methods and iterator/
+arithmetic outputs because Flux does not normalize the defaulted associated
+storage type during structural comparison. Ordinary old/new compatibility was
+rerun successfully after those changes. The original selector progressed to a
+missing imported Pointee implementation; its metadata is being included now.
+Current source guard passes 38 inputs / 34 edges / 76 attributes / six cumulative
+runtime records. Flux source is clean at the pinned revision. No added trust,
+ignored body, weaker overflow setting or raw dereference permission is used.
+
+## Autonomous selector integration in progress; local checker identity validated
+
+The exact CI checker/standard artifacts were exported in run 48573294743,
+artifact 16417633050, and installed locally without overwriting or rebuilding
+them. All 12 identities, six guard controls, Fixpoint source-build provenance
+and local M0 positive/negative controls passed. Flux source remains unchanged.
+The original selector's initial default-contract probe succeeded; this is only
+feasibility evidence. Actual selector postconditions are still in progress.
+
+Integration found missing imported refinement metadata, a crate-wide logical
+attribute triggering Rust's macro-export absolute-path lint, the known pagemap
+Categories bitflags associated-storage ICE, an excluded enum declaration, and
+the known source-position selector AST-lowering crash. Exact diagnostic files
+are retained under evidence/local-selector-*. No restriction or trust was relaxed.
+
+The existing VM logical declaration was moved unchanged onto a private unit
+constant, with an exact allowlist and rejection controls. Categories now uses
+equivalent transparent u64 storage; native old/new comparison passed 689 values,
+474721 operation pairs and 21 text cases plus const/traits/layout checks. Custom
+Debug/Display and ioctl callers are unchanged. These are compatibility checks,
+not a pagemap/kernel or whole-hostcall proof. Both exact source patches are
+registered. The new memory-kind predicate failed through matches!; exhaustive
+equivalent cases now check (one body, three constraints) and expose GuestMemory
+metadata without using the crashing position selector. The full selector check
+is still running. New input scope: 38 files, 34 edges, 62 attributes, six runtime
+source records; original controls and strict proof flags retained.
+
 ## Autonomous continuation authorized; production review before minimal refactors
 
 The user now authorizes continued work without per-failure approval, including

@@ -2,6 +2,8 @@ use std::borrow::Cow;
 use std::cell::UnsafeCell;
 use std::fmt;
 use std::mem;
+use std::marker::PhantomData;
+use private::Storage as _;
 use std::ops::Range;
 use std::str;
 use wasmtime_environ::error::{Result, bail};
@@ -69,6 +71,7 @@ impl<'a> GuestMemory<'a> {
     ///
     /// An error is returned if `ptr` is out of bounds, misaligned, or otherwise
     /// not valid to read from.
+    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<T>) -> Result<T, GuestError> requires m.kind != 1))]
     pub fn read<T>(&self, ptr: GuestPtr<T>) -> Result<T, GuestError>
     where
         T: GuestType,
@@ -85,6 +88,7 @@ impl<'a> GuestMemory<'a> {
     ///
     /// An error is returned if `ptr` is out of bounds, misaligned, or otherwise
     /// not valid to read from.
+    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<T>, T) -> Result<(), GuestError> requires m.kind != 1))]
     pub fn write<T>(&mut self, ptr: GuestPtr<T>, val: T) -> Result<(), GuestError>
     where
         T: GuestType,
@@ -138,7 +142,7 @@ impl<'a> GuestMemory<'a> {
     /// An error is returned if `ptr` is out of bounds, misaligned, or otherwise
     /// not valid to read from.
     pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {
-        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;
+        let range = self.validate_range::<u8>(ptr.pointer.offset, ptr.pointer.len)?;
         match self {
             GuestMemory::Unshared(slice) => Ok(Some(&slice[range])),
             GuestMemory::Shared(_) => Ok(None),
@@ -193,7 +197,7 @@ impl<'a> GuestMemory<'a> {
     where
         T: GuestTypeTransparent + Copy,
     {
-        let guest = self.validate_size_align::<T>(ptr.pointer.0, ptr.pointer.1)?;
+        let guest = self.validate_size_align::<T>(ptr.pointer.offset, ptr.pointer.len)?;
         let mut host = Vec::with_capacity(guest.len());
 
         // SAFETY: The `guest_slice` variable is already a valid pointer into
@@ -229,7 +233,7 @@ impl<'a> GuestMemory<'a> {
     where
         T: GuestTypeTransparent + Copy,
     {
-        let (offset, len) = ptr.pointer;
+        let GuestSliceParts { offset, len } = ptr.pointer;
         self.copy_from_slice_at(slice, offset, len)
     }
 
@@ -396,9 +400,96 @@ impl<'a> GuestMemory<'a> {
         }
     }
 
+    /// Copies guest bytes with an explicit destination offset and byte count.
+    /// Length mismatches and empty copies retain the existing copy API's order.
+    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], &[u8], u32, u32) -> Result<(), GuestError> requires m.kind != 1))]
+    pub fn copy_from_bytes_at(
+        &mut self,
+        bytes: &[u8],
+        offset: u32,
+        len: u32,
+    ) -> Result<(), GuestError> {
+        #[cfg(target_pointer_width = "64")]
+        if !self.is_shared_memory() {
+            if usize::try_from(len)? != bytes.len() {
+                return Err(GuestError::SliceLengthsDiffer);
+            }
+            if bytes.is_empty() {
+                return Ok(());
+            }
+            return self.write_unshared_bytes(offset, bytes, 1);
+        }
+        self.copy_from_slice_at(bytes, offset, len)
+    }
+
+    #[cfg(target_pointer_width = "64")]
+    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], u32, &[u8][@n], alignment: usize{v: v > 0}) -> Result<(), GuestError> requires m.kind != 1))]
+    fn write_unshared_bytes(
+        &mut self,
+        offset: u32,
+        bytes: &[u8],
+        alignment: usize,
+    ) -> Result<(), GuestError> {
+        let count = bytes.len();
+        let len = u32::try_from(count)?;
+        let destination = self
+            .as_slice_mut_at(offset, len)?
+            .expect("unshared memory returns a mutable byte slice");
+        if destination.as_ptr() as usize % alignment != 0 {
+            return Err(GuestError::PtrNotAligned(
+                Region { start: offset, len },
+                alignment as u32,
+            ));
+        }
+        // SAFETY: the accessor checked the complete destination range; both
+        // borrowed slices are valid for count bytes. u8 has alignment one,
+        // and ptr::copy permits overlapping regions.
+        unsafe { std::ptr::copy(bytes.as_ptr(), destination.as_mut_ptr(), count) };
+        Ok(())
+    }
+
+    // 64-bit integer readers use a byte copy for unshared memory. This avoids forming
+    // an intermediate typed/UnsafeCell slice while preserving the old range,
+    // host-address alignment and little-endian interpretation checks.
+    #[cfg(target_pointer_width = "64")]
+    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, &mut [u8][@n], alignment: usize{v: v > 0}) -> Result<(), GuestError> requires m.kind != 1))]
+    fn read_unshared_bytes(
+        &self,
+        offset: u32,
+        bytes: &mut [u8],
+        alignment: usize,
+    ) -> Result<(), GuestError> {
+        let count = bytes.len();
+        let len = u32::try_from(count)?;
+        let range = self.validate_range::<u8>(offset, len)?;
+        let source = match self {
+            GuestMemory::Unshared(memory) => unsafe { memory.as_ptr().add(range.start) },
+            #[cfg(feature = "wasmtime")]
+            GuestMemory::Ranges(memory) => unsafe { memory.data_ptr().add(range.start) },
+            GuestMemory::Shared(_) => unreachable!("shared integer reads use the atomic path"),
+        };
+        if source as usize % alignment != 0 {
+            return Err(GuestError::PtrNotAligned(
+                Region { start: offset, len },
+                alignment as u32,
+            ));
+        }
+        // SAFETY: validate_range checked every source byte. The destination
+        // is a valid mutable byte slice. ptr::copy permits overlap, and both
+        // pointers are aligned for u8. The memory borrow keeps the source live.
+        unsafe { std::ptr::copy(source, bytes.as_mut_ptr(), count) };
+        Ok(())
+    }
+
     /// Returns whether this is a shared memory or not.
+    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m]) -> bool[m.kind == 1]))]
     pub fn is_shared_memory(&self) -> bool {
-        matches!(self, GuestMemory::Shared(_))
+        match self {
+            GuestMemory::Unshared(_) => false,
+            GuestMemory::Shared(_) => true,
+            #[cfg(feature = "wasmtime")]
+            GuestMemory::Ranges(_) => false,
+        }
     }
 }
 
@@ -449,30 +540,34 @@ impl<'a> GuestMemory<'a> {
 /// writing `unsafe` code when working with a `GuestPtr` if you're not using one
 /// of the already-attached helper methods.
 #[repr(transparent)]
-#[cfg_attr(flux, flux::refined_by(pointer: <T as Pointee>::Pointer))]
-pub struct GuestPtr<T: ?Sized + Pointee> {
-    #[cfg_attr(flux, flux::field(T::Pointer[pointer]))]
-    pointer: T::Pointer,
+#[cfg_attr(flux, flux::refined_by(pointer: R))]
+pub struct GuestPtr<T: ?Sized + Pointee, R = <<T as Pointee>::Pointer as private::DefaultStorage>::Repr> {
+    #[cfg_attr(flux, flux::field(R[pointer]))]
+    pointer: R,
+    marker: PhantomData<fn(*const T) -> *const T>,
 }
 
-impl<T: ?Sized + Pointee> GuestPtr<T> {
+impl<T: ?Sized + Pointee, R: Copy + PartialEq> GuestPtr<T, R>
+where
+    T::Pointer: private::Storage<R>,
+{
     /// Creates a new `GuestPtr` from the given `mem` and `pointer` values.
     ///
     /// Note that for sized types like `u32`, `GuestPtr<T>`, etc, the `pointer`
     /// value is a `u32` offset into guest memory. For slices and strings,
     /// `pointer` is a `(u32, u32)` offset/length pair.
-    #[cfg_attr(flux, flux::sig(fn(T::Pointer[@p]) -> GuestPtr<T>[GuestPtr { pointer: p }]))]
-    pub fn new(pointer: T::Pointer) -> GuestPtr<T> {
-        GuestPtr { pointer }
+    #[cfg_attr(flux, flux::sig(fn(T::Pointer[@p]) -> GuestPtr<T, R>{out: <T::Pointer as private::Storage<R>>::represents(out.pointer, p)}))]
+    pub fn new(pointer: T::Pointer) -> GuestPtr<T, R> {
+        GuestPtr { pointer: T::Pointer::store(pointer), marker: PhantomData }
     }
 
     /// Returns the offset of this pointer in guest memory.
     ///
     /// Note that for sized types this returns a `u32`, but for slices and
     /// strings it returns a `(u32, u32)` pointer/length pair.
-    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p]) -> T::Pointer[p.pointer]))]
+    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, R>[@p]) -> T::Pointer{raw: <T::Pointer as private::Storage<R>>::represents(p.pointer, raw)}))]
     pub fn offset(&self) -> T::Pointer {
-        self.pointer
+        T::Pointer::restore(self.pointer)
     }
 
     /// Casts this `GuestPtr` type to a different type.
@@ -481,21 +576,24 @@ impl<T: ?Sized + Pointee> GuestPtr<T> {
     /// parameter on this `GuestPtr`. Note that this is a safe method, where
     /// again there's no guarantees about alignment, validity, in-bounds-ness,
     /// etc of the returned pointer.
-    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p]) -> GuestPtr<U>[GuestPtr { pointer: p.pointer }]))]
-    pub fn cast<U>(&self) -> GuestPtr<U>
+    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, R>[@p]) -> GuestPtr<U, R>[GuestPtr { pointer: p.pointer }]))]
+    pub fn cast<U>(&self) -> GuestPtr<U, R>
     where
         U: Pointee<Pointer = T::Pointer> + ?Sized,
     {
-        GuestPtr::new(self.pointer)
+        GuestPtr { pointer: self.pointer, marker: PhantomData }
     }
+}
 
+impl<T: Pointee<Pointer = u32>> GuestPtr<T, u32> {
     /// Performs pointer arithmetic on this pointer, moving the pointer forward
     /// `amt` slots.
     ///
     /// This will either return the resulting pointer or `Err` if the pointer
     /// arithmetic calculation would overflow around the end of the address
     /// space.
-    pub fn add(&self, amt: u32) -> Result<GuestPtr<T>, GuestError>
+    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, u32>[@p], amt: u32) -> Result<GuestPtr<T, u32>{out: <T as GuestType>::guest_size_matches_layout() => out.pointer == p.pointer + amt * T::size_of()}, GuestError>))]
+    pub fn add(&self, amt: u32) -> Result<GuestPtr<T, u32>, GuestError>
     where
         T: GuestType + Pointee<Pointer = u32>,
     {
@@ -511,36 +609,42 @@ impl<T: ?Sized + Pointee> GuestPtr<T> {
 
     /// Returns a `GuestPtr` for an array of `T`s using this pointer as the
     /// base.
-    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p], elems: u32) -> GuestPtr<[T]>[GuestPtr { pointer: (p.pointer, elems) }]))]
-    pub fn as_array(&self, elems: u32) -> GuestPtr<[T]>
+    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T, u32>[@p], elems: u32) -> GuestPtr<[T], GuestSliceParts>[GuestPtr { pointer: GuestSliceParts { offset: p.pointer, len: elems } }]))]
+    pub fn as_array(&self, elems: u32) -> GuestPtr<[T], GuestSliceParts>
     where
         T: GuestType + Pointee<Pointer = u32>,
     {
-        GuestPtr::new((self.pointer, elems))
+        GuestPtr::<[T]>::from_parts(self.pointer, elems)
     }
 }
 
-impl<T> GuestPtr<[T]> {
+impl<T> GuestPtr<[T], GuestSliceParts> {
+    /// Creates a guest array pointer from its base offset and element count.
+    #[cfg_attr(flux, flux::sig(fn(offset: u32, len: u32) -> GuestPtr<[T], GuestSliceParts>[GuestPtr { pointer: GuestSliceParts { offset: offset, len: len } }]))]
+    pub fn from_parts(offset: u32, len: u32) -> Self {
+        GuestPtr { pointer: GuestSliceParts { offset, len }, marker: PhantomData }
+    }
+
     /// For slices, specifically returns the relative pointer to the base of the
     /// array.
     ///
     /// This is similar to `<[T]>::as_ptr()`
-    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> u32[p.pointer.0]))]
+    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T], GuestSliceParts>[@p]) -> u32[p.pointer.offset]))]
     pub fn offset_base(&self) -> u32 {
-        self.pointer.0
+        self.pointer.offset
     }
 
     /// For slices, returns the length of the slice, in elements.
-    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> u32[p.pointer.1]))]
+    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T], GuestSliceParts>[@p]) -> u32[p.pointer.len]))]
     pub fn len(&self) -> u32 {
-        self.pointer.1
+        self.pointer.len
     }
 
     /// Returns an iterator over interior pointers.
     ///
     /// Each item is a `Result` indicating whether it overflowed past the end of
     /// the address space or not.
-    pub fn iter(&self) -> impl ExactSizeIterator<Item = Result<GuestPtr<T>, GuestError>> + '_
+    pub fn iter(&self) -> impl ExactSizeIterator<Item = Result<GuestPtr<T, u32>, GuestError>> + '_
     where
         T: GuestType,
     {
@@ -550,8 +654,8 @@ impl<T> GuestPtr<[T]> {
 
     /// Returns a `GuestPtr` pointing to the base of the array for the interior
     /// type `T`.
-    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> GuestPtr<T>[GuestPtr { pointer: p.pointer.0 }]))]
-    pub fn as_ptr(&self) -> GuestPtr<T> {
+    #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T], GuestSliceParts>[@p]) -> GuestPtr<T, u32>[GuestPtr { pointer: p.pointer.offset }]))]
+    pub fn as_ptr(&self) -> GuestPtr<T, u32> {
         GuestPtr::new(self.offset_base())
     }
 
@@ -595,42 +699,90 @@ impl GuestPtr<str> {
     /// For strings, returns the relative pointer to the base of the string
     /// allocation.
     pub fn offset_base(&self) -> u32 {
-        self.pointer.0
+        self.pointer.offset
     }
 
     /// Returns the length, in bytes, of the string.
     pub fn len(&self) -> u32 {
-        self.pointer.1
+        self.pointer.len
     }
 
     /// Returns a raw pointer for the underlying slice of bytes that this
     /// pointer points to.
     pub fn as_bytes(&self) -> GuestPtr<[u8]> {
-        GuestPtr::new(self.pointer)
+        GuestPtr { pointer: self.pointer, marker: PhantomData }
     }
 }
 
-impl<T: ?Sized + Pointee> Clone for GuestPtr<T> {
+impl<T: ?Sized + Pointee, R: Copy> Clone for GuestPtr<T, R> {
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<T: ?Sized + Pointee> Copy for GuestPtr<T> {}
+impl<T: ?Sized + Pointee, R: Copy> Copy for GuestPtr<T, R> {}
 
 impl<T: ?Sized + Pointee> fmt::Debug for GuestPtr<T> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        T::debug(self.pointer, f)
+        T::debug(self.offset(), f)
     }
 }
 
-impl<T: ?Sized + Pointee> PartialEq for GuestPtr<T> {
+impl<T: ?Sized + Pointee, R: PartialEq> PartialEq for GuestPtr<T, R> {
     fn eq(&self, other: &Self) -> bool {
         self.pointer == other.pointer
     }
 }
 
+/// Internal storage for a guest slice's unchanged offset/length pair.
+#[doc(hidden)]
+#[derive(Copy, Clone, PartialEq)]
+#[repr(C)]
+#[cfg_attr(flux, flux::refined_by(offset: int, len: int))]
+pub struct GuestSliceParts {
+    #[cfg_attr(flux, flux::field(u32[offset]))]
+    offset: u32,
+    #[cfg_attr(flux, flux::field(u32[len]))]
+    len: u32,
+}
+
 mod private {
+    use super::GuestSliceParts;
+
+    pub trait DefaultStorage: Sized + Copy + PartialEq {
+        type Repr: Copy + PartialEq + Send + Sync + Unpin
+            + std::panic::UnwindSafe + std::panic::RefUnwindSafe;
+    }
+
+    #[cfg_attr(flux, flux::assoc(fn represents(storage: R, pointer: Self) -> bool))]
+    pub trait Storage<R: Copy + PartialEq>: Sized + Copy + PartialEq {
+        #[cfg_attr(flux, flux::sig(fn(Self[@p]) -> R{r: <Self as Storage<R>>::represents(r, p)}))]
+        fn store(pointer: Self) -> R;
+        #[cfg_attr(flux, flux::sig(fn(R[@s]) -> Self{p: <Self as Storage<R>>::represents(s, p)}))]
+        fn restore(storage: R) -> Self;
+    }
+
+    impl DefaultStorage for u32 { type Repr = u32; }
+    #[cfg_attr(flux, flux::assoc(fn represents(storage: int, pointer: int) -> bool { storage == pointer }))]
+    impl Storage<u32> for u32 {
+        #[cfg_attr(flux, flux::sig(fn(p: u32) -> u32[p]))]
+        fn store(pointer: u32) -> u32 { pointer }
+        #[cfg_attr(flux, flux::sig(fn(s: u32) -> u32[s]))]
+        fn restore(storage: u32) -> u32 { storage }
+    }
+    impl DefaultStorage for (u32, u32) { type Repr = GuestSliceParts; }
+    #[cfg_attr(flux, flux::assoc(fn represents(storage: GuestSliceParts, pointer: Self) -> bool { true }))]
+    impl Storage<GuestSliceParts> for (u32, u32) {
+        #[cfg_attr(flux, flux::sig(fn((u32[@offset], u32[@len])) -> GuestSliceParts[offset, len]))]
+        fn store(pointer: (u32, u32)) -> GuestSliceParts {
+            GuestSliceParts { offset: pointer.0, len: pointer.1 }
+        }
+        #[cfg_attr(flux, flux::sig(fn(GuestSliceParts[@s]) -> (u32[s.offset], u32[s.len])))]
+        fn restore(storage: GuestSliceParts) -> (u32, u32) {
+            (storage.offset, storage.len)
+        }
+    }
+
     pub trait Sealed {}
     impl<T> Sealed for T {}
     impl<T> Sealed for [T] {}
@@ -643,7 +795,7 @@ mod private {
 /// `str` and `[T]` which have special implementations.
 pub trait Pointee: private::Sealed {
     #[doc(hidden)]
-    type Pointer: Copy + PartialEq;
+    type Pointer: private::DefaultStorage + private::Storage<<Self::Pointer as private::DefaultStorage>::Repr>;
     #[doc(hidden)]
     fn debug(pointer: Self::Pointer, f: &mut fmt::Formatter) -> fmt::Result;
 }
@@ -706,8 +858,9 @@ pub fn run_in_dummy_executor<F: std::future::Future>(future: F) -> Result<F::Out
     }
 }
 
-impl GuestPtr<[u8]> {
+impl GuestPtr<[u8], GuestSliceParts> {
+    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8], GuestSliceParts>[@p]) -> (u32[p.pointer.offset], u32[p.pointer.len])))]
     fn slice_parts(self) -> (u32, u32) {
-        self.pointer
+        (self.pointer.offset, self.pointer.len)
     }
 }

@@ -1,5 +1,5 @@
 {
-  "claim": "Inspection ledger only; graph completeness and every production body remain open",
+  "claim": "Inspection ledger only; full edge/caller composition remains open. Component proof evidence is recorded separately in COMPONENTS.md and STATUS.md.",
   "baseline": "7c83a428028b44e1a73b40aa6a912d6700983624",
   "source_hashes": "sources.json",
   "edges": [
@@ -470,6 +470,48 @@
       "status": "open",
       "trust": "no new trusted wrapper; generated metadata identity and async composition require proofs",
       "inspection_evidence": "POINTER_IDENTITY_PRODUCTION_REVIEW.patch"
+    },
+    {
+      "id": "E35",
+      "edge": "integer GuestType::read -> unshared byte copy",
+      "configuration": "Linux x86-64, p1+p2, unshared",
+      "source": "crates/wiggle/src/guest_type.rs",
+      "effect": "metadata read",
+      "origin": "same scalar pointer and concrete integer width",
+      "offset_count": "1/2/4/8 initialized local bytes",
+      "original_check": "shared dispatch before old atomic path; complete range then alignment",
+      "sink": "GuestMemory::read_unshared_bytes",
+      "status": "open",
+      "trust": "T-RUST; shared atomic branch outside current theorem",
+      "inspection_evidence": "evidence/local-typed-read-checkpoint/receipt.json; component checked, whole-edge caller closure open"
+    },
+    {
+      "id": "E36",
+      "edge": "unshared byte copy -> selected VM base",
+      "configuration": "Linux x86-64, p1+p2, unshared",
+      "source": "crates/wasmtime/src/runtime/memory.rs",
+      "effect": "read origin",
+      "origin": "same MemoryRanges allocation witness",
+      "offset_count": "exact base and extent; derived non-nullness/capacity",
+      "original_check": "checked accessor exports approved witness facts",
+      "sink": "definition.base.as_ptr",
+      "status": "open",
+      "trust": "existing four T-LINMEM observations; no new trusted function",
+      "inspection_evidence": "evidence/local-typed-read-checkpoint/receipt.json; component checked, whole-edge caller closure open"
+    },
+    {
+      "id": "E37",
+      "edge": "validated byte source -> owned local integer bytes",
+      "configuration": "Linux x86-64, p1+p2, unshared",
+      "source": "crates/wiggle/src/lib.rs",
+      "effect": "bounded metadata copy",
+      "origin": "validated range start and exact destination byte count",
+      "offset_count": "source capacity >= count; mutable local bytes of count",
+      "original_check": "ptr::copy complete-width and pointer predicates checked",
+      "sink": "local fixed-size array then from_le_bytes",
+      "status": "open",
+      "trust": "T-CORE pinned copy; T-RUST lifetimes/ownership",
+      "inspection_evidence": "evidence/local-typed-read-checkpoint/receipt.json; component checked, whole-edge caller closure open"
     }
   ]
 }

@@ -1,5 +1,18 @@
 # Plan: Flux verification of fd_read memory isolation
 
+Current scope and authorization (December 10, 2026): **memory isolation only**
+through the complete fd_read path. Establish origin, complete access width,
+bounds and confinement for metadata reads, direct I/O, owned worker buffers,
+copy-back and result stores under the existing Rust/OS/scheduling boundaries.
+File-content/cursor correctness, selection semantics, fuel accounting,
+permissions and termination are excluded as independent proof objectives.
+Preserve original runtime behavior when making the user's authorized minimal
+production refactors, prefer annotations, retain strict flags/controls, record
+failures and proceed autonomously. Never change Flux or broaden trust.
+This supersedes historical per-failure approval and runtime-freeze language
+below; AGENTS.md records the current standing instructions. Auxiliary properties
+already proved remain retained, but they are not separate projects to extend.
+
 Continuation rule (December 9, 2026): never modify Flux; all historical
 modified-compiler results are invalid. Keep annotations as the first approach.
 On unexpected Flux failure, stop, show the exact diagnostic and propose a

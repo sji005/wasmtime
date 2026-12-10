@@ -3,6 +3,13 @@
 //! mutable slice on success AND error, and framing of other allocations, remain
 //! explicit external assumptions; Flux does not establish a heap-effect theorem.
 
+#![cfg_attr(flux, feature(allocator_api))]
+
+// Reuse the exact length assumptions already accepted and exercised by the
+// sequential worker experiment. No worker or scheduler wrapper is trusted.
+#[cfg(flux)]
+mod sequential_vec_specs;
+
 use std::fs::File;
 use std::io;
 use std::ops::Range;

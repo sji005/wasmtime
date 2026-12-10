@@ -23,10 +23,19 @@ def digest(data):
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
+def baseline_source(baseline, path, created=False):
+    if created:
+        assert not git('ls-tree', '--name-only', baseline, '--', path).strip(), 'registered new source already exists at baseline'
+        return ''
+    return git('show', f'{baseline}:{path}').decode().replace('\r\n', '\n')
+
+
 def specification_only(annotation):
     text = annotation.strip()
     if text.startswith("#![cfg_attr(flux, flux::defs"):
         return text == "#![cfg_attr(flux, flux::defs {\n    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;\n})]"
+    if text.startswith("#[cfg_attr(flux, flux::defs"):
+        return text == '#[cfg_attr(flux, flux::defs {\n    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;\n})]'
     prefix = "#[cfg_attr(flux, flux::"
     if not text.startswith(prefix) or any(token in text for token in ('"', '//', '/*')):
         return False
@@ -59,6 +68,9 @@ def main():
     baseline = manifest["baseline"]
     annotations = json.loads((HERE / "annotations.json").read_text())
     runtime_changes = json.loads((HERE / "runtime_changes.json").read_text())["changes"]
+    created = manifest.get('created_files', [])
+    assert len(created) == len(set(created)) and set(created) <= set(manifest['files']), 'invalid new-source registry'
+    assert all(any(c['source'] == path for c in runtime_changes) for path in created), 'new source requires an exact runtime creation record'
     assert len({c["source"] for c in runtime_changes}) == len(runtime_changes), "duplicate runtime change source"
     assert all(c["source"] in manifest["files"] for c in runtime_changes), "runtime change outside frozen dependencies"
     boundary = json.loads((HERE / "vm_allocation_contract.json").read_text())
@@ -69,7 +81,7 @@ def main():
     assert baseline == json.loads((HERE / "pins.json").read_text())["baseline"], "baseline pin drift"
     subprocess.run(["git", "merge-base", "--is-ancestor", baseline, "HEAD"], cwd=ROOT, check=True)
     for path, expected in manifest["files"].items():
-        original = git("show", f"{baseline}:{path}").decode().replace("\r\n", "\n")
+        original = baseline_source(baseline, path, path in created)
         assert digest(original.encode()) == expected, f"baseline hash mismatch: {path}"
         annotated = original
         for change in runtime_changes:

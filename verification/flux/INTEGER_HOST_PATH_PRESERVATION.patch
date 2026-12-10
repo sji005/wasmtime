@@ -1,0 +1,45 @@
+--- a/crates/wiggle/src/lib.rs
++++ b/crates/wiggle/src/lib.rs
+@@ -391,9 +391,10 @@
+         }
+     }
+ 
+-    // Integer readers use a byte copy for unshared memory. This avoids forming
++    // 64-bit integer readers use a byte copy for unshared memory. This avoids forming
+     // an intermediate typed/UnsafeCell slice while preserving the old range,
+     // host-address alignment and little-endian interpretation checks.
++    #[cfg(target_pointer_width = "64")]
+     fn read_unshared_bytes(
+         &self,
+         offset: u32,
+--- a/crates/wiggle/src/guest_type.rs
++++ b/crates/wiggle/src/guest_type.rs
+@@ -69,11 +69,10 @@
+ 
+             #[inline]
+             fn read(mem: &GuestMemory, ptr: GuestPtr<Self>) -> Result<Self, GuestError> {
+-                // Use `validate_size_align` to validate offset and alignment
+-                // internally. The `host_ptr` type will be `&UnsafeCell<Self>`
+-                // indicating that the memory is valid, and next safety checks
+-                // are required to access it.
++                // Use a checked byte copy for unshared memory on 64-bit
++                // hosts. Other hosts retain the original typed/atomic path.
+                 let offset = ptr.offset();
++                #[cfg(target_pointer_width = "64")]
+                 if !mem.is_shared_memory() {
+                     let mut bytes = [0; mem::size_of::<Self>()];
+                     mem.read_unshared_bytes(offset, &mut bytes, Self::guest_align())?;
+@@ -81,11 +80,8 @@
+                 }
+                 let host_ptr = mem.validate_size_align::<Self>(offset, 1)?;
+ 
+-                // If the accessed memory is shared, we need to load the bytes
+-                // with the correct memory consistency. We could check if the
+-                // memory is shared each time, but we expect little performance
+-                // difference between an additional branch and a relaxed memory
+-                // access and thus always do the relaxed access here.
++                // Shared memory needs a relaxed atomic load. Non-64-bit hosts
++                // also retain this original validation and load path.
+                 let host_ptr: &$ty_atomic = unsafe {
+                     let host_ptr: &UnsafeCell<Self> = &host_ptr[0];
+                     &*((host_ptr as *const UnsafeCell<Self>).cast::<$ty_atomic>())

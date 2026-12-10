@@ -1751,6 +1751,17 @@ impl<'a> MemoryRanges<'a> {
         self.len() == 0
     }
 
+    /// Returns the base pointer of this borrowed, non-shared memory.
+    ///
+    /// Reading through the pointer still requires validating the complete
+    /// access against this memory's current length and respecting the borrow.
+    #[doc(hidden)]
+    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@instance, @index, @epoch]) -> *const[crate::fd_read_vm_allocation(epoch, instance, index).base, crate::fd_read_vm_allocation(epoch, instance, index).base, crate::fd_read_vm_allocation(epoch, instance, index).extent] u8 ensures crate::fd_read_vm_allocation(epoch, instance, index).base > 0 && crate::fd_read_vm_allocation(epoch, instance, index).extent >= 0))]
+    pub fn data_ptr(&self) -> *const u8 {
+        let definition = self.store[self.memory.instance].memory(self.memory.index);
+        definition.base.as_ptr().cast_const()
+    }
+
     /// All of the memory, for reading.
     pub fn data(&self) -> &[u8] {
         let definition = self.store[self.memory.instance].memory(self.memory.index);
