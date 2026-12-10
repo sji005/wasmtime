@@ -8,6 +8,7 @@ on:
       - 'verification/flux/toolchain/tuple-index.patch'
       - 'verification/flux/toolchain/build_tuple.sh'
       - 'verification/flux/tuple_checker.rs'
+      - 'verification/flux/tuple_guestptr_checker.rs'
       - 'verification/flux/check_tuple_checker.py'
       - '.github/workflows/flux-tuple.yml'
 

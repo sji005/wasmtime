@@ -24,6 +24,7 @@ git -C "$work" diff > "$evidence/applied.patch"
     export CARGO_BUILD_JOBS=2
     export CARGO_PROFILE_DEV_DEBUG=0
     cargo +nightly-2026-10-22 xtask build-sysroot
+    git diff --exit-code -- Cargo.lock
 ) 2>&1 | tee "$evidence/build.log"
 python3 - "$work/sysroot" "$patch" "$evidence/receipt.json" <<'PY'
 import hashlib, json, subprocess, sys

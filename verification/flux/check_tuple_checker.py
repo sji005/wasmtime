@@ -32,9 +32,24 @@ def main():
     for name, (before, after) in mutations.items():
         assert original.count(before) == 1, name
         cases[name] = original.replace(before, after)
+    cases = [(name, source, 6, name == "positive") for name, source in cases.items()]
+    guest = (HERE / "tuple_guestptr_checker.rs").read_text()
+    cases.append(("guest-positive", guest, 5, True))
+    guest_mutations = {
+        "guest-wrong-scalar": ("        self.pointer\n", "        0\n", 0),
+        "guest-swapped-components": ("        self.pointer\n", "        let parts = self.pointer;\n        (parts.1, parts.0)\n", 1),
+        "guest-wrong-constructor": ("Self { pointer: (offset, count) }", "Self { pointer: (count, offset) }", 0),
+        "guest-wrong-count": ("Self { pointer: (parts.0, count) }", "Self { pointer: (count, parts.0) }", 0),
+    }
+    for name, (before, after, occurrence) in guest_mutations.items():
+        positions = [m.start() for m in re.finditer(re.escape(before), guest)]
+        assert len(positions) > occurrence, name
+        pos = positions[occurrence]
+        source = guest[:pos] + after + guest[pos + len(before):]
+        cases.append((name, source, 5, False))
     report = {"claim": "isolated tuple checker regressions only; no production proof", "status": "running", "checker": receipt, "flags": FLAGS, "cases": []}
     try:
-        for name, source in cases.items():
+        for name, source, checked, positive in cases:
             path = output / (name.replace("-", "_") + ".rs")
             path.write_text(source)
             case = {"name": name, "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "runs": []}
@@ -52,8 +67,8 @@ def main():
                     assert run.returncode == 0, f"Not an ordinary Rust-valid control: {name}"
                 else:
                     assert not re.search(r"internal (?:compiler|flux) error|panicked at|timed out|unsupported|not supported", log, re.I), name
-                    if name == "positive":
-                        assert run.returncode == 0 and re.search(r"6 checked; 0 trusted; 0 ignored", log), "Tuple positive did not check all six bodies"
+                    if positive:
+                        assert run.returncode == 0 and re.search(rf"{checked} checked; 0 trusted; 0 ignored", log), f"Positive did not check all {checked} bodies: {name}"
                     else:
                         assert run.returncode != 0 and "error[E0999]: refinement type error" in log, f"Not a semantic mutation rejection: {name}"
                 print(f"{name}: {tool} exit {run.returncode}", flush=True)
