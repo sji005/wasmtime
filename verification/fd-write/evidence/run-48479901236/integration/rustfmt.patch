@@ -1,0 +1,79 @@
+diff --git a/crates/wasi/tests/fd_write_memory.rs b/crates/wasi/tests/fd_write_memory.rs
+index 60497d3371..b9409ec29d 100644
+--- a/crates/wasi/tests/fd_write_memory.rs
++++ b/crates/wasi/tests/fd_write_memory.rs
+@@ -48,7 +48,15 @@ fn fd_write_stdio_metadata_payload_and_result_boundaries() -> Result<()> {
+     for fd in [1u32, 2] {
+         for (name, array, count, output, bad_payload, trap, emitted) in [
+             ("exact fit", 0, 2, OUTPUT, false, false, true),
+-            ("truncated metadata", PAGE - 4, 1, OUTPUT, false, true, false),
++            (
++                "truncated metadata",
++                PAGE - 4,
++                1,
++                OUTPUT,
++                false,
++                true,
++                false,
++            ),
+             ("invalid payload", 0, 2, OUTPUT, true, true, false),
+             ("invalid result after output", 0, 2, PAGE, false, true, true),
+             ("result aliases payload", 0, 2, PAGE - 4, false, false, true),
+@@ -64,7 +72,8 @@ fn fd_write_stdio_metadata_payload_and_result_boundaries() -> Result<()> {
+             let mut store = Store::new(&engine, ctx);
+             let instance = linker.instantiate(&mut store, &module)?;
+             let memory = instance.get_memory(&mut store, "memory").unwrap();
+-            let write = instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "write")?;
++            let write =
++                instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "write")?;
+             let mut expected = vec![SENTINEL; PAGE];
+             // The first empty ciovec's unused payload lies beyond memory.
+             ciovec(&mut expected, 0, (PAGE + 1) as u32, 0);
+@@ -80,7 +89,10 @@ fn fd_write_stdio_metadata_payload_and_result_boundaries() -> Result<()> {
+                 let n = if emitted { 4u32 } else { 0 };
+                 expected[output..output + 4].copy_from_slice(&n.to_le_bytes());
+             }
+-            assert!(memory.data(&store) == expected.as_slice(), "fd {fd}, {name}: memory effects");
++            assert!(
++                memory.data(&store) == expected.as_slice(),
++                "fd {fd}, {name}: memory effects"
++            );
+             let sent = if emitted { &b"wxyz"[..] } else { &b""[..] };
+             assert_eq!(stdout.contents().as_ref(), if fd == 1 { sent } else { b"" });
+             assert_eq!(stderr.contents().as_ref(), if fd == 2 { sent } else { b"" });
+@@ -132,19 +144,31 @@ fn fd_write_direct_worker_and_append_boundaries() -> Result<()> {
+             let instance = linker.instantiate(&mut store, &module)?;
+             let memory = instance.get_memory(&mut store, "memory").unwrap();
+             let open = instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "open")?;
+-            let write = instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "write")?;
++            let write =
++                instance.get_typed_func::<(u32, u32, u32, u32), u32>(&mut store, "write")?;
+             let mut expected = vec![SENTINEL; PAGE];
+             expected[32..32 + file.len()].copy_from_slice(file.as_bytes());
+             ciovec(&mut expected, 0, (PAGE - 4) as u32, 4);
+             expected[PAGE - 4..PAGE].copy_from_slice(b"wxyz");
+             memory.write(&mut store, 0, &expected)?;
+             let flags = if append { 1 } else { 0 }; // fdflags::APPEND
+-            assert_eq!(open.call(&mut store, (32, file.len() as u32, flags, OUTPUT as u32))?, 0);
+-            let fd = u32::from_le_bytes(memory.data(&store)[OUTPUT..OUTPUT + 4].try_into().unwrap());
++            assert_eq!(
++                open.call(&mut store, (32, file.len() as u32, flags, OUTPUT as u32))?,
++                0
++            );
++            let fd =
++                u32::from_le_bytes(memory.data(&store)[OUTPUT..OUTPUT + 4].try_into().unwrap());
+             assert_eq!(write.call(&mut store, (fd, 0, 1, OUTPUT as u32))?, 0);
+             expected[OUTPUT..OUTPUT + 4].copy_from_slice(&4u32.to_le_bytes());
+             assert!(memory.data(&store) == expected.as_slice());
+-            assert_eq!(std::fs::read(temp.path().join(file))?, if append { &b"oldwxyz"[..] } else { &b"wxyz"[..] });
++            assert_eq!(
++                std::fs::read(temp.path().join(file))?,
++                if append {
++                    &b"oldwxyz"[..]
++                } else {
++                    &b"wxyz"[..]
++                }
++            );
+         }
+     }
+     Ok(())

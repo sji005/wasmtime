@@ -33,3 +33,16 @@ does not automatically cover them.
 
 Report a newly reached limitation with exact source, command, configuration,
 driver/solver identities and full diagnostics in STATUS.md and evidence.
+
+## First fresh fd_write expansion
+
+[Run 48479901236](https://github.com/sji005/wasmtime/actions/runs/48479901236)
+captured the actual P1 [ABI wrapper](evidence/run-48479901236/integration/glue/fd-write-glue.rs),
+[Ciovec implementation](evidence/run-48479901236/integration/glue/p1-ciovec-guest-type.rs),
+and [sync](evidence/run-48479901236/integration/glue/p1-sync-linker.rs)/
+[async](evidence/run-48479901236/integration/glue/p1-async-linker.rs) linker
+closures. Ciovec has stride 8/alignment 4, with two u32 reads at offsets 0/4.
+Both linkers use the selected caller memory and the unshared Ranges variant.
+Only the ABI Ok branch writes Size through arg3, after awaiting the hostcall;
+the Err branch does not store that result. These are inspected source facts.
+All production proof obligations above remain open.

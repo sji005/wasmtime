@@ -4,6 +4,12 @@ Branch: `flux/fd-write-memory-isolation`, created from fd_read checkpoint
 `25eeac815c` on December 9, 2026. Production is inherited unchanged, including
 the fd_read experiment's Flux attributes. No fd_write proof is claimed.
 
+The [first Actions run](https://github.com/sji005/wasmtime/actions/runs/48479901236)
+passed M0: source preservation, checker controls, package compilation, three
+runtime tests covering 19 scenarios, and fresh ABI capture. Production proof
+milestones remain open. Digest-verified artifacts and analysis are recorded in
+[STATUS.md](STATUS.md).
+
 Read [PLAN.md](PLAN.md) for the theorem and milestones,
 [COMPONENTS.md](COMPONENTS.md) for the actual dependency path,
 [TRUST.md](TRUST.md) for assumptions, [STATUS.md](STATUS.md) for results, and

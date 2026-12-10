@@ -1,0 +1,27 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48479901236",
+  "source_revision": "740b5631cbf28fa2e9fb0b1c13a7a72a29dbe4cd",
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "name": "fd-write-environment",
+      "id": 16370362363,
+      "size_in_bytes": 107033,
+      "sha256": "ca703192da092b31065684133da57fed69eb66ff2382a16bac8728e80b2c0bef",
+      "archive": "environment.zip",
+      "download_url": "https://nightly.link/sji005/wasmtime/actions/runs/48479901236/fd-write-environment.zip",
+      "digest_verified_against": "GitHub public artifact API"
+    },
+    {
+      "name": "fd-write-integration",
+      "id": 16370512022,
+      "size_in_bytes": 614595,
+      "sha256": "442fe38403ceefd978340ff95eff647bf4ecd5829322fd81e95bae8bc4ccdede",
+      "archive": "integration.zip",
+      "download_url": "https://nightly.link/sji005/wasmtime/actions/runs/48479901236/fd-write-integration.zip",
+      "digest_verified_against": "GitHub public artifact API"
+    }
+  ],
+  "checked_production_bodies": [],
+  "claim": "M0 checker controls, ordinary compilation, concrete binding tests and ABI inspection only; full fd_write theorem open"
+}

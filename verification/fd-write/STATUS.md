@@ -1,5 +1,90 @@
 # fd_write execution checkpoint
 
+## First Actions run: M0 passed; production theorem remains open
+
+[Run 48479901236](https://github.com/sji005/wasmtime/actions/runs/48479901236)
+checked source `740b5631cbf28fa2e9fb0b1c13a7a72a29dbe4cd`. It started
+December 9 at 9:29 PM Pacific and finished at 9:41 PM Pacific. Both jobs
+succeeded: environment in 11m 53s, integration in 4m 17s (11m 57s total).
+All compilation, tests, Flux checks and expansion occurred on Actions runners.
+
+| Gate | Observed result | Meaning |
+| --- | --- | --- |
+| Source preservation | 29 production inputs, 200 inherited verification files, 14 coverage edges; zero new production attributes | Parent production and inherited verification files match frozen inputs |
+| Unmodified checker | Three positive bodies checked, six constraints, zero trusted/ignored local bodies | Arithmetic, slice and pointer smoke controls work; no production fd_write body checked |
+| Negative controls | All three ordinary Rust compilations succeeded; Flux rejected overflow/wrong result, out-of-bounds indexing and oversized pointer copy with E0999 diagnostics | Real refinement/bounds rejections, not unsupported syntax or infrastructure failures |
+| Package compilation | Wiggle all-features and WASI no-default-features+p1 passed on Linux x86-64 | Original production bodies compile in the intended configuration |
+| Binding regressions | Three Rust tests passed; 19 scenarios in total | Concrete metadata/payload/result, stdout/stderr, chunking, direct/worker and append behaviors match expectations |
+| Fresh ABI expansion | P1 wrapper, Ciovec GuestType reader and both sync/async linker closures captured | Actual layout, selected-memory setup and result/error ordering inspected |
+
+### Runtime and ABI observations
+
+The stdio test covers seven scenarios for each of stdout/stderr: exact fit,
+truncated metadata, invalid payload, invalid output pointer, result/payload
+alias, result/metadata alias and all-empty ciovecs. Invalid metadata/payload
+produces no stream output in these cases. An invalid final result pointer
+traps after output has already been emitted. Successful alias cases emit the
+original payload and then overwrite the result's four guest bytes. All-empty
+input skips an invalid unused payload pointer and stores zero.
+
+The chunk test writes 8193 bytes through stdout (4096 + 4096 + 1 according to
+the inspected implementation) and preserves guest bytes except the result.
+The file test covers direct and worker configurations, each with positioned
+and append writes, checking both whole guest memory and file contents.
+This does not force the append adapter's fallback syscall/error branches.
+
+Fresh expansion confirms Ciovec stride 8, alignment 4 and two u32 field
+reads at offsets 0/4. Both linker closures select the caller's export named
+memory and construct GuestMemory::Ranges for unshared memory. The ABI awaits
+fd_write, writes Size=u32 through arg3 only for Ok(e), and handles Err(e)
+without that result store. These are source observations, supported by
+concrete runtime cases, not universal contracts for the generated code.
+
+### Toolchain and evidence
+
+Flux driver SHA-256 remains the historical unmodified baseline:
+`62b01678134af6140f98c3ee24ac407d42b3988cfc36e001936c64e4f3ec25f9`.
+Rust is nightly-2026-10-22, commit `1a2c4797e`; Z3 is 5.3.3. The toolchain
+cache missed and bootstrap took 11m 13s. The same locked Fixpoint source
+revision was rebuilt with GHC 9.10.1; its new executable SHA-256 is
+`bd4074c53e31972513a9fd6eb1caabf9d692e761a73a50c8f8c37b0ab610cd49`.
+It differs from the prior run's executable; the receipt identifies this build
+separately, and the controls passed. No historical binary-equivalence or
+fully reproducible build claim follows from the same source/lock.
+
+Both downloaded archives match GitHub's published SHA-256 digests:
+
+- Environment: `ca703192da092b31065684133da57fed69eb66ff2382a16bac8728e80b2c0bef`.
+- Integration: `442fe38403ceefd978340ff95eff647bf4ecd5829322fd81e95bae8bc4ccdede`.
+
+Full archives, API job/artifact metadata, selected exact logs and generated
+snippets are retained in [evidence/run-48479901236](evidence/run-48479901236/).
+
+### Limits and next work
+
+M0 is complete for this run. M1-M4 remain open; M5 remains excluded. The
+Flux report explicitly records an empty checked_production_bodies list. No
+new proof of fd_write, range validation, immutable slices, typed accesses,
+OS adapter forwarding or async composition was attempted by this workflow.
+No memory-isolation bug or proof failure was found in the tested inputs.
+
+Runtime cases use the synchronous linker; async linker code was captured but
+not independently executed. Fuel failures, invalid descriptors, misalignment,
+arithmetic overflow, partial/erroring OS/stream writes, cancellation, append
+fallbacks and other configurations need their own tests/proof coverage.
+
+Ordinary builds emit inherited unexpected-cfg(flux) warnings. The runner
+formatted the regression source before compiling and retained a nonempty
+rustfmt.patch. The generated capture correctly reports that test-only dirty
+file; production remains unchanged. The formatting patch is archived for
+later application, not silently applied during this analysis.
+
+Next, annotate/check the unchanged selected-memory forwarding and immutable
+payload access path with stock Flux, while tracking metadata and the generated
+four-byte result store. Carry forward actual base/extent identity rather than
+assuming bounds at a local wrapper. Apply the existing discussion rule before
+new primitive specs, trust bridges, checker changes or production refactors.
+
 ## December 9, 2026: initial runner checkpoint prepared
 
 Branch `flux/fd-write-memory-isolation` starts at fd_read checkpoint
