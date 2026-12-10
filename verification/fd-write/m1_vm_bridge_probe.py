@@ -108,7 +108,7 @@ def main():
                     FD_WRITE_M1_IMMUTABLE_SPEC_MANIFEST=str(CONSTRUCTOR),
                     FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(data.relative_to(ROOT))]))
 
-    def attempt(name, expected=1):
+    def attempt(name, expected=1, include_len=False):
         output = OUTPUT / name
         output.mkdir(exist_ok=True)
         case = {"name": name, "source_sha256": sha(data.read_bytes()),
@@ -116,6 +116,10 @@ def main():
         report["cases"].append(case)
         for mode in ("ordinary", "flux"):
             env = dict(base_env, FD_WRITE_M1_MODE=mode, FD_WRITE_M1_CASE_OUTPUT=str(output))
+            if include_len:
+                env["FD_WRITE_M1_SELECTORS"] = json.dumps([
+                    "glob:" + str(path.relative_to(ROOT)) for path in (data, files["len"])
+                ])
             current = command + ["--cfg", "fd_write_vm_bridge_" + name.replace("-", "_") + "_" + mode]
             code, log = run(current, env, output, mode)
             case["runs"].append({"mode": mode, "command": current, "exit_code": code})
@@ -175,6 +179,26 @@ def main():
                 report["exact_length"] = "instrumented equality checked under bridge and constructor"
             else:
                 report["exact_length"] = "instrumented equality remains open"
+            comparison = ("        let extent = fd_write_vm_extent(self);\n"
+                          "        fd_write_vm_assert(extent.len == self.len());\n")
+            comparison_text = transformed.replace(
+                "        let extent = fd_write_vm_extent(self);\n", comparison, 1
+            ) + helper
+            data.write_text(comparison_text)
+            same_extent, _ = attempt("bridge-versus-len", expected=3, include_len=True)
+            if same_extent["status"] == "positive-checked-mutations-required":
+                data.write_text(comparison_text.replace(
+                    "fd_write_vm_assert(extent.len == self.len())",
+                    "fd_write_vm_assert(0 == self.len())", 1
+                ))
+                wrong, log = attempt("wrong-bridge-versus-len", expected=3, include_len=True)
+                if (wrong["status"] != "open-refinement-obligation"
+                        or "a precondition cannot be proved" not in log
+                        or "fd_write_vm_assert(0 == self.len())" not in log):
+                    raise RuntimeError("Wrong length was not rejected at the helper")
+                report["bridge_versus_len"] = "instrumented equality checked under bridge"
+            else:
+                report["bridge_versus_len"] = "instrumented equality remains open"
             data.write_text(transformed)
         else:
             report["status"] = "transformed-accessor-open"

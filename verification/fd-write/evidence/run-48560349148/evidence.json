@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48560349148",
+  "source_revision": "4eed9f651da933b534b2c3496156e522d993eb2a",
+  "environment": "instrumented slice length equals bridge length under trusted bridge and constructor; zero-length mutation rejected; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16413905478,
+      "sha256": "93ce31efcf2a889540310d22aaf5af32f12660a1f12e83261b26ccb859e498cd"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16412851962,
+      "sha256": "f2fe1d4fdff2b75c01af6b22d27ff81cee6fa47f7ae2e332bae3bc8cb78af098"
+    }
+  ]
+}

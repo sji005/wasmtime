@@ -57,6 +57,18 @@ The next instrumented case checks the returned slice length against the
 bridge-provided length, with a zero-length constructor mutation. It does
 not establish equality with `MemoryRanges::len()` or prove the bridge.
 
+[Run 48560349148](https://github.com/sji005/wasmtime/actions/runs/48560349148)
+checked the instrumented equality between the slice and bridge lengths
+under the trusted bridge and constructor (two checked, 4,326
+excluded/trusted, zero ignored, five constraints). A zero-length
+constructor mutation compiled as Rust and was rejected at the helper.
+Four integration tests passed. This does not prove the bridge, the
+original accessor or equality with `MemoryRanges::len()`. Full digest-verified
+[evidence](evidence/run-48560349148/) is retained.
+The next separate case selects the original `len` body and compares it
+with the bridge length using an untrusted helper; any result remains
+conditional on the bridge.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)
