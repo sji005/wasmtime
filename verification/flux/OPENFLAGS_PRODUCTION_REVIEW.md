@@ -2,8 +2,9 @@
 
 Prepared at `ab44f0eab723a31ac3259f83d08d000af8839873`. **The user approved
 the exact patch, including hidden-hook removal. It is now applied and
-registered; production verification is pending. Flux and restrictions remain
-unchanged.**
+registered. Ordinary Rust and six production runtime tests passed in run
+48540287872; stock Flux then stopped at DescriptorFlags. No completed proof
+is claimed. Flux and restrictions remain unchanged.**
 The complete one-file patch is [OPENFLAGS_PRODUCTION_REVIEW.patch](OPENFLAGS_PRODUCTION_REVIEW.patch).
 [The receipt](OPENFLAGS_PRODUCTION_REVIEW.json) contains its hashes and the
 unchanged conversion-source hashes. Only the OpenFlags macro is replaced.

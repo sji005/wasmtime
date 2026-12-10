@@ -1,5 +1,41 @@
 # Execution checkpoint
 
+## OpenFlags runtime checks passed; stopped at stock-Flux DescriptorFlags failure
+
+[Run 48540287872](https://github.com/sji005/wasmtime/actions/runs/48540287872)
+tested source 3455ae400ac62d935a25db75e0d39f9536e5ce09 with the exact approved
+OpenFlags patch. Source scope passed: 31 frozen inputs, 34 edges, 59 attributes
+and three cumulative source records. The pinned driver and 11 standard
+artifacts matched; all six identity guard controls were rejected. M0, external
+primitive loading and slice-constructor controls passed. All four production
+Wiggle tests and both generated P1 runtime tests passed. The real P1 library
+also compiled as ordinary Rust for the ReadBuffer positive.
+
+The first production Flux positive failed at filesystem.rs:991 in the next
+bitflags declaration, DescriptorFlags:
+
+```text
+error[E0999]: assertion might fail: possible out-of-bounds access
+error: internal compiler error: crates/flux-refineck/src/type_env/place_ty.rs:917:47:
+Query(Bug { location: "crates/flux-infer/src/infer.rs:1142:22",
+msg: "incompatible base types: `InternalBitFlags` - `<DescriptorFlags as PublicFlags>::Internal`" })
+```
+
+The bounds obligation originates in __impl_public_bitflags; the ICE originates
+in __impl_public_bitflags_forward. The macro mechanisms repeat L12-L14.
+The former OpenFlags diagnostic is absent, but the aborted invocation gives
+no completed OpenFlags or ReadBuffer proof. The positive exits 101; all five
+semantic mutation cases and every later verification step were skipped.
+Implementation work stopped immediately. Only evidence/review documentation
+followed; Flux, restrictions, contracts and trust remain unchanged.
+
+Artifact 16404225044 and selected exact logs/invocations/identity/report
+records are retained in evidence/run-48540287872. Archive SHA-256:
+`7d9f4f3e3e9b8cbce381e664ec88f68751f8d4f4a990cca372f21731409a730a`.
+DESCRIPTORFLAGS_FAILURE_REVIEW.md records the component and a proposed
+mask-63 production representation. No DescriptorFlags patch is applied or
+verified; the next runtime repair requires separate review.
+
 ## Approved OpenFlags production patch applied; verification pending
 
 The user approved the exact OPENFLAGS_PRODUCTION_REVIEW.patch, including

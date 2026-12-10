@@ -24,6 +24,10 @@ stock Flux then stopped at the next bitflags type, PathFlags (L13).
 The user separately approved the exact PathFlags workaround. It is applied
 in 12936c5; ordinary Rust and all six runtime tests passed. Stock Flux now
 stops at OpenFlags (L14); no ReadBuffer proof or subsequent runtime repair.
+The user then approved the exact OpenFlags patch, applied in 3455ae4. All six
+runtime tests and ordinary Rust compilation passed in run 48540287872;
+stock Flux now stops at DescriptorFlags (L15). No implementation change
+followed the new failure; the ReadBuffer proof remains open.
 
 All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
@@ -122,7 +126,8 @@ PathFlags is crate-private, with SYMLINK_FOLLOW=1. P1 converts Lookupflags to
 that bit or empty; stat_at/set_times_at/open_at/metadata_hash_at select
 symlink behavior by contains, and link_at rejects the follow bit with Invalid.
 Its macro participates in the actual
-P1 crate checking environment and now causes L13. It carries no payload or
+P1 crate checking environment and caused L13 before the approved replacement.
+It carries no payload or
 allocation witness. PATHFLAGS_FAILURE_REVIEW.md records the exact diagnostic
 and proposes a concrete usize newtype with mask 1, unchanged callers/bit
 semantics and the existing flags API. PATHFLAGS_PRODUCTION_REVIEW.md now
@@ -136,9 +141,9 @@ stopped at OpenFlags (L14). No completed PathFlags or ReadBuffer proof is
 claimed. No Flux or restriction change.
 OpenFlags controls create/directory/exclusive/truncate decisions (mask 15),
 and DescriptorFlags describes read/write/sync/directory mutation (mask 63).
-Both remain unchanged. OpenFlags now has the observed L14 failure;
-DescriptorFlags remains a possible recurrence with no diagnostic established
-for it in this run. No filesystem authority theorem is claimed.
+OpenFlags subsequently received the approved replacement after L14.
+DescriptorFlags remains unchanged and now has the observed L15 failure.
+No filesystem authority theorem is claimed.
 
 ### 22. Open/create flags and host open decisions
 
@@ -154,10 +159,10 @@ OPENFLAGS_PRODUCTION_REVIEW.md contains the exact reviewed patch and
 ordinary-Rust differential evidence: 339 values, 114921 ordered pairs,
 21 parser/name inputs, and native metadata/const checks. No new Flux run.
 The user subsequently approved this exact patch and hidden-hook removal.
-It is now applied; the cumulative source record retains all prior approved
-replacements and patch hashes. Production verification is pending. No Flux
-or restriction change. DescriptorFlags is still a
-potential next macro limitation, without a diagnostic established in this run.
+It is now applied in 3455ae4; the cumulative source record retains all prior
+approved replacements and patch hashes. Ordinary Rust and six runtime tests
+passed in run 48540287872. Stock Flux then reported L15 on DescriptorFlags;
+no completed OpenFlags or ReadBuffer proof. No Flux or restriction change.
 
 ### 23. Shared OpenFlags conversions across WASI interfaces
 
@@ -168,6 +173,20 @@ These conversions were inspected and hashed for the OpenFlags compatibility
 review; they remain unchanged. Preserved constants, empty and \|= semantics
 retain their results. This is compatibility inventory, not an added P3 or
 whole-open_at verification claim; the 34-edge fd_read proof scope is unchanged.
+
+### 24. Descriptor flags, status reporting and open options
+
+DescriptorFlags carries READ=1, WRITE=2, FILE_INTEGRITY_SYNC=4,
+DATA_INTEGRITY_SYNC=8, REQUESTED_WRITE_SYNC=16 and MUTATE_DIRECTORY=32.
+Unix/Windows status adapters populate sync flags; Descriptor::get_flags adds
+recorded access/mutation capabilities. P1 maps read/write bits into fdstat
+rights and sync bits into DSYNC/RSYNC/SYNC, and builds requested flags in
+path_open. P2/P3 conversions and the P2 sync bridge map the same named bits.
+open_at uses them for options, read fallback, unsupported-sync errors and
+the existing Windows directory/write result branch. These sources were
+inspected as compatibility inventory, without expanding the proof scope.
+The current macro causes L15. DESCRIPTORFLAGS_FAILURE_REVIEW.md records an
+unapplied concrete usize/mask-63 proposal; no runtime or compiler change.
 
 ## Error order, aliasing and lifetime obligations
 
@@ -204,7 +223,8 @@ a runtime defect or an unsupported compiler feature.
 | L11 | [associated-refinement diagnostic](evidence/run-48451318658/flux.log): E0999 mismatched sorts, expected unit | Pinned sort_of.rs maps Rust tuples to unit; a whole tuple behind the associated type does not become a pair of logical value indices. | Exact identity/count is unproved. Concrete per-component tuple controls are a separate capability test. See POINTER_IDENTITY_REVIEW.md for the source receipt and next checker/representation boundary; no additional trust or flag change has been adopted. |
 | L12 | [production ReadBuffer gate](evidence/run-48491984916/flux.log): filesystem.rs:130 bitflags OpenMode emits a bounds obligation and an ICE comparing InternalBitFlags with the PublicFlags::Internal associated type | Stock Flux did not complete the actual P1 crate check; ReadBuffer identity is not established. Ordinary Rust and six runtime regressions passed. | The user separately approved the exact explicit OpenMode implementation and hidden-hook removal. It is applied in 13cf79e. Ordinary Rust and six production runtime tests passed; the next stock-Flux gate now fails at PathFlags (L13). No new ignore/trust, feature exclusion or compiler patch. |
 | L13 | [ReadBuffer positive after approved OpenMode repair](evidence/run-48532259866/flux.log): filesystem.rs:413 PathFlags bounds obligation, then ICE comparing InternalBitFlags with PathFlags::PublicFlags::Internal | Same bitflags mechanisms reported for a crate-private path-resolution type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-1 production replacement and hidden-hook removal. It is applied in 12936c5; ordinary Rust and six runtime tests passed. Stock Flux now stops at OpenFlags (L14). No Flux, trust or proof-flag change. |
-| L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms now reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | Stopped immediately; five mutations and later checks skipped. OPENFLAGS_PRODUCTION_REVIEW.md now records an exact unapplied mask-15 patch and differential ordinary-Rust evidence. No additional runtime, Flux, trust or proof-flag change. |
+| L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-15 replacement and hidden-hook removal; applied in 3455ae4. Ordinary Rust and six runtime tests passed, then stock Flux failed at DescriptorFlags (L15). No Flux, trust or restriction change. |
+| L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms now reported for the six-bit descriptor/status type. Source scope, baseline identity, ordinary Rust and six production runtime tests passed. No ReadBuffer proof. | Stopped; all five mutations and later checks skipped. DESCRIPTORFLAGS_FAILURE_REVIEW.md records a mask-63 proposal only. No new runtime, checker, trust or restriction change. |
 
 ## Continuation rule agreed December 9, 2026
 

@@ -1,0 +1,38 @@
+{
+  "run_id": 48540287872,
+  "job_id": 149130317345,
+  "artifact_id": 16404225044,
+  "url": "https://github.com/sji005/wasmtime/actions/runs/48540287872",
+  "source_revision": "3455ae400ac62d935a25db75e0d39f9536e5ce09",
+  "archive_sha256": "7d9f4f3e3e9b8cbce381e664ec88f68751f8d4f4a990cca372f21731409a730a",
+  "file_sha256": {
+    "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+    "compiler-invocation.json": "ae6da03bc789a809fe6bd30df22da9eddb4bf7872f6c51813a4ca74d9e8efd48",
+    "complete-artifact.zip": "7d9f4f3e3e9b8cbce381e664ec88f68751f8d4f4a990cca372f21731409a730a",
+    "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+    "flux.log": "ba060aace61969f0c162839f6dbff37621144418be17621a89eff100070764b9",
+    "job.log": "e886d40eccb83c5bc8fdc783b3262ab88eb6c236753b04d8a0a872a86be136b1",
+    "jobs.json": "1507ce7f2d413e0341aa974b322e03e64d3044a87c924e43a3db81c15cc946df",
+    "ordinary-compiler-invocation.json": "870f8d7df5d0b590f0a402aa8505b87ec0535f68bf5880d7822ead549b8b3cc5",
+    "read-buffer-result.json": "8e21a35637eba36738b73612aaf6aa2db22bda9e435ec3bf676ccfa57e5ba5f9"
+  },
+  "passed": [
+    "source scope: 31 frozen inputs, 34 edges, 59 attributes, 3 cumulative records",
+    "unchanged pinned driver and 11 standard artifacts",
+    "six baseline identity guard controls",
+    "M0 and slice-constructor positive/negative controls",
+    "synchronous runtime tests",
+    "4 production Wiggle runtime tests",
+    "2 generated P1 runtime tests",
+    "actual P1 ordinary Rust compilation for ReadBuffer positive"
+  ],
+  "failed": "first production ReadBuffer Flux positive: DescriptorFlags macro bounds obligation and associated Internal type ICE at filesystem.rs:991",
+  "skipped": "all five ReadBuffer mutation cases and every later verification step",
+  "proof_flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "conclusion": "stopped for user review; no ReadBuffer proof; no production repair, checker change or restriction relaxation after failure"
+}
