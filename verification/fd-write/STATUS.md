@@ -7,8 +7,21 @@ broaden trust, and stop on unexpected Flux failures for review of a
 behavior-preserving production workaround. Modified-compiler results are
 invalid as verification evidence and remain archived as diagnostic history.
 The experimental candidate workflow and active VM/Vec bridge steps are
-disabled. No production workaround has been applied or new proof run started.
+disabled.
 This checkpoint supersedes the older continuation instructions below.
+
+## Approved accessor workaround applied
+
+The user approved the concrete `GuestPtr<[u8]>::slice_parts` workaround.
+Production `GuestMemory::as_slice` now gets `offset` and `len` through that
+helper before calling the unchanged range validator. The source guard accepts
+only the reviewed baseline and resulting file hashes; its check passed.
+
+`m1_accessor_probe.py` is wired into the pinned workflow before the separate
+VM-extent frontier. It preserves the production accessor/helper method text in
+a runner-only copy, requires ordinary compilation, and gates offset/length
+mutations on a checked identity witness. No stock-Flux result for this change
+has run yet. M1 and the full theorem remain open.
 
 ## Source branch divergence
 

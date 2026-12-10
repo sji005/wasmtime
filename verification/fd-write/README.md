@@ -11,6 +11,10 @@ Modified-compiler results, including historical fd_read results, are invalid as
 verification evidence. Previously accepted stock-checker results retain only
 their documented scope.
 
+The user-approved `GuestMemory::as_slice` `slice_parts` workaround is applied
+on the continuation branch and registered in the source guard. Its stock-Flux
+identity and caller checks are pending; M1 is not complete.
+
 M1 now has 33 passing original-binding scenarios and an isolated original-text
 fuel subtraction check with a genuine missing-guard arithmetic rejection.
 The constructor and matching VM lookup diagnostics expose separate exact-

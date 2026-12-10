@@ -1,10 +1,16 @@
-# M1 limitations and proposed next decisions
+# M1 accessor workaround and remaining limitations
 
-Production accessor/refactor proposals remain unimplemented. Newer remote
-commits tried the accessor in a diagnostic snapshot (see STATUS.md); those
-results do not prove the original body. The current continuation isolates
-immutable MemoryRanges checks using existing file-glob capabilities, as
-described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
+The user approved and the continuation branch now applies the narrowly scoped
+`slice_parts` workaround to production `GuestMemory::as_slice`. The exact
+source transformation is registered in `check_sources.py`. This avoids the
+known stock Flux associated-pointer crash but is not itself proof of M1. The
+new `m1_accessor_probe.py` checks the actual accessor/helper text in a
+runner-only snapshot, gates wrong-offset and wrong-length controls on a
+positive identity witness, and then checks the caller. Results must come from
+the unmodified pinned Flux workflow; no new result is recorded yet.
+
+The immutable MemoryRanges frontier remains separate, using existing file-glob
+capabilities as described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
 
 That isolation is now complete (run 48513013948): each accessor completed its
 limited snapshot check, and an explicit bool[true] extent-comparison caller
@@ -23,8 +29,7 @@ associated tuple's fields directly:
 let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;
 ```
 
-The smallest diagnostic refactor to discuss is the same concrete accessor
-shape used in the historical fd_read snapshot experiment:
+The approved behavior-preserving refactor uses a concrete accessor:
 
 ```rust
 impl GuestPtr<[u8]> {
@@ -33,22 +38,20 @@ impl GuestPtr<[u8]> {
     }
 }
 
-// In a diagnostic snapshot's as_slice:
+// In as_slice:
 let (offset, len) = ptr.slice_parts();
 let range = self.validate_range::<u8>(offset, len)?;
 ```
 
 Keep the accessor and caller checked; do not assume the helper's identity
-contract. Require positive identity checks and Rust-compilable wrong-base and
-wrong-length controls to fail Flux. First try it in an explicitly labeled
-snapshot. A snapshot result is not a proof of the frozen original body.
-Applying this refactor to production would be a separate user decision.
-No guest bound, provenance or slice safety is supplied by this accessor.
+contract. Require a positive identity check and Rust-compilable wrong-offset
+and wrong-length controls to fail Flux before accepting the caller check.
+Snapshot evidence is limited to the exact method text and does not establish
+guest bounds, provenance or allocation identity.
 
-This changes source structure to avoid a compiler representation limitation,
-so the plan's discussion rule applies before trying it. Patching Flux or
-erasing the associated-pointer refinements would be different proposals,
-not interchangeable remedies or implied approvals.
+This changes source structure to avoid a compiler representation limitation.
+The change was approved narrowly; patching Flux or erasing the
+associated-pointer refinements are different proposals and are not authorized.
 
 ## Immutable MemoryRanges result must be isolated from mutable siblings
 
@@ -59,13 +62,10 @@ MemoryRanges impl and its untrusted extent witness. It therefore included
 into_range_mut, whose old capacity/constructor obligations failed before a
 passing group could be established.
 
-The next selection experiment should isolate immutable data/len and the
-witness without assuming the mutable helper safe or counting an absent
-diagnostic as a success. Establish the pinned checker's supported selection
-options first. If an isolated source snapshot is required, retain exact
-original-body provenance and clearly separate its result from the full crate.
-Do not broadly trust, ignore or remove preconditions from a local helper to
-obtain a green report.
+The separate immutable data/len and VM-extent probes remain open. They must not
+assume the mutable helper safe or count an absent diagnostic as success. Do
+not broadly trust, ignore or remove preconditions from a local helper to obtain
+a passing group.
 
 Even an isolated data length bound <=isize::MAX would not prove matching VM
 base/extent, allocation identity or exact payload length. The untrusted

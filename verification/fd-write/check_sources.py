@@ -51,6 +51,35 @@ def main():
             for _ in range(occurrence + 1):
                 at = annotated.index(anchor, at + 1)
             annotated = annotated[:at] + annotation + annotated[at:]
+        if path == "crates/wiggle/src/lib.rs":
+            assert digest(annotated.encode()) == (
+                "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d"
+            ), "unexpected workaround baseline"
+            before = (
+                "    pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {\n"
+                "        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;\n"
+            )
+            after = (
+                "    pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {\n"
+                "        let (offset, len) = ptr.slice_parts();\n"
+                "        let range = self.validate_range::<u8>(offset, len)?;\n"
+            )
+            helper_anchor = "impl GuestPtr<str> {\n"
+            helper = (
+                "impl GuestPtr<[u8]> {\n"
+                "    /// Returns the byte offset and element count stored in this guest pointer.\n"
+                "    fn slice_parts(self) -> (u32, u32) {\n"
+                "        self.pointer\n"
+                "    }\n"
+                "}\n\n"
+            )
+            assert annotated.count(before) == 1 and annotated.count(helper_anchor) == 1
+            annotated = annotated.replace(before, after, 1).replace(
+                helper_anchor, helper + helper_anchor, 1
+            )
+            assert digest(annotated.encode()) == (
+                "7564a376896325355cebd7a10a704645be8790156cfe95bb4139d2690ee3443e"
+            ), "unexpected workaround result"
         assert (ROOT / path).read_text() == annotated, f"unregistered production edit: {path}"
     changed = set(git("diff", "--name-only", parent, "--").decode().splitlines())
     changed.update(git("ls-files", "--others", "--exclude-standard").decode().splitlines())

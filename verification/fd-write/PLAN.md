@@ -87,16 +87,16 @@ gate.
    - Separate an immutable `data`/`len` result from exact VM allocation,
      selected export/store identity and exact payload length.
 
-2. **Diagnose associated-pointer handling in an isolated snapshot.**
-   - In a runner-only snapshot, try the concrete `slice_parts` accessor shape
-     proposed in `M1_REVIEW.md`; keep the snapshot's accessor observable,
-     checked and separate from the original body.
-   - First require ordinary Rust compilation and a positive Flux check.
-   - Only after a positive snapshot pass, add Rust-compilable mutations that
-     remove identity guards or alter offset/length input. Rejecting a snapshot
-     mutation may validate that snapshot shape only, never the unchanged
-     original body.
-   - Do not apply an accessor refactor to production in this step.
+2. **Check the approved associated-pointer workaround.**
+   - Production now uses the concrete `slice_parts` accessor approved in
+     `M1_REVIEW.md`; the source guard accepts only its exact transformation.
+   - In the runner-only snapshot, preserve the production accessor/helper
+     text, require ordinary compilation, then check an identity witness.
+   - Only after a positive identity check, require Rust-compilable
+     wrong-offset and wrong-length controls to be rejected before checking
+     the caller. Snapshot results remain limited to the exact selected bodies.
+   - On a checker crash or unexpected diagnostic, stop and retain the exact
+     failure; do not alter Flux, contracts or trust to force a pass.
 
 3. **Gate M1 only after positive original/snapshot composition.**
    - Prove or explicitly leave open selected-memory export/store/extent
