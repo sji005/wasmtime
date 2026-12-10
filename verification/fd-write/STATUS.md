@@ -1,5 +1,37 @@
 # fd_write execution checkpoint
 
+## Full WASI fuel attempt stopped on unrelated macro selection
+
+[Run 48522957315](https://github.com/sji005/wasmtime/actions/runs/48522957315),
+source d507c9d2aaac91281749964688d21ed49cf86020, passed ordinary compilation
+of the full WASI fuel snapshot. Stock Flux conservatively included foreign
+bitflags definitions while applying the file glob, then emitted an unrelated
+bounds diagnostic and crashed at filesystem.rs:130 OpenMode expansion:
+`incompatible base types: InternalBitFlags - <OpenMode as PublicFlags>::Internal`
+in refineck/type_env/place_ty.rs:917:47. The attempt stopped before a positive
+fuel summary or missing-guard mutation. No fuel proof or unsafe finding is
+claimed. Independent integration passed four tests / 33 scenarios; runner
+formatting is empty after the archived patch was applied.
+
+The exact case status in the original report is checker-crash. Its exception
+handler overwrote the top-level status to infrastructure-or-control-failure;
+that evidence is preserved verbatim and the handler is fixed separately.
+
+The next supported-selection experiment changes only the selected compiler
+process's working directory to `/`, preserving absolute source, dependency,
+log and output paths. Its glob is relative to that directory. Registry real
+paths can then normalize under the working directory instead of taking the
+pinned selector's conservative outside-directory inclusion branch. Ordinary
+compilation must pass first, and success still requires exactly one checked
+body, zero ignored, then a real underflow rejection for the missing guard.
+Cargo stays in the repository. No checker patch, ignored/trusted annotation,
+new primitive specification or production edit is introduced.
+
+Full digest-verified archives/logs:
+[evidence/run-48522957315](evidence/run-48522957315/). SHA-256 environment
+b25c64b51ab0ad12bf1377fa392509c6c062b558a8615cc08c982ed9aeb4407e;
+integration aaef9b16548fcca5aa54ad55f1c8441ae07d1b50839510492bf4504a73db3b9e.
+
 ## Constructor and VM-forwarding gaps separated; 33 binding scenarios pass
 
 [Run 48520900450](https://github.com/sji005/wasmtime/actions/runs/48520900450),

@@ -1,0 +1,32 @@
+{
+  "command": [
+    "flux",
+    "--crate-name",
+    "fd_read_file_primitive",
+    "--edition=2024",
+    "--crate-type=lib",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--emit=metadata,link",
+    "--out-dir",
+    "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs",
+    "--cfg",
+    "flux",
+    "-Ffull-compilation=on",
+    "-Fstd-extern-specs=on",
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/flux-log",
+    "/home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs"
+  ],
+  "artifacts": {
+    "rlib": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/libfd_read_file_primitive.rlib",
+    "rmeta": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/libfd_read_file_primitive.rmeta",
+    "fluxmeta": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/libfd_read_file_primitive.fluxmeta"
+  },
+  "trusted": [
+    "std FileExt::read_at for File",
+    "usize identity Clone and Range<Idx> fieldwise Clone preserving Idx::cloned",
+    "ExactSizeIterator::len for Range<usize>"
+  ]
+}
