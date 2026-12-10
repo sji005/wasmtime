@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "id": "byte-pointer-tuple-accessor",
+      "source": "crates/wiggle/src/lib.rs",
+      "approval": "User approved applying the already-tested review patch after run 48447833151.",
+      "review_patch": "verification/flux/SLICE_ACCESSOR_REFACTOR_REVIEW.patch",
+      "review_patch_sha256": "835bf11d62d68475609c7623fa28586df310ef627c54eafc53539ce3f35a4c43",
+      "replacements": [
+        {
+          "before": "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;",
+          "after": "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n        let (offset, len) = ptr.slice_parts();\n        let range = self.validate_range::<u8>(offset, len)?;"
+        }
+      ],
+      "append": "\nimpl GuestPtr<[u8]> {\n    fn slice_parts(self) -> (u32, u32) {\n        self.pointer\n    }\n}\n",
+      "runtime_source_sha256_lf": "31103543a17b995130e295a915d9fd3760495137e3e02666f5bbfcd71534b271"
+    }
+  ]
+}

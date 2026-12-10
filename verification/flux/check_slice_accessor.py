@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Try the accessor refactor in a full Wiggle source snapshot using baseline Flux."""
+"""Check the approved production byte accessor and reject invalid body mutations."""
 
 import argparse
 import hashlib
@@ -12,6 +12,50 @@ from pathlib import Path
 
 from probe_original import HERE, ROOT, TARGET
 from check_vm_allocation import selectors as vm_selectors
+
+
+def mutation_controls(env, features, configuration, output, original, report):
+    cases = [
+        ("swapped-parts", "    fn slice_parts(self)", "        self.pointer", "        let (offset, len) = self.pointer;\n        (len, offset)"),
+        ("extra-byte", "    pub fn as_slice_mut(", "&mut slice[range]", "&mut slice[range.start..range.end + 1]"),
+        ("skipped-validation", "    pub fn as_slice_mut(", "let range = self.validate_range::<u8>(offset, len)?;", "let range = offset as usize..offset as usize + len as usize;"),
+    ]
+    report["mutations"] = []
+    for name, anchor, before, after in cases:
+        case_dir = output / name
+        snapshot = case_dir / "wiggle"
+        shutil.copytree(ROOT / "crates/wiggle", snapshot, dirs_exist_ok=True)
+        start = original.index(anchor)
+        end = original.index("\n    }", start)
+        body = original[start:end]
+        assert body.count(before) == 1, "Ambiguous accessor mutation: " + name
+        mutated = original[:start] + body.replace(before, after) + original[end:]
+        (snapshot / "src/lib.rs").write_text(mutated)
+        (case_dir / "mutated-lib.rs").write_text(mutated)
+        case = {"name": name, "before": before, "after": after,
+                "source_sha256_lf": hashlib.sha256(mutated.encode()).hexdigest(), "runs": []}
+        report["mutations"].append(case)
+        mutant_env = dict(env, FD_READ_SOURCE_COPY=str(snapshot),
+                          FD_READ_VM_OUTPUT=str(case_dir / "dependencies"), FD_READ_PROBE_OUTPUT=str(case_dir))
+        for mode in ("ordinary", "flux"):
+            mutant_env["FD_READ_PROBE_MODE"] = mode
+            command = ["cargo", "rustc", "--locked", "--target", TARGET, "-p", "wiggle",
+                       "--no-default-features", *features, "--lib", "--", "--cfg",
+                       "fd_read_accessor_mutant_" + name.replace("-", "_") + "_" + mode]
+            result = subprocess.run(command, cwd=ROOT, env=mutant_env, text=True, capture_output=True, timeout=900)
+            log = result.stdout + result.stderr
+            (case_dir / (mode + ".log")).write_text(log)
+            case["runs"].append({"mode": mode, "command": command, "exit_code": result.returncode})
+            (output / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+            if mode == "ordinary" and result.returncode:
+                raise RuntimeError("Accessor mutation is not Rust-valid: " + name)
+            if mode == "flux":
+                if re.search(r"internal (?:compiler|flux) error|panicked at|unsupported|not supported|timed out", log, re.I):
+                    raise RuntimeError("A checker limitation is not a mutation rejection: " + name)
+                if not result.returncode or not re.search(r"error\[E0999\]: (?:refinement type error|assertion might fail)", log):
+                    raise RuntimeError("Expected a refinement rejection: " + name)
+        case["status"] = "rust-valid-refinement-rejection"
+        print(name + ": " + case["status"], flush=True)
 
 
 def main():
@@ -29,23 +73,9 @@ def main():
         features = ["--features", "wasmtime,wasmtime/runtime"]
     output = ROOT / "artifacts/fd-read" / f"slice-accessor{suffix}"
     output.mkdir(parents=True, exist_ok=True)
-    original = ROOT / "crates/wiggle"
-    snapshot = output / "wiggle"
-    shutil.copytree(original, snapshot, dirs_exist_ok=True)
-    source = snapshot / "src/lib.rs"
-    before = source.read_text(encoding="utf-8")
-    anchor = "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n"
-    old = anchor + "        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;"
-    assert before.count(old) == 1, "mutable-slice body changed"
-    after = before.replace(old, anchor + "        let (offset, len) = ptr.slice_parts();\n        let range = self.validate_range::<u8>(offset, len)?;")
-    after += """
-impl GuestPtr<[u8]> {
-    fn slice_parts(self) -> (u32, u32) {
-        self.pointer
-    }
-}
-"""
-    source.write_text(after, encoding="utf-8")
+    production = (ROOT / "crates/wiggle/src/lib.rs").read_text(encoding="utf-8")
+    assert production.count("        let (offset, len) = ptr.slice_parts();") == 1
+    assert production.count("    fn slice_parts(self) -> (u32, u32) {") == 1
     wrapper = output / "rustc-wrapper"
     wrapper.write_text(
         "#!/usr/bin/env python3\nimport sys\nsys.path.insert(0, " + repr(str(HERE)) + ")\n"
@@ -56,18 +86,20 @@ impl GuestPtr<[u8]> {
     wrapper.chmod(0o755)
     env = dict(os.environ, CARGO_INCREMENTAL="0", CARGO_TERM_COLOR="never",
                RUSTUP_TOOLCHAIN="nightly-2026-10-22", RUSTC_WORKSPACE_WRAPPER=str(wrapper),
-               FD_READ_PROBE_CRATE="wiggle", FD_READ_SOURCE_COPY=str(snapshot),
+               FD_READ_PROBE_CRATE="wiggle",
                FD_READ_PROBE_SELECTOR="def:as_slice_mut\ndef:slice_parts\ndef:validate_range",
                FD_READ_PROBE_OUTPUT=str(output))
     env.pop("FLUX_DRIVER", None)
     env.pop("FLUX_COMPAT_RECEIPT", None)
+    env.pop("FD_READ_SOURCE_COPY", None)
     if args.with_wasmtime:
         env.update(FD_READ_VM_OUTPUT=str(output / 'dependencies'), FD_READ_VM_SELECTORS=vm_selectors())
     report = {
-        "scope": f"Refactored Wiggle snapshot ({configuration}); four selected Wasmtime forwarding bodies rechecked when enabled, other dependency bodies unverified",
+        "scope": f"Approved production Wiggle accessor ({configuration}); four selected Wasmtime forwarding bodies rechecked when enabled, other dependency bodies unverified",
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "original_sha256_lf": hashlib.sha256(before.encode()).hexdigest(),
-        "snapshot_sha256_lf": hashlib.sha256(after.encode()).hexdigest(),
+        "production_sha256_lf": hashlib.sha256(production.encode()).hexdigest(),
+        "runtime_change": "byte-pointer-tuple-accessor",
+        "helper_contract": "preserves the exact original (offset, element count) tuple; no trusted helper",
         "status": "open", "runs": [],
     }
     try:
@@ -80,8 +112,11 @@ impl GuestPtr<[u8]> {
             log = result.stdout + result.stderr
             (output / f"{mode}.log").write_text(log, encoding="utf-8")
             report["runs"].append({"mode": mode, "command": command, "exit_code": result.returncode})
-            for line in log.splitlines():
-                if line.startswith(("error", "summary.")):
+            lines = log.splitlines()
+            for i, line in enumerate(lines):
+                if line.startswith("error[E"):
+                    print("\n".join(lines[i:i+14]), flush=True)
+                elif line.startswith(("error", "summary.")):
                     print(line, flush=True)
             if mode == "flux" and re.search(r"(?i)internal (?:compiler|flux) error|panicked at", log):
                 report["status"] = "flux-crash"
@@ -93,7 +128,10 @@ impl GuestPtr<[u8]> {
         if not re.search(r"\b3 checked; \d+ trusted; 0 ignored\.", log):
             report["status"] = "unexpected-proof-coverage"
             return 1
-        report["status"] = "accessor-slice-and-range-checked"
+        if args.with_wasmtime:
+            report["status"] = "production-checked-controls-running"
+            mutation_controls(env, features, configuration, output, production, report)
+        report["status"] = "production-accessor-slice-and-range-checked"
         return 0
     finally:
         (output / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

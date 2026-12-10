@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check frozen fd_read dependencies and permit only registered specifications.
+"""Check frozen fd_read dependencies against registered specifications and reviewed runtime changes.
 
 Hashes use UTF-8 source with CRLF normalized to LF, matching Git blob contents.
 This is a provenance/change guard, not a call-graph completeness proof.
@@ -58,6 +58,9 @@ def main():
     manifest = json.loads((HERE / "sources.json").read_text())
     baseline = manifest["baseline"]
     annotations = json.loads((HERE / "annotations.json").read_text())
+    runtime_changes = json.loads((HERE / "runtime_changes.json").read_text())["changes"]
+    assert len({c["source"] for c in runtime_changes}) == len(runtime_changes), "duplicate runtime change source"
+    assert all(c["source"] in manifest["files"] for c in runtime_changes), "runtime change outside frozen dependencies"
     boundary = json.loads((HERE / "vm_allocation_contract.json").read_text())
     actual_trusted = sorted((path, a["anchor"]) for path, additions in annotations.items()
                             for a in additions if a["annotation"].strip() == "#[cfg_attr(flux, flux::trusted)]")
@@ -69,6 +72,16 @@ def main():
         original = git("show", f"{baseline}:{path}").decode().replace("\r\n", "\n")
         assert digest(original.encode()) == expected, f"baseline hash mismatch: {path}"
         annotated = original
+        for change in runtime_changes:
+            if change["source"] != path:
+                continue
+            assert digest((ROOT / change["review_patch"]).read_bytes()) == change["review_patch_sha256"], "reviewed patch changed"
+            for replacement in change["replacements"]:
+                before, after = replacement["before"], replacement["after"]
+                assert annotated.count(before) == 1, "ambiguous approved runtime edit"
+                annotated = annotated.replace(before, after)
+            annotated += change["append"]
+            assert digest(annotated.encode()) == change["runtime_source_sha256_lf"], "approved runtime body drift"
         for addition in annotations.get(path, []):
             anchor, annotation = addition["anchor"], addition["annotation"]
             assert specification_only(annotation), "only a single whitelisted Flux specification attribute is allowed"
@@ -80,7 +93,7 @@ def main():
             for _ in range(occurrence + 1):
                 at = annotated.index(anchor, at + 1)
             annotated = annotated[:at] + annotation + annotated[at:]
-        assert (ROOT / path).read_text(encoding="utf-8") == annotated, f"non-specification production change: {path}"
+        assert (ROOT / path).read_text(encoding="utf-8") == annotated, f"unregistered production change: {path}"
     paths = set(git("diff", "--name-only", baseline, "--").decode().splitlines())
     paths.update(git("ls-files", "--others", "--exclude-standard").decode().splitlines())
     for path in paths:
@@ -99,7 +112,7 @@ def main():
         ids.add(row["id"])
         assert row["source"] in manifest["files"], f"unfrozen edge source: {row['source']}"
         assert row["status"] in ("open", "excluded", "trusted-boundary"), "M0 has no checked production bodies"
-    print(f"PASS: {len(manifest['files'])} frozen inputs; {len(ids)} recorded fd_read edges; production differs only by {sum(map(len, annotations.values()))} registered Flux specification attribute(s)")
+    print(f"PASS: {len(manifest['files'])} frozen inputs; {len(ids)} recorded fd_read edges; {sum(map(len, annotations.values()))} registered Flux specification attributes; {len(runtime_changes)} approved runtime refactor(s)")
 
 
 if __name__ == "__main__":

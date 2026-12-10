@@ -26,6 +26,8 @@ on:
       - 'verification/flux/check_vm_allocation.py'
       - 'verification/flux/vm_allocation_contract.json'
       - 'verification/flux/annotations.json'
+      - 'verification/flux/runtime_changes.json'
+      - 'verification/flux/check_sources.py'
       - 'crates/wasmtime/src/runtime/**'
       - 'crates/environ/src/types.rs'
       - 'crates/wiggle/src/lib.rs'
@@ -51,7 +53,7 @@ jobs:
           python3 verification/flux/check_sources.py
           python3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py verification/flux/check_iovec_metadata.py verification/flux/build_fixpoint.py verification/flux/check_fixpoint_build.py
           python3 -m py_compile verification/flux/check_slice_constructor.py verification/flux/compile_primitive_specs.py
-          python3 -m py_compile verification/flux/check_vm_allocation.py
+          python3 -m py_compile verification/flux/check_vm_allocation.py verification/flux/check_slice_accessor.py verification/flux/check_sources.py
           bash -n verification/flux/install.sh
       - name: Install pinned Rust compiler
         run: |
@@ -118,13 +120,13 @@ jobs:
         run: python3 verification/flux/check_clone_specs.py
       - name: Reject three well-typed mutations of the original range validator
         run: python3 verification/flux/check_original_contracts.py --only-range --positive-report artifacts/fd-read/baseline-original-range/original-body-probes.json
-      - name: Check the slice accessor experiment and stop on a Flux crash
+      - name: Check the approved production slice accessor and stop on a Flux crash
         run: python3 verification/flux/check_slice_accessor.py
       - name: Check P1 iovec stride, metadata bounds and successful offsets
         run: python3 verification/flux/check_iovec_metadata.py
       - name: Check pointer arithmetic against a supplied allocation extent
         run: python3 verification/flux/check_memory_range_extent.py
-      - name: Check the accessor experiment against Wasmtime-enabled Wiggle without std
+      - name: Check the production Wasmtime-enabled accessor and reject invalid callers without std
         run: python3 verification/flux/check_slice_accessor.py --with-wasmtime --without-std
       - name: Retain complete diagnostics including failures
         if: always()

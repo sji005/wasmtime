@@ -1,6 +1,8 @@
 # Next production change for review: concrete byte-pointer tuple accessor
 
-Status: proposed only. The patch has not been applied to production.
+Status: user approved; the exact runtime refactor is applied. Production checks
+and new mutation controls are in progress. The helper also has an annotation
+requiring it to preserve the exact tuple; no helper body is trusted.
 
 The original as_slice_mut reads ptr.pointer.0 and ptr.pointer.1 through the
 Pointee::Pointer associated type. The recorded stock-Flux failure is in
@@ -27,7 +29,7 @@ an exact GuestPtr-to-returned-allocation identity theorem or whole fd_read
 effects. The configuration excludes Wasmtime std for the separately recorded
 pagemap compiler crash. Those remain independent open obligations.
 
-Applying this patch would change a production body and add a private method.
-It is left for separate user review under the instruction to discuss runtime
-changes needed for verifier limitations. The VM allocation approval alone
-has not been treated as approval to apply it.
+The separate user approval permits this one production refactor. Its exact
+edits and runtime-source digest are registered in runtime_changes.json; all
+other bodies remain frozen. The earlier snapshot result above is historical.
+Production results must independently pass using the actual crate root.

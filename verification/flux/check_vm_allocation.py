@@ -57,10 +57,10 @@ def wrap(arguments):
         if len(matches) != 1:
             raise RuntimeError('Unexpected Wiggle source-root invocation')
         args[matches[0]] = str(Path(os.environ['FD_READ_SOURCE_COPY'])/'src/lib.rs')
-        if os.environ.get('FD_READ_PROBE_MODE') == 'ordinary':
-            command = [compiler,*args]
-            (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')
-            return subprocess.run(command,close_fds=False).returncode
+    if crate == 'wiggle' and os.environ.get('FD_READ_PROBE_MODE') == 'ordinary':
+        command = [compiler,*args]
+        (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')
+        return subprocess.run(command,close_fds=False).returncode
     if crate == 'wasmtime' and os.environ.get('FD_READ_VM_MODE') == 'ordinary':
         command = [compiler, *args]
         (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')

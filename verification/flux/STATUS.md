@@ -1,5 +1,21 @@
 # Execution checkpoint
 
+## Approved tuple-accessor refactor: production checks in progress
+
+The user approved applying SLICE_ACCESSOR_REFACTOR_REVIEW.patch. Production
+as_slice_mut now reads the concrete tuple through the private slice_parts
+method before calling the unchanged validator. runtime_changes.json registers
+this one exact refactor; check_sources.py reconstructs it before adding the
+registered annotations and rejects all other runtime drift. Local checks pass:
+31 frozen inputs, 33 edges, 53 annotations and one approved runtime refactor.
+
+The checker now reads the actual production crate for its positive case; it
+does not rewrite a snapshot to obtain a passing body. The helper has an exact
+tuple-preservation postcondition and is not trusted. New Rust-valid controls
+will swap its tuple, skip validation and extend the mutable access by one byte.
+No new proof result is claimed until those checks finish. VM trust, pinned
+checker, strict overflow/raw-dereference flags and the no-std scope are unchanged.
+
 ## Selected VM contract and original forwarding checked
 
 [Run 48447833151](https://github.com/sji005/wasmtime/actions/runs/48447833151),

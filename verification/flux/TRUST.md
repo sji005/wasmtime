@@ -1,5 +1,11 @@
 # Trust boundaries and open obligations
 
+The user separately approved the private concrete tuple-accessor refactor.
+It is the sole registered runtime change in runtime_changes.json. slice_parts
+is checked, not trusted, with an exact tuple-preservation target. Production
+accessor/mutation results are pending; the earlier snapshot proof alone is not
+treated as a production proof. No new trust assumption accompanies this change.
+
 The user approved the selected VM allocation contract proposed in
 VM_ALLOCATION_CONTRACT_REVIEW.md. Its original forwarding and mutation checks
 passed in run 48447833151, in the no-std diagnostic configuration. The exact
