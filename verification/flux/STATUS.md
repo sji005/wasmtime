@@ -13,6 +13,8 @@ The checker now reads the actual production crate for its positive case; it
 does not rewrite a snapshot to obtain a passing body. The helper has an exact
 tuple-preservation postcondition and is not trusted. New Rust-valid controls
 will swap its tuple, skip validation and extend the mutable access by one byte.
+The accessor annotation also targets exact requested byte count and Some iff
+the validated memory is unshared or Ranges, so callers retain the request bound.
 No new proof result is claimed until those checks finish. VM trust, pinned
 checker, strict overflow/raw-dereference flags and the no-std scope are unchanged.
 

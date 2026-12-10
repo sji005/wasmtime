@@ -68,11 +68,43 @@
     },
     {
       "anchor": "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&mut [u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>[@p]) -> Result<Option<&mut [u8]{n: n == <[u8] as Pointee>::pointer_count(p.pointer) && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]\n"
     },
     {
       "anchor": "    fn slice_parts(self) -> (u32, u32) {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[p.pointer.0], u32[p.pointer.1])))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[<[u8] as Pointee>::pointer_offset(p.pointer)], u32[<[u8] as Pointee>::pointer_count(p.pointer)])))]\n"
+    },
+    {
+      "anchor": "pub trait Pointee: private::Sealed {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: Self::Pointer) -> int))]\n"
+    },
+    {
+      "anchor": "pub trait Pointee: private::Sealed {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: Self::Pointer) -> int))]\n"
+    },
+    {
+      "anchor": "impl<T> Pointee for T {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: int) -> int { pointer }))]\n"
+    },
+    {
+      "anchor": "impl<T> Pointee for T {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: int) -> int { 1 }))]\n"
+    },
+    {
+      "anchor": "impl<T> Pointee for [T] {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: (int, int)) -> int { pointer.0 }))]\n"
+    },
+    {
+      "anchor": "impl<T> Pointee for [T] {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: (int, int)) -> int { pointer.1 }))]\n"
+    },
+    {
+      "anchor": "impl Pointee for str {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: (int, int)) -> int { pointer.0 }))]\n"
+    },
+    {
+      "anchor": "impl Pointee for str {\n",
+      "annotation": "#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: (int, int)) -> int { pointer.1 }))]\n"
     }
   ],
   "crates/wiggle/src/guest_type.rs": [

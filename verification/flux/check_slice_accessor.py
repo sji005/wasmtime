@@ -100,6 +100,7 @@ def main():
         "production_sha256_lf": hashlib.sha256(production.encode()).hexdigest(),
         "runtime_change": "byte-pointer-tuple-accessor",
         "helper_contract": "preserves the exact original (offset, element count) tuple; no trusted helper",
+        "accessor_contract": "on successful Some, exact requested byte count bounded by selected memory; Some iff memory is unshared or Ranges",
         "status": "open", "runs": [],
     }
     try:
