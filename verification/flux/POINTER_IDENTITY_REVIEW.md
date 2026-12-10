@@ -52,6 +52,10 @@ component rejection, the actual production helper/accessor's exact count
 contract, all original M0 controls and the existing VM/constructor mutations.
 The unmodified pinned driver is required. Compiler changes are prohibited.
 
-A refined concrete pointer representation is another possible design, but
-changing Pointee::Pointer's tuple representation would affect generic APIs and
-many callers. That broader runtime change has not been prepared or approved.
+A scoped production proposal is now prepared in
+[POINTER_IDENTITY_PRODUCTION_REVIEW.md](POINTER_IDENTITY_PRODUCTION_REVIEW.md)
+with an unapplied patch. It carries fd_read's selected payload in a concrete
+private offset/count struct and passes scalar arguments to memory helpers,
+retaining GuestPtr/Pointee public representations. Its compilation, Flux
+proofs and production application are pending user review. The generic
+iovec-array metadata identity and other caller obligations remain open.

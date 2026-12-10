@@ -1,0 +1,21 @@
+{
+  "status": "proposed, unapplied; not a Flux proof",
+  "validation": {
+    "git_apply_check": "passed",
+    "draft_rust_syntax": "parsed by installed Rustfmt with edition 2024; not a type check",
+    "production_sources_unchanged": true,
+    "flux_source_unchanged": true,
+    "full_rust_build": "not run; pending review",
+    "flux_proof": "not run; pending review"
+  },
+  "baseline_revision": "9f7ea1c",
+  "originals_sha256_lf": {
+    "crates/wiggle/src/lib.rs": "5fd4d149b3f05fed3b9567a791953e89f53064688973569b90d7c76b233d0c61",
+    "crates/wasi/src/p1.rs": "c735fc98a6eaa582b4821c54fdb3a69b3d970c0ab8444a4709bb9ce2afd03093"
+  },
+  "drafts_sha256_lf": {
+    "crates/wiggle/src/lib.rs": "a2ad1d5027317c4451bcc1eae8fb9a778970232a89a8ba06436c10a7cd27a270",
+    "crates/wasi/src/p1.rs": "f0d80932428631ceaf288b9a0380489f4cddc1b6a7914ab4f54dd6316c8b483a"
+  },
+  "review_patch_sha256": "966b2bc0dba6c4585c34b833f94feeaaed65e6cd6637db7a11a4552ff33e150d"
+}

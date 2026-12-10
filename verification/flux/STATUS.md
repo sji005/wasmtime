@@ -1,5 +1,20 @@
 # Execution checkpoint
 
+## Production pointer-identity proposal prepared, unapplied
+
+The user requested an explanation and a production-code workaround before
+application. POINTER_IDENTITY_PRODUCTION_REVIEW.md explains the stock-Flux
+no-field tuple-sort failure and inventories the proposed two-file change.
+The patch retains GuestPtr/Pointee representations, introduces a private
+concrete selected-payload descriptor in P1, and passes offset/count directly
+to new Wiggle memory helpers. Existing validation, empty-copy semantics,
+fuel calls, read/copy order and public entry signatures are retained.
+
+Only review artifacts were written. Production sources and Flux are unchanged.
+Patch applicability and draft Rust syntax parsing passed; full Rust/Flux and
+behavioral validation remain pending approval. This proposal is not a proof
+checkpoint and does not close the iovec metadata or full fd_read obligations.
+
 ## Unmodified compiler restoration verified
 
 [Run 48485814980](https://github.com/sji005/wasmtime/actions/runs/48485814980)

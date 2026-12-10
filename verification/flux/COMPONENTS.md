@@ -113,6 +113,13 @@ a runtime defect or an unsupported compiler feature.
 
 ## Continuation rule agreed December 9, 2026
 
+An unapplied production proposal for L10–L11 is now recorded in
+[POINTER_IDENTITY_PRODUCTION_REVIEW.md](POINTER_IDENTITY_PRODUCTION_REVIEW.md).
+It inventories the selected-payload descriptor, selector, direct accessor,
+typed copy-back and legacy API boundaries. Only the proposal's applicability
+and Rust syntax have been checked. Production sources, compiler and current
+proof claims are unchanged; application and full validation await user review.
+
 The user explicitly reaffirmed: **never change the Flux compiler**, including
 isolated candidates. The later tuple compiler experiment was reverted; its
 candidate results do not satisfy this rule. Use production Wasmtime code and

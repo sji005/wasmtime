@@ -1,0 +1,168 @@
+--- a/crates/wiggle/src/lib.rs
++++ b/crates/wiggle/src/lib.rs
+@@ -163,6 +163,17 @@
+     #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&mut [u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]
+     pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {
+         let (offset, len) = ptr.slice_parts();
++        self.as_slice_mut_at(offset, len)
++    }
++
++    /// Like [`GuestMemory::as_slice_mut`], with an explicit byte offset and length.
++    /// Validation, including for shared and empty ranges, is unchanged.
++    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]
++    pub fn as_slice_mut_at(
++        &mut self,
++        offset: u32,
++        len: u32,
++    ) -> Result<Option<&mut [u8]>, GuestError> {
+         let range = self.validate_range::<u8>(offset, len)?;
+         match self {
+             GuestMemory::Unshared(slice) => Ok(Some(&mut slice[range])),
+@@ -218,14 +229,29 @@
+     where
+         T: GuestTypeTransparent + Copy,
+     {
+-        if usize::try_from(ptr.len())? != slice.len() {
++        let (offset, len) = ptr.pointer;
++        self.copy_from_slice_at(slice, offset, len)
++    }
++
++    /// Like [`GuestMemory::copy_from_slice`], with an explicit offset and count.
++    /// `len` counts elements of `T`, matching the existing pointer API.
++    pub fn copy_from_slice_at<T>(
++        &mut self,
++        slice: &[T],
++        offset: u32,
++        len: u32,
++    ) -> Result<(), GuestError>
++    where
++        T: GuestTypeTransparent + Copy,
++    {
++        if usize::try_from(len)? != slice.len() {
+             return Err(GuestError::SliceLengthsDiffer);
+         }
+         if slice.is_empty() {
+             return Ok(());
+         }
+ 
+-        let guest = self.validate_size_align_mut::<T>(ptr.pointer.0, ptr.pointer.1)?;
++        let guest = self.validate_size_align_mut::<T>(offset, len)?;
+ 
+         // SAFETY: in the shared memory case, we copy and accept that
+         // the guest data may be concurrently modified. TODO: audit that
+--- a/crates/wasi/src/p1.rs
++++ b/crates/wasi/src/p1.rs
+@@ -145,6 +145,42 @@
+     hostcall_fuel: usize,
+ }
+ 
++// Selected fd_read payload. Keep the two scalar values visible to Flux.
++#[derive(Clone, Copy)]
++#[cfg_attr(flux, flux::refined_by(offset: int, len: int))]
++struct ReadBuffer {
++    #[cfg_attr(flux, flux::field(u32[offset]))]
++    offset: u32,
++    #[cfg_attr(flux, flux::field(u32[len]))]
++    len: u32,
++}
++
++impl ReadBuffer {
++    #[cfg_attr(flux, flux::sig(fn(offset: u32, len: u32) -> ReadBuffer[offset, len]))]
++    fn new(offset: u32, len: u32) -> Self {
++        Self { offset, len }
++    }
++
++    #[cfg_attr(flux, flux::sig(fn(&ReadBuffer[@p]) -> u32[p.len]))]
++    fn len(&self) -> u32 {
++        self.len
++    }
++
++    #[cfg_attr(flux, flux::sig(fn(&ReadBuffer[@p], len: u32) -> Option<ReadBuffer[p.offset, len]>{present: present == (len <= p.len)}))]
++    fn prefix(&self, len: u32) -> Option<Self> {
++        if len <= self.len {
++            Some(Self::new(self.offset, len))
++        } else {
++            None
++        }
++    }
++
++    // Used by the unchanged fd_pread path, not by fd_read's byte accesses.
++    fn into_guest_ptr(self) -> GuestPtr<[u8]> {
++        GuestPtr::new((self.offset, self.len))
++    }
++}
++
+ impl WasiP1Ctx {
+     pub(crate) fn new(wasi: WasiCtx) -> Self {
+         Self {
+@@ -205,6 +241,14 @@
+         memory: &GuestMemory<'_>,
+         iovs: types::IovecArray,
+     ) -> Result<GuestPtr<[u8]>> {
++        Ok(self.first_non_empty_iovec_parts(memory, iovs)?.into_guest_ptr())
++    }
++
++    fn first_non_empty_iovec_parts(
++        &mut self,
++        memory: &GuestMemory<'_>,
++        iovs: types::IovecArray,
++    ) -> Result<ReadBuffer> {
+         self.consume_fuel_for_array(iovs)?;
+         for iov in iovs.iter() {
+             let iov = memory.read(iov?)?;
+@@ -213,9 +257,9 @@
+             }
+             let ret = iov.buf.as_array(iov.buf_len);
+             self.consume_fuel_for_array(ret)?;
+-            return Ok(ret);
+-        }
+-        Ok(GuestPtr::new((0, 0)))
++            return Ok(ReadBuffer::new(iov.buf.offset(), iov.buf_len));
++        }
++        Ok(ReadBuffer::new(0, 0))
+     }
+ 
+     /// Copies the guest string `ptr` into the host.
+@@ -1668,7 +1712,7 @@
+         fd: types::Fd,
+         iovs: types::IovecArray,
+     ) -> Result<types::Size, types::Error> {
+-        let iov = self.first_non_empty_iovec(memory, iovs)?;
++        let iov = self.first_non_empty_iovec_parts(memory, iovs)?;
+         let t = self.transact()?;
+         let desc = t.get_descriptor(fd)?;
+         match desc {
+@@ -1685,7 +1729,10 @@
+                 drop(t);
+                 let pos = position.load(Ordering::Relaxed);
+                 let file = self.table.get(&fd)?.file()?;
+-                let bytes_read = match (file.as_blocking_file(), memory.as_slice_mut(iov)?) {
++                let bytes_read = match (
++                    file.as_blocking_file(),
++                    memory.as_slice_mut_at(iov.offset, iov.len)?,
++                ) {
+                     // Try to read directly into wasm memory where possible
+                     // when the current thread can block and additionally wasm
+                     // memory isn't shared.
+@@ -1708,8 +1755,8 @@
+                                 Ok(buf)
+                             })
+                             .await?;
+-                        let iov = iov.get_range(0..u32::try_from(buf.len())?).unwrap();
+-                        memory.copy_from_slice(&buf, iov)?;
++                        let iov = iov.prefix(u32::try_from(buf.len())?).unwrap();
++                        memory.copy_from_slice_at(&buf, iov.offset, iov.len)?;
+                         buf.len()
+                     }
+                 };
+@@ -1730,8 +1777,8 @@
+                 if read.len() > iov.len().try_into()? {
+                     return Err(types::Errno::Range.into());
+                 }
+-                let iov = iov.get_range(0..u32::try_from(read.len())?).unwrap();
+-                memory.copy_from_slice(&read, iov)?;
++                let iov = iov.prefix(u32::try_from(read.len())?).unwrap();
++                memory.copy_from_slice_at(&read, iov.offset, iov.len)?;
+                 let n = read.len().try_into()?;
+                 Ok(n)
+             }
