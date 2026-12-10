@@ -36,6 +36,11 @@ Ciovec stride, alignment and read-offset syntax. Matching these facts is
 limited arithmetic/layout evidence, not a proof of the generic iterator,
 generated reader, typed loads or their composition.
 
+The user-approved `check_immutable_slice_specs.py` separately compiles the
+trusted immutable raw-slice constructor specification and checks positive
+and negative diagnostics. It does not load that specification into the
+original-body probes or establish Rust validity, VM identity or M1.
+
 The next isolated probe runs m1_immutable_probe.py instead, retaining the
 initial harness for reproducibility. It uses stock file globs on a full-crate
 snapshot with byte-identical len/data methods relocated into included files.

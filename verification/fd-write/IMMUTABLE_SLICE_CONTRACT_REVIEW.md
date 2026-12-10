@@ -1,7 +1,9 @@
 # Proposed immutable constructor contract
 
-Status: proposal only; no external specification or trust change implemented.
-This is separate from the still-open selected-memory extent forwarding proof.
+Status: user authorized a diagnostic-only external specification in
+[immutable_slice_specs.rs](immutable_slice_specs.rs). Its controls are pending
+Actions; it is not loaded into production-body checks. This is separate from
+the still-open selected-memory extent forwarding proof.
 
 ## Evidence and source
 
@@ -79,5 +81,5 @@ remain separate M1 obligations. Do not silently annotate the shared atomic
 length getter as a stable pure function to make the comparison pass.
 
 The [plan](PLAN.md) requires discussion before changing specification machinery
-or trusted assumptions. This document makes the proposal reviewable; it is
-not authorization to implement it or a claim that M1 is complete.
+or trusted assumptions. The user approved this specific diagnostic contract;
+that approval does not establish its controls or complete M1.

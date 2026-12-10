@@ -21,9 +21,14 @@ for each result. Return counts alone do not establish input-read confinement,
 memory framing, cross-instance noninterference or temporal safety.
 
 The [fd_read constructor proposal](../flux/SLICE_CONTRACT_REVIEW.md) remains
-unimplemented. This branch adds no new trusted pointer bridge, primitive
-contract, checker patch or proof restriction relaxation. Discuss concrete
-diagnostics/remedies before changing any such boundary.
+unimplemented. The user authorized testing the separate immutable constructor
+proposal in [IMMUTABLE_SLICE_CONTRACT_REVIEW.md](IMMUTABLE_SLICE_CONTRACT_REVIEW.md).
+[immutable_slice_specs.rs](immutable_slice_specs.rs) is a trusted external
+contract loaded only by its diagnostic runner until its controls pass. Its
+numeric premises do not establish provenance, initialization, lifetime or
+immutability; these remain explicit Rust/VM obligations. It is not a proof of
+the production accessor. No pointer bridge, checker patch or verification
+restriction relaxation is introduced.
 
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem
