@@ -1,5 +1,13 @@
 # fd_write execution checkpoint
 
+## Independent positioned-write diagnostic
+
+The runner isolates the original positioned-write adapter with an untrusted
+annotation that a successful count cannot exceed the input slice length. It
+adds no OS contract, checks ordinary Rust and exactly one Flux body, and
+requires a Rust-compilable wrong-count rejection before claiming even that
+local relation. OS read confinement, excluded callees and M2 remain open.
+
 ## Checked stream chunk-length bound
 
 [Run 48543186529](https://github.com/sji005/wasmtime/actions/runs/48543186529)

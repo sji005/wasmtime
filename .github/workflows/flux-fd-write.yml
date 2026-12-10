@@ -109,6 +109,10 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/fd-write/m1_fuel_probe.py
+      - name: Diagnose positioned file-write adapter
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/m2_file_probe.py
       - name: Diagnose original stdout chunking body
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
