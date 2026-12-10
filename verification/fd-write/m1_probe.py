@@ -237,8 +237,7 @@ def discover(hir, package, methods):
         # Def names use the normal inherent impl's self type, not the HIR impl
         # number. Select only len, data and the verification witness.
         return [
-            "runtime::memory::MemoryRanges::len",
-            "runtime::memory::MemoryRanges::data",
+            *exact_paths,
             "runtime::memory::fd_write_m1_extent_witness",
         ], matched
     # Wiggle method names are unique in the original crate. Include the range
