@@ -69,6 +69,16 @@ substitute the current nightly asset or disable a digest check to save time.
 
 ## Artifacts and acceptance
 
+The user-authorized immutable constructor continuation first runs
+`check_immutable_slice_specs.py` after unchanged M0. It compiles the narrow
+`immutable_slice_specs.rs` into a separate crate and force-loads it only in
+its own acceptance controls. It records source/binary hashes, ordinary Rust
+compilation, exact checked counts, generic byte-unit controls, omitted-premise
+rejections and empty/ZST cases under `immutable-slice-spec/`. No generated
+probe is executed. Borrowed reconstruction may expose the reviewed as_ptr
+nonwrapping gap; that remains open without weakening the constructor or
+extending as_ptr. All later existing checks still load inherited specs only.
+
 Upload the complete `artifacts/fd-write` tree plus shared installer and
 metadata arithmetic output under `artifacts/fd-read`. Each run must identify its Git SHA,
 target, actual features, Rust/Flux/solver versions, driver hash, inputs and

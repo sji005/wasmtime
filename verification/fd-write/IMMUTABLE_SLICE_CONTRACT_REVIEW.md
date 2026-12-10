@@ -1,6 +1,10 @@
 # Proposed immutable constructor contract
 
-Status: proposal only; no external specification or trust change implemented.
+Status: user authorized implementation with "go" after the concrete proposal
+and M1 options discussion. The narrow external specification is now staged in
+`immutable_slice_specs.rs`, with runner-only acceptance controls in
+`check_immutable_slice_specs.py`. Results are pending. It is loaded only for
+these isolated controls, not exported to production/snapshot checks.
 This is separate from the still-open selected-memory extent forwarding proof.
 
 ## Evidence and source
@@ -79,5 +83,7 @@ remain separate M1 obligations. Do not silently annotate the shared atomic
 length getter as a stable pure function to make the comparison pass.
 
 The [plan](PLAN.md) requires discussion before changing specification machinery
-or trusted assumptions. This document makes the proposal reviewable; it is
-not authorization to implement it or a claim that M1 is complete.
+or trusted assumptions. The user's authorization covers this reviewed narrow
+primitive and its controls. It does not authorize a separate as_ptr extension,
+VM bridge, trusted local accessor, checker patch or restriction relaxation.
+M1 remains open.

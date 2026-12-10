@@ -32,7 +32,12 @@ def main():
                           for p in sorted([*HERE.iterdir(), ROOT / ".github/workflows/flux-fd-write.yml",
                                            ROOT / "crates/wasi/tests/fd_write_memory.rs"]) if p.is_file()},
         "checked_production_bodies": [],
-        "new_trusted_specifications": [],
+        "new_trusted_specifications": [{
+            "primitive": "core::slice::from_raw_parts",
+            "scope": "isolated acceptance controls only; see immutable-slice-spec/result.json",
+            "source_sha256": hashlib.sha256((HERE / "immutable_slice_specs.rs").read_bytes()).hexdigest(),
+            "review": "verification/fd-write/IMMUTABLE_SLICE_CONTRACT_REVIEW.md",
+        }],
     }
     (output / "run.json").write_text(json.dumps(report, indent=2) + "\n")
 

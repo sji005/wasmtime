@@ -28,9 +28,20 @@ Before changing production control flow, checker/specification machinery,
 trusted assumptions or verification restrictions, record the exact diagnostic
 and propose the smallest remedy for user discussion. This preserves the
 fd_read continuation rule; the unimplemented raw-slice constructor proposal
-is not an approved specification. No new primitive contracts are added here.
+was initially unapproved. The subsequent user-authorized immutable-only
+extension and its limits are recorded in IMMUTABLE_SLICE_CONTRACT_REVIEW.md.
+The inherited mutable proposal remains unimplemented.
 
 ## Continuation checkpoint: December 10, 2026
+
+Current continuation: implement the reviewed immutable `from_raw_parts`
+primitive only in an isolated acceptance harness. Repeat unchanged M0, check
+exact output length and generic byte units, reject missing numeric premises,
+and cover empty/ZST cases. Attempt borrowed reconstruction without changing
+as_ptr; report any remaining nonwrapping premise openly. Do not load the new
+contract in production/snapshot checks before acceptance. This does not close
+the independent VM forwarding or generated-access obligations. The older
+checkpoint paragraphs below are retained as history; STATUS.md is authoritative.
 
 The next experiment separates the two extent frontiers described in
 [M1_EXTENT.md](M1_EXTENT.md), using existing specifications and exact-text

@@ -1,14 +1,15 @@
 # fd_write trusted boundaries and open obligations
 
-These are the declared proof boundaries, not newly implemented external
-Flux specifications. No fd_write production body is trusted wholesale.
+These are the declared proof boundaries. The reviewed immutable constructor
+specification is implemented only for isolated acceptance controls, pending
+runner results. No fd_write production body is trusted wholesale.
 The initial theorem is unshared memory on Linux x86-64, WASI P1 with P2.
 
 | ID | Boundary | Assumption and remaining local obligation |
 | --- | --- | --- |
 | T-LINMEM | Wasmtime allocation origin | Selected memory is a live allocation with correct logical base/extent and permissions. Prove local selection, VM lookup forwarding and checked guest ranges; arbitrary guest offsets are never assumed valid. |
 | T-RUST | Rust references and ownership | Valid slices carry initialized contents, lifetime and access guarantees. Raw slice constructors still require allocation, alignment, size, provenance and aliasing premises; address inequalities alone are insufficient. |
-| T-CORE | Pinned Flux primitive specifications | Reuse reviewed arithmetic/slice/pointer specifications recorded in the inherited pins. Missing raw-constructor or Option success contracts remain open; no new spec is silently supplied. |
+| T-CORE | Pinned Flux primitive specifications and isolated constructor extension | Reuse reviewed arithmetic/slice/pointer specifications recorded in the inherited pins. The user-authorized `immutable_slice_specs.rs` supplies exact immutable constructor length with generic byte capacity, alignment, non-nullness, isize and nonwrapping premises. T-RUST/T-LINMEM validity obligations remain explicit. It is loaded only by its acceptance harness, with source/artifact hashes; other checks retain inherited specs. Option success and all composition remain open. |
 | T-WRITE | std/OS positioned write primitives | Once reviewed and encoded, primitives may read only the supplied input region, successful count is bounded by its length, and they do not mutate guest memory or access unrelated allocations through that buffer. This external behavior is assumed, not established by a count refinement. Local positioned/append adapters remain proof targets. |
 | T-VEC | Host owned buffers | Standard allocation, length/capacity, initialized bytes and owned copying semantics. Actual source bounds, raw-copy capacities, set_len and capture discipline remain local proof obligations. |
 | T-STREAM | External output stream | Owned chunks are valid host bytes. State any embedder effects at this boundary. No implicit guest pointer access or whole-loop safety assumption. The local chunking loop remains a proof target. |
@@ -20,10 +21,11 @@ does not mean all reached code is verified. Inventory selected/excluded bodies
 for each result. Return counts alone do not establish input-read confinement,
 memory framing, cross-instance noninterference or temporal safety.
 
-The [fd_read constructor proposal](../flux/SLICE_CONTRACT_REVIEW.md) remains
-unimplemented. This branch adds no new trusted pointer bridge, primitive
-contract, checker patch or proof restriction relaxation. Discuss concrete
-diagnostics/remedies before changing any such boundary.
+The [fd_read mutable constructor proposal](../flux/SLICE_CONTRACT_REVIEW.md)
+remains unimplemented. The separate user-authorized immutable primitive is
+described in [its review](IMMUTABLE_SLICE_CONTRACT_REVIEW.md). No trusted VM or
+pointer bridge, checker patch or proof restriction relaxation is introduced.
+Discuss concrete diagnostics/remedies before changing another boundary.
 
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem

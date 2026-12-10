@@ -1,5 +1,22 @@
 # fd_write execution checkpoint
 
+## Authorized immutable constructor extension: acceptance run pending
+
+The user authorized proceeding with the reviewed narrow immutable primitive.
+`immutable_slice_specs.rs` now declares the exact element-count result with
+generic byte capacity, non-null/aligned pointer, allocation lower bound,
+isize-size and nonwrapping address premises. Initialization, provenance,
+lifetime and sharing remain explicit T-RUST/T-LINMEM obligations. No local
+helper or VM getter becomes trusted.
+
+`check_immutable_slice_specs.py` will repeat unchanged M0 first, compile/hash
+the spec separately, and run ordinary/Flux positive and omitted-premise controls,
+including generic elements, byte-versus-element capacity, empty and ZST cases.
+It also repeats exact borrowed reconstruction with the reviewed possibility
+of an open nonwrapping premise. It exports no new spec to other probes.
+No compilation, check or formatting has run locally. Runner results are pending;
+the existing M1 gaps and historical results below remain unchanged.
+
 ## Original-text fuel subtraction guard checked with a real arithmetic control
 
 [Run 48525222008](https://github.com/sji005/wasmtime/actions/runs/48525222008),

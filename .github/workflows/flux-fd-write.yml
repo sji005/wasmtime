@@ -81,6 +81,10 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/flux/check_environment.py --output-dir artifacts/fd-write/environment
+      - name: Validate reviewed immutable-slice primitive specification
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/check_immutable_slice_specs.py
       - name: Load unchanged inherited primitive specifications
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
