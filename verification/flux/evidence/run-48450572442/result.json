@@ -1,0 +1,46 @@
+{
+  "scope": "Approved production Wiggle accessor (slice-backed); four selected Wasmtime forwarding bodies rechecked when enabled, other dependency bodies unverified",
+  "source_revision": "4bd1eab91c15c0759c0b6dfb931e5c0d7ddc8005",
+  "production_sha256_lf": "88c04a3a1a78504a479e33a3d57fcfbbc0da2dcc70b50ad5429d6f12cfccbbd5",
+  "runtime_change": "byte-pointer-tuple-accessor",
+  "helper_contract": "preserves the exact original (offset, element count) tuple; no trusted helper",
+  "status": "flux-failed",
+  "runs": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_slice_backed_ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "mode": "flux",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_slice_backed_flux"
+      ],
+      "exit_code": 101
+    }
+  ]
+}

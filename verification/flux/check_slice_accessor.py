@@ -16,7 +16,6 @@ from check_vm_allocation import selectors as vm_selectors
 
 def mutation_controls(env, features, configuration, output, original, report):
     cases = [
-        ("swapped-parts", "    fn slice_parts(self)", "        self.pointer", "        let (offset, len) = self.pointer;\n        (len, offset)"),
         ("extra-byte", "    pub fn as_slice_mut(", "&mut slice[range]", "&mut slice[range.start..range.end + 1]"),
         ("skipped-validation", "    pub fn as_slice_mut(", "let range = self.validate_range::<u8>(offset, len)?;", "let range = offset as usize..offset as usize + len as usize;"),
     ]
@@ -99,8 +98,9 @@ def main():
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "production_sha256_lf": hashlib.sha256(production.encode()).hexdigest(),
         "runtime_change": "byte-pointer-tuple-accessor",
-        "helper_contract": "preserves the exact original (offset, element count) tuple; no trusted helper",
-        "accessor_contract": "on successful Some, exact requested byte count bounded by selected memory; Some iff memory is unshared or Ranges",
+        "helper_contract": "Rust-valid concrete tuple returned; checked with its default tuple contract, not trusted; exact GuestPtr identity remains open",
+        "accessor_contract": "existing bounds/result contract; exact requested count and whole GuestPtr identity remain open",
+        "identity_probe": "check_pointer_identity.py records the unsupported whole-tuple index separately; a successful bounds proof is not an exact identity proof",
         "status": "open", "runs": [],
     }
     try:

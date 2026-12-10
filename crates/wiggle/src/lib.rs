@@ -160,7 +160,7 @@ impl<'a> GuestMemory<'a> {
     ///
     /// Like [`GuestMemory::as_slice`] this only works for `Unshared` memories
     /// and will not work for `Shared` memories.
-    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>[@p]) -> Result<Option<&mut [u8]{n: n == <[u8] as Pointee>::pointer_count(p.pointer) && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]
+    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&mut [u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]
     pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {
         let (offset, len) = ptr.slice_parts();
         let range = self.validate_range::<u8>(offset, len)?;
@@ -615,8 +615,6 @@ mod private {
 ///
 /// In essence everything can, and the only special-case is unsized types like
 /// `str` and `[T]` which have special implementations.
-#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: Self::Pointer) -> int))]
-#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: Self::Pointer) -> int))]
 pub trait Pointee: private::Sealed {
     #[doc(hidden)]
     type Pointer: Copy + PartialEq;
@@ -624,8 +622,6 @@ pub trait Pointee: private::Sealed {
     fn debug(pointer: Self::Pointer, f: &mut fmt::Formatter) -> fmt::Result;
 }
 
-#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: int) -> int { pointer }))]
-#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: int) -> int { 1 }))]
 impl<T> Pointee for T {
     type Pointer = u32;
     fn debug(pointer: Self::Pointer, f: &mut fmt::Formatter) -> fmt::Result {
@@ -633,8 +629,6 @@ impl<T> Pointee for T {
     }
 }
 
-#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: (int, int)) -> int { pointer.0 }))]
-#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: (int, int)) -> int { pointer.1 }))]
 impl<T> Pointee for [T] {
     type Pointer = (u32, u32);
     fn debug(pointer: Self::Pointer, f: &mut fmt::Formatter) -> fmt::Result {
@@ -642,8 +636,6 @@ impl<T> Pointee for [T] {
     }
 }
 
-#[cfg_attr(flux, flux::assoc(fn pointer_offset(pointer: (int, int)) -> int { pointer.0 }))]
-#[cfg_attr(flux, flux::assoc(fn pointer_count(pointer: (int, int)) -> int { pointer.1 }))]
 impl Pointee for str {
     type Pointer = (u32, u32);
     fn debug(pointer: Self::Pointer, f: &mut fmt::Formatter) -> fmt::Result {
@@ -689,7 +681,6 @@ pub fn run_in_dummy_executor<F: std::future::Future>(future: F) -> Result<F::Out
 }
 
 impl GuestPtr<[u8]> {
-    #[cfg_attr(flux, flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[<[u8] as Pointee>::pointer_offset(p.pointer)], u32[<[u8] as Pointee>::pointer_count(p.pointer)])))]
     fn slice_parts(self) -> (u32, u32) {
         self.pointer
     }

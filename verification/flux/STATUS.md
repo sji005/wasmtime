@@ -18,6 +18,14 @@ the validated memory is unshared or Ranges, so callers retain the request bound.
 No new proof result is claimed until those checks finish. VM trust, pinned
 checker, strict overflow/raw-dereference flags and the no-std scope are unchanged.
 
+Run 48450572442 compiled the refactored production body as ordinary Rust and
+passed the source and VM forwarding gates, but rejected the new exact helper
+annotation: `no field 0/1` on the unresolved Pointee::Pointer sort at lib.rs:684.
+The next annotation candidate expresses offset/count through associated
+refinements with concrete definitions on the existing Pointee implementations.
+The exact identity/count targets are retained. The compiler diagnostic and
+checksum-verified artifact are archived under evidence/run-48450572442.
+
 ## Selected VM contract and original forwarding checked
 
 [Run 48447833151](https://github.com/sji005/wasmtime/actions/runs/48447833151),

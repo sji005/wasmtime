@@ -1,0 +1,12 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48450572442",
+  "source_revision": "4bd1eab91c15c0759c0b6dfb931e5c0d7ddc8005",
+  "job_id": 148825422976,
+  "artifact_id": 16355563490,
+  "artifact_sha256": "4fba84bdca3ced673ae9020b7f22472ec9df32da8e7e08d7c06ad2faf3fa00e5",
+  "result": "Approved production runtime refactor compiles as ordinary Rust. Source guard and prior VM forwarding controls passed. Flux rejects the new exact helper specification: no field 0/1 on the unresolved Pointee::Pointer sort. This is an open specification/checker limitation, not a mutation rejection or runtime bug finding.",
+  "candidate_remedy": "Use associated pointer_offset/pointer_count refinements with concrete definitions on Pointee implementations, keeping the same exact tuple/byte-count targets. No new trusted helper or relaxed verifier setting.",
+  "runtime_change": "Only the separately approved byte-pointer-tuple-accessor refactor",
+  "proof_flag_changes": [],
+  "production_accessor_verified": false
+}
