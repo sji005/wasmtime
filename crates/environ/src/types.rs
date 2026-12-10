@@ -1626,6 +1626,9 @@ entity_impl_with_try_clone!(DefinedTableIndex);
 #[cfg_attr(flux, flux::specs {
     #[refined_by(index: int)]
     struct DefinedMemoryIndex(u32[index])
+    impl DefinedMemoryIndex {
+        fn from_u32(x: u32{x < u32::MAX}) -> DefinedMemoryIndex[x];
+    }
 })]
 pub struct DefinedMemoryIndex(u32);
 entity_impl_with_try_clone!(DefinedMemoryIndex);

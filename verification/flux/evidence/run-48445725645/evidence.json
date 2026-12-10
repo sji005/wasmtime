@@ -1,0 +1,13 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48445725645",
+  "source_revision": "faf8ea505f1a2e766aed621ce24a3aecce1f3358",
+  "job_id": 148808694558,
+  "artifact_id": 16353809162,
+  "artifact_sha256": "3a71c3cec3727ab250c720ffc900877203c128f05e2337d6e059785265891d5f",
+  "result": "No forwarding proof. Flux reported DefinedMemoryIndex metadata was not included, an undetermined MemoryRanges definition parameter, and the recorded std/pagemap InternalBitFlags/PublicFlags::Internal compiler crash.",
+  "annotation_remedy": "Export the annotated index type; store the allocation map directly in the MemoryRanges refinement so its existing store field determines it. Derive the selected definition by applying that map to the actual instance/index.",
+  "configuration_remedy": "Reuse the previously established no-std diagnostic configuration to isolate the selected body checks. Full std remains open. No ignored pagemap annotation, checker modification or proof-flag relaxation.",
+  "checker": "unmodified pinned Flux",
+  "runtime_body_changes": [],
+  "proof_flag_changes": []
+}

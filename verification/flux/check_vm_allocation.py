@@ -20,20 +20,13 @@ OUTPUT = ROOT / 'artifacts/fd-read/vm-allocation'
 
 
 def selectors(snapshot=None):
-    path = snapshot / 'src/runtime/memory.rs' if snapshot else ROOT / 'crates/wasmtime/src/runtime/memory.rs'
-    source = path.relative_to(ROOT).as_posix()
-    text = path.read_text()
-    anchors = [
-        '    pub(crate) fn internal_data_size(',
-        '    pub fn len(&self) -> usize {',
-        '    pub fn data_range_mut(&mut self, range: Range<usize>)',
-        '    fn into_range_mut(',
-    ]
-    result = []
-    for anchor in anchors:
-        at = text.rindex(anchor) if 'fn len(' in anchor else text.index(anchor)
-        result.append(f'span:{source}:{text[:at].count(chr(10)) + 1}:5')
-    return '\n'.join(result)
+    # Pinned Flux's position matcher queries synthetic opaque-lifetime HIR
+    # nodes and crashes in Rust AST lowering. Name selectors avoid that path.
+    return '\n'.join([
+        'def:internal_data_size', 'def:into_range_mut',
+        'def:MemoryRanges>::len', "def:MemoryRanges<'_>>::len", "def:MemoryRanges<'a>>::len",
+        'def:MemoryRanges>::data_range_mut', "def:MemoryRanges<'_>>::data_range_mut", "def:MemoryRanges<'a>>::data_range_mut",
+    ])
 
 
 def wrap(arguments):
@@ -69,18 +62,22 @@ def wrap(arguments):
         command = [compiler, *args]
         (output/'ordinary-compiler-invocation.json').write_text(json.dumps(command,indent=2)+'\n')
         return subprocess.run(command,close_fds=False).returncode
-    included = {'wasmtime_environ': 'def:types::DefinedMemoryIndex',
+    included = {'wasmtime_environ': 'def:types::DefinedMemoryIndex\ndef:DefinedMemoryIndex>::from_u32',
                 'wasmtime': os.environ['FD_READ_VM_SELECTORS'],
                 'wiggle': os.environ.get('FD_READ_PROBE_SELECTOR','def:validate_range')}[crate]
     command = ['flux', *args, *FLAGS, '-Ffull-compilation=on',
                *(f'-Finclude={s}' for s in included.splitlines()),
                '-Flog-dir=' + str(output / 'flux-log')]
+    command.append('-Fdump-rty=on')
     command.append('-Zunstable-options')
     for kind in ('rmeta', 'rlib'):
         command.extend(['--extern', 'force:fd_read_file_primitive=' + primitive['artifacts'][kind]])
     command.extend(['-L', 'dependency=' + str(Path(primitive['artifacts']['rmeta']).parent)])
     (output/'compiler-invocation.json').write_text(json.dumps(command, indent=2)+'\n')
     result = subprocess.run(command, close_fds=False)
+    paths = [str(p.relative_to(output)) for p in output.rglob('*.rty') if 'len' in p.name or 'data_range_mut' in p.name]
+    if paths:
+        print('FD_READ_VM_SIGNATURE_FILES: '+json.dumps(paths),flush=True)
     return result.returncode
 
 

@@ -32,9 +32,10 @@ def specification_only(annotation):
     kind = match.group() if match else None
     if kind not in ("sig", "refined_by", "field", "variant", "assoc", "invariant", "opaque", "trusted", "specs"):
         return False
-    # Detached declarations only attach field refinements to macro-generated
-    # structs. They must not introduce a function body, assumption or axiom.
-    if kind == "specs" and any(token in text for token in ("fn ", "impl ", "axiom", "trusted", "ignore", "defs")):
+    # Detached syntax attaches fields and method signatures to macro-generated
+    # items. The Flux parser accepts declarations here, not Rust function
+    # bodies. Method contracts remain proof obligations, never assumptions.
+    if kind == "specs" and any(token in text for token in ("axiom", "trusted", "ignore", "defs")):
         return False
     if kind in ("opaque", "trusted") and text != prefix + kind + ")]":
         return False

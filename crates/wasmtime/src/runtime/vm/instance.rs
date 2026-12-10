@@ -483,7 +483,7 @@ impl Instance {
     /// already.
     #[inline]
     #[cfg_attr(flux, flux::trusted)]
-    #[cfg_attr(flux, flux::sig(fn(&Instance[@i], DefinedMemoryIndex[@index]) -> VMMemoryDefinition[i.memories(i.identity, index)]))]
+    #[cfg_attr(flux, flux::sig(fn(&Instance[@identity, @memories], DefinedMemoryIndex[@index]) -> VMMemoryDefinition[memories(identity, index)]))]
     pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {
         unsafe { VMMemoryDefinition::load(self.memory_ptr(index).as_ptr()) }
     }
