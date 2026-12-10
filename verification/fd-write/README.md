@@ -2,7 +2,9 @@
 
 Branch: `flux/fd-write-memory-isolation`, created from fd_read checkpoint
 `25eeac815c` on December 9, 2026. Production is inherited unchanged, including
-the fd_read experiment's Flux attributes. No fd_write proof is claimed.
+the fd_read experiment's Flux attributes. Two fd_write attributes now state
+preliminary immutable-access obligations on unchanged bodies. No fd_write
+proof is claimed.
 
 The [first Actions run](https://github.com/sji005/wasmtime/actions/runs/48479901236)
 passed M0: source preservation, checker controls, package compilation, three
@@ -43,7 +45,7 @@ They are evidence about specific bodies/configurations, not an fd_write proof.
 The new source manifest freezes the annotated parent checkpoint, while the
 old manifest retains the original pre-annotation baseline. The new guard also
 freezes inherited verification tooling and checks registered additions against
-the parent Git objects. No new production attributes are registered yet.
+the parent Git objects. New attributes are registered in annotations.json.
 
 ## Current gates
 

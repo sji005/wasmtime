@@ -1,5 +1,35 @@
 # fd_write execution checkpoint
 
+## First M1 immutable-access experiment prepared
+
+Two registered Flux attributes are added to unchanged production bodies:
+MemoryRanges::data must return at most isize::MAX bytes, and as_slice must
+preserve its slice-backed memory bound and variant-dependent Some behavior.
+These are necessary preliminary contracts, not selected-Ranges extent or
+exact payload-length contracts. No new primitive specifications are added.
+
+The runner-only m1_probe.py compiles real full-crate snapshots, discovers
+inherent-method DefPaths from rustc HIR, and checks the original bodies with
+stock Flux. Stock name selection uses substring matching; selected prefix
+siblings (data_range/data_range_mut and as_slice_mut) are explicitly recorded
+in matched_hir_owners rather than silently omitted from coverage accounting.
+No source-position selection or patched checker is used.
+
+The Wasmtime snapshot appends one untrusted caller asserting that data().len()
+equals len() on the same borrowed MemoryRanges. This is not an assumed
+postcondition or a reimplementation of either method. It exposes the exact
+extent-composition obligation without adding a trusted VM/provenance bridge.
+The data probe disables std to avoid the inherited unrelated pagemap checker
+crash; this is a diagnostic feature subset, not proof of the full P1 target.
+The separate Wiggle check enables Wasmtime/std and includes validate_range.
+
+Both cases require ordinary compilation first. A passing positive requires
+a subsequent Rust-compilable width mutation to be rejected by refinement.
+Open positive obligations skip mutations; crashes stop the attempt. Nonzero
+workflow status remains visible and full diagnostics/snapshots are uploaded.
+M0 controls repeat before M1, while the independent integration job repeats
+the existing binding regressions. No M1 result is claimed until observed.
+
 ## First Actions run: M0 passed; production theorem remains open
 
 [Run 48479901236](https://github.com/sji005/wasmtime/actions/runs/48479901236)

@@ -1,1 +1,14 @@
-{}
+{
+  "crates/wasmtime/src/runtime/memory.rs": [
+    {
+      "anchor": "    pub fn data(&self) -> &[u8] {\n        let definition = self.store[self.memory.instance].memory(self.memory.index);",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> &[u8]{n: n <= isize::MAX}))]\n"
+    }
+  ],
+  "crates/wiggle/src/lib.rs": [
+    {
+      "anchor": "    pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&[u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]\n"
+    }
+  ]
+}

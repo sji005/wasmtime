@@ -24,6 +24,9 @@ jobs:
     if: github.repository == 'sji005/wasmtime'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
     defaults:
       run:
         shell: bash
@@ -78,6 +81,14 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/flux/check_environment.py --output-dir artifacts/fd-write/environment
+      - name: Load unchanged inherited primitive specifications
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/flux/compile_primitive_specs.py
+      - name: M1 original immutable memory access and extent witness
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/m1_probe.py
       - name: Retain environment evidence including failures
         if: always()
         uses: actions/upload-artifact@v7
@@ -86,6 +97,7 @@ jobs:
           path: |
             artifacts/fd-write
             artifacts/fd-read/bootstrap
+            artifacts/fd-read/file-primitive-specs
           if-no-files-found: warn
 
   integration:

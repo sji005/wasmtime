@@ -137,6 +137,7 @@ impl<'a> GuestMemory<'a> {
     ///
     /// An error is returned if `ptr` is out of bounds, misaligned, or otherwise
     /// not valid to read from.
+    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&[u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]
     pub fn as_slice(&self, ptr: GuestPtr<[u8]>) -> Result<Option<&[u8]>, GuestError> {
         let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;
         match self {
