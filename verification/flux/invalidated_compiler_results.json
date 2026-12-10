@@ -26,6 +26,12 @@
     "bd73e0051634ebcdc29afa068541fdf9795d3208",
     "8a9e3358b9c8264795d66d114652170c4664205f"
   ],
+  "additional_invalid_archival_commits": [
+    {
+      "commit": "c4663ae417296d7c96eddeb623ee65d1ddf6b54c",
+      "reason": "Archives the modified-compiler captured-buffer regression; invalid as a proof checkpoint"
+    }
+  ],
   "tuple_candidate_commit_group": [
     "ed071b79d8de3a47f4de31f6d7d940d672a5f01e",
     "959aea2d7710396f1b43cb69e9a385c13474a7d7",

@@ -1,5 +1,26 @@
 # Execution checkpoint
 
+## Unmodified compiler restoration verified
+
+[Run 48485814980](https://github.com/sji005/wasmtime/actions/runs/48485814980)
+passed on source 5f4a15e9cece9766a258d291f470003e72edda02. All 12 recorded
+baseline driver/standard-metadata artifacts matched. Four environment overrides
+and two incorrect expected identities were rejected without altering compiler
+files. Strict M0, constructor controls, original VM forwarding, worker,
+range/accessor, iovec arithmetic and mutation gates passed. The original
+Wasmtime-enabled accessor remains a three-body / 12-constraint bounds result
+in the existing no-std diagnostic configuration. No new runtime code, trust
+boundary or proof-flag change was introduced.
+
+The direct/associated whole-tuple capability probes still report the known
+unsupported sort diagnostics. Their successful diagnostic collection is not
+exact pointer/count verification. The full fd_read theorem is open.
+
+Complete artifact SHA-256:
+`8014224b7b3a93bafa6cae8e1772af3f7228cadff54a8bcfe758a21ceb91e615`.
+This fresh stock-Flux run is independent of all invalidated compiler
+experiments. It does not revalidate their adapter/async/layout claims.
+
 ## Standing constraint: never modify Flux
 
 All results obtained using any modified Flux compiler are invalid verification
@@ -350,8 +371,9 @@ forwarding are explicitly trusted under [T-TASK](SCHEDULING.md). Scheduler
 internals are no longer a proof target. Worker logic, capture discipline and
 guest-memory effects remain open proof obligations. This documents an authorized
 assumption; it adds no Flux forwarding specification or positive proof result.
-Future accepted runs should use the unmodified pinned checker. Historical
-candidate-driver evidence below keeps its original scope and provenance.
+Accepted runs must use the unmodified pinned checker. Historical
+candidate-driver records below retain provenance for diagnostics only and
+are invalid as proof evidence.
 
 New baseline checkpoint: [run 44394963511](https://github.com/sji005/wasmtime/actions/runs/44394963511)
 checked both synchronous experimental worker bodies and rejected a well-typed
