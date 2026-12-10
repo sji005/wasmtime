@@ -1,0 +1,11 @@
+warning: feature `custom_inner_attributes` is declared but not used
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
+[1msummary.[0m 2 functions processed: 1 checked; 1 trusted; 0 ignored. 4 constraints solved. Finished in 40.73ms[0m

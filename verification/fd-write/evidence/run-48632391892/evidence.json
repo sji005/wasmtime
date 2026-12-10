@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48632391892",
+  "source_revision": "5797cf8d0f83f5f539ba7dbd4dd731788da3ce7c",
+  "environment": "under the approved trusted Vec allocation bridge the byte-copy condition checked, but Flux accepted an oversized set_len mutation and could not establish the length comparison",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16449993186,
+      "sha256": "3a3a95c1c200f20fe74cf673d30f9e84930984a8e08ac0b8fcdf04489564298b"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16448992870,
+      "sha256": "6226faca8352bd7a5f9117a5d1a7bd424b84fff10318c2eb0c2c8504eb9d722f"
+    }
+  ]
+}

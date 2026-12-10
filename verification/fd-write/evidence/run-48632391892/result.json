@@ -1,0 +1,369 @@
+{
+  "claim": "Standalone Vec<u8> diagnostic under an explicitly trusted allocation bridge",
+  "source_revision": "5797cf8d0f83f5f539ba7dbd4dd731788da3ce7c",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "trust": "On normal return the bridge assumes the zero-length Vec and pointer refer to the same live owned allocation, with at least the requested bytes, valid alignment and numeric bounds. Zero capacity uses a nonnull aligned pointer; no nonzero byte access is permitted. The bridge body, ownership, provenance, allocation and initialization are not proved.",
+  "limitations": "Standalone byte copy only; no original-body, guest-memory, generic layout, initialized-set_len, stream or M2 proof.",
+  "status": "diagnostic-complete-copy-safety-open",
+  "cases": [
+    {
+      "name": "carrier-positive",
+      "source_sha256": "65b3e14f38475c4746f176b66a540e53569c2a19f605487eb1b372a831070c2e",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-positive/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "carrier-missing-capacity",
+      "source_sha256": "caea3f543ce298aebdbaa2be60d3ce4470a673c429976986b0bf0d9049bf0d1a",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-missing-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-missing-capacity/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-missing-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-missing-capacity/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/carrier-missing-capacity/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "copy-positive",
+      "source_sha256": "5812b2b7f5d243e72861bec359474b78ef4aa78aa419a86e3cbaebb6e7527bf1",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-positive/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "1",
+          "0",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "copy-zero-capacity",
+      "source_sha256": "ced5817857ae08ad8986b9c4d30cfae5c1b18cd748f15cb5746f7bb82407567b",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-zero-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-zero-capacity/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-zero-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-zero-capacity/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/copy-zero-capacity/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "set-len-positive",
+      "source_sha256": "869db2ef2862e25ee5c7007d1bcabec75dbd85e2f6f7992fc6fb08450e78db49",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-positive/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "1",
+          "0",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "set-len-oversized",
+      "source_sha256": "03ff489c6a837bbd5d59a7aa536a9ea2f272e8a1ad758c508eb03f4fb0f63091",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-oversized",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-oversized/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-oversized",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-oversized/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/set-len-oversized/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "1",
+          "0",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "length-comparison",
+      "source_sha256": "2a2fba5d34784e30f311ace47d663364511298ac8463ce065a3d4a85179e65e5",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/length-comparison",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/length-comparison/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/length-comparison",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/length-comparison/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/vec-bridge/length-comparison/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ],
+  "copy": "checked only under the trusted allocation bridge",
+  "set_len_control": "accepted-invalid-mutation",
+  "length": "open-open-refinement-obligation"
+}

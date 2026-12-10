@@ -1,5 +1,15 @@
 # fd_write execution checkpoint
 
+## Source branch divergence
+
+The latest fetch found six commits on `origin/flux/fd-write-memory-isolation`
+that are not on this continuation. Its `AGENTS.md` now says never modify Flux
+or broaden trust, while this continuation separately received approval for a
+diagnostic checker candidate and a diagnostic Vec allocation bridge. No
+source-branch changes have been merged. The candidate results below remain
+diagnostic only; the rule conflict requires clarification before further
+checker or trust changes.
+
 ## Guest-to-owned-vector copy diagnostic
 
 The next runner-only full Wiggle snapshot selects the original-text
@@ -89,6 +99,19 @@ consumer under the bridge, with a zero-capacity copy control. It separately
 checks whether oversized `set_len` is rejected and whether the resulting
 length can be established. The assumed same-allocation identity, lifetime,
 provenance and initialization are not proved.
+
+[Run 48632391892](https://github.com/sji005/wasmtime/actions/runs/48632391892)
+checked the untrusted numeric carrier and rejected its missing-capacity
+mutation. Under the approved trusted allocation bridge, the standalone
+byte-copy consumer checked (one checked, one trusted, zero ignored, four
+constraints), and the zero-capacity copy mutation was rejected. Crucially,
+the checker **accepted** a Rust-compilable `set_len(usize::MAX)` mutation;
+it also could not prove the actual resulting vector length. The mutation was
+compiled and checked, not executed. This is a proof-coverage failure, not a
+production vulnerability or a successful `set_len` proof. Four integration
+tests passed; the environment job later failed at the original-copy checker
+crash. Neither the bridge assumptions nor M2 are proved. Full digest-verified
+[evidence](evidence/run-48632391892/) is retained.
 
 ## Guest range validator diagnostic
 
