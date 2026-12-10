@@ -23,12 +23,13 @@ def main():
     wrapper.write_text("#!/usr/bin/env python3\nimport sys\nsys.path.insert(0, " + repr(str(HERE)) + ")\nfrom probe_original import wrap\nsys.exit(wrap(sys.argv[1:]))\n")
     wrapper.chmod(0o755)
     env = dict(os.environ, RUSTUP_TOOLCHAIN="nightly-2026-10-22", CARGO_INCREMENTAL="0", CARGO_TERM_COLOR="never",
-               RUSTC_WORKSPACE_WRAPPER=str(wrapper), FD_READ_PROBE_CRATE="wasmtime_wasi", FD_READ_PROBE_SELECTOR=selectors)
+               RUSTC_WORKSPACE_WRAPPER=str(wrapper), FD_READ_PROBE_CRATE="wasmtime_wasi", FD_READ_PROBE_SELECTOR=selectors,
+               FD_READ_PROBE_TIMINGS="1")
     env.pop("FD_READ_SOURCE_COPY", None)
     report = {"claim": "Actual production ReadBuffer constructor, length and prefix only; metadata, selector, copy-back and whole fd_read unverified",
               "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "production_sha256_lf": hashlib.sha256(source.encode()).hexdigest(), "compiler_identity": identity,
-              "flags": FLAGS, "selectors": selectors, "status": "running", "cases": []}
+              "flags": FLAGS, "diagnostic_flags": ["-Ftimings=on"], "selectors": selectors, "status": "running", "cases": []}
     mutations = {
         "swapped-constructor": ("        Self { offset, len }", "        Self { offset: len, len: offset }"),
         "wrong-length": ("    fn len(&self) -> u32 {\n        self.len", "    fn len(&self) -> u32 {\n        self.offset"),

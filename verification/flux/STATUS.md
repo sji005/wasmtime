@@ -1,5 +1,15 @@
 # Execution checkpoint
 
+## Authorized per-item timing diagnostic retry pending
+
+The user approved adding the stock -Ftimings=on diagnostic flag for ReadBuffer.
+Only check_read_buffer.py's timing opt-in/report metadata and probe_original.py's
+conditional diagnostic flag append changed. Production, compiler, contracts,
+trust, selectors, strict proof flags and the exact-three-checked coverage guard
+are unchanged. The source guard still passes 37 inputs / 34 edges / 59 attributes
+/ four runtime records. Run the diagnostic, retain exact per-item timing evidence,
+then report before any further implementation or coverage changes.
+
 ## Wiggle generator runtime checks passed; ReadBuffer coverage guard stopped
 
 Run 48559585070 tested a676f04b174d891ff87d6e71eca6ebe0c338d399.

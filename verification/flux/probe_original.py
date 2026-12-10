@@ -78,6 +78,8 @@ def wrap(arguments):
         command = ["flux", *rustargs, *FLAGS, "-Ffull-compilation=on",
                    *(f"-Finclude={selector}" for selector in os.environ['FD_READ_PROBE_SELECTOR'].splitlines()),
                    f"-Flog-dir={output / 'flux-log'}"]
+        if os.environ.get("FD_READ_PROBE_TIMINGS") == "1":
+            command.append("-Ftimings=on")
         if os.environ.get("FD_READ_PROBE_CASE") == "fd-read-caller":
             command.append("-Fdump-rty=on")
         if selected in ("wasmtime", "wasmtime_wasi", "wiggle") and "FD_READ_PRIMITIVE_MANIFEST" in os.environ:
