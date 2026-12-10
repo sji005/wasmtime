@@ -15,7 +15,10 @@ Four Wiggle and two generated P1 runtime tests passed in run 48491984916.
 The first production ReadBuffer Flux gate stopped at the OpenMode bitflags
 crash (L12); identity/mutation/accessor verification remains open. Earlier
 production bounds results describe the pre-refactor checkpoint. No further
-implementation change followed the failure.
+implementation change followed the failure until separate user review.
+The exact approved OpenMode remedy is now applied and registered as the third
+production refactor. OPENMODE_PRODUCTION_REVIEW.md records its API/hidden-hook
+boundaries and isolated ordinary-Rust comparison evidence; new proof pending.
 
 All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
@@ -87,6 +90,24 @@ guest fd, iovecs pointer/count, nread pointer
 | 17. Generated result write and scalar store — E25, E26, E12 | [funcs.rs](../../crates/wiggle/generate/src/funcs.rs), [guest_type.rs](../../crates/wiggle/src/guest_type.rs), `validate_size_align_mut` in [lib.rs](../../crates/wiggle/src/lib.rs) | Only successful fd_read writes `Size=u32` through the separate guest output pointer. Validate all four bytes and alignment, derive the typed cell, then perform the relaxed atomic store. Invalid output can trap after payload effects. | Expansion and execution boundaries inspected/tested. Production generated store, typed write path and complete error/alias composition remain open. |
 | 18. Shared-memory alternative — E27 | [wasmtime.rs](../../crates/wiggle/generate/src/wasmtime.rs), shared branches in [lib.rs](../../crates/wiggle/src/lib.rs) | Linker uses SharedMemory data and different cell/copy paths. Bounds, atomics and concurrent mutation require a separate argument. | Reachable but explicitly excluded from the initial theorem. Windows and 32-bit targets are also excluded. |
 | 19. Concrete selected payload — E34 | ReadBuffer, first_non_empty_iovec_parts in [p1.rs](../../crates/wasi/src/p1.rs) | Store actual selected scalar offset/count in named fields; keep them through direct, worker and stdin branches. Preserve selector/fuel order and legacy fd_pread result conversion. | Approved code applied. Actual constructor/len/prefix checks and five mutations pending; metadata-to-field identity and whole-caller proof remain open. No new trusted descriptor constructor. |
+
+### 20. OpenMode access flags and crate checking boundary
+
+OpenMode is public/re-exported and stored in host File/Dir descriptors.
+Filesystem/context code accumulates READ/WRITE and tests contains to enforce
+access modes. Its macro expansion also enters the actual P1 checking
+environment, where stock Flux reported the L12 bounds obligation and ICE.
+The user-approved OPENMODE_PRODUCTION_REVIEW.patch applies concrete usize storage,
+explicit operations, the existing public Flags API and identical raw/unknown
+bit behavior. It removes the hidden PublicFlags implementation and retains
+hidden const iterator constructors; both boundaries are explicit in the review.
+Ordinary-Rust comparison passed. The source-guard path registration initially
+failed; the user subsequently approved the exact empty annotation-registry
+entry in OPENMODE_REGISTRATION_REVIEW.patch. It is applied and the unchanged
+guard now passes with 59 attributes and three approved production refactors.
+Production runtime and stock-Flux checks are resuming. No guard logic,
+compiler or proof restriction was changed.
+Neighboring flag macros remain potential independent checker obstacles.
 
 ## Error order, aliasing and lifetime obligations
 

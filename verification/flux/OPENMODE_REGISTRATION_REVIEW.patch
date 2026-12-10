@@ -1,0 +1,8 @@
+--- a/verification/flux/annotations.json
++++ b/verification/flux/annotations.json
+@@ -1,4 +1,5 @@
+ {
++  "crates/wasi/src/filesystem.rs": [],
+   "crates/wasi/src/filesystem/unix.rs": [
+     {
+       "anchor": "pub(crate) fn read_at_cursor_unspecified(\n",

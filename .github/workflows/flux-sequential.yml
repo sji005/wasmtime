@@ -38,6 +38,7 @@ on:
       - 'crates/environ/src/types.rs'
       - 'crates/wiggle/src/lib.rs'
       - 'crates/wasi/src/p1.rs'
+      - 'crates/wasi/src/filesystem.rs'
       - '.github/workflows/flux-sequential.yml'
 
 permissions:

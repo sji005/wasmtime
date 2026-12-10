@@ -1,5 +1,66 @@
 # Execution checkpoint
 
+## Empty registration entry approved and applied; source guard passed
+
+The user approved OPENMODE_REGISTRATION_REVIEW.patch. The exact empty
+filesystem.rs annotation-registry entry is now applied; it adds no annotations.
+The unchanged source guard passes: 31 frozen inputs, 34 recorded edges,
+59 registered attributes and three approved production refactors.
+The exact OpenMode production patch remains unchanged. Flux source is clean
+at b68c177c5ace7cb3644fdeea140dc5d18669c6cc. Production runtime and stock-Flux
+checks are resuming; stop on any Flux failure before another code change.
+
+## Stopped at source-registration guard failure after approved application
+
+The exact OpenMode patch is applied. The first source-guard check failed at
+check_sources.py:100 with:
+`AssertionError: unregistered production change: crates/wasi/src/filesystem.rs`.
+The preceding frozen-source reconstruction, reviewed patch hash, replacement
+hash and actual file equality checks completed. The final changed-path check
+admits annotation-registry paths, but not runtime-only registry paths.
+filesystem.rs is now the first runtime-refactored file without an annotation
+registry entry. This is a verification-harness registration failure, not a
+Flux invocation or proof diagnostic. No production Rust/Flux CI run, commit
+or push followed. Flux remains clean at the pinned revision.
+
+Stopped under the user's instruction to explain any verification failure
+before further changes. OPENMODE_REGISTRATION_REVIEW.patch is an unapplied
+one-line proposal adding `"crates/wasi/src/filesystem.rs": []` to the existing
+annotation registry. It adds no annotations, trust, contracts or guard-logic
+changes. The baseline source hash and exact reviewed runtime reconstruction
+remain enforced. No further production/harness implementation edits applied.
+
+## Approved OpenMode production workaround applied; validation pending
+
+The user approved the exact OPENMODE_PRODUCTION_REVIEW.patch, including
+removal of bitflags::__private::PublicFlags. Its unchanged SHA-256 is
+95777427e1dd544de3c9f5d03a1595acd00f9761c5c581d952fe01476d5e253a.
+It is applied to filesystem.rs and registered as the third exact production
+refactor in runtime_changes.json. Public operations, constness, Flags,
+iteration, formatting and unknown-bit semantics are retained as reviewed.
+The baseline CI also watches filesystem.rs directly. No proof flags, contracts,
+trust, standard specifications or compiler sources were changed.
+Production Rust/runtime and stock-Flux validation are pending. Stop on any
+verification failure before another implementation change.
+
+## OpenMode workaround prepared for review; not applied
+
+OPENMODE_PRODUCTION_REVIEW.md and its exact patch propose replacing only the
+public OpenMode macro with a concrete usize newtype and explicit flags API.
+This removes associated-type storage and generated all() table indexing.
+Flux and all production sources remain unchanged; no new Flux run occurred.
+Supported methods/constness, operators, Flags, iterator types, formatting and
+unknown-bit behavior are retained. The hidden bitflags::__private::PublicFlags
+implementation is removed, an explicit compatibility boundary for review.
+The proposal retains hidden const iterator constructors from pinned bitflags.
+
+The isolated ordinary-Rust comparison against checksum-verified bitflags
+2.11.1 passed on wasm32: 339 raw values, 114921 ordered pairs, 14 parser/name
+inputs. Native x86_64 metadata compilation and const checks passed; native
+runtime and the full pinned-toolchain crate build were not run. Patch
+applicability passed. These are compatibility checks, not Flux proof evidence.
+All current proof gaps and restrictions remain. Await review before application.
+
 ## Refactor applied; stopped at stock-Flux OpenMode failure
 
 [Run 48491984916](https://github.com/sji005/wasmtime/actions/runs/48491984916)

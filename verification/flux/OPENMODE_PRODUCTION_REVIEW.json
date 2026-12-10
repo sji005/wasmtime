@@ -1,0 +1,46 @@
+{
+  "status": "USER-APPROVED exact production patch and empty registry entry applied; source guard passed; production Rust/Flux validation pending",
+  "baseline_revision": "8e91d248054995894b847e9a8482fd0dcd231d80",
+  "target": "crates/wasi/src/filesystem.rs",
+  "production_sha256_lf": "59a0dd0965e02e7e11afeab3a9d8ea92fda65a337a90f7eed80ab6bcc550730a",
+  "proposed_source_sha256_lf": "64cd2e93229ff31f2bebfb301d775dd421f679ee3feee2069ce3330d94f61445",
+  "draft_filesystem_sha256_lf": "8103c65076ee0aae78266cbbf69afc6243f3f85ba418fb934c4e00633ba6b66f",
+  "patch_sha256": "95777427e1dd544de3c9f5d03a1595acd00f9761c5c581d952fe01476d5e253a",
+  "bitflags_version": "2.11.1",
+  "bitflags_archive_sha256": "c4512299f36f043ab09a583e57bceb5a5aab7a73db1805848e8fef3c9e8c78b3",
+  "comparison_source_sha256_lf": "657d2a3c45fa824ce009eb1fb8c7853fde3a4167ae1ca88c74d2d4bdf16d0a79",
+  "ordinary_rust": {
+    "compiler": "rustc 1.98.0 (installed toolchain; not the pinned CI toolchain)",
+    "wasm32_wasip1_runtime": "passed: 339 raw values, 114921 ordered pairs, 14 parser/name inputs",
+    "x86_64_pc_windows_msvc_metadata_and_const_evaluation": "passed; no native runtime comparison",
+    "full_wasmtime_build": "not run; proposal unapplied",
+    "production_flux": "not run; awaits approval to apply; no proof claimed"
+  },
+  "compatibility_boundary": {
+    "supported_public_flags_api": "preserved by explicit implementation and existing Flags trait defaults",
+    "hidden_PublicFlags_trait": "removed; direct use of bitflags::__private::PublicFlags would break",
+    "hidden_iterator_constructors": "retained as pinned dependency to preserve const fn and exact iterator types",
+    "layout": "same observed size/alignment on 32-bit and 64-bit; both public types use repr(Rust), no stable ABI promise"
+  },
+  "constraints": "Flux/compiler/sysroot/specs/trust/proof flags/source guard unchanged",
+  "pre_application_checks": {
+    "git_apply_check": "passed; patch not applied",
+    "git_diff_check": "passed",
+    "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 2 approved runtime refactor(s)",
+    "flux_source": "clean at b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+    "new_production_changes": "none",
+    "new_flux_runs": "none"
+  },
+  "application": {
+    "approved_hidden_hook_removal": true,
+    "applied_without_implementation_changes": true,
+    "production_sha256_lf": "8103c65076ee0aae78266cbbf69afc6243f3f85ba418fb934c4e00633ba6b66f",
+    "flux_unchanged": true,
+    "production_validation": "source guard passed after approved empty annotation-registry entry; production Rust/Flux pending",
+    "failure": "AssertionError: unregistered production change: crates/wasi/src/filesystem.rs",
+    "registration_fix": "OPENMODE_REGISTRATION_REVIEW.patch; user-approved exact empty annotation-registry entry applied",
+    "source_guard": "PASS: 31 frozen inputs; 34 recorded fd_read edges; 59 registered Flux specification attributes; 3 approved runtime refactor(s)",
+    "new_flux_runs": "none",
+    "commit_or_push": "none"
+  }
+}
