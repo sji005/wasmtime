@@ -1,0 +1,367 @@
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1746:16
+     |
+1746 |     #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> &[u8]{n: n <= isize::MAX}))]
+     |                ^^^^
+     |
+     = help: expected names are: `arc_try_new`, `asan`, `default_target_pulley`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `has_custom_fiber`, `has_custom_sync`, `has_host_compiler_backend`, `has_mmu_interruption_runtime`, `has_native_signals`, `has_virtual_memory`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+     = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: unexpected `cfg` condition name: `flux`
+    --> crates/wasmtime/src/runtime/memory.rs:1772:16
+     |
+1772 |     #[cfg_attr(flux, flux::sig(fn(MemoryRanges, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wasmtime` (lib) generated 2 warnings
+   Compiling wiggle v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/wiggle)
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:43:12
+   |
+43 | #[cfg_attr(flux, flux::refined_by(slice_len: int, kind: int))]
+   |            ^^^^
+   |
+   = help: expected names are: `arc_try_new`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:399:12
+    |
+399 | #[cfg_attr(flux, flux::refined_by(pointer: <T as Pointee>::Pointer))]
+    |            ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/guest_type.rs:25:12
+   |
+25 | #[cfg_attr(flux, flux::assoc(fn guest_size_matches_layout() -> bool { false }))]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/guest_type.rs:66:20
+    |
+ 64 |   macro_rules! integer_primitives {
+ 65 |       ($([$ty:ident, $ty_atomic:ident],)*) => ($(
+ 66 |           #[cfg_attr(flux, flux::assoc(fn guest_size_matches_layout() -> bool { true }))]
+    |                      ^^^^
+...
+143 | / integer_primitives! {
+144 | |     // signed
+145 | |     [i8, AtomicI8], [i16, AtomicI16], [i32, AtomicI32], [i64, AtomicI64],
+...   |
+148 | | }
+    | |_- in this macro invocation
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/guest_type.rs:28:16
+   |
+28 |     #[cfg_attr(flux, flux::sig(fn() -> u32{n: <Self as GuestType>::guest_size_matches_layout() => n == Self::size_of()}))]
+   |                ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/guest_type.rs:69:24
+    |
+ 64 |   macro_rules! integer_primitives {
+...
+ 69 |               #[cfg_attr(flux, flux::sig(fn() -> u32[Self::size_of()]))]
+    |                          ^^^^
+...
+143 | / integer_primitives! {
+144 | |     // signed
+145 | |     [i8, AtomicI8], [i16, AtomicI16], [i32, AtomicI32], [i64, AtomicI64],
+...   |
+148 | | }
+    | |_- in this macro invocation
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/guest_type.rs:72:24
+    |
+ 64 |   macro_rules! integer_primitives {
+...
+ 72 |               #[cfg_attr(flux, flux::sig(fn() -> usize[Self::align_of()]))]
+    |                          ^^^^
+...
+143 | / integer_primitives! {
+144 | |     // signed
+145 | |     [i8, AtomicI8], [i16, AtomicI16], [i32, AtomicI32], [i64, AtomicI64],
+...   |
+148 | | }
+    | |_- in this macro invocation
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:45:16
+   |
+45 |     #[cfg_attr(flux, flux::variant((&mut [u8][@n]) -> GuestMemory[n, 0]))]
+   |                ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:47:16
+   |
+47 |     #[cfg_attr(flux, flux::variant((&[UnsafeCell<u8>][@n]) -> GuestMemory[n, 1]))]
+   |                ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:53:16
+   |
+53 |     #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges) -> GuestMemory[0, 2]))]
+   |                ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:140:16
+    |
+140 |     #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&[u8]{n: m.kind == 0 => n <= m.slice_len}>{pre...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:164:16
+    |
+164 |     #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&mut [u8]{n: m.kind == 0 => n <= m.slice_l...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:317:16
+    |
+317 |     #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, len: u32) -> Result<Range<usize>{r: r.start == offset && r.start <...
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:401:16
+    |
+401 |     #[cfg_attr(flux, flux::field(T::Pointer[pointer]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:411:16
+    |
+411 |     #[cfg_attr(flux, flux::sig(fn(T::Pointer[@p]) -> GuestPtr<T>[GuestPtr { pointer: p }]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:420:16
+    |
+420 |     #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p]) -> T::Pointer[p.pointer]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:431:16
+    |
+431 |     #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p]) -> GuestPtr<U>[GuestPtr { pointer: p.pointer }]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:461:16
+    |
+461 |     #[cfg_attr(flux, flux::sig(fn(&GuestPtr<T>[@p], elems: u32) -> GuestPtr<[T]>[GuestPtr { pointer: (p.pointer, elems) }]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:475:16
+    |
+475 |     #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> u32[p.pointer.0]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:481:16
+    |
+481 |     #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> u32[p.pointer.1]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/lib.rs:500:16
+    |
+500 |     #[cfg_attr(flux, flux::sig(fn(&GuestPtr<[T]>[@p]) -> GuestPtr<T>[GuestPtr { pointer: p.pointer.0 }]))]
+    |                ^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W unstable-features`
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: crates/flux-refineck/src/ghost_statements/fold_unfold.rs:567:26: implicit downcast of non-struct: `Alias (Projection, Pointee::Pointer, <[T]>)`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/wiggle/src/fd_write_m2_copy.rs:6:5
+   |
+ 6 | /     pub fn to_vec<T>(&self, ptr: GuestPtr<[T]>) -> Result<Vec<T>, GuestError>
+ 7 | |     where
+ 8 | |         T: GuestTypeTransparent + Copy,
+...  |
+27 | |         Ok(host)
+28 | |     }
+   | |_____^
+
+
+thread 'rustc' (7965) panicked at crates/flux-refineck/src/ghost_statements/fold_unfold.rs:567:26:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Error: process exited unsuccessfully: exit status: 101
+warning: `wiggle` (lib) generated 23 warnings
+error: could not compile `wiggle` (lib); 23 warnings emitted
+
+Caused by:
+  process didn't exit successfully: `/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m2-copy/rustc-wrapper /home/runner/.rustup/toolchains/nightly-2026-10-22-x86_64-unknown-linux-gnu/bin/rustc --crate-name wiggle --edition=2024 crates/wiggle/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -Z embed-metadata=no -C embed-bitcode=no '--allow=clippy::all' '--warn=clippy::useless_conversion' --warn=unused_macro_rules --warn=unused_lifetimes --warn=unused_import_braces --warn=unused_extern_crates --warn=unstable_features '--warn=clippy::unnecessary_to_owned' '--warn=clippy::unnecessary_mut_passed' '--warn=clippy::unnecessary_fallible_conversions' '--warn=clippy::unnecessary_cast' '--warn=clippy::uninlined_format_args' --warn=unexpected_cfgs --warn=trivial_numeric_casts '--warn=clippy::redundant_field_names' '--warn=clippy::multiple_bound_locations' '--warn=clippy::map_clone' '--warn=clippy::manual_strip' '--warn=clippy::from_over_into' '--warn=clippy::extra_unused_type_parameters' '--warn=clippy::clone_on_copy' '--warn=clippy::allow_attributes_without_reason' --check-cfg 'cfg(pulley_tail_calls)' --check-cfg 'cfg(pulley_assume_llvm_makes_tail_calls)' --check-cfg 'cfg(pulley_disable_interp_simd)' --check-cfg 'cfg(arc_try_new)' --check-cfg 'cfg(fuzzing)' --check-cfg 'cfg(gc_zeal)' --cfg 'feature="wasmtime"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "tracing_log", "wasmtime", "wasmtime_async", "wiggle_metadata", "witx"))' -C metadata=71a2f325d4b833d5 -C extra-filename=-caffd3ef91c1e7a5 --out-dir /home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wiggle/caffd3ef91c1e7a5/out --target x86_64-unknown-linux-gnu -C strip=debuginfo -L dependency=/home/runner/work/wasmtime/wasmtime/target/debug/build/pulley-macros/d0b01c4c4482bc06/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/debug/build/serde_derive/bb2e7df42373afa9/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/debug/build/thiserror-impl/dcf48096b8301712/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/debug/build/wasmtime-internal-versioned-export-macros/6f92d6df3a727079/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/anyhow/087aadf730990133/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/bitflags/b2a7668941465f86/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/bumpalo/91cc905e2b33ade5/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/cobs/2e1f265a8f0cb4a5/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/cranelift-bforest/9078c4a174cf3472/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/cranelift-bitset/d6ef199c6824c6c7/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/cranelift-entity/367a27f42eec6bad/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/equivalent/754614b07b1e9d49/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/foldhash/463df3926e6c36ad/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/hashbrown/be19749e1893518c/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/indexmap/78a0d852663206a5/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/libc/a3eac6c903e9b149/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/libm/d16777573de957ab/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/linux-raw-sys/839eb819e54f793e/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/log/139a7a71597ea2e4/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/memchr/0a81713a42a2349e/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/memfd/4f478c538e020b14/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/object/2e3fe0876dc39fb9/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/once_cell/96e8377e7cac4d0f/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/pin-project-lite/3285569605dd23ec/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/postcard/52fd02321b527b59/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/pulley-interpreter/8a4281b54bb95ce5/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/rustix/0592a4c90c8379a4/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/serde/f47081586f7eaa43/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/serde_core/a6a3225946b9d4af/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/smallvec/2daf7bfef2dc2da5/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/target-lexicon/564ee8284386e256/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/thiserror/98c3904c7c114508/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/tracing-core/0c38650e377994c1/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmparser/c16da35759767fd2/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmtime-environ/f4446b7740a7882b/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmtime-internal-core/a6c7c04bde4d20fa/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmtime-internal-jit-icache-coherence/e1ab63250733c1ee/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmtime-internal-unwinder/772565bd05a1988d/out -L dependency=/home/runner/work/wasmtime/wasmtime/target/debug/build/wiggle/caffd3ef91c1e7a5/out --extern bitflags=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/bitflags/b2a7668941465f86/out/libbitflags-b2a7668941465f86.rmeta --extern thiserror=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/thiserror/98c3904c7c114508/out/libthiserror-98c3904c7c114508.rmeta --extern tracing=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/tracing/1271ebddef826824/out/libtracing-1271ebddef826824.rmeta --extern wasmtime=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmtime/2816a768dbbe850f/out/libwasmtime-2816a768dbbe850f.rmeta --extern wasmtime_environ=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmtime-environ/f4446b7740a7882b/out/libwasmtime_environ-f4446b7740a7882b.rmeta --extern wiggle_macro=/home/runner/work/wasmtime/wasmtime/target/debug/build/wiggle-macro/df78828b733d0e90/out/libwiggle_macro-df78828b733d0e90.so --cfg fd_write_m2_copy_positive_flux --force-warn=unused_crate_dependencies -L native=/home/runner/work/wasmtime/wasmtime/target/x86_64-unknown-linux-gnu/debug/build/wasmtime/9ac9dcd4b185061d/out` (exit status: 1)

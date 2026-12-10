@@ -8,7 +8,7 @@ import platform
 import shutil
 import subprocess
 
-from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, classify, run, save, sha
+from m1_probe import FLAGS, HERE, ROOT, SUMMARY, TARGET, classify, run, save, sha
 
 OUTPUT = ROOT / "artifacts/fd-write/m2-copy"
 START = "    /// Copies the data in the guest region into a [`Vec`].\n"
@@ -80,10 +80,11 @@ def main():
                     FD_WRITE_M1_COMPILER_CWD=str(compiler_cwd),
                     FD_WRITE_M1_SELECTORS=json.dumps(["glob:" + str(included.relative_to(compiler_cwd))]))
 
-    def attempt(name):
+    def attempt(name, expected=1):
         output = OUTPUT / name
         output.mkdir(exist_ok=True)
-        case = {"name": name, "source_sha256": sha(included.read_bytes()), "runs": []}
+        case = {"name": name, "source_sha256": sha(included.read_bytes()),
+                "expected_checked": expected, "runs": []}
         report["cases"].append(case)
         for mode in ("ordinary", "flux"):
             env = dict(base_env, FD_WRITE_M1_MODE=mode, FD_WRITE_M1_CASE_OUTPUT=str(output))
@@ -94,18 +95,52 @@ def main():
             if mode == "ordinary" and code:
                 raise RuntimeError(name + ": ordinary Rust compilation failed")
             if mode == "flux":
-                case["status"] = classify(code, log, 1)
+                case["status"] = classify(code, log, expected)
                 case["summaries"] = SUMMARY.findall(log)
                 print(name + ": " + case["status"], flush=True)
                 print("\n".join(line for line in log.splitlines()
                                 if line.lstrip().startswith(("error", "summary."))), flush=True)
                 record()
-                if CRASH.search(log):
-                    raise RuntimeError(name + ": Flux crashed")
         return case, log
 
     try:
         positive, _ = attempt("positive")
+        if positive["status"] == "checker-crash":
+            before = "let guest = self.validate_size_align::<T>(ptr.pointer.0, ptr.pointer.1)?;"
+            if text.count(before) != 1:
+                raise RuntimeError("Tuple projection anchor changed")
+            transformed = text.replace(
+                before,
+                "let (offset, len) = ptr.fd_write_slice_parts();\n"
+                "        let guest = self.validate_size_align::<T>(offset, len)?;",
+                1,
+            ) + (
+                "\nimpl<T> GuestPtr<[T]> {\n"
+                "    fn fd_write_slice_parts(self) -> (u32, u32) {\n"
+                "        self.pointer\n"
+                "    }\n"
+                "}\n"
+            )
+            included.write_text(transformed)
+            try:
+                snapshot, _ = attempt("slice-parts-snapshot", expected=2)
+                if snapshot["status"] == "positive-checked-mutations-required":
+                    before = "host.set_len(guest.len());"
+                    if transformed.count(before) != 1:
+                        raise RuntimeError("Snapshot set_len mutation anchor changed")
+                    included.write_text(transformed.replace(before, "host.set_len(usize::MAX);", 1))
+                    negative, log = attempt("snapshot-oversized-set-len", expected=2)
+                    if (negative["status"] == "open-refinement-obligation"
+                            and "a precondition cannot be proved" in log
+                            and "host.set_len(usize::MAX)" in log):
+                        report["snapshot_control"] = "oversized set_len rejected"
+                    else:
+                        report["snapshot_control"] = "open-" + negative["status"]
+                else:
+                    report["snapshot_control"] = "not attempted: snapshot positive did not pass"
+            finally:
+                included.write_text(text)
+            raise RuntimeError("Original to_vec Flux crash; transformed snapshot is diagnostic only")
         if positive["status"] == "positive-checked-mutations-required":
             before = "host.set_len(guest.len());"
             if text.count(before) != 1:

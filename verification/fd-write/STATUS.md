@@ -9,6 +9,19 @@ mutation tests whether stock Flux rejects that specific capacity violation.
 Neither outcome establishes source validity, copy effects, initialization,
 allocation identity or M2.
 
+[Run 48602436195](https://github.com/sji005/wasmtime/actions/runs/48602436195)
+compiled the original-text copy as Rust. Flux crashed in
+`fold_unfold.rs:567` on an implicit downcast of the abstract
+`<[T] as Pointee>::Pointer` projection. No positive checked-body summary or
+mutation was produced. Four integration tests passed. This is a checker
+limitation, not a rejected unsafe program or copy proof; M2 remains open.
+Full digest-verified [evidence](evidence/run-48602436195/) is retained.
+The next runner-only case replaces tuple field projections with a selected,
+untrusted `slice_parts` helper in the snapshot. It first repeats the original
+case, retains its crash as a failing gate, and labels the transformed case
+separately. The helper and transformed body must both check before the
+oversized `set_len` control is attempted; neither can prove the original body.
+
 ## Guest range validator diagnostic
 
 The next runner-only full Wiggle snapshot selects the original-text

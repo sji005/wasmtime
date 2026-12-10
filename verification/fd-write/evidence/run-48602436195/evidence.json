@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48602436195",
+  "source_revision": "b1d6d2eefdd805ceb081ad1f0741c5a876afbb5b",
+  "environment": "original-text to_vec compiled, but Flux crashed on the associated pointer projection; no mutation ran",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16430249180,
+      "sha256": "f7e7e840d6f1063c01e72ad47fcbbd8d5749bbcf4c5c695e8f67f039511855e6"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16431278422,
+      "sha256": "78e96f8a1d3fe4a6f98a427e7466b8ee40b0d32be5f60f6f7bcfb7d18b8e5e00"
+    }
+  ]
+}

@@ -122,7 +122,8 @@
       "sink": "ptr::copy and Vec::set_len",
       "trust": "T-VEC,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48602436195: original-text to_vec compiled as Rust, but Flux crashed on the associated Pointee::Pointer projection before a positive summary; no mutation ran. Source validity, copy, initialization and M2 remain open"
     },
     {
       "id": "W10",
