@@ -1,7 +1,8 @@
 # Proposed production workaround for payload pointer identity
 
-**Unapplied; awaiting user review. No Flux compiler, standard specification,
-proof flag, trust boundary or production file has been changed.**
+**The user approved this exact production patch and it is now applied.
+Verification is pending. Flux, standard specifications, proof flags and trust
+boundaries remain unchanged.**
 
 The complete proposed change is
 [POINTER_IDENTITY_PRODUCTION_REVIEW.patch](POINTER_IDENTITY_PRODUCTION_REVIEW.patch).
@@ -119,7 +120,7 @@ their contracts must establish that ReadBuffer contains the actual selected
 descriptor values. Those metadata, typed-copy, async and final-store obligations
 remain open. No constructor is trusted to manufacture that connection.
 
-## Validation and approval boundary
+## Validation and approval history
 
 Completed without applying to production:
 
@@ -129,8 +130,9 @@ Completed without applying to production:
 - Production source hashes match the originals recorded in the JSON receipt;
   git diff -- crates is empty. The Flux source checkout remains clean/pinned.
 
-Not yet performed: full Rust builds, behavioral regressions or Flux checking
-of this proposal. The existing baseline result does not establish this draft.
+At the time of approval, full Rust builds, behavioral regressions and Flux
+checking had not been performed. The existing baseline result does not
+establish the refactor. Follow STATUS.md for the new validation results.
 
 After user approval, register the exact cumulative Wiggle runtime refactor and
 new P1 refactor in runtime_changes.json, and register each new Flux attribute

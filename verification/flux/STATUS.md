@@ -1,6 +1,28 @@
 # Execution checkpoint
 
-## Production pointer-identity proposal prepared, unapplied
+## Approved scalar-payload production refactor applied; validation pending
+
+The user approved POINTER_IDENTITY_PRODUCTION_REVIEW.patch and instructed
+stopping to explain any verification failure before further implementation
+changes. The exact reviewed patch is applied to Wiggle lib.rs and WASI p1.rs.
+No Flux compiler, standard specification, proof flag or trust change was made.
+
+ReadBuffer now carries the selected payload's concrete offset/count through
+fd_read. New scalar-input accessor/copy helpers contain the original memory
+operations; old APIs delegate. The metadata reader/iterator, typed-copy,
+async and generated result-store obligations remain open. These are proposed
+proof boundaries, not completed proofs.
+
+The source guard reconstructs both production files from frozen originals,
+exact approved runtime replacements and registered attributes: 31 frozen
+inputs, 59 attributes, two cumulative runtime-change records. Existing frozen
+hashes and the reviewed patch digest are unchanged. New checks select the
+actual production ReadBuffer methods and four accessor/range/helper bodies;
+mutations target the relocated validator and exact scalar length contract.
+Runtime tests cover explicit-helper empty/error behavior and existing generated
+P1 direct/worker/metadata/alias paths. Any positive failure stops dependent work.
+
+## Earlier proposal checkpoint, before approval
 
 The user requested an explanation and a production-code workaround before
 application. POINTER_IDENTITY_PRODUCTION_REVIEW.md explains the stock-Flux

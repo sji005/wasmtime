@@ -1,5 +1,11 @@
 {
-  "status": "proposed, unapplied; not a Flux proof",
+  "status": "user approved; exact reviewed production patch applied; verification pending",
+  "application": {
+    "approved": true,
+    "patch_applied_without_implementation_changes": true,
+    "compiler_unchanged": true,
+    "source_guard": "passed: 31 frozen inputs, 59 attributes, 2 cumulative runtime-change records"
+  },
   "validation": {
     "git_apply_check": "passed",
     "draft_rust_syntax": "parsed by installed Rustfmt with edition 2024; not a type check",

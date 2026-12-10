@@ -3,9 +3,16 @@
 This is the reading map for `flux/fd-read-memory-isolation`, based on Wasmtime
 `7c83a428028b44e1a73b40aa6a912d6700983624`. The initial theorem targets Linux
 x86-64, Preview 1 with Preview 2 dependencies, and unshared guest memory.
-The complete hostcall theorem is open. This map groups all 33 inspected edges
+The complete hostcall theorem is open. This map groups all 34 inspected edges
 in [coverage.json](coverage.json); it is an inspection inventory, not a proof
 that the graph is complete. Source hashes are in [sources.json](sources.json).
+
+The user-approved scalar-payload refactor is now applied exactly as reviewed.
+ReadBuffer (E34) carries concrete payload offset/count through fd_read, and
+Wiggle's new scalar helpers hold the original validation/copy operations.
+Two cumulative runtime changes and 59 Flux attributes are registered.
+Production verification and behavioral regressions are pending; earlier
+production bounds results describe the pre-refactor checkpoint.
 
 All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
@@ -69,13 +76,14 @@ guest fd, iovecs pointer/count, nread pointer
 | 9. Typed reads and alignment — E09, E13 | [guest_type.rs](../../crates/wiggle/src/guest_type.rs), [lib.rs](../../crates/wiggle/src/lib.rs), `validate_size_align` / `align_cells` | Validate the full byte range, split/cast cells with correct layout/alignment, prove a scalar exists before indexing, then use relaxed atomic loads and little-endian conversion. This path reads metadata. | Historical original integer layout proofs used modified Flux and must be re-established with stock Flux. Isolated layout/bounds controls do not prove the production macros. Typed conversions, atomic casts and access footprints remain open. Shared concurrency is excluded. |
 | 10. Common byte-range validator — E10, E11 | [lib.rs](../../crates/wiggle/src/lib.rs), `validate_range` | Multiply guest count by guest element width with overflow protection; retain offset, ordering, exact byte count and endpoint within memory. Distinguish slice-backed length from MemoryRanges length. | Original Wasmtime-enabled validator now checks the endpoint against the selected extent: one body, seven constraints. Existing slice-backed shifted-offset, removed-guard and halved-width controls still pass. No-std configuration; full typed-access composition remains open. |
 | 11. Host descriptor and bookkeeping — E28 | [p1.rs](../../crates/wasi/src/p1.rs), `transact`, descriptor access and `fd_read` | After metadata selection, initialize/look up host descriptors and dispatch File/Stdin/Badf. Host-only dependencies require no-guest-effect accounting. File-position overflow may occur after payload writes. | Source ordering inspected and concrete errors tested. No wholesale descriptor wrapper is trusted; error/effect composition remains open. Filesystem authority is outside this memory theorem. |
-| 12. Mutable payload acquisition — E14, E15 | [lib.rs](../../crates/wiggle/src/lib.rs), `as_slice_mut`; [p1.rs](../../crates/wasi/src/p1.rs) | Validate the selected payload, then return direct mutable bytes for unshared memory; the Ranges branch expects prior validation to guarantee constructor success. | The user-approved concrete tuple accessor is applied. The actual production crate root checked three Wiggle bodies with 12 constraints, including expect; skipped-validation and extra-byte controls were rejected. Exact GuestPtr tuple/count identity remains open at L10–L11. The helper has its default tuple contract and is not trusted. No-std bounds proof, not a whole-hostcall effect theorem. |
+| 12. Mutable payload acquisition — E14, E15 | [lib.rs](../../crates/wiggle/src/lib.rs), `as_slice_mut_at`; [p1.rs](../../crates/wasi/src/p1.rs) | Pass explicit selected offset/count, run the original validator and memory match, and require exact returned length. The legacy pointer API delegates. | Approved scalar refactor applied; its four-body accessor/range/helper check and mutations are pending. Earlier three-body / 12-constraint bounds evidence applies to pre-refactor production. Whole GuestPtr identity and full-std integration remain open. |
 | 13. Direct file read and external boundary — E16, E17 | [unix.rs](../../crates/wasi/src/filesystem/unix.rs), `read_at_cursor_unspecified`; [file specs](file_read_specs.rs) | Forward exactly the supplied mutable slice to `FileExt::read_at`; successful count must fit that slice. External writes must stay in the slice on success and error and preserve unrelated allocations. | Earlier full-WASI adapter result used a modified compiler and is invalid. Recheck with the unmodified compiler. OS confinement/framing remains T-FILE; caller/effect composition is open. |
 | 14. Worker ownership and task machinery — E18, E19, E20 | [p1.rs](../../crates/wasi/src/p1.rs), [filesystem.rs](../../crates/wasi/src/filesystem.rs), [runtime.rs](../../crates/wasi/src/runtime.rs), [scheduling boundary](SCHEDULING.md) | Drop the temporary guest slice, allocate initialized owned Vec, capture host buffer/position, read and truncate, then return the Vec. A cancelled task may finish its host read; it must not retain a borrowed guest pointer. | Synchronous transformed worker's returned-length contract checked with T-FILE/T-VEC. Scheduling and faithful result forwarding are T-TASK. Original callback, captures and async-to-copy composition remain open; L06. |
-| 15. Subrange and copy-back — E21, E22 | [lib.rs](../../crates/wiggle/src/lib.rs), `GuestPtr::get_range`, `GuestMemory::copy_from_slice` | Establish returned count <= original payload count, checked u32 conversion, zero-start subrange success, equal source/destination lengths, complete destination bounds and valid raw copy capacities. Empty copy returns before validating its unused destination. | Source-level zero-start argument recorded in MEMORY_RANGES.md. Original subrange, source/destination pointer facts and raw copy composition remain open. Exact-success facts are needed for unwrap; partial offset facts alone cannot close this. |
+| 15. Subrange and copy-back — E21, E22 | ReadBuffer::prefix in [p1.rs](../../crates/wasi/src/p1.rs), copy_from_slice_at in [lib.rs](../../crates/wiggle/src/lib.rs) | Establish count <= selected count, checked u32 conversion, unchanged base, equal lengths and complete typed copy bounds. Empty copy still returns before unused-destination validation. | Approved prefix/scalar-helper refactor applied. Prefix proof and mutations pending; typed validation, pointer capacities and async caller composition remain open. |
 | 16. Stdin and owned stream bytes — E23, E24 | [p1.rs](../../crates/wasi/src/p1.rs), `BlockingMode::read`; [impls.rs](../../crates/wasi-io/src/impls.rs) | Receive owned bytes from the stream boundary, explicitly reject a response longer than the iovec, then subrange/copy back. Account for closed/empty/error outcomes. The stream receives no guest pointer. | T-STREAM covers owned result validity and declared embedder effects. Debug assertions alone give no release guarantee. Original length guard, await and copy remain open. |
 | 17. Generated result write and scalar store — E25, E26, E12 | [funcs.rs](../../crates/wiggle/generate/src/funcs.rs), [guest_type.rs](../../crates/wiggle/src/guest_type.rs), `validate_size_align_mut` in [lib.rs](../../crates/wiggle/src/lib.rs) | Only successful fd_read writes `Size=u32` through the separate guest output pointer. Validate all four bytes and alignment, derive the typed cell, then perform the relaxed atomic store. Invalid output can trap after payload effects. | Expansion and execution boundaries inspected/tested. Production generated store, typed write path and complete error/alias composition remain open. |
 | 18. Shared-memory alternative — E27 | [wasmtime.rs](../../crates/wiggle/generate/src/wasmtime.rs), shared branches in [lib.rs](../../crates/wiggle/src/lib.rs) | Linker uses SharedMemory data and different cell/copy paths. Bounds, atomics and concurrent mutation require a separate argument. | Reachable but explicitly excluded from the initial theorem. Windows and 32-bit targets are also excluded. |
+| 19. Concrete selected payload — E34 | ReadBuffer, first_non_empty_iovec_parts in [p1.rs](../../crates/wasi/src/p1.rs) | Store actual selected scalar offset/count in named fields; keep them through direct, worker and stdin branches. Preserve selector/fuel order and legacy fd_pread result conversion. | Approved code applied. Actual constructor/len/prefix checks and five mutations pending; metadata-to-field identity and whole-caller proof remain open. No new trusted descriptor constructor. |
 
 ## Error order, aliasing and lifetime obligations
 
@@ -113,12 +121,11 @@ a runtime defect or an unsupported compiler feature.
 
 ## Continuation rule agreed December 9, 2026
 
-An unapplied production proposal for L10–L11 is now recorded in
+The approved, applied production workaround for L10–L11 is recorded in
 [POINTER_IDENTITY_PRODUCTION_REVIEW.md](POINTER_IDENTITY_PRODUCTION_REVIEW.md).
 It inventories the selected-payload descriptor, selector, direct accessor,
-typed copy-back and legacy API boundaries. Only the proposal's applicability
-and Rust syntax have been checked. Production sources, compiler and current
-proof claims are unchanged; application and full validation await user review.
+typed copy-back and legacy API boundaries. Full verification is pending.
+Flux, proof restrictions and accepted trust remain unchanged.
 
 The user explicitly reaffirmed: **never change the Flux compiler**, including
 isolated candidates. The later tuple compiler experiment was reverted; its

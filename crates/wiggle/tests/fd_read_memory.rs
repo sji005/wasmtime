@@ -7,6 +7,38 @@ use wiggle::{GuestError, GuestMemory, GuestPtr, GuestType};
 struct Aligned([u8; 32]);
 
 #[test]
+fn explicit_offset_helpers_preserve_empty_ranges_and_error_order() {
+    let mut bytes = Aligned([0xa5; 32]);
+    let mut memory = GuestMemory::Unshared(&mut bytes.0);
+    assert_eq!(memory.as_slice_mut_at(32, 0).unwrap().unwrap().len(), 0);
+    assert!(memory.as_slice_mut_at(33, 0).is_err());
+    assert!(memory.as_slice_mut_at(u32::MAX, u32::MAX).is_err());
+
+    // Empty copies still skip validating an unused destination.
+    memory.copy_from_slice_at::<u8>(&[], u32::MAX, 0).unwrap();
+    // Length mismatch still precedes destination validation.
+    assert!(matches!(
+        memory.copy_from_slice_at::<u8>(&[], u32::MAX, 1),
+        Err(GuestError::SliceLengthsDiffer)
+    ));
+    assert!(matches!(
+        memory.copy_from_slice_at(&[1u32], 1, 1),
+        Err(GuestError::PtrNotAligned(..))
+    ));
+    memory.copy_from_slice_at(&[0x11u8, 0x22], 30, 2).unwrap();
+    drop(memory);
+    assert_eq!(&bytes.0[..30], &[0xa5; 30]);
+    assert_eq!(&bytes.0[30..], &[0x11, 0x22]);
+
+    let shared: [_; 32] = std::array::from_fn(|_| std::cell::UnsafeCell::new(0u8));
+    let mut memory = GuestMemory::Shared(&shared);
+    assert!(memory.as_slice_mut_at(0, 32).unwrap().is_none());
+    assert!(memory.as_slice_mut_at(32, 0).unwrap().is_none());
+    assert!(memory.as_slice_mut_at(33, 0).is_err());
+    memory.copy_from_slice_at::<u8>(&[], u32::MAX, 0).unwrap();
+}
+
+#[test]
 fn original_unshared_range_and_copy_boundaries() {
     for start in 0..=40u32 {
         for count in 0..=40u32 {

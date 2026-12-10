@@ -16,8 +16,9 @@ from check_vm_allocation import selectors as vm_selectors
 
 def mutation_controls(env, features, configuration, output, original, report):
     cases = [
-        ("extra-byte", "    pub fn as_slice_mut(", "&mut slice[range]", "&mut slice[range.start..range.end + 1]"),
-        ("skipped-validation", "    pub fn as_slice_mut(", "let range = self.validate_range::<u8>(offset, len)?;", "let range = offset as usize..offset as usize + len as usize;"),
+        ("extra-byte", "    pub fn as_slice_mut_at(", "&mut slice[range]", "&mut slice[range.start..range.end + 1]"),
+        ("skipped-validation", "    pub fn as_slice_mut_at(", "let range = self.validate_range::<u8>(offset, len)?;", "let range = offset as usize..offset as usize + len as usize;"),
+        ("wrong-exact-length", "    pub fn as_slice_mut_at(", "&mut slice[range]", "&mut slice[range.start..range.start]"),
     ]
     report["mutations"] = []
     for name, anchor, before, after in cases:
@@ -86,7 +87,7 @@ def main():
     env = dict(os.environ, CARGO_INCREMENTAL="0", CARGO_TERM_COLOR="never",
                RUSTUP_TOOLCHAIN="nightly-2026-10-22", RUSTC_WORKSPACE_WRAPPER=str(wrapper),
                FD_READ_PROBE_CRATE="wiggle",
-               FD_READ_PROBE_SELECTOR="def:as_slice_mut\ndef:slice_parts\ndef:validate_range",
+               FD_READ_PROBE_SELECTOR="def:as_slice_mut\ndef:as_slice_mut_at\ndef:slice_parts\ndef:validate_range",
                FD_READ_PROBE_OUTPUT=str(output))
     env.pop("FLUX_DRIVER", None)
     env.pop("FLUX_COMPAT_RECEIPT", None)
@@ -97,9 +98,9 @@ def main():
         "scope": f"Approved production Wiggle accessor ({configuration}); four selected Wasmtime forwarding bodies rechecked when enabled, other dependency bodies unverified",
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "production_sha256_lf": hashlib.sha256(production.encode()).hexdigest(),
-        "runtime_change": "byte-pointer-tuple-accessor",
+        "runtime_change": "scalar-payload-and-existing-tuple-accessor",
         "helper_contract": "Rust-valid concrete tuple returned; checked with its default tuple contract, not trusted; exact GuestPtr identity remains open",
-        "accessor_contract": "existing bounds/result contract; exact requested count and whole GuestPtr identity remain open",
+        "accessor_contract": "as_slice_mut_at exact supplied count and selected extent; legacy as_slice_mut retains bounds/result contract and open whole-GuestPtr identity",
         "identity_probe": "check_pointer_identity.py records the unsupported whole-tuple index separately; a successful bounds proof is not an exact identity proof",
         "status": "open", "runs": [],
     }
@@ -126,7 +127,7 @@ def main():
             if result.returncode:
                 report["status"] = f"{mode}-failed"
                 return 1
-        if not re.search(r"\b3 checked; \d+ trusted; 0 ignored\.", log):
+        if not re.search(r"\b4 checked; \d+ trusted; 0 ignored\.", log):
             report["status"] = "unexpected-proof-coverage"
             return 1
         if args.with_wasmtime:

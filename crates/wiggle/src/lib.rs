@@ -163,6 +163,17 @@ impl<'a> GuestMemory<'a> {
     #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&mut [u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]
     pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {
         let (offset, len) = ptr.slice_parts();
+        self.as_slice_mut_at(offset, len)
+    }
+
+    /// Like [`GuestMemory::as_slice_mut`], with an explicit byte offset and length.
+    /// Validation, including for shared and empty ranges, is unchanged.
+    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]
+    pub fn as_slice_mut_at(
+        &mut self,
+        offset: u32,
+        len: u32,
+    ) -> Result<Option<&mut [u8]>, GuestError> {
         let range = self.validate_range::<u8>(offset, len)?;
         match self {
             GuestMemory::Unshared(slice) => Ok(Some(&mut slice[range])),
@@ -218,14 +229,29 @@ impl<'a> GuestMemory<'a> {
     where
         T: GuestTypeTransparent + Copy,
     {
-        if usize::try_from(ptr.len())? != slice.len() {
+        let (offset, len) = ptr.pointer;
+        self.copy_from_slice_at(slice, offset, len)
+    }
+
+    /// Like [`GuestMemory::copy_from_slice`], with an explicit offset and count.
+    /// `len` counts elements of `T`, matching the existing pointer API.
+    pub fn copy_from_slice_at<T>(
+        &mut self,
+        slice: &[T],
+        offset: u32,
+        len: u32,
+    ) -> Result<(), GuestError>
+    where
+        T: GuestTypeTransparent + Copy,
+    {
+        if usize::try_from(len)? != slice.len() {
             return Err(GuestError::SliceLengthsDiffer);
         }
         if slice.is_empty() {
             return Ok(());
         }
 
-        let guest = self.validate_size_align_mut::<T>(ptr.pointer.0, ptr.pointer.1)?;
+        let guest = self.validate_size_align_mut::<T>(offset, len)?;
 
         // SAFETY: in the shared memory case, we copy and accept that
         // the guest data may be concurrently modified. TODO: audit that

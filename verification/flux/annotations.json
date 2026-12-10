@@ -69,6 +69,10 @@
     {
       "anchor": "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n",
       "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>) -> Result<Option<&mut [u8]{n: m.kind == 0 => n <= m.slice_len}>{present: m.kind != 2 => present == (m.kind == 0)}, GuestError>))]\n"
+    },
+    {
+      "anchor": "    pub fn as_slice_mut_at(\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]\n"
     }
   ],
   "crates/wiggle/src/guest_type.rs": [
@@ -241,6 +245,32 @@
     {
       "anchor": "#![deny(missing_docs)]\n",
       "annotation": "#![cfg_attr(flux, flux::defs {\n    fn fd_read_vm_allocation(epoch: int, instance: int, index: int) -> runtime::vm::VMMemoryDefinition;\n})]\n"
+    }
+  ],
+  "crates/wasi/src/p1.rs": [
+    {
+      "anchor": "struct ReadBuffer {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(offset: int, len: int))]\n"
+    },
+    {
+      "anchor": "    offset: u32,\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(u32[offset]))]\n"
+    },
+    {
+      "anchor": "    len: u32,\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(u32[len]))]\n"
+    },
+    {
+      "anchor": "    fn new(offset: u32, len: u32) -> Self {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(offset: u32, len: u32) -> ReadBuffer[offset, len]))]\n"
+    },
+    {
+      "anchor": "    fn len(&self) -> u32 {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&ReadBuffer[@p]) -> u32[p.len]))]\n"
+    },
+    {
+      "anchor": "    fn prefix(&self, len: u32) -> Option<Self> {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&ReadBuffer[@p], len: u32) -> Option<ReadBuffer[p.offset, len]>{present: present == (len <= p.len)}))]\n"
     }
   ]
 }

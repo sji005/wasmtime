@@ -186,20 +186,20 @@
     },
     {
       "id": "E14",
-      "edge": "fd_read file dispatch -> as_slice_mut",
+      "edge": "fd_read file dispatch -> as_slice_mut_at",
       "configuration": "Linux x86-64, p1+p2, unshared",
       "source": "crates/wasi/src/p1.rs",
       "effect": "payload buffer selection",
       "origin": "selected first nonempty iov or (0,0)",
-      "offset_count": "iov offset and iov.len()",
-      "original_check": "as_slice_mut evaluated even when worker branch is chosen",
+      "offset_count": "ReadBuffer.offset and ReadBuffer.len scalar fields",
+      "original_check": "scalar accessor evaluated even when worker branch is chosen",
       "sink": "direct slice or dropped temporary slice",
       "status": "open",
       "trust": "caller proof open; descriptor rejection occurs after metadata reads"
     },
     {
       "id": "E15",
-      "edge": "as_slice_mut -> Unshared/Ranges mutable bytes",
+      "edge": "as_slice_mut_at -> Unshared/Ranges mutable bytes",
       "configuration": "Linux x86-64, p1+p2, unshared",
       "source": "crates/wiggle/src/lib.rs",
       "effect": "payload slice",
@@ -209,7 +209,7 @@
       "sink": "file adapter buffer",
       "status": "open",
       "trust": "T-LINMEM; T-CORE; original validation body open",
-      "open_failure": "Original body reached. The caller, logical memory range and returned slice refinement obligations remain open."
+      "open_failure": "Approved scalar-input helper has exact-count contract; its production verification and caller composition are pending"
     },
     {
       "id": "E16",
@@ -219,11 +219,11 @@
       "effect": "payload write through file primitive",
       "origin": "same guest mutable slice",
       "offset_count": "supplied buf length; successful bytes_read <= buf.len",
-      "original_check": "as_blocking_file and as_slice_mut pair dispatch",
+      "original_check": "as_blocking_file and as_slice_mut_at pair dispatch",
       "sink": "sys::read_at_cursor_unspecified",
       "status": "open",
       "trust": "T-FILE; late position overflow can follow confined writes",
-      "open_failure": "Original adapter count checked. The caller and the confined buffer construction remain open."
+      "open_failure": "Historical modified-Flux adapter proof invalid. Recheck adapter and compose selected scalar buffer with caller."
     },
     {
       "id": "E17",
@@ -237,7 +237,7 @@
       "sink": "std::os::unix::fs::FileExt::read_at",
       "status": "open",
       "trust": "T-FILE external primitive. Confinement and framing remain external assumptions.",
-      "experiment": "Original adapter success-count contract checked in the full WASI crate. Wrong-count body mutation rejected. Heap effects and caller composition remain open.",
+      "experiment": "Historical modified-Flux adapter result is invalid. Original adapter requires unmodified-Flux verification.",
       "inspection_evidence": "evidence/run-44249865966/adapter-original.json"
     },
     {
@@ -282,31 +282,31 @@
     },
     {
       "id": "E21",
-      "edge": "worker/stdin -> get_range(0..returned_len)",
+      "edge": "worker/stdin -> ReadBuffer::prefix(returned_len)",
       "configuration": "Linux x86-64, p1+p2, unshared",
-      "source": "crates/wiggle/src/lib.rs",
+      "source": "crates/wasi/src/p1.rs",
       "effect": "copy-back offset/count arithmetic",
       "origin": "original selected iov",
-      "offset_count": "0..u32::try_from(buf.len())",
-      "original_check": "end >= start and both <= original len; add(0)",
-      "sink": "GuestPtr<[u8]> copy destination",
+      "offset_count": "u32::try_from(buf.len()); preserve selected offset and replace count",
+      "original_check": "count <= ReadBuffer.len; zero-start prefix keeps base unchanged",
+      "sink": "ReadBuffer scalar copy destination",
       "status": "open",
       "trust": "T-VEC; selected memory stability across await open",
-      "open_failure": "Associated pointer refinement sort, zero-start subrange and caller composition remain open"
+      "open_failure": "Concrete prefix production proof, metadata relationship and async caller composition pending"
     },
     {
       "id": "E22",
-      "edge": "copy_from_slice -> raw copy",
+      "edge": "copy_from_slice_at -> raw copy",
       "configuration": "Linux x86-64, p1+p2, unshared",
       "source": "crates/wiggle/src/lib.rs",
       "effect": "payload copy back",
       "origin": "owned source and selected guest destination",
-      "offset_count": "source.len() == ptr.len(); T=u8",
+      "offset_count": "source.len() == explicit count; T=u8 on fd_read",
       "original_check": "empty early return; validate_size_align_mut; assert equal lengths",
       "sink": "std::ptr::copy",
       "status": "open",
       "trust": "T-PTR; T-RUST; caller source/destination capacity open",
-      "open_failure": "Original body reached. Pointer accessor, typed validation and source/destination capacity remain open."
+      "open_failure": "Original typed copy body moved to scalar-input helper; typed validation and source/destination capacity remain open"
     },
     {
       "id": "E23",
@@ -316,8 +316,8 @@
       "effect": "stream buffer selection",
       "origin": "owned returned Vec",
       "offset_count": "explicit read.len() <= iov.len() check",
-      "original_check": "check occurs after stream await, before get_range/copy",
-      "sink": "GuestMemory::copy_from_slice",
+      "original_check": "length check after stream await, before prefix/copy",
+      "sink": "GuestMemory::copy_from_slice_at",
       "status": "open",
       "trust": "T-STREAM; closed -> empty; Intr for successful empty; late errors tracked",
       "open_failure": "Original async caller, stream result bound and copy-back remain open"
@@ -456,6 +456,20 @@
       "status": "open",
       "trust": "T-LINMEM",
       "open_failure": "Flux still needs provenance and capacity tied to the selected logical length"
+    },
+    {
+      "id": "E34",
+      "edge": "first_non_empty_iovec_parts -> ReadBuffer -> fd_read branches",
+      "configuration": "Linux x86-64, p1+p2, unshared initial theorem",
+      "source": "crates/wasi/src/p1.rs",
+      "effect": "host-only selected payload descriptor; no guest write",
+      "origin": "iov.buf.offset() and iov.buf_len after original selection/fuel calls",
+      "offset_count": "concrete u32 fields refined by offset/count; retained across direct, worker and stdin paths",
+      "original_check": "first nonempty selection; all-empty (0,0); prefix count <= selected length",
+      "sink": "as_slice_mut_at / copy_from_slice_at scalar arguments",
+      "status": "open",
+      "trust": "no new trusted wrapper; generated metadata identity and async composition require proofs",
+      "inspection_evidence": "POINTER_IDENTITY_PRODUCTION_REVIEW.patch"
     }
   ]
 }

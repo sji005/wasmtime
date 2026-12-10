@@ -1,19 +1,70 @@
 {
   "changes": [
     {
-      "id": "byte-pointer-tuple-accessor",
+      "id": "scalar-payload-and-existing-tuple-accessor",
       "source": "crates/wiggle/src/lib.rs",
-      "approval": "User approved applying the already-tested review patch after run 48447833151.",
-      "review_patch": "verification/flux/SLICE_ACCESSOR_REFACTOR_REVIEW.patch",
-      "review_patch_sha256": "835bf11d62d68475609c7623fa28586df310ef627c54eafc53539ce3f35a4c43",
-      "replacements": [
+      "approval": "User approved applying POINTER_IDENTITY_PRODUCTION_REVIEW.patch; Flux must remain unchanged and any verification failure requires review before further implementation changes.",
+      "review_patch": "verification/flux/POINTER_IDENTITY_PRODUCTION_REVIEW.patch",
+      "review_patch_sha256": "966b2bc0dba6c4585c34b833f94feeaaed65e6cd6637db7a11a4552ff33e150d",
+      "prior_approved_changes": [
         {
-          "before": "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;",
-          "after": "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n        let (offset, len) = ptr.slice_parts();\n        let range = self.validate_range::<u8>(offset, len)?;"
+          "id": "byte-pointer-tuple-accessor",
+          "review_patch": "verification/flux/SLICE_ACCESSOR_REFACTOR_REVIEW.patch",
+          "review_patch_sha256": "835bf11d62d68475609c7623fa28586df310ef627c54eafc53539ce3f35a4c43"
         }
       ],
-      "append": "\nimpl GuestPtr<[u8]> {\n    fn slice_parts(self) -> (u32, u32) {\n        self.pointer\n    }\n}\n",
-      "runtime_source_sha256_lf": "31103543a17b995130e295a915d9fd3760495137e3e02666f5bbfcd71534b271"
+      "replacements": [
+        {
+          "before": "    /// Attempts return `ptr` as a raw slice of mutable bytes in wasm linear\n    /// memory.\n    ///\n    /// Like [`GuestMemory::as_slice`] this only works for `Unshared` memories\n    /// and will not work for `Shared` memories.\n    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n        let range = self.validate_range::<u8>(ptr.pointer.0, ptr.pointer.1)?;\n        match self {\n            GuestMemory::Unshared(slice) => Ok(Some(&mut slice[range])),\n            GuestMemory::Shared(_) => Ok(None),\n            #[cfg(feature = \"wasmtime\")]\n            GuestMemory::Ranges(memory) => Ok(Some(\n                memory.data_range_mut(range).expect(\"range was validated\"),\n",
+          "after": "    /// Attempts return `ptr` as a raw slice of mutable bytes in wasm linear\n    /// memory.\n    ///\n    /// Like [`GuestMemory::as_slice`] this only works for `Unshared` memories\n    /// and will not work for `Shared` memories.\n    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n        let (offset, len) = ptr.slice_parts();\n        self.as_slice_mut_at(offset, len)\n    }\n\n    /// Like [`GuestMemory::as_slice_mut`], with an explicit byte offset and length.\n    /// Validation, including for shared and empty ranges, is unchanged.\n    pub fn as_slice_mut_at(\n        &mut self,\n        offset: u32,\n        len: u32,\n    ) -> Result<Option<&mut [u8]>, GuestError> {\n        let range = self.validate_range::<u8>(offset, len)?;\n        match self {\n            GuestMemory::Unshared(slice) => Ok(Some(&mut slice[range])),\n            GuestMemory::Shared(_) => Ok(None),\n            #[cfg(feature = \"wasmtime\")]\n            GuestMemory::Ranges(memory) => Ok(Some(\n                memory.data_range_mut(range).expect(\"range was validated\"),\n"
+        },
+        {
+          "before": "    /// Returns an error if this guest pointer is out of bounds or if the length\n    /// of this guest pointer is not equal to the length of the slice provided.\n    pub fn copy_from_slice<T>(&mut self, slice: &[T], ptr: GuestPtr<[T]>) -> Result<(), GuestError>\n    where\n        T: GuestTypeTransparent + Copy,\n    {\n        if usize::try_from(ptr.len())? != slice.len() {\n            return Err(GuestError::SliceLengthsDiffer);\n        }\n        if slice.is_empty() {\n            return Ok(());\n        }\n\n        let guest = self.validate_size_align_mut::<T>(ptr.pointer.0, ptr.pointer.1)?;\n\n        // SAFETY: in the shared memory case, we copy and accept that\n        // the guest data may be concurrently modified. TODO: audit that\n        // this use of `std::ptr::copy` is safe with shared memory\n        // (https://github.com/bytecodealliance/wasmtime/issues/4203)\n        //\n",
+          "after": "    /// Returns an error if this guest pointer is out of bounds or if the length\n    /// of this guest pointer is not equal to the length of the slice provided.\n    pub fn copy_from_slice<T>(&mut self, slice: &[T], ptr: GuestPtr<[T]>) -> Result<(), GuestError>\n    where\n        T: GuestTypeTransparent + Copy,\n    {\n        let (offset, len) = ptr.pointer;\n        self.copy_from_slice_at(slice, offset, len)\n    }\n\n    /// Like [`GuestMemory::copy_from_slice`], with an explicit offset and count.\n    /// `len` counts elements of `T`, matching the existing pointer API.\n    pub fn copy_from_slice_at<T>(\n        &mut self,\n        slice: &[T],\n        offset: u32,\n        len: u32,\n    ) -> Result<(), GuestError>\n    where\n        T: GuestTypeTransparent + Copy,\n    {\n        if usize::try_from(len)? != slice.len() {\n            return Err(GuestError::SliceLengthsDiffer);\n        }\n        if slice.is_empty() {\n            return Ok(());\n        }\n\n        let guest = self.validate_size_align_mut::<T>(offset, len)?;\n\n        // SAFETY: in the shared memory case, we copy and accept that\n        // the guest data may be concurrently modified. TODO: audit that\n        // this use of `std::ptr::copy` is safe with shared memory\n        // (https://github.com/bytecodealliance/wasmtime/issues/4203)\n        //\n"
+        },
+        {
+          "before": "\n        unsafe fn drop(ptr: *const ()) {\n            assert_eq!(ptr as usize, 5);\n        }\n    }\n}\n",
+          "after": "\n        unsafe fn drop(ptr: *const ()) {\n            assert_eq!(ptr as usize, 5);\n        }\n    }\n}\n\nimpl GuestPtr<[u8]> {\n    fn slice_parts(self) -> (u32, u32) {\n        self.pointer\n    }\n}\n"
+        }
+      ],
+      "append": "",
+      "runtime_source_sha256_lf": "ff8f5f7158414ad80683addc18393b4fbd81e6ab3fea10fa18176729aa28ddf1"
+    },
+    {
+      "id": "concrete-fd-read-payload",
+      "source": "crates/wasi/src/p1.rs",
+      "approval": "User approved applying POINTER_IDENTITY_PRODUCTION_REVIEW.patch; Flux must remain unchanged and any verification failure requires review before further implementation changes.",
+      "review_patch": "verification/flux/POINTER_IDENTITY_PRODUCTION_REVIEW.patch",
+      "review_patch_sha256": "966b2bc0dba6c4585c34b833f94feeaaed65e6cd6637db7a11a4552ff33e150d",
+      "prior_approved_changes": [],
+      "replacements": [
+        {
+          "before": "    table: ResourceTable,\n    wasi: WasiCtx,\n    adapter: WasiP1Adapter,\n    hostcall_fuel: usize,\n}\n\nimpl WasiP1Ctx {\n    pub(crate) fn new(wasi: WasiCtx) -> Self {\n        Self {\n            table: ResourceTable::new(),\n            wasi,\n            adapter: WasiP1Adapter::new(),\n",
+          "after": "    table: ResourceTable,\n    wasi: WasiCtx,\n    adapter: WasiP1Adapter,\n    hostcall_fuel: usize,\n}\n\n// Selected fd_read payload. Keep the two scalar values visible to Flux.\n#[derive(Clone, Copy)]\nstruct ReadBuffer {\n    offset: u32,\n    len: u32,\n}\n\nimpl ReadBuffer {\n    fn new(offset: u32, len: u32) -> Self {\n        Self { offset, len }\n    }\n\n    fn len(&self) -> u32 {\n        self.len\n    }\n\n    fn prefix(&self, len: u32) -> Option<Self> {\n        if len <= self.len {\n            Some(Self::new(self.offset, len))\n        } else {\n            None\n        }\n    }\n\n    // Used by the unchanged fd_pread path, not by fd_read's byte accesses.\n    fn into_guest_ptr(self) -> GuestPtr<[u8]> {\n        GuestPtr::new((self.offset, self.len))\n    }\n}\n\nimpl WasiP1Ctx {\n    pub(crate) fn new(wasi: WasiCtx) -> Self {\n        Self {\n            table: ResourceTable::new(),\n            wasi,\n            adapter: WasiP1Adapter::new(),\n"
+        },
+        {
+          "before": "    /// size of `ciovs` and the first non-empty array.\n    fn first_non_empty_iovec(\n        &mut self,\n        memory: &GuestMemory<'_>,\n        iovs: types::IovecArray,\n    ) -> Result<GuestPtr<[u8]>> {\n        self.consume_fuel_for_array(iovs)?;\n        for iov in iovs.iter() {\n            let iov = memory.read(iov?)?;\n            if iov.buf_len == 0 {\n                continue;\n            }\n            let ret = iov.buf.as_array(iov.buf_len);\n            self.consume_fuel_for_array(ret)?;\n            return Ok(ret);\n        }\n        Ok(GuestPtr::new((0, 0)))\n    }\n\n    /// Copies the guest string `ptr` into the host.\n    ///\n    /// Consumes a corresponding amount of fuel for the byte size of `ptr` and\n    /// fails if it's too large.\n",
+          "after": "    /// size of `ciovs` and the first non-empty array.\n    fn first_non_empty_iovec(\n        &mut self,\n        memory: &GuestMemory<'_>,\n        iovs: types::IovecArray,\n    ) -> Result<GuestPtr<[u8]>> {\n        Ok(self.first_non_empty_iovec_parts(memory, iovs)?.into_guest_ptr())\n    }\n\n    fn first_non_empty_iovec_parts(\n        &mut self,\n        memory: &GuestMemory<'_>,\n        iovs: types::IovecArray,\n    ) -> Result<ReadBuffer> {\n        self.consume_fuel_for_array(iovs)?;\n        for iov in iovs.iter() {\n            let iov = memory.read(iov?)?;\n            if iov.buf_len == 0 {\n                continue;\n            }\n            let ret = iov.buf.as_array(iov.buf_len);\n            self.consume_fuel_for_array(ret)?;\n            return Ok(ReadBuffer::new(iov.buf.offset(), iov.buf_len));\n        }\n        Ok(ReadBuffer::new(0, 0))\n    }\n\n    /// Copies the guest string `ptr` into the host.\n    ///\n    /// Consumes a corresponding amount of fuel for the byte size of `ptr` and\n    /// fails if it's too large.\n"
+        },
+        {
+          "before": "    async fn fd_read(\n        &mut self,\n        memory: &mut GuestMemory<'_>,\n        fd: types::Fd,\n        iovs: types::IovecArray,\n    ) -> Result<types::Size, types::Error> {\n        let iov = self.first_non_empty_iovec(memory, iovs)?;\n        let t = self.transact()?;\n        let desc = t.get_descriptor(fd)?;\n        match desc {\n            Descriptor::File(File {\n                fd,\n                position,\n",
+          "after": "    async fn fd_read(\n        &mut self,\n        memory: &mut GuestMemory<'_>,\n        fd: types::Fd,\n        iovs: types::IovecArray,\n    ) -> Result<types::Size, types::Error> {\n        let iov = self.first_non_empty_iovec_parts(memory, iovs)?;\n        let t = self.transact()?;\n        let desc = t.get_descriptor(fd)?;\n        match desc {\n            Descriptor::File(File {\n                fd,\n                position,\n"
+        },
+        {
+          "before": "            }) => {\n                let fd = fd.borrowed();\n                let position = position.clone();\n                drop(t);\n                let pos = position.load(Ordering::Relaxed);\n                let file = self.table.get(&fd)?.file()?;\n                let bytes_read = match (file.as_blocking_file(), memory.as_slice_mut(iov)?) {\n                    // Try to read directly into wasm memory where possible\n                    // when the current thread can block and additionally wasm\n                    // memory isn't shared.\n                    (Some(file), Some(mut buf)) => {\n                        sys::read_at_cursor_unspecified(file, &mut buf, pos)\n                            .map_err(|e| StreamError::LastOperationFailed(e.into()))?\n",
+          "after": "            }) => {\n                let fd = fd.borrowed();\n                let position = position.clone();\n                drop(t);\n                let pos = position.load(Ordering::Relaxed);\n                let file = self.table.get(&fd)?.file()?;\n                let bytes_read = match (\n                    file.as_blocking_file(),\n                    memory.as_slice_mut_at(iov.offset, iov.len)?,\n                ) {\n                    // Try to read directly into wasm memory where possible\n                    // when the current thread can block and additionally wasm\n                    // memory isn't shared.\n                    (Some(file), Some(mut buf)) => {\n                        sys::read_at_cursor_unspecified(file, &mut buf, pos)\n                            .map_err(|e| StreamError::LastOperationFailed(e.into()))?\n"
+        },
+        {
+          "before": "                                    sys::read_at_cursor_unspecified(file, &mut buf, pos)\n                                        .map_err(|e| StreamError::LastOperationFailed(e.into()))?;\n                                buf.truncate(bytes_read);\n                                Ok(buf)\n                            })\n                            .await?;\n                        let iov = iov.get_range(0..u32::try_from(buf.len())?).unwrap();\n                        memory.copy_from_slice(&buf, iov)?;\n                        buf.len()\n                    }\n                };\n\n                let pos = pos\n                    .checked_add(bytes_read.try_into()?)\n",
+          "after": "                                    sys::read_at_cursor_unspecified(file, &mut buf, pos)\n                                        .map_err(|e| StreamError::LastOperationFailed(e.into()))?;\n                                buf.truncate(bytes_read);\n                                Ok(buf)\n                            })\n                            .await?;\n                        let iov = iov.prefix(u32::try_from(buf.len())?).unwrap();\n                        memory.copy_from_slice_at(&buf, iov.offset, iov.len)?;\n                        buf.len()\n                    }\n                };\n\n                let pos = pos\n                    .checked_add(bytes_read.try_into()?)\n"
+        },
+        {
+          "before": "                let read = BlockingMode::Blocking\n                    .read(&mut self.table, stream, iov.len().try_into()?)\n                    .await?;\n                if read.len() > iov.len().try_into()? {\n                    return Err(types::Errno::Range.into());\n                }\n                let iov = iov.get_range(0..u32::try_from(read.len())?).unwrap();\n                memory.copy_from_slice(&read, iov)?;\n                let n = read.len().try_into()?;\n                Ok(n)\n            }\n            _ => return Err(types::Errno::Badf.into()),\n        }\n    }\n",
+          "after": "                let read = BlockingMode::Blocking\n                    .read(&mut self.table, stream, iov.len().try_into()?)\n                    .await?;\n                if read.len() > iov.len().try_into()? {\n                    return Err(types::Errno::Range.into());\n                }\n                let iov = iov.prefix(u32::try_from(read.len())?).unwrap();\n                memory.copy_from_slice_at(&read, iov.offset, iov.len)?;\n                let n = read.len().try_into()?;\n                Ok(n)\n            }\n            _ => return Err(types::Errno::Badf.into()),\n        }\n    }\n"
+        }
+      ],
+      "append": "",
+      "runtime_source_sha256_lf": "a9042316274595c0f646383e43b09f24ee94e783ad7f3e38ac2f7e518b4fb7de"
     }
   ]
 }
