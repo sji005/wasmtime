@@ -1,5 +1,71 @@
 # ReadBuffer coverage accounting — stopped for review
 
+## Authorized timing retry result
+
+The user approved a timing-only diagnostic. [Run 48561509878](https://github.com/sji005/wasmtime/actions/runs/48561509878)
+tested 59a55cb2bd3d175c3b197e8b58aff291902b4b62. Its saved Flux argv is
+exactly the previous production invocation plus `-Ftimings=on`, with no other
+argument changes. Source guard, all 12 pinned identity files, guard controls,
+four Wiggle and two generated P1 tests passed again. Ordinary Rust and Flux
+both exited zero. The unchanged coverage guard rejected the same summary:
+
+```text
+3991 functions processed: 2525 checked; 3988 trusted; 0 ignored.
+RuntimeError: Production positive proof/coverage failed; stop for user review
+```
+
+The stock wasmtime_wasi-timings.json contains 2525 CheckBody timing entries:
+
+| Body name/category | Timing entries |
+| --- | ---: |
+| p1::ReadBuffer::new | 1 |
+| p1::ReadBuffer::len | 1 |
+| p1::ReadBuffer::prefix | 1 |
+| Paths ending in ::__CALLSITE | 1261 |
+| Paths ending in ::__CALLSITE::META | 1261 |
+| Anything else | 0 |
+
+The 2522 extra entries are tracing callsite/metadata static initializers.
+The production lock pins tracing 0.1.41; its event/span macros define static
+__CALLSITE, and callsite2! defines nested static META. The previously inspected
+stock check_static path increments FnChecked, without incrementing the
+function-only FnTotal/FnTrusted counters. This explains why the displayed
+checked count cannot be used directly as the number of checked methods.
+Generated source-position fallback explains why these macro statics can be
+included despite the method-name selectors; exact source spans were not dumped.
+
+The extras comprise 264 P0, 272 P1, 1876 P2 and 110 other-module entries.
+There are 1218 distinct extra displayed def_path strings, because macro
+expansions can share a displayed path. Preserve all 2522 timing entries; do
+not deduplicate or claim the strings uniquely identify DefIds. Each of the
+three ReadBuffer method paths occurs exactly once. The query timing list has
+the nontrivial prefix body query; trivial new/len bodies still have individual
+CheckBody entries. Zero milliseconds means rounded timing, not an absent check.
+
+No refinement error or checker crash occurred. Nevertheless, the existing
+coverage gate is still failed, all five mutations and later gates were skipped,
+and no completed ReadBuffer gate or whole-hostcall proof is accepted.
+Production code, Flux, contracts, trust, selectors, strict proof flags and
+coverage logic remain unchanged. Only timing opt-in/report metadata and the
+conditional diagnostic flag were added to the harness. Subsequent changes
+are limited to retaining this evidence and documentation.
+
+Evidence: [timings](evidence/run-48561509878/wasmtime_wasi-timings.json),
+[analysis](evidence/run-48561509878/timing-analysis.json),
+[receipt](evidence/run-48561509878/receipt.json), logs and full ZIP in the same
+directory. Artifact 16413337366, job 149204813042. Archive SHA-256:
+`c6f1c1f778a186ea240aa650c3ec20b2dd897071e2220002eef1f5cdba5764d6`.
+
+The proposed next change, **not applied**, is to review a coverage check that
+requires these exact three method entries once each, zero ignored functions,
+and consistent function totals, while separately accounting for tracing static
+entries. It must reject missing, repeated or unexpected method bodies and must
+not simply accept a larger aggregate count. The semantic mutations must still
+reject before any ReadBuffer gate is accepted. No production workaround is
+indicated by this result. Report to the user before changing coverage logic.
+
+## Original failed gate and initial diagnosis
+
 Run [48559585070](https://github.com/sji005/wasmtime/actions/runs/48559585070)
 tested a676f04b174d891ff87d6e71eca6ebe0c338d399 after applying both exact,
 approved Wiggle generator patches and removing the approved hidden hooks.
@@ -54,7 +120,7 @@ three function identities have not been independently enumerated. Do not
 equate the aggregate summary with coverage of 2525 production functions.
 No failed refinement obligation, ICE or runtime bug was reported in this run.
 
-## Proposed next step — unapplied
+## Originally proposed diagnostic — now approved and completed above
 
 Run the same production positive with the same compiler, source, selectors,
 contracts, trust and proof restrictions, adding only the existing diagnostic

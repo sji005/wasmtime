@@ -1,0 +1,39 @@
+{
+  "timing_entries": 2525,
+  "read_buffer_methods": [
+    {
+      "def_path": "p1::ReadBuffer::prefix",
+      "time_ms": 27
+    },
+    {
+      "def_path": "p1::ReadBuffer::new",
+      "time_ms": 0
+    },
+    {
+      "def_path": "p1::ReadBuffer::len",
+      "time_ms": 0
+    }
+  ],
+  "other_entries": 2522,
+  "callsite_entries": 1261,
+  "callsite_metadata_entries": 1261,
+  "unexpected_other_paths": 0,
+  "distinct_other_display_paths": 1218,
+  "path_identity_limitation": "1218 distinct displayed paths represent 2522 timing entries; repeated macro expansions may share the same displayed def_path. No deduplication or claim that each displayed string is a unique DefId.",
+  "other_entries_by_module": {
+    "P0": 264,
+    "P1": 272,
+    "P2": 1876,
+    "other_production_modules": 110
+  },
+  "queries": [
+    {
+      "task_key": "p1::ReadBuffer::prefix###Body",
+      "time_ms": 19
+    }
+  ],
+  "invocation_comparison": "Exactly the prior production Flux invocation plus -Ftimings=on; no other argv differences",
+  "coverage_guard": "Unchanged exact regex: \\b3 checked; \\d+ trusted; 0 ignored\\.",
+  "status": "Diagnostic completed; guard still rejects; no accepted ReadBuffer gate and no semantic mutations",
+  "constraints": "Compiler, production code, source registries, selectors, proof flags, contracts, trust and coverage logic unchanged"
+}

@@ -1,5 +1,23 @@
 # Execution checkpoint
 
+## Timing retry completed; exact ReadBuffer methods identified; guard unchanged
+
+Run 48561509878 tested 59a55cb2bd3d175c3b197e8b58aff291902b4b62.
+The Flux invocation differs from run 48559585070 only by -Ftimings=on.
+Production, compiler, selectors, restrictions, trust and coverage guard are
+unchanged. Source scope, 12 identities, controls and six production runtime
+tests passed again. Ordinary Rust and Flux both exited zero; the guard still
+rejects 2525 checked versus its expected three. All mutations/later gates skipped.
+
+Per-item timings contain exactly one entry each for p1::ReadBuffer::{new,len,
+prefix}. All other 2522 entries are tracing __CALLSITE (1261) and nested META
+(1261) static initializers. There are no other body names. Their counters mix
+with method checks; duplicate macro display paths must not be deduplicated.
+No accepted ReadBuffer gate yet. Evidence is in evidence/run-48561509878;
+READBUFFER_COVERAGE_REVIEW.md records the complete diagnosis and unapplied
+proposal for exact-method coverage accounting. Only evidence/docs followed;
+report before any further code or coverage changes.
+
 ## Authorized per-item timing diagnostic retry pending
 
 The user approved adding the stock -Ftimings=on diagnostic flag for ReadBuffer.

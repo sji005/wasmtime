@@ -8,6 +8,9 @@ comparison evidence remains finite compatibility evidence. Source scope passes
 production runtime checks passed in run 48559585070. Flux exited zero, but the
 exact-three-checked coverage guard stopped on mixed function/static counts.
 ReadBuffer and later proof gates remain open. Flux and trust are unchanged.
+The authorized timings-only retry (48561509878) identifies exactly new, len and
+prefix once each, plus 2522 tracing static-initializer entries. The same coverage
+guard still rejects; no mutations or coverage logic changes followed.
 
 This is the reading map for `flux/fd-read-memory-isolation`, based on Wasmtime
 `7c83a428028b44e1a73b40aa6a912d6700983624`. The initial theorem targets Linux
@@ -266,6 +269,16 @@ identity collection is proposed in READBUFFER_COVERAGE_REVIEW.md, without any
 compiler, contract, trust or coverage requirement change. This is a verification
 boundary, not an additional runtime operation on guest memory.
 
+The approved diagnostic retry adds only -Ftimings=on. Run 48561509878 retained
+2525 timing entries: the exact three ReadBuffer methods once each, plus 1261
+tracing __CALLSITE and 1261 nested META static-initializer entries, with no
+other body paths. Display paths are not unique DefIds and must not be deduplicated.
+Tracing statics describe logging callsites/fields, not payload byte access; the
+checker counts them alongside methods. The exact coverage guard still fails,
+five mutations/later gates were skipped, and no ReadBuffer gate is accepted.
+See READBUFFER_COVERAGE_REVIEW.md and evidence/run-48561509878. Any coverage
+accounting change remains an unapplied proposal requiring user review.
+
 ## Error order, aliasing and lifetime obligations
 
 Metadata may be read before a bad descriptor is rejected. File reads may modify
@@ -304,7 +317,7 @@ a runtime defect or an unsupported compiler feature.
 | L14 | [ReadBuffer positive after approved PathFlags repair](evidence/run-48535119556/flux.log): filesystem.rs:696 OpenFlags bounds obligation, then ICE comparing InternalBitFlags with OpenFlags::PublicFlags::Internal | Same bitflags mechanisms reported for the four-bit open/create type. Source scope, baseline identity, ordinary Rust and six runtime tests passed. No ReadBuffer proof. | The user approved the exact mask-15 replacement and hidden-hook removal; applied in 3455ae4. Ordinary Rust and six runtime tests passed, then stock Flux failed at DescriptorFlags (L15). No Flux, trust or restriction change. |
 | L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms reported for the six-bit descriptor/status type. Ordinary Rust and six runtime tests passed. No ReadBuffer proof. | User approved the exact mask-63 replacement and hidden-hook removal; applied in 003311e. Ordinary Rust/runtime checks passed, then stock Flux failed at generated P0 Rights (L16). No Flux/trust/restriction change. |
 | L16 | [ReadBuffer positive after approved DescriptorFlags repair](evidence/run-48547980431/flux.log): p0.rs:26 from_witx-generated Rights bounds obligation, then ICE comparing InternalBitFlags with Rights::PublicFlags::Internal | Same macro mechanisms reported in a public generated u64 type. P0 is enabled by the p1 gate. Source scope, baseline identity, ordinary Rust and six runtime tests passed. | The user subsequently approved both exact generator patches including hidden-hook removal, applied in a676f04. Six runtime tests passed and Flux exited zero without the former errors in run 48559585070. The coverage guard now stops at L17; no accepted ReadBuffer gate. Flux/trust/restrictions unchanged. |
-| L17 | [ReadBuffer coverage result](evidence/run-48559585070/read-buffer-result.json): Flux exits zero with 2525 checked, while the gate requires three | A harness coverage mismatch, not a compiler rejection. Stock FnChecked includes static initializers; 3991 processed minus 3988 trusted equals three functions. Exact identities remain unenumerated. | Stopped; five mutations and later gates skipped. Proposed timings-only diagnostic rerun keeps the guard intact. No further production, checker, trust or restriction change. See READBUFFER_COVERAGE_REVIEW.md. |
+| L17 | [ReadBuffer coverage result](evidence/run-48559585070/read-buffer-result.json), confirmed by [timing retry](evidence/run-48561509878/timing-analysis.json): Flux exits zero with 2525 checked, while the gate requires three | Harness coverage mismatch, not a compiler rejection. Exact timings identify new/len/prefix once each plus 2522 tracing static-initializer entries. FnChecked includes statics; 3991 processed minus 3988 trusted equals three functions. | Authorized timings-only retry completed with guard intact. Five mutations and later gates still skipped. Coverage accounting change remains unapplied; no further production, checker, trust or restriction change. See READBUFFER_COVERAGE_REVIEW.md. |
 
 ## Continuation rule agreed December 9, 2026
 

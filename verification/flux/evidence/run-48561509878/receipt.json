@@ -1,0 +1,83 @@
+{
+  "run_id": 48561509878,
+  "job_id": 149204813042,
+  "artifact_id": 16413337366,
+  "url": "https://github.com/sji005/wasmtime/actions/runs/48561509878",
+  "source_revision": "59a55cb2bd3d175c3b197e8b58aff291902b4b62",
+  "archive_sha256": "c6f1c1f778a186ea240aa650c3ec20b2dd897071e2220002eef1f5cdba5764d6",
+  "file_sha256": {
+    "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+    "compiler-invocation.json": "10d637bb10217fa0f2f7142e81054a773d0d5a57d34a2193a89e3ed66a3698c6",
+    "complete-artifact.zip": "c6f1c1f778a186ea240aa650c3ec20b2dd897071e2220002eef1f5cdba5764d6",
+    "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+    "flux.log": "4ffc2cd31a5405a14f320ab0edd06bfc1b6da4d5137778e37b8a172160f31882",
+    "job.log": "bce28d3316a833066481eec88215e635aa0be2d9f0709c41e9fe5b7b344efe70",
+    "ordinary-compiler-invocation.json": "870f8d7df5d0b590f0a402aa8505b87ec0535f68bf5880d7822ead549b8b3cc5",
+    "read-buffer-result.json": "c9e779269b3ad8579e3b243cc213ade3b3f2d9498aec038bf9a656407a935a99",
+    "timing-analysis.json": "487d5a3cc0dd992a57ae347e541c55e712b07429f1b4a38a30f438cbf06b3132",
+    "wasmtime_wasi-timings.json": "cc426e529e12f263da83c28fe99bee7bbb904801555b5bf8dbf63ed875f6dfe3"
+  },
+  "checker_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+  "proof_flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "diagnostic_flags": [
+    "-Ftimings=on"
+  ],
+  "ordinary_exit_code": 0,
+  "flux_exit_code": 0,
+  "gate_status": "failed-stop-for-user-review",
+  "summary": "3991 functions processed: 2525 checked; 3988 trusted; 0 ignored. 2 constraints solved.",
+  "timing_analysis": {
+    "timing_entries": 2525,
+    "read_buffer_methods": [
+      {
+        "def_path": "p1::ReadBuffer::prefix",
+        "time_ms": 27
+      },
+      {
+        "def_path": "p1::ReadBuffer::new",
+        "time_ms": 0
+      },
+      {
+        "def_path": "p1::ReadBuffer::len",
+        "time_ms": 0
+      }
+    ],
+    "other_entries": 2522,
+    "callsite_entries": 1261,
+    "callsite_metadata_entries": 1261,
+    "unexpected_other_paths": 0,
+    "distinct_other_display_paths": 1218,
+    "path_identity_limitation": "1218 distinct displayed paths represent 2522 timing entries; repeated macro expansions may share the same displayed def_path. No deduplication or claim that each displayed string is a unique DefId.",
+    "other_entries_by_module": {
+      "P0": 264,
+      "P1": 272,
+      "P2": 1876,
+      "other_production_modules": 110
+    },
+    "queries": [
+      {
+        "task_key": "p1::ReadBuffer::prefix###Body",
+        "time_ms": 19
+      }
+    ],
+    "invocation_comparison": "Exactly the prior production Flux invocation plus -Ftimings=on; no other argv differences",
+    "coverage_guard": "Unchanged exact regex: \\b3 checked; \\d+ trusted; 0 ignored\\.",
+    "status": "Diagnostic completed; guard still rejects; no accepted ReadBuffer gate and no semantic mutations",
+    "constraints": "Compiler, production code, source registries, selectors, proof flags, contracts, trust and coverage logic unchanged"
+  },
+  "passed": [
+    "37 frozen inputs, 34 edges, 59 annotations, four runtime records",
+    "12 pinned compiler/standard artifact identities and six guard controls",
+    "M0, synchronous runtime and slice-constructor controls",
+    "Four production Wiggle and two generated P1 runtime tests",
+    "Actual production P1 ordinary Rust compilation",
+    "Flux positive exits zero with unchanged strict proof flags"
+  ],
+  "skipped": "All five semantic mutation cases and all later verification gates",
+  "post_diagnostic_changes": "Evidence and documentation only; report before any further code or coverage changes"
+}
