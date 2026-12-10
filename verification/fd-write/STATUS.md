@@ -1,5 +1,14 @@
 # fd_write execution checkpoint
 
+## Independent stream-body diagnostic
+
+While M1 remains open, the runner also isolates the exact original-text
+`BlockingMode::write` body in a full WASI snapshot using the established
+stock file selector. It requires ordinary Rust compilation and one checked
+Flux body before attempting a Rust-compilable oversized `split_at` mutation.
+Excluded callees, source bounds, stream effects, liveness and full M3 remain
+open. This adds no trust specification or production-body change.
+
 ## Address contract does not close the pointer chain
 
 [Run 48537144773](https://github.com/sji005/wasmtime/actions/runs/48537144773)
