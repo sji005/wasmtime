@@ -1,0 +1,9 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/swapped_concrete_components.rs:36:5
+   |
+36 |     (parts.1, parts.0)
+   |     ^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,13 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48451318658",
+  "source_revision": "551ee4d0dd22c45849bdb4d5ff5a3391aee400e3",
+  "job_id": 148827970093,
+  "artifact_id": 16356282475,
+  "artifact_sha256": "1e23c2f7e3bffef17af42985f9ab37c327d2759519f9da092ad5749719a0d36a",
+  "result": "Approved runtime refactor compiles as Rust. Associated offset/count refinements cannot express exact tuple/count identity here: mismatched sorts, expected unit, found Pointee::Pointer sort at lib.rs:163/692. No exact identity/count production proof or mutation rejection established.",
+  "pinned_sort_implementation": {"revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc", "path": "crates/flux-middle/src/sort_of.rs", "git_blob": "00d38672745df5c803727aad0c38123c714e2ea5", "observation": "Rust tuples map to unit in both sort_of_rust_ty and BaseTy::sort"},
+  "runtime_change": "Only the separately approved byte-pointer-tuple-accessor refactor",
+  "proof_flag_changes": [],
+  "new_trust": [],
+  "exact_guestptr_identity_verified": false
+}

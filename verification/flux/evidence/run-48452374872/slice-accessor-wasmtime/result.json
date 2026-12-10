@@ -1,0 +1,152 @@
+{
+  "scope": "Approved production Wiggle accessor (wasmtime-enabled-without-std); four selected Wasmtime forwarding bodies rechecked when enabled, other dependency bodies unverified",
+  "source_revision": "0f5f2d69e996bbd4c53ee62a2028cf66d978be47",
+  "production_sha256_lf": "5fd4d149b3f05fed3b9567a791953e89f53064688973569b90d7c76b233d0c61",
+  "runtime_change": "byte-pointer-tuple-accessor",
+  "helper_contract": "Rust-valid concrete tuple returned; checked with its default tuple contract, not trusted; exact GuestPtr identity remains open",
+  "accessor_contract": "existing bounds/result contract; exact requested count and whole GuestPtr identity remain open",
+  "identity_probe": "check_pointer_identity.py records the unsupported whole-tuple index separately; a successful bounds proof is not an exact identity proof",
+  "status": "production-accessor-slice-and-range-checked",
+  "runs": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_wasmtime_enabled_without_std_ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "mode": "flux",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_wasmtime_enabled_without_std_flux"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "mutations": [
+    {
+      "name": "extra-byte",
+      "before": "&mut slice[range]",
+      "after": "&mut slice[range.start..range.end + 1]",
+      "source_sha256_lf": "53a85fa1a03e10cc383a39e36bce129b8d5bef291acb61c6e07213ff2990f324",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_accessor_mutant_extra_byte_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_accessor_mutant_extra_byte_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "skipped-validation",
+      "before": "let range = self.validate_range::<u8>(offset, len)?;",
+      "after": "let range = offset as usize..offset as usize + len as usize;",
+      "source_sha256_lf": "593383229f4e4df9aa881abfe3b55960714182bbdf2f2832c5f3417ff1cec5d8",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_accessor_mutant_skipped_validation_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_accessor_mutant_skipped_validation_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "rust-valid-refinement-rejection"
+    }
+  ]
+}

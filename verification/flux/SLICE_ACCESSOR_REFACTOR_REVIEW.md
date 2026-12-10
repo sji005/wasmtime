@@ -1,10 +1,12 @@
-# Next production change for review: concrete byte-pointer tuple accessor
+# Approved concrete byte-pointer tuple accessor
 
-Status: user approved; the exact runtime refactor is applied. Production checks
-and new mutation controls are in progress. The helper also has an annotation
-requiring it to preserve the exact tuple; no helper body is trusted.
+Status: user approved; the exact runtime refactor is applied. Actual production
+bounds checks and two Rust-valid mutations passed in run 48452374872: three
+Wiggle bodies, 12 constraints, including expect. The helper is not trusted.
+The attempted stronger tuple identity/count contract hit the pinned whole-tuple
+sort limitation and remains open in pointer_identity.rs; see POINTER_IDENTITY_REVIEW.md.
 
-The original as_slice_mut reads ptr.pointer.0 and ptr.pointer.1 through the
+Before this refactor, as_slice_mut read ptr.pointer.0 and ptr.pointer.1 through the
 Pointee::Pointer associated type. The recorded stock-Flux failure is in
 fold_unfold.rs:567:26; see COMPONENTS.md L04 and
 [the original diagnostic](evidence/run-44396215837/payload-flux.log).
@@ -32,4 +34,5 @@ pagemap compiler crash. Those remain independent open obligations.
 The separate user approval permits this one production refactor. Its exact
 edits and runtime-source digest are registered in runtime_changes.json; all
 other bodies remain frozen. The earlier snapshot result above is historical.
-Production results must independently pass using the actual crate root.
+The independent production run now passed using the actual crate root;
+see [the result](evidence/run-48452374872/slice-accessor-wasmtime/result.json).

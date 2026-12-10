@@ -1,0 +1,20 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48452374872",
+  "source_revision": "0f5f2d69e996bbd4c53ee62a2028cf66d978be47",
+  "job_id": 148831580705,
+  "conclusion": "success",
+  "artifact_id": 16358041590,
+  "artifact_sha256": "725392e44b4959ef50a14af8dba936f676329e4947c68af6a997ab4e9932bf08",
+  "production_sha256_lf": "5fd4d149b3f05fed3b9567a791953e89f53064688973569b90d7c76b233d0c61",
+  "production_accessor": "Actual production crate root; as_slice_mut, slice_parts and validate_range checked with existing bounds/result contracts: 3 checked, 12 constraints, 100 excluded/trusted, 0 ignored. No positive source snapshot rewrite.",
+  "mutations": "Both extra-byte access and skipped validation compiled as Rust and were rejected with refinement errors",
+  "wasmtime_forwarding": "4 original bodies, 14 constraints; five existing body mutations rejected",
+  "identity_probes": "Concrete tuple components checked and swapped components rejected. Both whole-GuestPtr identity specification attempts still fail with documented capability diagnostics. Collecting expected failures is not a production identity proof.",
+  "configuration": "Linux x86-64; slice-backed and Wasmtime-enabled Wiggle; Wasmtime std disabled for existing pagemap checker crash",
+  "driver_sha256": "62b01678134af6140f98c3ee24ac407d42b3988cfc36e001936c64e4f3ec25f9",
+  "runtime_changes": ["Separately user-approved concrete byte-pointer tuple accessor; exact edits and digest in runtime_changes.json"],
+  "new_trust": [],
+  "proof_flag_changes": [],
+  "exact_guestptr_identity_verified": false,
+  "complete_fd_read_proof": false
+}

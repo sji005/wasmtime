@@ -1,0 +1,196 @@
+{
+  "claim": "Compiler capability diagnostics, not production exact GuestPtr identity verification",
+  "exact_guestptr_identity_verified": false,
+  "checker": "unmodified pinned Flux",
+  "status": "diagnostics-recorded-exact-guestptr-identity-remains-open",
+  "cases": [
+    {
+      "name": "tuple-components",
+      "source_sha256_lf": "d555b65feaa004ac8a90c6cec0356dbd48e188c91556601b14d54a7400c7261e",
+      "runs": [
+        {
+          "tool": "rustc",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "tuple_components",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/tuple_components.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "tool": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "tuple_components",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/tuple_components.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "classification": "concrete-components-checked-only"
+    },
+    {
+      "name": "swapped-concrete-components",
+      "source_sha256_lf": "d64aad0d7c5f29526dfd9374ab94ccb1e39475f6264b8e5bdd20382655daedd7",
+      "runs": [
+        {
+          "tool": "rustc",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "tuple_components",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/swapped_concrete_components.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "tool": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "tuple_components",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/swapped_concrete_components.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "classification": "rust-valid-concrete-component-mutation-rejected"
+    },
+    {
+      "name": "direct-projection",
+      "source_sha256_lf": "d555b65feaa004ac8a90c6cec0356dbd48e188c91556601b14d54a7400c7261e",
+      "runs": [
+        {
+          "tool": "rustc",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "direct_projection",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/direct_projection.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "tool": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "direct_projection",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/direct_projection.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "classification": "open-whole-tuple-index-capability-not-a-proof"
+    },
+    {
+      "name": "associated-projection",
+      "source_sha256_lf": "d555b65feaa004ac8a90c6cec0356dbd48e188c91556601b14d54a7400c7261e",
+      "runs": [
+        {
+          "tool": "rustc",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "associated_projection",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/associated_projection.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "tool": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--emit=metadata",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--cfg",
+            "associated_projection",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/associated_projection.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "classification": "open-whole-tuple-index-capability-not-a-proof"
+    }
+  ]
+}

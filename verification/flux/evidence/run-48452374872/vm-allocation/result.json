@@ -1,0 +1,366 @@
+{
+  "source_revision": "0f5f2d69e996bbd4c53ee62a2028cf66d978be47",
+  "boundary": {
+    "status": "user approved; original forwarding and five mutations passed in run 48447833151 (without Wasmtime std)",
+    "trust_id": "T-LINMEM",
+    "identity": "First-order StoreOpaque borrow-generation token, StoreInstanceId identity and DefinedMemoryIndex; the uninterpreted fd_read_vm_allocation(token, instance, index) returns the selected base/extent/validity record without lookup axioms",
+    "pinned_index_spec": {
+      "flux_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+      "path": "lib/flux-core/src/ops/index.rs",
+      "git_blob": "552bb28fe2e9e9ddc64db1dc8aa55a5b99b63875",
+      "usage": "Existing Index::output_pred mechanism; no library specification changed"
+    },
+    "lifetime": "The selected MemoryRanges exclusive store borrow fixes the allocation map/generation. This is an assumed runtime origin/lifetime correspondence, not a Flux temporal-safety theorem.",
+    "producer_assumption": "Memory::data_ranges_and_store_data_mut supplies MemoryRanges for the same selected Memory and exclusive StoreOpaque borrow. Its construction/selection is an explicit T-LINMEM premise; the producer body is not claimed checked.",
+    "trusted_observations": [
+      {
+        "source": "crates/wasmtime/src/runtime/store/data.rs",
+        "anchor": "    fn index(&self, id: StoreInstanceId) -> &Self::Output {\n",
+        "assumption": "normal return preserves the store allocation map and selects exactly the supplied store-instance identity"
+      },
+      {
+        "source": "crates/wasmtime/src/runtime/vm/instance.rs",
+        "anchor": "    pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {\n",
+        "assumption": "returns exactly the selected definition in the instance/store allocation map"
+      },
+      {
+        "source": "crates/wasmtime/src/runtime/vm/vmcontext.rs",
+        "anchor": "    pub fn current_length(&self) -> usize {\n",
+        "assumption": "observes the definition's logical extent; stable/exact only for the selected unshared allocation"
+      },
+      {
+        "source": "crates/wasmtime/src/runtime/vm/provenance.rs",
+        "anchor": "    pub fn as_ptr(&self) -> *mut T {\n",
+        "assumption": "only a valid allocation witness permits reconstructing its matching base and extent; arbitrary VmPtr or numeric addresses supply no capacity"
+      }
+    ],
+    "checked_targets": [
+      "Memory::internal_data_size",
+      "MemoryRanges::len",
+      "MemoryRanges::into_range_mut",
+      "MemoryRanges::data_range_mut",
+      "GuestMemory::validate_range"
+    ],
+    "unchanged": [
+      "production bodies",
+      "guest offsets and counts are arbitrary",
+      "strict overflow checking",
+      "raw dereference restriction",
+      "pinned Flux compiler"
+    ]
+  },
+  "status": "original-forwarding-and-validator-checked-five-mutations-rejected",
+  "runs": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_vm_allocation_ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "mode": "flux",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--features",
+        "wasmtime,wasmtime/runtime",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_vm_allocation_flux"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "annotation_manifest_sha256": "0b151676cdcaf19128384b94855d5f921c941e5cfe764f63a5db50cb751b4ef7",
+  "claim": "Original selected MemoryRanges forwarding and validator relative to T-LINMEM. Other bodies, origin machinery and temporal safety are unverified.",
+  "positive_summaries": [
+    [
+      "22",
+      "2611",
+      "0"
+    ],
+    [
+      "22",
+      "2611",
+      "0"
+    ],
+    [
+      "1",
+      "102",
+      "0"
+    ],
+    [
+      "4",
+      "2931",
+      "0"
+    ]
+  ],
+  "mutations": [
+    {
+      "name": "removed-guard",
+      "before": "if range.start > range.end || range.end > len {",
+      "after": "if false {",
+      "source_sha256_lf": "f80572a9c2ec0b6809fb6ec905ece49c1ffdaaac54c76bc3a065096590a5879a",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_removed_guard_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_removed_guard_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "wrong-slice-length",
+      "before": "                range.len(),",
+      "after": "                range.len() / 2,",
+      "source_sha256_lf": "041607174d6ad56272a092adde1dca3bc9f7ce1ae92985ed1638c5d94574b66a",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_slice_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_slice_length_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "wrong-memory",
+      "before": "self.store[self.memory.instance].memory(self.memory.index)",
+      "after": "self.store[self.memory.instance].memory(DefinedMemoryIndex::from_u32(0))",
+      "source_sha256_lf": "303176834a05d744cebc0e6b4614faf33bb9002ec2654f5a3594edf936a26810",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_memory_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_memory_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "wrong-observed-extent",
+      "before": "self.memory.internal_data_size(self.store)",
+      "after": "self.memory.internal_data_size(self.store) / 2",
+      "source_sha256_lf": "156134da092e53ba888fe624d00965090642954b57d99b23faca6e6e321fedac",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_observed_extent_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_observed_extent_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "rust-valid-refinement-rejection"
+    },
+    {
+      "name": "wrong-success",
+      "before": "        let definition = self.store[self.memory.instance].memory(self.memory.index);",
+      "after": "        return Err(MemoryAccessError { _private: () });\n        let definition = self.store[self.memory.instance].memory(self.memory.index);",
+      "source_sha256_lf": "2f86a0b45e8ea27c1887c162dae509e438d2445850e1c294c1c7ed46609a3e76",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_success_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_read_vm_wrong_success_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "rust-valid-refinement-rejection"
+    }
+  ]
+}

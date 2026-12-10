@@ -1,0 +1,25 @@
+warning: trait `Pointee` is never used
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/associated_projection.rs:9:15
+  |
+9 |     pub trait Pointee {
+  |               ^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `GuestPtr` is never constructed
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/associated_projection.rs:19:16
+   |
+19 |     pub struct GuestPtr<T: ?Sized + Pointee> {
+   |                ^^^^^^^^
+
+warning: method `slice_parts` is never used
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/associated_projection.rs:27:16
+   |
+24 |     impl GuestPtr<[u8]> {
+   |     ------------------- method in this implementation
+...
+27 |         pub fn slice_parts(self) -> (u32, u32) {
+   |                ^^^^^^^^^^^
+
+warning: 3 warnings emitted
+

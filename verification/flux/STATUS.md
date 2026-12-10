@@ -1,30 +1,60 @@
 # Execution checkpoint
 
-## Approved tuple-accessor refactor: production checks in progress
+## Approved tuple-accessor refactor: production bounds checked
+
+[Run 48452374872](https://github.com/sji005/wasmtime/actions/runs/48452374872),
+source `0f5f2d69e996bbd4c53ee62a2028cf66d978be47`, passed the diagnostic baseline.
+The checker used the actual production Wiggle crate root, not a rewritten
+positive snapshot. as_slice_mut, slice_parts and validate_range checked:
+three bodies, 12 constraints, 100 excluded/trusted and zero ignored. The same
+production bounds contract checked for slice-backed and Wasmtime-enabled
+memory, with Wasmtime std disabled for the existing pagemap limitation.
+Skipped-validation and extra-byte mutations compiled as Rust and were rejected
+with refinement errors. The four original Wasmtime forwarding bodies still
+checked with 14 constraints and all five existing mutation gates passed.
+
+The new capability probes checked concrete tuple component identity and
+rejected swapped concrete components. Direct and associated whole-GuestPtr
+identity specifications still report the expected unsupported sort diagnostics.
+Their successful collection is not an exact GuestPtr identity/count proof.
+No tuple identity assumption, new trusted helper, checker patch or proof-flag
+change was added. The Flux driver digest still matches the pinned baseline.
+Full fd_read identity/effect/async composition and full std remain open.
+
+The complete artifact and selected exact invocations/logs are archived under
+evidence/run-48452374872; SHA-256
+`725392e44b4959ef50a14af8dba936f676329e4947c68af6a997ab4e9932bf08`.
+
+### Implementation and stronger-contract attempts
 
 The user approved applying SLICE_ACCESSOR_REFACTOR_REVIEW.patch. Production
 as_slice_mut now reads the concrete tuple through the private slice_parts
 method before calling the unchanged validator. runtime_changes.json registers
 this one exact refactor; check_sources.py reconstructs it before adding the
 registered annotations and rejects all other runtime drift. Local checks pass:
-31 frozen inputs, 33 edges, 53 annotations and one approved runtime refactor.
+31 frozen inputs, 33 edges, 52 annotations and one approved runtime refactor.
 
 The checker now reads the actual production crate for its positive case; it
-does not rewrite a snapshot to obtain a passing body. The helper has an exact
-tuple-preservation postcondition and is not trusted. New Rust-valid controls
-will swap its tuple, skip validation and extend the mutable access by one byte.
-The accessor annotation also targets exact requested byte count and Some iff
-the validated memory is unshared or Ranges, so callers retain the request bound.
-No new proof result is claimed until those checks finish. VM trust, pinned
-checker, strict overflow/raw-dereference flags and the no-std scope are unchanged.
+does not rewrite a snapshot to obtain a passing body. It checks the existing
+bounds/result contract and the helper's default concrete-tuple contract; the
+helper is not trusted. Two production controls skip validation or extend the
+mutable access by one byte. Exact original GuestPtr tuple identity and exact
+requested-count propagation remain open, with required targets preserved in
+pointer_identity.rs and classified capability diagnostics. A successful bounds
+check is not an identity proof. VM trust, pinned checker, strict overflow/raw-
+dereference flags and the no-std scope are unchanged.
 
 Run 48450572442 compiled the refactored production body as ordinary Rust and
 passed the source and VM forwarding gates, but rejected the new exact helper
 annotation: `no field 0/1` on the unresolved Pointee::Pointer sort at lib.rs:684.
-The next annotation candidate expresses offset/count through associated
-refinements with concrete definitions on the existing Pointee implementations.
-The exact identity/count targets are retained. The compiler diagnostic and
-checksum-verified artifact are archived under evidence/run-48450572442.
+Run 48451318658 tried associated offset/count refinements and also failed:
+expected unit sort, found the abstract Pointee::Pointer sort. Pinned Flux's
+sort_of.rs maps Rust tuple types to unit. Those stronger candidate annotations
+were not accepted as production specifications or replaced by a trusted helper.
+The existing approved bounds contract is retained in production, and the
+stronger identity goal stays explicitly unproved in the capability probes.
+Both failed candidates and checksum-verified artifacts are archived. See
+POINTER_IDENTITY_REVIEW.md before changing representation, checker or trust.
 
 ## Selected VM contract and original forwarding checked
 

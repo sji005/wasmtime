@@ -2,9 +2,12 @@
 
 The user separately approved the private concrete tuple-accessor refactor.
 It is the sole registered runtime change in runtime_changes.json. slice_parts
-is checked, not trusted, with an exact tuple-preservation target. Production
-accessor/mutation results are pending; the earlier snapshot proof alone is not
-treated as a production proof. No new trust assumption accompanies this change.
+is checked with its default tuple contract, not trusted. Production bounds
+checks and two mutation controls passed in run 48452374872: three Wiggle bodies,
+12 constraints, 100 excluded/trusted and zero ignored. An attempted exact input
+tuple/count contract hit the pinned tuple-sort limitation and remains unproved
+in explicit capability probes; no identity assumption was added. The earlier
+snapshot proof alone is not treated as a production proof.
 
 The user approved the selected VM allocation contract proposed in
 VM_ALLOCATION_CONTRACT_REVIEW.md. Its original forwarding and mutation checks

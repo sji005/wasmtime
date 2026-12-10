@@ -1,0 +1,40 @@
+warning: trait `Pointee` is never used
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/direct_projection.rs:9:15
+  |
+9 |     pub trait Pointee {
+  |               ^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `GuestPtr` is never constructed
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/direct_projection.rs:19:16
+   |
+19 |     pub struct GuestPtr<T: ?Sized + Pointee> {
+   |                ^^^^^^^^
+
+warning: method `slice_parts` is never used
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/direct_projection.rs:27:16
+   |
+24 |     impl GuestPtr<[u8]> {
+   |     ------------------- method in this implementation
+...
+27 |         pub fn slice_parts(self) -> (u32, u32) {
+   |                ^^^^^^^^^^^
+
+error[E0999]: no field `0` on sort `<{b0. T } as Pointee>::Pointer::sort`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/direct_projection.rs:25:101
+   |
+25 |         #[cfg_attr(all(flux, direct_projection), flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[p.pointer.0], u32[p.pointer.1])))]
+   |                                                                                                     ^
+
+error[E0999]: no field `1` on sort `<{b0. T } as Pointee>::Pointer::sort`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/pointer-identity/direct_projection.rs:25:119
+   |
+25 |         #[cfg_attr(all(flux, direct_projection), flux::sig(fn(GuestPtr<[u8]>[@p]) -> (u32[p.pointer.0], u32[p.pointer.1])))]
+   |                                                                                                                       ^
+
+error: aborting due to 2 previous errors
+
+warning: 3 warnings emitted
+
+Error: process exited unsuccessfully: exit status: 1
