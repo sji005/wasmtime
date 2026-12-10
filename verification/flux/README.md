@@ -3,6 +3,13 @@
 For a guided explanation of every major inspected component, its source,
 proof boundary and compiler-reported limitations, read [COMPONENTS.md](COMPONENTS.md).
 
+Standing rule: never modify Flux, including compatibility or isolated compiler
+candidates. All historical modified-compiler results are invalid; see
+invalidated_compiler_results.json and STATUS.md. The workflows use the pinned
+unmodified driver and metadata, guarded by baseline_checker.py. On unexpected
+Flux failure, stop and review a behavior-preserving production-code workaround
+with the user. The remaining estimate is in VERIFICATION_ESTIMATE.md.
+
 Current scope revision: scheduling, suspension/resumption and faithful task
 result forwarding are explicitly trusted; see [the exact boundary](SCHEDULING.md).
 The worker body and all guest-memory operations remain proof targets. This
@@ -17,12 +24,15 @@ trust boundary unchanged. See [the current checkpoint](STATUS.md).
 
 Execution of [the supplied plan](PLAN.md), starting from clean Wasmtime
 `7c83a428028b44e1a73b40aa6a912d6700983624`, on branch
-`flux/fd-read-memory-isolation`. Production changes consist of Flux annotations.
-The original Unix adapter's count contract, Wiggle's integer layout contracts,
-and the original range validator's byte-count and slice bounds contracts passed.
-Flux rejected well-typed mutations of each checked contract. The generated
-entry uses `MemoryRanges`, whose selected-memory bound remains open along with
-the end-to-end `fd_read` effect theorem. See [the checkpoint](STATUS.md).
+`flux/fd-read-memory-isolation`. Production changes consist of registered Flux
+annotations and the separately approved concrete tuple-accessor refactor.
+The historical modified-compiler Unix-adapter count result is invalid and must
+be rechecked. Independent baseline checks cover the current range/accessor
+bounds and original VM forwarding contracts, with their mutation controls.
+Exact pointer identity and full caller composition remain open. The generated
+entry uses `MemoryRanges`; its current forwarding bounds have baseline checks,
+while exact pointer identity and the end-to-end effect theorem remain open.
+See [the checkpoint](STATUS.md).
 
 M0 passed on the authorized GitHub Actions Linux runner. Three positive probe
 functions checked (six constraints, zero local trusted/ignored bodies), all three
@@ -31,17 +41,15 @@ three original-body boundary regressions passed, and fresh ABI expansion was
 captured. [The Linux run](https://github.com/sji005/wasmtime/actions/runs/44240968739)
 and its digest-verified archives are retained under `evidence/run-44240968739`.
 
-The pinned checker initially failed on span selection and generated bitflags.
-A separate compatibility driver reaches the actual bodies and keeps unresolved
-type projections open when resolving them would erase refinements. The checker
-receipt records the base revision, patches, binary digest and pinned sysroot.
-The unpatched checker remains available for comparison.
+The pinned checker has recorded span-selection, tuple-sort and generated
+bitflags limitations. Compiler patching is prohibited. Use name selection and
+reviewed behavior-preserving production workarounds; keep unresolved paths open.
 
 | Milestone | Status | Next evidence required |
 | --- | --- | --- |
-| M0: freeze/environment | Passed; 25 frozen inputs and 30 inspected edges | Preserve exact environment/evidence |
+| M0: freeze/environment | Passed; 31 frozen inputs and 33 inspected edges | Preserve exact environment/evidence |
 | M1: range/metadata | Arithmetic, exact integer width and slice-backed range bound checked. `MemoryRanges`, pointer refinements and typed access open | Check the selected allocation and original metadata reads |
-| M2: direct file | Original adapter count checked in the full WASI crate. Slice and caller proof open | Compose original caller, range and slice contracts with external file confinement |
+| M2: direct file | Open; modified-compiler adapter claim invalid | Recheck adapter and compose caller/range/slice contracts with external file confinement |
 | M3: worker/stdin | Open; scheduler internals trusted under T-TASK | Check source/destination capacities, owned captures and selected-memory validity; compose results using the declared forwarding assumption |
 | M4: generated ABI/errors | Fresh expansion inspected; proof open | Prove captured output store, selection, aliases and all error exits |
 | M5: other configurations | Assessed as separate open obligations | Shared-memory concurrency/atomics/raw copies, Windows adapter and 32-bit arithmetic |
@@ -101,7 +109,8 @@ Inspection observations to retain when writing contracts:
 
 Use x86-64 Ubuntu 24.04 with rustup, Python 3, curl, unzip, git and a C linker.
 Pins, target, features, reviewed primitive-spec Git blobs and proof flags are in
-`pins.json`. This is a candidate toolchain; compatibility remains to be tested.
+`pins.json`. Only the recorded unmodified compiler and standard metadata are
+accepted; artifact mismatches stop for review.
 
 ```sh
 python3 verification/flux/check_sources.py

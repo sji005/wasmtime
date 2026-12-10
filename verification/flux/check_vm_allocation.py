@@ -68,6 +68,8 @@ def wrap(arguments):
     included = {'wasmtime_environ': 'def:types::DefinedMemoryIndex\ndef:DefinedMemoryIndex>::from_u32',
                 'wasmtime': os.environ['FD_READ_VM_SELECTORS'],
                 'wiggle': os.environ.get('FD_READ_PROBE_SELECTOR','def:validate_range')}[crate]
+    from baseline_checker import verify as verify_baseline
+    verify_baseline()
     command = ['flux', *args, *FLAGS, '-Ffull-compilation=on',
                *(f'-Finclude={s}' for s in included.splitlines()),
                '-Flog-dir=' + str(output / 'flux-log')]

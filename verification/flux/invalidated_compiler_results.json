@@ -1,0 +1,198 @@
+{
+  "rule": "Every proof claim obtained with any modified Flux compiler is invalid, regardless of passing controls. No historical result is grandfathered in.",
+  "scope": "Commit groups below are invalid as proof checkpoints. Retained annotations/runtime changes require independent unmodified-Flux evidence; ordinary Rust tests are not proofs.",
+  "legacy_compatibility_commit_group": [
+    "20f3b4f744d50617dbb46af2fec26960b033d3d9",
+    "06a24eca33da9d49cd9a9e054cc5a2029d8440ec",
+    "9d305450535f83fc14d6f46386625262c86e3116",
+    "5a5b2cce086b1ab59c787fc1c02164903aea8818",
+    "7ed8f408d42d2b7cbf33c5e271b490d05e78216f",
+    "c27d610a844a7e65f88018e94b3370e6c01cf596",
+    "e33c235d9fbf851bc1209c8213497e471f91251b",
+    "2d60e10eb7a4371ce00d9d3aeb5d43a6c3aa87d1",
+    "316554ae8b5a680f2fa303f8c5a81936f67abffb",
+    "43f6de9475df6cac4e3eebe61663f91b42256109",
+    "1d056627b130554e1c7743116dacb1959b9ea295",
+    "b57ef1523d39deb44303b04272eee0019b69d066",
+    "953f5c44360d29c0d5c0622d6aa0f57e1b22128d",
+    "d029ba409c52283782895499409c8eb017260126",
+    "f3a24f51d64b5c5a34a6bee55613bbea5d120aac",
+    "7640138fb84e85be69241524340812d9e3bf1973",
+    "684118aac2c8072c6a22763974cf77fc2eed2dc1",
+    "ba73d95fc53010ac52e2b6c79353b6eb28fdca35",
+    "92f3726b528b874851968c3de15139d414e75122",
+    "89577df2c7ead6a05a9ca5b4901a946d5825844d",
+    "9cfd8262d7d39d2b150348169def9a6be64f6f5b",
+    "bd73e0051634ebcdc29afa068541fdf9795d3208",
+    "8a9e3358b9c8264795d66d114652170c4664205f"
+  ],
+  "tuple_candidate_commit_group": [
+    "ed071b79d8de3a47f4de31f6d7d940d672a5f01e",
+    "959aea2d7710396f1b43cb69e9a385c13474a7d7",
+    "c2b97f69838c1472b6f077cbe9ac8a124886377d",
+    "39a575c7f93a90e989b7c962944ffd8db8a5638b",
+    "4d44363c31aa9431074b0926a19a891fb6acebd0",
+    "2606c48343f7b88ee419f6fbd0ac8220c0abad92",
+    "bdc22c8352009370fb2a29b9f670736e283c2f1c",
+    "fa282bda644f853816d3ea15ce3e343fcda5d7aa"
+  ],
+  "archived_modified_compiler_receipts": [
+    {
+      "run": "run-44249865966",
+      "modified_receipts": [
+        "adapter-original.json",
+        "checker-receipt.json",
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json",
+        "probe-summary.json"
+      ],
+      "recorded_revisions": [
+        "e33c235d9fbf851bc1209c8213497e471f91251b"
+      ]
+    },
+    {
+      "run": "run-44250912386",
+      "modified_receipts": [
+        "async.json",
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "2d60e10eb7a4371ce00d9d3aeb5d43a6c3aa87d1"
+      ]
+    },
+    {
+      "run": "run-44252707563",
+      "modified_receipts": [
+        "async.json",
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "43f6de9475df6cac4e3eebe61663f91b42256109"
+      ]
+    },
+    {
+      "run": "run-44254101472",
+      "modified_receipts": [
+        "async.json",
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "b57ef1523d39deb44303b04272eee0019b69d066"
+      ]
+    },
+    {
+      "run": "run-44255286310",
+      "modified_receipts": [
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "f3a24f51d64b5c5a34a6bee55613bbea5d120aac"
+      ]
+    },
+    {
+      "run": "run-44256865241",
+      "modified_receipts": [
+        "async.json",
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "684118aac2c8072c6a22763974cf77fc2eed2dc1"
+      ]
+    },
+    {
+      "run": "run-44258374102",
+      "modified_receipts": [
+        "async.json",
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "92f3726b528b874851968c3de15139d414e75122"
+      ]
+    },
+    {
+      "run": "run-44260731718",
+      "modified_receipts": [
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "9cfd8262d7d39d2b150348169def9a6be64f6f5b"
+      ]
+    },
+    {
+      "run": "run-44262624159",
+      "modified_receipts": [
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "bd73e0051634ebcdc29afa068541fdf9795d3208"
+      ]
+    },
+    {
+      "run": "run-44264393737",
+      "modified_receipts": [
+        "compatibility.zip:adapter-original-mutation/adapter-original.json",
+        "compatibility.zip:compat-adapter-original/original-body-probes.json",
+        "compatibility.zip:compat-async/async.json",
+        "compatibility.zip:compat-original-body-probes/original-body-probes.json",
+        "compatibility.zip:compat-toolchain/receipt.json",
+        "compatibility.zip:environment-compat/environment.json"
+      ],
+      "recorded_revisions": [
+        "8a9e3358b9c8264795d66d114652170c4664205f"
+      ]
+    }
+  ],
+  "additional_tuple_runs_removed_from_active_evidence": [
+    48480547959,
+    48480900949,
+    48481068663,
+    48481327232,
+    48481615888,
+    48482117027,
+    48482478668
+  ],
+  "completeness": "Receipt inventory is not an exhaustive list of all historical executions; the blanket invalidation rule applies even to unlisted runs."
+}

@@ -2,6 +2,29 @@
 
 ## Standing constraint: never modify Flux
 
+All results obtained using any modified Flux compiler are invalid verification
+evidence, including the older compatibility/async/adapter experiments, not only
+the tuple experiment. invalidated_compiler_results.json identifies 23 older
+experiment commits, eight tuple commits and the archived candidate receipts.
+The blanket rule applies even to historical executions not listed there.
+The older full-crate Unix adapter count claim must be re-established with
+unmodified Flux before it can be counted as verified.
+
+The old compatibility builder and all compiler patches/regressions were
+removed from active tooling and the full workflow. The local historical Flux
+source checkout was restored to clean pinned revision
+b68c177c5ace7cb3644fdeea140dc5d18669c6cc. baseline_checker.py now rejects driver
+overrides, alternate sysroots and mismatched compiler/standard-metadata
+artifacts using baseline_checker.json. M0 and production wrappers require
+this identity. Existing production bodies, proof flags and trust are unchanged.
+
+On any unexpected Flux positive-check failure, stop dependent work and prompt
+the user with the diagnostic, its meaning and a proposed production workaround
+that preserves behavior. Wait for review before changing runtime code.
+The current planning estimate is 4–8 focused weeks for the initial Linux
+unshared full-path scope, conditional on finding acceptable stock-Flux
+workarounds. See VERIFICATION_ESTIMATE.md for the breakdown and limitations.
+
 The user reaffirmed that Flux must never be changed, including an isolated
 candidate. Workarounds must use Wasmtime production code and annotations,
 with verification restrictions and accepted trust unchanged. See AGENTS.md.
@@ -420,7 +443,13 @@ postcondition at `and_then`. The generic iterator, generated typed reads,
 and first-non-empty selection remain open. No checker crash or new trusted
 specification was introduced. Diagnostics are in `evidence/run-44410691101`.
 
-| Evidence | Checked result | Scope |
+Historical table: **all modified-compiler proof results in this table are
+invalid**, including the adapter, arithmetic, layout, async and captured-borrow
+experiments identified in invalidated_compiler_results.json. The text is
+retained as an execution record, not as accepted verification. Later stock-Flux
+reruns above stand only on their own independently recorded evidence.
+
+| Historical evidence | Historical result (invalid when modified Flux was used) | Scope |
 | --- | --- | --- |
 | [Baseline run 44240968739](https://github.com/sji005/wasmtime/actions/runs/44240968739) | Passed M0 with three positive functions and three rejected mutations. Ordinary builds, three boundary regressions and fresh P1 expansion passed. | Environment, original behavior on tested inputs, and generated source inspection |
 | [Adapter run 44249865966](https://github.com/sji005/wasmtime/actions/runs/44249865966) | The original Unix adapter's success-count contract checked in full WASI. The temporary full-crate `Ok(usize::MAX)` mutation compiled as Rust and failed refinement checking. | One original function. Count bound relative to the external FileExt contract. Heap effects and caller composition remain open. |
@@ -439,7 +468,11 @@ The immutable Action archives and their SHA-256 receipts are retained under
 interval only. Shared memory effects, atomics, raw copies and concurrency remain
 separate obligations.
 
-## Flux compatibility
+## Invalid historical modified-compiler experiments — not proof evidence
+
+All results in this section and all other modified-compiler results are
+invalidated by the user's constraint. Their logs remain historical diagnostic
+material only. No passing claim below is an accepted proof checkpoint.
 
 The original pinned driver fails selection on synthetic opaque lifetime nodes
 and unrelated macro expansions. The separate candidate fixes that selection,

@@ -73,6 +73,8 @@ def wrap(arguments):
             command = [compiler, *rustargs]
             (output / "ordinary-compiler-invocation.json").write_text(json.dumps(command, indent=2) + "\n")
             return subprocess.run(command, close_fds=False).returncode
+        from baseline_checker import verify as verify_baseline
+        verify_baseline()
         command = ["flux", *rustargs, *FLAGS, "-Ffull-compilation=on",
                    *(f"-Finclude={selector}" for selector in os.environ['FD_READ_PROBE_SELECTOR'].splitlines()),
                    f"-Flog-dir={output / 'flux-log'}"]
@@ -138,7 +140,7 @@ def main():
         "claim": "Checker feasibility only; original bodies, no spatial theorem",
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "pins": json.loads((HERE / "pins.json").read_text()),
-        "checker_variant": json.loads(Path(os.environ["FLUX_COMPAT_RECEIPT"]).read_text()) if "FLUX_COMPAT_RECEIPT" in os.environ else "unmodified pinned baseline",
+        "checker_variant": "unmodified pinned baseline required; modified-compiler results invalid",
         "external_file_primitive": json.loads(Path(os.environ["FD_READ_PRIMITIVE_MANIFEST"]).read_text()) if "FD_READ_PRIMITIVE_MANIFEST" in os.environ else None,
         "target": TARGET,
         "explicitly_trusted_local_bodies": [],
@@ -209,9 +211,9 @@ def main():
         # Full logs remain artifacts; print diagnostics without flooding CI logs.
         diagnostic = [s for s in log.splitlines() if s.lstrip().startswith(("error[", "error:", "summary."))]
         print(f"{name}: {status}\n" + "\n".join(diagnostic[:12]), flush=True)
-        if args.stop_on_crash and re.search(r"(?i)(internal compiler error|internal flux error|panicked at)", log):
-            print("Flux crashed; pause this checkpoint for user review. Trust boundary unchanged.", flush=True)
-            return 3
+        if code:
+            print("Flux failed; stop for user review of the diagnostic and a behavior-preserving production workaround. Restrictions and trust unchanged.", flush=True)
+            return 3 if re.search(r"(?i)(internal compiler error|internal flux error|panicked at)", log) else 1
     print("Probe collection finished; no production spatial proof is claimed.")
     return 0
 

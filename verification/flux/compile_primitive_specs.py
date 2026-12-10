@@ -11,6 +11,8 @@ from check_environment import ROOT, HERE, TARGET, TOOLCHAIN
 
 
 def main():
+    from baseline_checker import verify as verify_baseline
+    compiler_identity = verify_baseline()
     output = ROOT / "artifacts/fd-read/file-primitive-specs"
     output.mkdir(parents=True, exist_ok=True)
     command = [
@@ -33,6 +35,7 @@ def main():
         artifacts[kind] = str(paths[0])
     manifest = output / "extern-specs.json"
     manifest.write_text(json.dumps({
+        "compiler_identity": compiler_identity,
         "command": command,
         "artifacts": artifacts,
         "trusted": [

@@ -37,7 +37,7 @@ def main():
     report = {
         "claim": "Original Unix forwarding adapter's success-count contract only; fd_read callers and heap effects remain open",
         "positive": positive,
-        "checker_variant": json.loads(Path(os.environ["FLUX_COMPAT_RECEIPT"]).read_text()),
+        "checker_variant": "unmodified pinned baseline required; modified-compiler results invalid",
         "mutation": "Replace only file.read_at(buf, pos) with Ok(usize::MAX) in a temporary full-source copy",
         "status": "open",
         "runs": [],

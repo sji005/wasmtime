@@ -8,7 +8,11 @@
   to make a check pass.
 - Address Flux limitations through Wasmtime production code and annotations.
   Prefer annotations first. Record the exact compiler diagnostic and proposed
-  production workaround; report substantive runtime changes before applying.
+  production workaround. On every Flux failure, stop dependent proof work,
+  prompt the user with the exact diagnostic, explain whether the cause is a
+  failed proof obligation or compiler limitation, and present a concrete
+  behavior-preserving production workaround before applying it. Never infer
+  approval from elapsed time or a previous approval of a different workaround.
 - Keep COMPONENTS.md and STATUS.md current. Distinguish original production
   checks from models, copied-source experiments and unsupported capabilities.
 

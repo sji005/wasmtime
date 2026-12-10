@@ -10,6 +10,9 @@ on:
       - 'verification/flux/check_sequential_worker.py'
       - 'verification/flux/check_slice_accessor.py'
       - 'verification/flux/check_pointer_identity.py'
+      - 'verification/flux/baseline_checker.py'
+      - 'verification/flux/baseline_checker.json'
+      - 'verification/flux/check_baseline_guard.py'
       - 'verification/flux/pointer_identity.rs'
       - 'verification/flux/check_memory_range_extent.py'
       - 'verification/flux/memory_range_extent.rs'
@@ -57,6 +60,7 @@ jobs:
           python3 -m py_compile verification/flux/check_slice_constructor.py verification/flux/compile_primitive_specs.py
           python3 -m py_compile verification/flux/check_vm_allocation.py verification/flux/check_slice_accessor.py verification/flux/check_sources.py
           python3 -m py_compile verification/flux/check_pointer_identity.py
+          python3 -m py_compile verification/flux/baseline_checker.py
           bash -n verification/flux/install.sh
       - name: Install pinned Rust compiler
         run: |
@@ -99,6 +103,7 @@ jobs:
           mkdir -p artifacts/fd-read/baseline-identity
           find ~/.flux/sysroot -type f -name flux-driver -exec sha256sum {} \; > artifacts/fd-read/baseline-identity/driver.sha256
           test -s artifacts/fd-read/baseline-identity/driver.sha256
+          python3 verification/flux/check_baseline_guard.py
           python3 verification/flux/check_environment.py --output-dir artifacts/fd-read/environment-baseline
       - name: Execute real synchronous file-read regressions
         run: |

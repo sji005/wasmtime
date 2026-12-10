@@ -1,5 +1,11 @@
 # Trust boundaries and open obligations
 
+Only the unmodified pinned Flux is allowed. Every modified-compiler result is
+invalid, including the historical full-crate adapter, async and tuple candidate
+claims. See invalidated_compiler_results.json. Only independent baseline checks
+can establish retained contracts. The external trust boundaries below remain
+unchanged; this invalidation grants no new assumptions.
+
 The user separately approved the private concrete tuple-accessor refactor.
 It is the sole registered runtime change in runtime_changes.json. slice_parts
 is checked with its default tuple contract, not trusted. Production bounds
@@ -38,9 +44,9 @@ Flux flags and runtime bodies remain unchanged. The original
 loader's earlier zero-constraint probe is historical feasibility evidence;
 its body is not added to the checked range-forwarding claim.
 
-The full WASI crate check established the original Unix adapter's success-count
-contract relative to the explicit `FileExt::read_at` contract. Heap effects and
-caller composition remain open. The original Wiggle range arithmetic contract
+The historical full WASI crate Unix-adapter check used a modified compiler and
+is invalid evidence. Its count contract requires unmodified-Flux verification.
+Heap effects and caller composition remain open. The original Wiggle range arithmetic contract
 also checked, including the selected slice length for slice-backed variants.
 The generated linker's `MemoryRanges` bound remains open. The checked bodies
 depend on the external primitive and standard-library assumptions below.
@@ -75,13 +81,13 @@ The subsequent separately approved VM boundary is described above.
 | T-VEC | Standard owned Vec behavior | Allocation, initialized elements, length/capacity and truncate semantics. Caller use of the read count, closure ownership, selected guest destination, and copy length remain obligations; no whole-worker wrapper is assumed safe. |
 | T-STREAM | Owned host stream result | Stream/Bytes/Vec ownership and valid contents; no guest buffer is supplied to the primitive. P1's explicit returned-length check remains to be verified. A dynamic embedder stream's other effects must be declared at that external boundary; debug assertions do not prove its contract. |
 | T-TASK | Trusted scheduling and result forwarding, authorized November 18, 2026 | Inline/worker dispatch, Tokio scheduling and join/poll/drop plumbing are assumed to preserve captured inputs and forward the exact callback result and its established contracts on normal completion. Ownership/lifetimes are respected; task machinery adds no guest effects beyond the callback. Cancellation need not stop a running blocking read. Callback preconditions, its body and owned capture discipline remain obligations. See SCHEDULING.md; this is an assumption, not a scheduler proof or an implemented Flux forwarding contract. |
-| T-MACHINERY | Flux, Rust compiler model, solver and external specs | `pins.json` records the Flux revision, Rust toolchain, fixpoint and Z3. Each candidate records its patch and binary digests and repeats the strict M0 controls. Candidate support for explicit async blocks uses the default return refinement and requires checking the body. Result relationships across nested awaits and memory effects remain open. The upstream Cargo bootstrap remains non-hermetic. |
+| T-MACHINERY | Unmodified pinned Flux, Rust compiler model, solver and external specs | `pins.json` records revisions and proof flags. baseline_checker.json pins the accepted driver and standard metadata; overrides/mismatches fail closed. All patched-compiler results are invalid. Strict M0 controls are mandatory. Async/result/effect composition remains open. The upstream Cargo bootstrap remains non-hermetic. |
 
 Local M0 probe functions: `addition`, `slice_read`, `pointer_copy`. No trusted or
 ignored annotations exist in that harness. They are checker tests, not extracted
 or reimplemented models of production functions. The successful case's three
 contracts, the ordinary Rust compilation of all variants, and the specific
-negative Flux diagnostics must all pass before using this candidate checker.
+negative Flux diagnostics must all pass with the unmodified pinned checker.
 
 The four explicitly trusted production observations are listed above and in
 the contract inventory. There are no explicit ignore annotations. Flux counts

@@ -1,10 +1,10 @@
 # Plan: Flux verification of fd_read memory isolation
 
-Continuation rule (December 9, 2026): keep annotation-only production changes
-as the first approach. Report exact compiler diagnostics and a concrete proposed
-remedy before relaxing verification restrictions, changing production bodies,
-changing verifier/specification machinery or broadening trust. No blanket
-permission to relax these constraints is granted. Keep the major-component
+Continuation rule (December 9, 2026): never modify Flux; all historical
+modified-compiler results are invalid. Keep annotations as the first approach.
+On unexpected Flux failure, stop, show the exact diagnostic and propose a
+behavior-preserving production-code workaround for user review. Do not relax
+proof restrictions, weaken contracts or broaden trust. Keep the major-component
 reading map and limitation register in [COMPONENTS.md](COMPONENTS.md) current.
 
 Current user-authorized revision (November 18, 2026): treat scheduling and
