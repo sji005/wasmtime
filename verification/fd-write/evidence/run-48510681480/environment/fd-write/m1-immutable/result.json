@@ -1,0 +1,455 @@
+{
+  "claim": "File-isolated immutable snapshot diagnostics; original arrangement and full M1 remain open",
+  "source_revision": "3fcc4c541549326545ed9ec864208e2bea29edcb",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "selection": "existing file globs only; no span/name selection, exclusion attribute or checker patch",
+  "snapshot": {
+    "original_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+    "snapshot_source_sha256": "bc95f48be26db6f3a0336b6687f82c91e8719b70017da7bbc887ba9cbcf03de6",
+    "relocated_methods": {
+      "len": {
+        "source_start_line": 1735,
+        "exact_method_text_sha256": "76639e6677e58751b56632c93e46d0b664b629410f197877e512c03c7e6d9b2e",
+        "unchanged_text": true
+      },
+      "data": {
+        "source_start_line": 1745,
+        "exact_method_text_sha256": "21ba5e9fd337933043d847e0fe913bd707ce75c6cd9659f7468b259ef72a47f6",
+        "unchanged_text": true
+      }
+    },
+    "included_files": {
+      "len": {
+        "path": "artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "sha256": "f2802fa5e590f8cde0f6d5e7df834cc7df1320d6d9fea992e24b6644fc3a1ae9"
+      },
+      "data": {
+        "path": "artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_data.rs",
+        "sha256": "8355a481db472eb733ce49dbe7dbc92679f1e5ec8deb8226045f1404fb308860"
+      },
+      "witness": {
+        "path": "artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_witness.rs",
+        "sha256": "7bbcc7c5bf9735eb3099d6781954cd2b46de89aebdca08163177a08b9a4644d0"
+      }
+    }
+  },
+  "features": [
+    "--no-default-features",
+    "--features",
+    "runtime,component-model,async"
+  ],
+  "expected_bodies": {
+    "len": [
+      "MemoryRanges::len"
+    ],
+    "data": [
+      "MemoryRanges::data"
+    ],
+    "witness": [
+      "fd_write_m1_extent_witness"
+    ],
+    "combined": [
+      "MemoryRanges::len",
+      "MemoryRanges::data",
+      "fd_write_m1_extent_witness"
+    ]
+  },
+  "excluded_obligations": [
+    "all other crate bodies including mutable MemoryRanges helpers",
+    "selected VM allocation identity and exact extent",
+    "Wiggle as_slice",
+    "metadata and generated result store",
+    "full P1/std configuration"
+  ],
+  "trust_limit": "Flux counts excluded local bodies as trusted; their contracts are not established here. Individual caller checks are conditional on excluded callees; only a passing combined group checks all three selected bodies together. VM dependencies and primitive specifications remain inherited boundaries.",
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "status": "open-snapshot-control-failure",
+  "cases": [
+    {
+      "name": "len",
+      "selectors": [
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_len.rs"
+      ],
+      "expected_checked_bodies": 1,
+      "mutation": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_len_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_len_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "4325",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "data",
+      "selectors": [
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_data.rs"
+      ],
+      "expected_checked_bodies": 1,
+      "mutation": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_data_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_data_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "4325",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "witness",
+      "selectors": [
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_witness.rs"
+      ],
+      "expected_checked_bodies": 1,
+      "mutation": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_witness_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_witness_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "4325",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "combined",
+      "selectors": [
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_data.rs",
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_witness.rs"
+      ],
+      "expected_checked_bodies": 3,
+      "mutation": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_combined_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_combined_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "3",
+          "4323",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "false-witness",
+      "selectors": [
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_data.rs",
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_witness.rs"
+      ],
+      "expected_checked_bodies": 3,
+      "mutation": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_false_witness_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_false_witness_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "3",
+          "4323",
+          "0",
+          "1"
+        ]
+      ],
+      "accepted_refinement_rejection": false
+    },
+    {
+      "name": "wrong-width",
+      "selectors": [
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_data.rs",
+        "glob:artifacts/fd-write/m1-immutable/wasmtime/src/runtime/fd_write_m1_witness.rs"
+      ],
+      "expected_checked_bodies": 3,
+      "mutation": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_wrong_width_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_immutable_wrong_width_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": [],
+      "accepted_refinement_rejection": true
+    }
+  ]
+}

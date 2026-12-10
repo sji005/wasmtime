@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48505669317: isolated immutable len/data snapshot compiled ordinarily and HIR-discovered; witness-only stock Flux result passed, while a Rust-compilable current-length mutation was not rejected"
+      "latest_evidence": "Run 48510681480: file-isolated snapshot selected exactly len/data/witness (3 checked, 4323 excluded-trusted, 0 ignored); ordinary assert(false) accepted, so equality remains unproved; +1 control rejected for overflow only"
     },
     {
       "id": "W03",

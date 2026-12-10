@@ -1,5 +1,34 @@
 # fd_write execution checkpoint
 
+## File isolation worked; ordinary assert did not enforce the witness
+
+[Run 48510681480](https://github.com/sji005/wasmtime/actions/runs/48510681480),
+source 3fcc4c541549326545ed9ec864208e2bea29edcb, passed source preservation,
+M0 and independent integration (three tests, 19 scenarios). All four positive
+snapshot groups compiled as Rust and completed Flux. Exact counts were
+1 checked/4325 excluded-trusted/0 ignored for each individual, and
+3 checked/4323 excluded-trusted/0 ignored for the combined group. len and
+witness solved zero constraints individually; data and combined solved one.
+Mutable siblings remained present and were excluded by file selection.
+
+The combined group also accepted the Rust-compilable assert!(false) control.
+Therefore no equality or M1 proof is claimed: ordinary Rust assertions permit
+panic, and the witness has no no-panic contract. The +1 raw-constructor length
+control was rejected at the addition for potential usize overflow, not exact
+extent, allocation provenance or slice capacity. No checker crash occurred.
+The environment job correctly failed its control gate. Formatting was empty.
+
+Both full archives and selected logs are retained in
+[evidence/run-48510681480](evidence/run-48510681480/). Their SHA-256 values
+match GitHub metadata: environment
+579a4f250272af0a75cddb673f223110d346e457020384a0c2c993e8ef25db8e;
+integration 771493fda34b14d49b78d1ce2c465992f6ee28de3f8c0b19c055e2f21d1d2e97.
+
+The next run changes only the verification-only witness to return the
+comparison under an explicit bool[true] contract. This creates a checked
+postcondition using existing capabilities, without a trusted helper, checker
+change, new primitive specification or production edit. Remote result pending.
+
 ## Immutable-only selection probe prepared
 
 The user authorized isolating immutable MemoryRanges checks using existing

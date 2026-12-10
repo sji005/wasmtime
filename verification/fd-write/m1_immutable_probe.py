@@ -14,10 +14,22 @@ import shutil
 import subprocess
 import sys
 
-from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, WITNESS
+from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET
 from m1_probe import classify, run, save, sha
 
 OUTPUT = ROOT / "artifacts/fd-write/m1-immutable"
+WITNESS = """
+
+/// Verification-only caller with a checked true-result obligation.
+/// Invokes the unchanged production methods on the same borrowed receiver.
+#[cfg(fd_write_m1_witness)]
+#[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> bool[true]))]
+pub fn fd_write_m1_extent_witness(memory: &MemoryRanges<'_>) -> bool {
+    let expected = memory.len();
+    let bytes = memory.data();
+    bytes.len() == expected
+}
+"""
 
 
 def prepare(snapshot):
@@ -137,7 +149,7 @@ def main():
         # Neither unsafe mutant is executed. Ordinary Rust must accept each;
         # only a genuine refinement rejection counts as a control result.
         for name, key, before, after in (
-            ("false-witness", "witness", "assert!(bytes.len() == expected);", "assert!(false);"),
+            ("false-witness", "witness", "    bytes.len() == expected\n", "    false\n"),
             ("wrong-width", "data", "definition.current_length())", "definition.current_length() + 1)"),
         ):
             path = files[key]

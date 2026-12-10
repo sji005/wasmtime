@@ -18,7 +18,8 @@ the exact method text (docs, attributes, signatures and bodies) for `len` and
 `data` into two separate `include!` files, each containing an inherent impl
 with the same lifetime and self type. The original impl retains its other
 four methods unchanged. A third included file contains the existing untrusted
-same-receiver assertion `data().len() == len()`. No method is deleted from the
+same-receiver comparison `data().len() == len()`, returned as a boolean with
+a checked `bool[true]` result contract. No method is deleted from the
 crate; production sources remain unchanged. The report hashes original and
 snapshot sources and each relocated method, and checks every other copied
 file against its production input.
@@ -46,7 +47,7 @@ count fail rather than silently expanding the claim. A failed invocation with
 no summary cannot establish a passing body count from missing diagnostics.
 
 Only after the combined positive passes, compile and check two temporary
-controls: replace the witness assertion with `false`, and increase the raw
+controls: replace the witness result with `false`, and increase the raw
 constructor length by one. Require ordinary Rust acceptance and genuine Flux
 refinement rejection; unsupported constructs, crashes and timeouts do not
 count. These controls do not establish allocation identity or exact extent.
@@ -61,3 +62,25 @@ tests. Do not rerun Wiggle's known crash as part of this isolation experiment.
 Results, commands and complete snapshots are uploaded under
 `artifacts/fd-write/m1-immutable`. Record observed results in STATUS.md and
 archive digest-verified evidence before making any stronger claim.
+
+## First isolation result and corrected witness
+
+Run 48510681480 established the exact selection counts: one body for each
+individual check, three in the combined group, zero ignored. The combined
+group solved one constraint and excluded/trusted 4323 bodies. Both mutable
+helpers remain present in the crate and excluded. Ordinary Rust passed.
+
+The first witness used ordinary Rust `assert!`. Flux also accepted its
+`assert!(false)` control, so that equality was never accepted as proof.
+The stock checker permits panicking calls unless panic freedom is required;
+its [call checking](https://github.com/flux-rs/flux/blob/b68c177c5ace7cb3644fdeea140dc5d18669c6cc/crates/flux-refineck/src/checker.rs)
+conditions panic checks on the caller's no-panic contract. Stock
+[flux_rs::assert](https://github.com/flux-rs/flux/blob/b68c177c5ace7cb3644fdeea140dc5d18669c6cc/lib/flux-rs/src/lib.rs)
+instead enforces a true boolean input. The continuation uses the equivalent
+explicit checked true-result obligation on the untrusted witness itself,
+without loading another crate or introducing a trusted assertion helper.
+
+The +1 constructor-width control was rejected only for potential arithmetic
+overflow; this is not an exact-extent or provenance result. The first run's
+failed control gate is retained in evidence/run-48510681480. The corrected
+witness must pass before any new comparison mutation is attempted.

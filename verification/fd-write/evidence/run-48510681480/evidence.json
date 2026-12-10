@@ -1,0 +1,60 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48510681480",
+  "source_revision": "3fcc4c541549326545ed9ec864208e2bea29edcb",
+  "environment": "failure: false witness accepted",
+  "integration": "success",
+  "isolation": "exactly len, data, witness: 3 checked; 4323 excluded/trusted; 0 ignored; 1 constraint",
+  "M1": "open; equality not established by ordinary Rust assert macro",
+  "controls": {
+    "false-witness": "ordinary and Flux accepted",
+    "wrong-width": "ordinary accepted; Flux rejected addition overflow only"
+  },
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "artifacts": [
+    {
+      "id": 16386350895,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM4NjM1MDg5NQ==",
+      "name": "fd-write-environment",
+      "size_in_bytes": 1450518,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16386350895",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16386350895/zip",
+      "expired": false,
+      "digest": "sha256:579a4f250272af0a75cddb673f223110d346e457020384a0c2c993e8ef25db8e",
+      "created_at": "2026-12-10T09:06:49Z",
+      "updated_at": "2026-12-10T09:06:49Z",
+      "expires_at": "2027-03-10T09:03:51Z",
+      "workflow_run": {
+        "id": 48510681480,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "3fcc4c541549326545ed9ec864208e2bea29edcb"
+      },
+      "archive": "environment.zip",
+      "digest_verified": true
+    },
+    {
+      "id": 16386327070,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM4NjMyNzA3MA==",
+      "name": "fd-write-integration",
+      "size_in_bytes": 614219,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16386327070",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16386327070/zip",
+      "expired": false,
+      "digest": "sha256:771493fda34b14d49b78d1ce2c465992f6ee28de3f8c0b19c055e2f21d1d2e97",
+      "created_at": "2026-12-10T09:07:59Z",
+      "updated_at": "2026-12-10T09:07:59Z",
+      "expires_at": "2027-03-10T09:03:51Z",
+      "workflow_run": {
+        "id": 48510681480,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "3fcc4c541549326545ed9ec864208e2bea29edcb"
+      },
+      "archive": "integration.zip",
+      "digest_verified": true
+    }
+  ]
+}
