@@ -84,3 +84,18 @@ The +1 constructor-width control was rejected only for potential arithmetic
 overflow; this is not an exact-extent or provenance result. The first run's
 failed control gate is retained in evidence/run-48510681480. The corrected
 witness must pass before any new comparison mutation is attempted.
+
+## Corrected witness result
+
+Run 48513013948 completed ordinary compilation for all four groups. len and
+data each checked exactly one body with zero ignored (zero and one constraint
+respectively). Both the standalone caller and combined group emitted E0999
+at the comparison: the explicit true-result postcondition cannot be proved.
+Neither failing group produced a passing summary, and mutations were skipped.
+No checker crash occurred. M0 and independent P1 integration passed.
+
+The isolation is complete; the exact-extent relationship is still open. The
+next annotation-first investigation must connect both getters to the same
+selected VM extent without assuming the relationship at an unchecked helper.
+The existing <= isize::MAX bound does not establish this or constructor safety.
+Digest-verified full archives and logs are in evidence/run-48513013948.

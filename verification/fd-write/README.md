@@ -6,6 +6,13 @@ the fd_read experiment's Flux attributes. Two fd_write attributes now state
 preliminary immutable-access obligations on unchanged bodies. No fd_write
 proof is claimed.
 
+The [immutable-only continuation](https://github.com/sji005/wasmtime/actions/runs/48513013948)
+successfully isolated len/data using stock file globs and exact-text runner
+snapshots. Each accessor completed its limited check; the explicit caller
+postcondition `data().len() == len()` remains unproved. No crash occurred,
+and binding integration passed. See [M1_IMMUTABLE.md](M1_IMMUTABLE.md) and
+[STATUS.md](STATUS.md) for the evidence and remaining contract gap.
+
 The [first Actions run](https://github.com/sji005/wasmtime/actions/runs/48479901236)
 passed M0: source preservation, checker controls, package compilation, three
 runtime tests covering 19 scenarios, and fresh ABI capture. Production proof

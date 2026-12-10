@@ -58,3 +58,10 @@ The Wiggle group crashed at original as_slice on the associated tuple pointer
 representation, fold_unfold.rs:567:26. No positive group or mutation passed.
 See [STATUS.md](STATUS.md) for exact locations and [M1_REVIEW.md](M1_REVIEW.md)
 for unimplemented next-step proposals. M1 remains open; integration passed.
+
+Run 48513013948 isolated len/data via stock file globs on exact-text included
+snapshot methods, leaving mutable methods present and excluded. Each accessor
+completed its limited check; the corrected caller's bool[true] postcondition
+for data().len() == len() failed with E0999. No crash or new mutation occurred.
+This pinpoints the missing extent relationship without proving VM identity,
+constructor safety or the full production path. See M1_IMMUTABLE.md.

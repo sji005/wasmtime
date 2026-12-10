@@ -6,6 +6,13 @@ results do not prove the original body. The current continuation isolates
 immutable MemoryRanges checks using existing file-glob capabilities, as
 described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
 
+That isolation is now complete (run 48513013948): each accessor completed its
+limited snapshot check, and an explicit bool[true] extent-comparison caller
+failed with a normal E0999. No checker crash occurred. The remaining issue is
+the missing checked relationship between returned slice length and len(),
+plus allocation/constructor obligations. The selection discussion below
+describes the earlier blocker; it is no longer the immediate obstacle.
+
 ## Associated pointer representation in original as_slice
 
 Stock Flux crashes in fold_unfold.rs:567:26 on Pointee::Pointer for [u8],

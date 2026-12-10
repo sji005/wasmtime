@@ -1,5 +1,49 @@
 # fd_write execution checkpoint
 
+## Immutable isolation complete; exact extent comparison remains open
+
+[Run 48513013948](https://github.com/sji005/wasmtime/actions/runs/48513013948),
+source f87d6dc8468a04eaf1161fd3b955f8c1df56d5da, completed the corrected
+verification-only bool[true] witness. Source preservation and M0 passed with
+the unchanged pinned checker. The independent integration job passed all
+package checks, three tests (19 scenarios) and fresh ABI capture; formatting
+was empty. All four snapshot ordinary Rust compilations passed.
+
+| Isolated check | Stock Flux result |
+| --- | --- |
+| len | 1 checked, 4325 excluded/trusted, 0 ignored, 0 constraints; default contract only |
+| data | 1 checked, 4325 excluded/trusted, 0 ignored, 1 constraint; existing <= isize::MAX contract only |
+| True-result witness | E0999: comparison postcondition cannot be proved |
+| Combined len/data/witness | Same E0999 at the witness; no passing group summary |
+
+The precise failure is fd_write_m1_witness.rs:10, `bytes.len() == expected`,
+against its bool[true] postcondition at line 6. This establishes a normal
+open refinement obligation, not a checker crash or demonstrated runtime bug.
+The previous assert!-based witness did not enforce this obligation. No new
+mutation was attempted because the corrected combined positive failed.
+
+The accessor checks are limited snapshot results under existing dependency
+contracts. len has no exact-extent contract, and data's isize bound does not
+relate its returned length to len, selected VM identity or raw-constructor
+capacity/provenance. Mutable methods remain present in the full snapshot and
+excluded from these checks; their prior failures remain open. The failing
+groups have no successful checked/trusted summary, so no count is inferred
+from the absence of other errors.
+
+The isolation request is complete using stock file globs, with no production
+body edit, checker patch, new trusted specification or verifier relaxation.
+M1 remains open. The next annotation-first step is to represent the same
+selected memory extent through len's lookup and data's VM definition lookup,
+then check both original accessor contracts and this explicit caller result.
+Do not assume their equality or add an unchecked local bridge. Allocation
+identity, the immutable raw constructor, metadata and result store retain
+their separate obligations; any new primitive/trust remedy needs review.
+
+Both full archives and selected logs are retained in
+[evidence/run-48513013948](evidence/run-48513013948/). SHA-256 matches GitHub:
+environment 44e0d758a8c12b186a2652558b04a63ab53dd2dba820383d63f5b6a22fb00b31;
+integration 3af0d2313de77b5499b8e366b0b91d66620954c38a8f0ca4d5350ab8b141a5cf.
+
 ## File isolation worked; ordinary assert did not enforce the witness
 
 [Run 48510681480](https://github.com/sji005/wasmtime/actions/runs/48510681480),

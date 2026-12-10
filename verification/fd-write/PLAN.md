@@ -32,6 +32,16 @@ is not an approved specification. No new primitive contracts are added here.
 
 ## Continuation checkpoint: December 10, 2026
 
+Latest checkpoint: run 48513013948 completed the immutable isolation request
+using stock file globs on exact-text full-crate snapshots. M0 and independent
+P1 integration passed. len/data each completed their limited checks, while
+the explicit bool[true] comparison caller failed its postcondition normally.
+No crash occurred; no mutation ran after the failed combined positive.
+M1 remains open. Next, investigate checked extent-forwarding annotations;
+do not assume getter equality or silently specify the raw constructor.
+See STATUS.md and M1_IMMUTABLE.md. The earlier steps below are retained as
+the diagnostic history and acceptance criteria.
+
 Current state: M0 and the independent binding integration gate pass. Run
 `48493403221` reached original M1 bodies: the MemoryRanges probe found open
 mutable-sibling obligations, and the Wiggle probe crashed on the associated
