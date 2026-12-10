@@ -155,6 +155,20 @@ def main():
                     report["split_output"] = "4096-byte slice bound checked; original body remains distinct"
                 else:
                     report["split_output"] = "4096-byte slice bound remains open"
+                progress = "            fd_write_m3_assert(rest.len() < bytes.len());\n"
+                progress_instrumented = text.replace(anchor, anchor + progress, 1) + helper
+                included.write_text(progress_instrumented)
+                decreasing, _ = attempt("decreasing-remainder", expected=2)
+                if decreasing["status"] == "positive-checked-mutations-required":
+                    included.write_text(progress_instrumented.replace(before, "let len = 0;", 1))
+                    wrong, log = attempt("zero-progress", expected=2)
+                    if (wrong["status"] != "open-refinement-obligation"
+                            or "a precondition cannot be proved" not in log
+                            or "fd_write_m3_assert(rest.len() < bytes.len())" not in log):
+                        raise RuntimeError("Zero progress was not rejected at the assertion")
+                    report["progress"] = "remainder decreases on each entered iteration; liveness remains open"
+                else:
+                    report["progress"] = "strict decrease remains open"
             finally:
                 included.write_text(text)
         else:

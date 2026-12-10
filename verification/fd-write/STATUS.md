@@ -1,5 +1,17 @@
 # fd_write execution checkpoint
 
+## Checked stream output-slice bound
+
+[Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)
+checked the instrumented original stream body and Boolean helper for
+`chunk.len() <= 4096` (two checked, 5,184 excluded/trusted, zero ignored,
+two constraints). Removing the minimum compiled as Rust and was rejected at
+the helper. Four integration tests passed. This does not establish guest
+source bounds, Vec copying, stream effects, loop termination or M3.
+Full digest-verified [evidence](evidence/run-48544693414/) is retained.
+The next separate diagnostic checks strict decrease of the remaining slice
+with a zero-progress mutation, without asserting overall asynchronous liveness.
+
 ## Independent positioned-write diagnostic
 
 The runner isolates the original positioned-write adapter with an untrusted

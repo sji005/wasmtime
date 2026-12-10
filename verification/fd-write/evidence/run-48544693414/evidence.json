@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48544693414",
+  "source_revision": "fdd6396695d25358747a0b707e5b4aab748a864f",
+  "environment": "instrumented output chunk length bound checked and unbounded mutation rejected; M1 and M3 remain open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16404679044,
+      "sha256": "7b5ce1e457466058620af033e8485bbf62e192939da9062c74ac899970d742f6"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16405806938,
+      "sha256": "53e9366475f6eda34f3f1c69a2aa6499cc6a967c51f16002c9b7d7995fb24c78"
+    }
+  ]
+}
