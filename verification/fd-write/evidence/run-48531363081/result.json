@@ -1,0 +1,101 @@
+{
+  "claim": "Original-text snapshot diagnostics with a trusted constructor; M1 remains open",
+  "source_revision": "c4ec206f792b4bd4eea694c4d3a76716d760925e",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "snapshot": {
+    "original_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+    "snapshot_source_sha256": "bc95f48be26db6f3a0336b6687f82c91e8719b70017da7bbc887ba9cbcf03de6",
+    "relocated_methods": {
+      "len": {
+        "source_start_line": 1735,
+        "exact_method_text_sha256": "76639e6677e58751b56632c93e46d0b664b629410f197877e512c03c7e6d9b2e",
+        "unchanged_text": true
+      },
+      "data": {
+        "source_start_line": 1745,
+        "exact_method_text_sha256": "21ba5e9fd337933043d847e0fe913bd707ce75c6cd9659f7468b259ef72a47f6",
+        "unchanged_text": true
+      }
+    },
+    "included_files": {
+      "len": {
+        "path": "artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "sha256": "f2802fa5e590f8cde0f6d5e7df834cc7df1320d6d9fea992e24b6644fc3a1ae9"
+      },
+      "data": {
+        "path": "artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_data.rs",
+        "sha256": "8355a481db472eb733ce49dbe7dbc92679f1e5ec8deb8226045f1404fb308860"
+      },
+      "witness": {
+        "path": "artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_witness.rs",
+        "sha256": "1db2a97ccd83f0f016e81dd2797a97e3d513ff3d9b704620c3a2b4635a7a8c2c"
+      }
+    }
+  },
+  "constructor_spec_sha256": "be1bc09aead7fc055b84f761c7d907b2ec4de5f423a8ac486fe3dc34b0565968",
+  "trust": "Approved immutable constructor; provenance, initialized values, lifetime, VM identity and excluded callees remain unproved",
+  "status": "diagnostic-complete-M1-open",
+  "cases": [
+    {
+      "name": "data",
+      "selectors": [
+        "glob:artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_data.rs"
+      ],
+      "expected_checked": 1,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_spec_data_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_m1_spec_data_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ],
+  "combined": "not attempted: data preconditions remain open"
+}

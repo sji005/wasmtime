@@ -1,5 +1,21 @@
 # fd_write execution checkpoint
 
+## Original accessor still lacks constructor premises
+
+[Run 48531363081](https://github.com/sji005/wasmtime/actions/runs/48531363081)
+passed the constructor controls and compiled the original-text `data` snapshot
+as Rust with the approved specification loaded. Flux then rejected the call
+to `from_raw_parts`: nonnull, base, remaining capacity, isize size limit and
+address nonwrapping could not be proved. The combined length witness was not
+attempted. This is an open VM/provenance obligation, not a runtime finding.
+Four independent integration tests passed. Full digest-verified artifacts are
+in [evidence/run-48531363081](evidence/run-48531363081/).
+
+The next runner-only annotation checks `VmPtr::as_ptr` for a nonnull result
+and requires a null-return mutation to fail. It also checks the
+`as_non_null`/`as_ptr` chain separately before comparing the accessor with the
+annotated pointer method. Excluded helper bodies are not treated as verified.
+
 ## Borrowed-slice constructor control passes
 
 [Run 48530546419](https://github.com/sji005/wasmtime/actions/runs/48530546419)

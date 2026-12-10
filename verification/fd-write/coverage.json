@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48520900450: exact immutable constructor fails E0999 even from a borrowed slice; separate VM lookup witness fails E0999 at matching length equality. No exact positive, constructor mutation, VM identity or M1 proof"
+      "latest_evidence": "Run 48531363081: with the approved constructor specification, original-text data fails nonnull, base, capacity, size and nonwrapping preconditions. VM identity, extent and M1 remain open"
     },
     {
       "id": "W03",
@@ -39,7 +39,8 @@
       "sink": "with_exposed_provenance_mut",
       "trust": "T-LINMEM",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48531363081: original-text data cannot establish base pointer nonnullness or capacity at the constructor; exposed provenance and matching allocation remain open"
     },
     {
       "id": "W04",

@@ -6,8 +6,9 @@ import os
 import platform
 import subprocess
 
+from m1_frontier import relocate
 from m1_immutable_probe import prepare
-from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, classify, run, save
+from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, classify, run, save, sha
 
 OUTPUT = ROOT / "artifacts/fd-write/m1-immutable-spec"
 SPEC_RESULT = ROOT / "artifacts/fd-write/immutable-slice-spec/result.json"
@@ -59,16 +60,17 @@ def main():
                    FD_WRITE_M1_CRATE="wasmtime", FD_WRITE_M1_SNAPSHOT=str(OUTPUT / "wasmtime"),
                    FD_WRITE_M1_IMMUTABLE_SPEC_MANIFEST=str(SPEC_RESULT))
 
-        def attempt(name, selected):
+        def attempt(name, selected, mutation=False):
             output = OUTPUT / name
             output.mkdir(exist_ok=True)
             selectors = ["glob:" + str(files[key].relative_to(ROOT)) for key in selected]
-            case = {"name": name, "selectors": selectors, "expected_checked": len(selected), "runs": []}
+            case = {"name": name, "selectors": selectors, "expected_checked": len(selected),
+                    "mutation": mutation, "runs": []}
             report["cases"].append(case)
             for mode in ("ordinary", "flux"):
                 current_env = dict(env, FD_WRITE_M1_MODE=mode, FD_WRITE_M1_CASE_OUTPUT=str(output),
                                    FD_WRITE_M1_SELECTORS=json.dumps(selectors))
-                current = command + ["--cfg", "fd_write_m1_spec_" + name + "_" + mode]
+                current = command + ["--cfg", "fd_write_m1_spec_" + name.replace("-", "_") + "_" + mode]
                 code, log = run(current, current_env, output, mode)
                 case["runs"].append({"mode": mode, "command": current, "exit_code": code})
                 record()
@@ -82,6 +84,10 @@ def main():
                         "positive-checked-mutations-required", "open-refinement-obligation"
                     ):
                         raise RuntimeError(name + ": unexpected checker result")
+                    if mutation and (case["status"] != "open-refinement-obligation"
+                                     or "a postcondition cannot be proved" not in log
+                                     or "core::ptr::null_mut()" not in log):
+                        raise RuntimeError(name + ": expected rejection of the null pointer")
             return case
 
         data = attempt("data", ["data"])
@@ -89,6 +95,49 @@ def main():
             attempt("combined", ["len", "data", "witness"])
         else:
             report["combined"] = "not attempted: data preconditions remain open"
+
+        source = OUTPUT / "wasmtime/src/runtime/vm/provenance.rs"
+        pointer_changes, nonnull_changes = {}, {}
+        files["vm_as_ptr"] = relocate(
+            source, "    pub fn as_ptr(&self) -> *mut T {",
+            "\n    /// Similar to `{NonNull,core::ptr}::dangling()` but for `VmPtr`.",
+            "fd_write_m1_vm_as_ptr.rs", "impl<T> VmPtr<T>", pointer_changes,
+        )
+        files["vm_as_non_null"] = relocate(
+            source, "    pub fn as_non_null(&self) -> NonNull<T> {",
+            "\n    /// Similar to `as_send_sync`, but returns a `*mut T`.",
+            "fd_write_m1_vm_as_non_null.rs", "impl<T> VmPtr<T>", nonnull_changes,
+        )
+        pointer_file = files["vm_as_ptr"]
+        text = pointer_file.read_text()
+        anchor = "    pub fn as_ptr(&self) -> *mut T {"
+        assert text.count(anchor) == 1
+        text = text.replace(
+            anchor,
+            "    #[cfg_attr(flux, flux::sig(fn(&VmPtr<T>) -> *mut{p: p.addr > 0} T))]\n" + anchor,
+            1,
+        )
+        pointer_file.write_text(text)
+        report["pointer_snapshot"] = {
+            "relocations": {"as_ptr": pointer_changes, "as_non_null": nonnull_changes},
+            "annotation": "untrusted as_ptr nonnull result; original method body unchanged",
+            "annotated_file_sha256": sha(pointer_file.read_bytes()),
+            "limitation": "as_ptr alone and the data group exclude as_non_null; the separate chain checks it",
+        }
+        record()
+        pointer = attempt("vm_as_ptr", ["vm_as_ptr"])
+        if pointer["status"] == "positive-checked-mutations-required":
+            before = "        self.as_non_null().as_ptr()"
+            assert text.count(before) == 1
+            pointer_file.write_text(text.replace(before, "        core::ptr::null_mut()", 1))
+            try:
+                attempt("vm-null-control", ["vm_as_ptr"], mutation=True)
+            finally:
+                pointer_file.write_text(text)
+            attempt("vm_ptr_chain", ["vm_as_ptr", "vm_as_non_null"])
+            attempt("data_with_vm_ptr", ["data", "vm_as_ptr"])
+        else:
+            report["pointer_controls"] = "not attempted: as_ptr positive did not pass"
         report["status"] = "diagnostic-complete-M1-open"
         record()
     except Exception as error:

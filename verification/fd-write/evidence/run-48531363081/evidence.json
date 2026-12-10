@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48531363081",
+  "source_revision": "c4ec206f792b4bd4eea694c4d3a76716d760925e",
+  "environment": "constructor controls passed; original-text data accessor failed constructor preconditions; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16398726572,
+      "sha256": "3e66331ff8542fb69e21b8b87ff6c3991c9520433d2e8db77725b05cf67423f1"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16399960547,
+      "sha256": "5acdc56ca2020e6dbd99c742d4a75aa0fac95d8a6f0fff2635e18cc3e57f21f1"
+    }
+  ]
+}
