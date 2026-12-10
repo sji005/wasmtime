@@ -14,6 +14,17 @@ The next separate snapshot checks whether stock Flux relates the owned
 `Vec::from(chunk)` length to the source chunk; if positive, a zero-length
 copy mutation must be rejected. This does not assume or prove copy effects.
 
+## Owned-copy length remains open
+
+[Run 48549783606](https://github.com/sji005/wasmtime/actions/runs/48549783606)
+compiled the instrumented stream snapshot as Rust. Flux failed E0999 at the
+untrusted helper requiring `Vec::from(chunk).len() == chunk.len()`; the
+zero-length-copy mutation was not attempted after the positive failed. This
+is a verifier obligation, not a runtime finding. Four integration tests
+passed; the environment job remains failed with M1 open. Full digest-verified
+[evidence](evidence/run-48549783606/) is retained. No new Vec specification
+or copy-effect assumption was introduced.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)

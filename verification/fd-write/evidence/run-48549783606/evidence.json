@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48549783606",
+  "source_revision": "31449b9f461fa278f5ea5ab143478142a93851c0",
+  "environment": "owned-copy-length positive failed E0999 at the helper precondition; mutation skipped; M1 and M3 remain open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16408510613,
+      "sha256": "99da2cc05b055924a6e9b05220a705030cf0f64e2534a7cad9e053eb1c645cdc"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16407342620,
+      "sha256": "9717976134688ac645959490f572ee67975846c53e4f544c693a36240e11154f"
+    }
+  ]
+}
