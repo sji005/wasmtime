@@ -83,6 +83,16 @@ def isolate_memory_snapshot(source):
         if start >= 0:
             end = text.find("\n", start)
             text = text[:start] + text[end + 1:]
+    text = text.replace(
+        "    /// `range` of the memory, for reading, or an error if it is out of\n"
+        "    /// bounds.\n\n",
+        "",
+    )
+    text = text.replace(
+        "    /// `range` of the memory, for modification, or an error if it is out of\n"
+        "    /// bounds. Only this range is considered modified.\n\n",
+        "",
+    )
     source.write_text(text)
 
 

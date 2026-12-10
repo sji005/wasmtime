@@ -14,6 +14,10 @@ The first staged run found an isolated-snapshot compile defect in
 corrected so ordinary compilation can reach the intended immutable methods;
 this infrastructure result is not an M1 proof.
 
+The rerun then found an orphaned pair of snapshot doc comments after mutable
+methods were removed. The runner now removes those comments in the diagnostic
+snapshot; no original or production source changed.
+
 ## M1 reached original bodies; stopped at the associated-pointer checker crash
 
 [Run 48493403221](https://github.com/sji005/wasmtime/actions/runs/48493403221),
