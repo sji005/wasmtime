@@ -73,7 +73,7 @@
     },
     {
       "anchor": "    pub fn as_slice_mut_at(\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1) && (m.kind != 2 => present == (m.kind == 0))}, GuestError>))]\n"
     }
   ],
   "crates/wiggle/src/guest_type.rs": [

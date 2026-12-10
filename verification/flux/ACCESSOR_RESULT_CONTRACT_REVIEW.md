@@ -1,4 +1,10 @@
-# Mutable-slice result contract failure — annotation-only proposal, unapplied
+# Mutable-slice result contract failure — reviewed annotation applied
+
+The user approved the exact annotation-only strengthening below. It is now
+applied to the helper and its annotations.json entry. All prior guarantees,
+runtime bodies, Flux, proof restrictions, trust and mutation tests remain
+unchanged. Verification of the stronger contract is pending. The historical
+failure and proposed reasoning below describe the pre-application checkpoint.
 
 ## Actual result
 

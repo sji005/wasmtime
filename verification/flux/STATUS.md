@@ -1,5 +1,15 @@
 # Execution checkpoint
 
+## Approved accessor annotation strengthening applied; verification pending
+
+The user approved adding the legacy result relation as a conjunction to
+as_slice_mut_at's existing postcondition. The exact reviewed annotation and
+its annotations.json entry are applied. The old result predicate, exact length,
+extent bound and legacy wrapper contract are retained. Runtime bodies, public
+signatures, guest ABI, Flux, proof restrictions, trust, selectors and all mutation
+tests remain unchanged. Rerun the existing gates and stop on any new failure
+before further implementation or annotation changes.
+
 ## ReadBuffer and five mutations passed; stopped at accessor result contract
 
 Run 48564582171 tested dd72c4f13ad08cd5b147130a2f0801aeda3a337b.

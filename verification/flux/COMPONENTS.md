@@ -1,5 +1,10 @@
 # The fd_read path, component by component
 
+L18 follow-up: the user approved the exact annotation-only helper strengthening
+in ACCESSOR_RESULT_CONTRACT_REVIEW.md. It is applied with the matching registry
+entry, preserving all old guarantees and runtime bodies. Stock-Flux verification
+is pending; no compiler, trust, proof-restriction or mutation-test change.
+
 Latest accepted step: run 48564582171 checked the actual ReadBuffer new/len/prefix
 contracts with exact method coverage and rejected all five Rust-valid semantic
 mutations. VM forwarding/validator and worker/range controls also passed within

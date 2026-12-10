@@ -168,7 +168,7 @@ impl<'a> GuestMemory<'a> {
 
     /// Like [`GuestMemory::as_slice_mut`], with an explicit byte offset and length.
     /// Validation, including for shared and empty ranges, is unchanged.
-    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]
+    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], offset: u32, len: u32) -> Result<Option<&mut [u8]{n: n == len && n <= m.slice_len}>{present: present == (m.kind != 1) && (m.kind != 2 => present == (m.kind == 0))}, GuestError>))]
     pub fn as_slice_mut_at(
         &mut self,
         offset: u32,
