@@ -22,8 +22,9 @@ exclusive access for the returned lifetime (T-RUST). The contract does not
 manufacture provenance, prove VM lookup consistency, or trust a local wrapper.
 The prepared byte/u32/ZST and borrowed-slice probes require positive checks
 and wrong-length/capacity/alignment/nullability/isize controls. See
-[SLICE_CONTRACT_REVIEW.md](SLICE_CONTRACT_REVIEW.md); no new positive result
-is claimed until the run completes.
+[SLICE_CONTRACT_REVIEW.md](SLICE_CONTRACT_REVIEW.md). The four positive bodies
+and six negative controls passed in runs 48440003420/48441399449. No new
+VM-origin contract is included in that approval or in the resulting proofs.
 
 | ID | External assumption / machinery | Exact boundary and limitation |
 | --- | --- | --- |

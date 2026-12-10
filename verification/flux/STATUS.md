@@ -1,5 +1,47 @@
 # Execution checkpoint
 
+## Constructor and conditional slice-success proofs checked
+
+The approved constructor contract passed in
+[run 48440003420](https://github.com/sji005/wasmtime/actions/runs/48440003420)
+and was repeated in
+[run 48441399449](https://github.com/sji005/wasmtime/actions/runs/48441399449),
+source `47e566c0ba60acfa115916db827e8837993b59ee`. Four local probe bodies
+checked with 18 constraints. Wrong length, missing byte capacity, treating
+u32 elements as bytes, missing alignment, a nullable ZST pointer and missing
+isize-size bounds all compiled as Rust and were rejected by Flux. The old
+bounded-pointer constructor probe now checks (four combined bodies, 16
+constraints). Standard-library semantics remain an explicit trusted contract.
+
+The real-reference range/expect model passed first in run 48440904551 and was
+repeated in run 48441399449: five bodies, 23 constraints, no trusted/ignored
+local bodies. Given one matching live allocation and length, it checks the
+original-shaped guard, pointer addition, actual mutable slice, exact Ok
+condition and a caller's expect/returned length. Missing caller bounds, wrong
+length and a weakened guard were rejected. This is conditional model evidence;
+it does not establish the production VM lookup or generic hostcall composition.
+
+In the original MemoryRanges probe, the former slice-length postcondition
+failure is gone. E0999 still reports unproved pointer-add capacity and the
+slice constructor's input requirements (non-null, base/remaining capacity,
+nonwrapping address and isize-sized extent). The Wasmtime-enabled Wiggle
+accessor still cannot establish data_range_mut's Ok guarantee for expect.
+These failures remain visible; the overall workflows are failed, not green.
+
+The added original VMMemoryDefinition probe checked three bodies with zero
+constraints and 4322 excluded/trusted bodies. This is feasibility only: no
+spatial/extent relationship was specified. It did not report a raw-dereference
+restriction. The isolated exposed-provenance extent contract remains unproved.
+No proof flag, production body or VM-origin trust assumption has been changed.
+The next boundary decision is laid out, without implementation, in
+[VM_ALLOCATION_CONTRACT_REVIEW.md](VM_ALLOCATION_CONTRACT_REVIEW.md).
+
+Evidence is retained under `evidence/run-48440003420/` and
+`evidence/run-48441399449/`, including full checksum-verified artifacts. The
+initial run 48439693349 stopped on unsupported `const` extern-spec syntax;
+it did not reach constructor controls. The declaration was corrected in dcf99b1
+without changing the contract or standard-library/runtime implementation.
+
 ## Approved raw-slice constructor contract: controls prepared
 
 The user approved proceeding with annotations and the narrow standard-library

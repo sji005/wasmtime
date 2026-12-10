@@ -1,0 +1,20 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48441399449",
+  "source_revision": "47e566c0ba60acfa115916db827e8837993b59ee",
+  "job_id": 148793753605,
+  "artifact_id": 16352663172,
+  "artifact_sha256": "d05cdf7f2c0b186e8346caa51cd49b1e541be650ba57cdfdb212659edc269e3e",
+  "checker": "unmodified pinned Flux",
+  "constructor_controls": "4 checked, 0 trusted local bodies, 18 constraints; all six mutations rejected",
+  "bounded_pointer_constructor": "4 checked, 0 trusted local bodies, 16 constraints",
+  "reference_range_and_expect": "5 checked, 0 trusted local bodies, 23 constraints; missing caller bound, wrong length and weakened guard rejected",
+  "production_memory_ranges": "exact-length postcondition no longer fails; pointer-add and constructor input requirements remain unproved",
+  "original_vm_definition": "3 bodies checked, 4322 excluded/trusted, 0 constraints; feasibility only, no allocation extent contract",
+  "exposed_provenance": "returned extent still unproved",
+  "wasmtime_accessor": "expect success precondition still unproved",
+  "runtime_body_changes": [],
+  "new_vm_origin_trust": [],
+  "proof_flag_changes": [],
+  "complete_fd_read_proof": false,
+  "flux_crash": false
+}

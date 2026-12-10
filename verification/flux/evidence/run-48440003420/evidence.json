@@ -1,0 +1,11 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48440003420",
+  "source_revision": "dcf99b102af5ad87696c32aa31cebd19c13a7f17",
+  "job_id": 148788862824,
+  "artifact_id": 16351726344,
+  "artifact_sha256": "b4d22fee901613bc7ab17ab75fc6dbef57a3be6092ff6017529676ebfcda5708",
+  "constructor_controls": "4 checked, 0 trusted local bodies, 18 constraints; six negative cases Rust-compiled and rejected by Flux",
+  "bounded_pointer_constructor": "4 checked, 0 trusted local bodies, 16 constraints",
+  "overall_workflow": "failed on existing production accessor expect obligation",
+  "new_vm_origin_trust": []
+}

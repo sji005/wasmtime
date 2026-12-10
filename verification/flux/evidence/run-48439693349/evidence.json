@@ -1,0 +1,8 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48439693349",
+  "source_revision": "949fb8768c08f94738841c4fa7fe0cfa5ef137f5",
+  "job_id": 148787762639,
+  "status": "external-spec macro syntax rejected const; corrected in dcf99b1",
+  "constructor_probes_executed": false,
+  "proof_result": false
+}

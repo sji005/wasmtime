@@ -1,9 +1,16 @@
 # Next proposed step: the raw slice constructor contract
 
 Status: the user approved the annotation-and-contract path on December 9,
-2026. The narrow constructor specification and controls are prepared. Their
-results still need verification; no production body has changed. The source
+2026. The narrow constructor specification and controls passed in runs
+48440003420 and 48441399449; no production body has changed. The source
 allocation, returned length and range-success obligations remain distinct.
+
+Four local constructor bodies checked with 18 constraints, and all six negative
+controls were rejected. The bounded-pointer constructor now checks. A
+supplied-allocation model also checks a real slice and expect (five bodies,
+23 constraints), with three mutation controls rejected. See [STATUS.md](STATUS.md).
+Production pointer/input requirements and expect success remain open; the next
+proposed boundary is [VM_ALLOCATION_CONTRACT_REVIEW.md](VM_ALLOCATION_CONTRACT_REVIEW.md).
 
 ## Fresh compiler evidence
 
@@ -14,8 +21,8 @@ retains these open obligations:
 | Location | Diagnostic | Meaning |
 | --- | --- | --- |
 | Original `memory.rs:1782`, `definition.base.as_ptr().add(range.start)` | E0999: a precondition cannot be proved | The actual VM lookup/pointer path does not yet supply capacity for the selected allocation. |
-| Original `memory.rs:1781`, `slice::from_raw_parts_mut(...)` | E0999: a postcondition cannot be proved | The original returned slice's exact `end - start` length is unproved. |
-| Isolated constructor, with a bounded pointer already supplied | E0999: a postcondition cannot be proved | Existing primitive specifications do not preserve the requested slice length even after the pointer-capacity issue is isolated. |
+| Original `memory.rs:1781`, `slice::from_raw_parts_mut(...)` | Formerly E0999 on the postcondition; now input-precondition failures | The approved contract supplies exact length; the production VM pointer still must establish its validity/capacity/size premises. |
+| Isolated constructor, with a bounded pointer already supplied | Now checks with the approved primitive contract | The standalone length gap is closed under the documented premises. |
 | Wasmtime-enabled Wiggle accessor snapshot, `lib.rs:172` | E0999: a precondition cannot be proved at `data_range_mut(range).expect(...)` | The caller still needs a conditional guarantee that the validated range returns Ok. |
 
 The exact [original diagnostics](evidence/run-48263914611/baseline-memory-ranges/memory-slice/flux.log),

@@ -1,0 +1,21 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_wrong_length.rs:97:14
+   |
+97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len() / 2)) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_wrong_length.rs:97:14
+   |
+97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len() / 2)) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_wrong_length.rs:87:142
+   |
+87 | ...en <= isize::MAX}, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], ()>[r.start <= r.end && r.end <= len]))]
+   |                                                             ^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

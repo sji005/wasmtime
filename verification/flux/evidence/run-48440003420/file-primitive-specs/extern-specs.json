@@ -1,0 +1,40 @@
+{
+  "command": [
+    "flux",
+    "--crate-name",
+    "fd_read_file_primitive",
+    "--edition=2024",
+    "--crate-type=lib",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--emit=metadata,link",
+    "--out-dir",
+    "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs",
+    "--cfg",
+    "flux",
+    "-Ffull-compilation=on",
+    "-Fstd-extern-specs=on",
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/flux-log",
+    "/home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs"
+  ],
+  "artifacts": {
+    "rlib": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/libfd_read_file_primitive.rlib",
+    "rmeta": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/libfd_read_file_primitive.rmeta",
+    "fluxmeta": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/libfd_read_file_primitive.fluxmeta"
+  },
+  "trusted": [
+    "std FileExt::read_at for File",
+    "usize identity Clone and Range<Idx> fieldwise Clone preserving Idx::cloned",
+    "ExactSizeIterator::len for Range<usize>",
+    "core::slice::from_raw_parts_mut exact element length under spatial and Rust unsafe validity/lifetime premises"
+  ],
+  "source_sha256_lf": "aee9984457f76c1451f7dc9ef13e15b4e2ad940efd191e79c4e8ab3ced8b2e7b",
+  "slice_constructor_source": {
+    "rust_revision": "1a2c4797ef2570bd76ca5dee34449169bc7dc457",
+    "path": "library/core/src/slice/raw.rs",
+    "git_blob": "80b2176933dab215bef525076ceb9089c04389cb",
+    "non_spatial_premises": "one live allocation, initialized T values and exclusive access for the returned lifetime; not proved by address arithmetic"
+  }
+}

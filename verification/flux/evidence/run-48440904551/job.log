@@ -1,0 +1,1061 @@
+﻿2026-12-10T00:34:22.7216892Z Current runner version: '2.338.2'
+2026-12-10T00:34:22.7243139Z ##[group]Runner Image Provisioner
+2026-12-10T00:34:22.7244179Z Hosted Compute Agent
+2026-12-10T00:34:22.7244717Z Version: 20261111.635
+2026-12-10T00:34:22.7245513Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T00:34:22.7246246Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T00:34:22.7246968Z Worker ID: {9aece823-aa96-44a7-9d35-6ed9754ee194}
+2026-12-10T00:34:22.7247706Z Region: us-east-1
+2026-12-10T00:34:22.7248227Z Cloud: AWS
+2026-12-10T00:34:22.7248784Z ##[endgroup]
+2026-12-10T00:34:22.7250314Z ##[group]Operating System
+2026-12-10T00:34:22.7250936Z Ubuntu
+2026-12-10T00:34:22.7251447Z 24.04.5
+2026-12-10T00:34:22.7251914Z LTS
+2026-12-10T00:34:22.7252431Z ##[endgroup]
+2026-12-10T00:34:22.7253024Z ##[group]Runner Image
+2026-12-10T00:34:22.7253871Z Image: ubuntu-24.04
+2026-12-10T00:34:22.7254426Z Version: 20261129.29.1
+2026-12-10T00:34:22.7255758Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T00:34:22.7257444Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T00:34:22.7258473Z ##[endgroup]
+2026-12-10T00:34:22.7259574Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T00:34:22.7261765Z Contents: read
+2026-12-10T00:34:22.7262351Z Metadata: read
+2026-12-10T00:34:22.7262919Z ##[endgroup]
+2026-12-10T00:34:22.7265296Z Secret source: Actions
+2026-12-10T00:34:22.7266281Z Cache mode: write
+2026-12-10T00:34:22.7266969Z Prepare workflow directory
+2026-12-10T00:34:22.7652755Z Prepare all required actions
+2026-12-10T00:34:22.7725720Z Getting action download info
+2026-12-10T00:34:23.0819690Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-10T00:34:24.7875933Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-10T00:34:25.0628261Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-10T00:34:25.3654638Z Complete job name: baseline
+2026-12-10T00:34:25.4523763Z ##[group]Run actions/checkout@v7
+2026-12-10T00:34:25.4524904Z with:
+2026-12-10T00:34:25.4525620Z   fetch-depth: 0
+2026-12-10T00:34:25.4526403Z   repository: sji005/wasmtime
+2026-12-10T00:34:25.4532522Z   token: ***
+2026-12-10T00:34:25.4533254Z   ssh-strict: true
+2026-12-10T00:34:25.4534169Z   ssh-user: git
+2026-12-10T00:34:25.4534929Z   persist-credentials: true
+2026-12-10T00:34:25.4535752Z   clean: true
+2026-12-10T00:34:25.4536499Z   sparse-checkout-cone-mode: true
+2026-12-10T00:34:25.4537377Z   fetch-tags: false
+2026-12-10T00:34:25.4538153Z   show-progress: true
+2026-12-10T00:34:25.4538921Z   lfs: false
+2026-12-10T00:34:25.4539612Z   submodules: false
+2026-12-10T00:34:25.4540366Z   set-safe-directory: true
+2026-12-10T00:34:25.4541219Z   allow-unsafe-pr-checkout: false
+2026-12-10T00:34:25.4542259Z ##[endgroup]
+2026-12-10T00:34:28.2877196Z Syncing repository: sji005/wasmtime
+2026-12-10T00:34:28.2878459Z ##[group]Getting Git version info
+2026-12-10T00:34:28.2878965Z Working directory is '/home/runner/work/wasmtime/wasmtime'
+2026-12-10T00:34:28.2879504Z [command]/usr/bin/git version
+2026-12-10T00:34:28.5699412Z git version 2.56.1
+2026-12-10T00:34:28.5714043Z ##[endgroup]
+2026-12-10T00:34:28.5722673Z Temporarily overriding HOME='/home/runner/work/_temp/adff2508-e326-460e-b803-8a38549bde00' before making global git config changes
+2026-12-10T00:34:28.5723857Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T00:34:28.5728270Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wasmtime/wasmtime
+2026-12-10T00:34:28.6262308Z Deleting the contents of '/home/runner/work/wasmtime/wasmtime'
+2026-12-10T00:34:28.6264510Z ##[group]Determining repository object format
+2026-12-10T00:34:28.6265749Z ##[endgroup]
+2026-12-10T00:34:28.6266238Z ##[group]Initializing the repository
+2026-12-10T00:34:28.6269044Z [command]/usr/bin/git init /home/runner/work/wasmtime/wasmtime
+2026-12-10T00:34:28.7368519Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T00:34:28.7369298Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T00:34:28.7369739Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T00:34:28.7370092Z hint: call:
+2026-12-10T00:34:28.7370306Z hint:
+2026-12-10T00:34:28.7370585Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T00:34:28.7370874Z hint:
+2026-12-10T00:34:28.7371196Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T00:34:28.7371643Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T00:34:28.7371971Z hint:
+2026-12-10T00:34:28.7372191Z hint: 	git branch -m <name>
+2026-12-10T00:34:28.7372425Z hint:
+2026-12-10T00:34:28.7372732Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T00:34:28.7379429Z Initialized empty Git repository in /home/runner/work/wasmtime/wasmtime/.git/
+2026-12-10T00:34:28.7389493Z [command]/usr/bin/git remote add origin https://github.com/sji005/wasmtime
+2026-12-10T00:34:28.7433724Z ##[endgroup]
+2026-12-10T00:34:28.7434353Z ##[group]Disabling automatic garbage collection
+2026-12-10T00:34:28.7437331Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T00:34:28.7463697Z ##[endgroup]
+2026-12-10T00:34:28.7464246Z ##[group]Setting up auth
+2026-12-10T00:34:28.7464584Z Removing SSH command configuration
+2026-12-10T00:34:28.7468460Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T00:34:28.7494319Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T00:34:29.1003235Z Removing HTTP extra header
+2026-12-10T00:34:29.1008895Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T00:34:29.1034177Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T00:34:29.1177830Z Removing includeIf entries pointing to credentials config files
+2026-12-10T00:34:29.1181916Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T00:34:29.1208320Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T00:34:29.1355749Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T00:34:29.1382108Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path /home/runner/work/_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:34:29.1405023Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:34:29.1427193Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:34:29.1448824Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:34:29.1468517Z ##[endgroup]
+2026-12-10T00:34:29.1468916Z ##[group]Fetching the repository
+2026-12-10T00:34:29.1472787Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-10T00:34:36.3198598Z From https://github.com/sji005/wasmtime
+2026-12-10T00:34:36.3199737Z  * [new branch]            codespace-potential-space-telegram-9wr7r6w9r5q2pq59 -> origin/codespace-potential-space-telegram-9wr7r6w9r5q2pq59
+2026-12-10T00:34:36.3200901Z  * [new branch]            flux/fd-read-memory-isolation -> origin/flux/fd-read-memory-isolation
+2026-12-10T00:34:36.3201439Z  * [new branch]            flux/wiggle-bounds -> origin/flux/wiggle-bounds
+2026-12-10T00:34:36.3201879Z  * [new branch]            main               -> origin/main
+2026-12-10T00:34:36.3208839Z [command]/usr/bin/git branch --list --remote origin/flux/fd-read-memory-isolation
+2026-12-10T00:34:36.3242704Z   origin/flux/fd-read-memory-isolation
+2026-12-10T00:34:36.3284213Z [command]/usr/bin/git rev-parse refs/remotes/origin/flux/fd-read-memory-isolation
+2026-12-10T00:34:36.3284964Z f7a320be96704c15ae47162de9757fce13f11a6e
+2026-12-10T00:34:36.3286699Z ##[endgroup]
+2026-12-10T00:34:36.3287272Z ##[group]Determining the checkout info
+2026-12-10T00:34:36.3287807Z ##[endgroup]
+2026-12-10T00:34:36.3288164Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T00:34:36.3326838Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T00:34:36.3348650Z ##[group]Checking out the ref
+2026-12-10T00:34:36.3352145Z [command]/usr/bin/git checkout --progress --force -B flux/fd-read-memory-isolation refs/remotes/origin/flux/fd-read-memory-isolation
+2026-12-10T00:34:36.8031630Z Switched to a new branch 'flux/fd-read-memory-isolation'
+2026-12-10T00:34:36.8038809Z branch 'flux/fd-read-memory-isolation' set up to track 'origin/flux/fd-read-memory-isolation'.
+2026-12-10T00:34:36.8064753Z ##[endgroup]
+2026-12-10T00:34:36.8108547Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T00:34:36.8131002Z f7a320be96704c15ae47162de9757fce13f11a6e
+2026-12-10T00:34:36.8287824Z ##[group]Run python3 verification/flux/check_sources.py
+2026-12-10T00:34:36.8288282Z [36;1mpython3 verification/flux/check_sources.py[0m
+2026-12-10T00:34:36.8289131Z [36;1mpython3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py verification/flux/check_iovec_metadata.py verification/flux/build_fixpoint.py verification/flux/check_fixpoint_build.py[0m
+2026-12-10T00:34:36.8290075Z [36;1mpython3 -m py_compile verification/flux/check_slice_constructor.py verification/flux/compile_primitive_specs.py[0m
+2026-12-10T00:34:36.8290591Z [36;1mbash -n verification/flux/install.sh[0m
+2026-12-10T00:34:37.7426339Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:37.7426700Z ##[endgroup]
+2026-12-10T00:34:38.3859562Z PASS: 29 frozen inputs; 33 recorded fd_read edges; production differs only by 22 registered Flux specification attribute(s)
+2026-12-10T00:34:38.4489227Z ##[group]Run rustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools
+2026-12-10T00:34:38.4490057Z [36;1mrustup toolchain install nightly-2026-10-22 --profile minimal --component rustfmt --component rust-src --component rustc-dev --component llvm-tools[0m
+2026-12-10T00:34:38.4490606Z [36;1mrustup default nightly-2026-10-22[0m
+2026-12-10T00:34:38.4519101Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:38.4519415Z ##[endgroup]
+2026-12-10T00:34:39.5026944Z info: syncing channel updates for nightly-2026-10-22-x86_64-unknown-linux-gnu
+2026-12-10T00:34:39.7748103Z info: latest update on 2026-10-22 for version 1.101.0-nightly (1a2c4797e 2026-10-21)
+2026-12-10T00:34:39.7748563Z info: downloading 7 components
+2026-12-10T00:34:56.9422405Z 
+2026-12-10T00:34:56.9475576Z   nightly-2026-10-22-x86_64-unknown-linux-gnu installed - rustc 1.101.0-nightly (1a2c4797e 2026-10-21)
+2026-12-10T00:34:56.9476153Z 
+2026-12-10T00:34:56.9595228Z info: using existing install for nightly-2026-10-22-x86_64-unknown-linux-gnu
+2026-12-10T00:34:56.9598308Z info: default toolchain set to nightly-2026-10-22-x86_64-unknown-linux-gnu
+2026-12-10T00:34:56.9598599Z 
+2026-12-10T00:34:56.9646153Z   nightly-2026-10-22-x86_64-unknown-linux-gnu unchanged - rustc 1.101.0-nightly (1a2c4797e 2026-10-21)
+2026-12-10T00:34:56.9646896Z 
+2026-12-10T00:34:56.9680672Z ##[group]Run rustfmt --edition 2024 --check verification/flux/sequential_worker.rs verification/flux/sequential_vec_specs.rs
+2026-12-10T00:34:56.9681341Z [36;1mrustfmt --edition 2024 --check verification/flux/sequential_worker.rs verification/flux/sequential_vec_specs.rs[0m
+2026-12-10T00:34:56.9709254Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:56.9709561Z ##[endgroup]
+2026-12-10T00:34:57.0428651Z ##[group]Run actions/cache/restore@v6
+2026-12-10T00:34:57.0428966Z with:
+2026-12-10T00:34:57.0429436Z   path: ~/.flux/sysroot
+~/.cargo/bin/flux
+~/.cargo/bin/cargo-flux
+~/.cargo/bin/z3
+~/.cargo/bin/fixpoint
+~/.cache/fd-read-toolchain
+
+2026-12-10T00:34:57.0430032Z   key: flux-fd-read-ubuntu24-x64-f628cd054521031b5cf17e81d2d64784baa9af31e572a58ffa58d93a41a63c1d
+2026-12-10T00:34:57.0430518Z   enableCrossOsArchive: false
+2026-12-10T00:34:57.0430792Z   fail-on-cache-miss: false
+2026-12-10T00:34:57.0431062Z   lookup-only: false
+2026-12-10T00:34:57.0431286Z ##[endgroup]
+2026-12-10T00:34:57.2079264Z Cache hit for: flux-fd-read-ubuntu24-x64-f628cd054521031b5cf17e81d2d64784baa9af31e572a58ffa58d93a41a63c1d
+2026-12-10T00:34:57.5634976Z Received 32821800 of 32821800 (100.0%), 106.1 MBs/sec
+2026-12-10T00:34:57.5635566Z Cache Size: ~31 MB (32821800 B)
+2026-12-10T00:34:57.5653970Z [command]/usr/bin/tar -xf /home/runner/work/_temp/98695045-2d5b-4d3c-84d9-aa5c81a3ed89/cache.tzst -P -C /home/runner/work/wasmtime/wasmtime --use-compress-program unzstd
+2026-12-10T00:34:57.6930819Z Cache restored successfully
+2026-12-10T00:34:58.0152774Z Cache restored from key: flux-fd-read-ubuntu24-x64-f628cd054521031b5cf17e81d2d64784baa9af31e572a58ffa58d93a41a63c1d
+2026-12-10T00:34:58.0280708Z ##[group]Run python3 verification/flux/check_fixpoint_build.py
+2026-12-10T00:34:58.0281153Z [36;1mpython3 verification/flux/check_fixpoint_build.py[0m
+2026-12-10T00:34:58.0310027Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:58.0310367Z ##[endgroup]
+2026-12-10T00:34:58.1041829Z PASS: historical Fixpoint source-build provenance; executable SHA-256 36b3a477f009b065eba550c1298871b8c757a0362bb9d61b8294eb53710af1bb; proof controls still required
+2026-12-10T00:34:58.1130403Z ##[group]Run unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+2026-12-10T00:34:58.1130797Z [36;1munset FLUX_DRIVER FLUX_COMPAT_RECEIPT[0m
+2026-12-10T00:34:58.1131153Z [36;1mmkdir -p artifacts/fd-read/baseline-identity[0m
+2026-12-10T00:34:58.1131654Z [36;1mfind ~/.flux/sysroot -type f -name flux-driver -exec sha256sum {} \; > artifacts/fd-read/baseline-identity/driver.sha256[0m
+2026-12-10T00:34:58.1132188Z [36;1mtest -s artifacts/fd-read/baseline-identity/driver.sha256[0m
+2026-12-10T00:34:58.1132695Z [36;1mpython3 verification/flux/check_environment.py --output-dir artifacts/fd-read/environment-baseline[0m
+2026-12-10T00:34:58.1160528Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:58.1160858Z ##[endgroup]
+2026-12-10T00:34:58.8085408Z + rustc -vV
+2026-12-10T00:34:58.8182966Z rustc 1.101.0-nightly (1a2c4797e 2026-10-21)
+2026-12-10T00:34:58.8183603Z binary: rustc
+2026-12-10T00:34:58.8183959Z commit-hash: 1a2c4797ef2570bd76ca5dee34449169bc7dc457
+2026-12-10T00:34:58.8184425Z commit-date: 2026-10-21
+2026-12-10T00:34:58.8184746Z host: x86_64-unknown-linux-gnu
+2026-12-10T00:34:58.8184996Z release: 1.101.0-nightly
+2026-12-10T00:34:58.8185235Z LLVM version: 23.1.4
+2026-12-10T00:34:58.8185410Z 
+2026-12-10T00:34:58.8185503Z + flux --version
+2026-12-10T00:34:58.8194428Z flux b68c177 (2026-11-16)
+2026-12-10T00:34:58.8194617Z 
+2026-12-10T00:34:58.8194763Z + z3 --version
+2026-12-10T00:34:58.8215660Z Z3 version 5.3.3 - 64 bit - build hashcode 430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e
+2026-12-10T00:34:58.8215985Z 
+2026-12-10T00:34:58.8216210Z + fixpoint --version
+2026-12-10T00:34:58.8246965Z 
+2026-12-10T00:34:58.8247420Z Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+2026-12-10T00:34:58.8248135Z All Rights Reserved.
+2026-12-10T00:34:58.8248297Z 
+2026-12-10T00:34:58.8248471Z fixpoint 0.9.6.3.8 (0b924442ce26a8f270bffac18ba6295bc7411646)
+2026-12-10T00:34:58.8248696Z 
+2026-12-10T00:34:58.8249586Z + rustc --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/positive.rs
+2026-12-10T00:34:58.8458818Z 
+2026-12-10T00:34:58.8460002Z + flux --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline --cfg flux -Fcheck-overflow=strict -Fallow-raw-deref=none /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/positive.rs
+2026-12-10T00:34:58.9151016Z [1msummary.[0m 3 functions processed: 3 checked; 0 trusted; 0 ignored. 6 constraints solved. Finished in 53.28ms[0m
+2026-12-10T00:34:58.9151600Z 
+2026-12-10T00:34:58.9160014Z + rustc --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_addition.rs
+2026-12-10T00:34:58.9345766Z 
+2026-12-10T00:34:58.9347079Z + flux --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline --cfg flux -Fcheck-overflow=strict -Fallow-raw-deref=none /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_addition.rs
+2026-12-10T00:34:59.0007464Z error[E0999]: arithmetic operation may overflow
+2026-12-10T00:34:59.0008563Z  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_addition.rs:9:5
+2026-12-10T00:34:59.0009463Z   |
+2026-12-10T00:34:59.0009893Z 9 |     x + y + 1
+2026-12-10T00:34:59.0010291Z   |     ^^^^^^^^^
+2026-12-10T00:34:59.0010599Z 
+2026-12-10T00:34:59.0010826Z error[E0999]: refinement type error
+2026-12-10T00:34:59.0011563Z  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_addition.rs:9:5
+2026-12-10T00:34:59.0012352Z   |
+2026-12-10T00:34:59.0012926Z 9 |     x + y + 1
+2026-12-10T00:34:59.0013527Z   |     ^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:34:59.0014157Z   |
+2026-12-10T00:34:59.0014625Z note: this is the condition that cannot be proved
+2026-12-10T00:34:59.0015354Z  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_addition.rs:7:73
+2026-12-10T00:34:59.0016033Z   |
+2026-12-10T00:34:59.0021090Z 7 | #[cfg_attr(flux, flux::sig(fn(x: u32, y: u32{y <= u32::MAX - x}) -> u32[x + y]))]
+2026-12-10T00:34:59.0022009Z   |                                                                         ^^^^^
+2026-12-10T00:34:59.0022489Z 
+2026-12-10T00:34:59.0022787Z error: aborting due to 2 previous errors
+2026-12-10T00:34:59.0023125Z 
+2026-12-10T00:34:59.0023653Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:34:59.0024090Z 
+2026-12-10T00:34:59.0025078Z + rustc --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_slice.rs
+2026-12-10T00:34:59.0219561Z warning: unused variable: `index`
+2026-12-10T00:34:59.0220355Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_slice.rs:13:33
+2026-12-10T00:34:59.0220919Z    |
+2026-12-10T00:34:59.0221409Z 13 | pub fn slice_read(bytes: &[u8], index: usize) -> u8 {
+2026-12-10T00:34:59.0221947Z    |                                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`
+2026-12-10T00:34:59.0222347Z    |
+2026-12-10T00:34:59.0222703Z    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:34:59.0223042Z 
+2026-12-10T00:34:59.0223553Z warning: 1 warning emitted
+2026-12-10T00:34:59.0223766Z 
+2026-12-10T00:34:59.0223837Z 
+2026-12-10T00:34:59.0224728Z + flux --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline --cfg flux -Fcheck-overflow=strict -Fallow-raw-deref=none /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_slice.rs
+2026-12-10T00:34:59.1063706Z warning: unused variable: `index`
+2026-12-10T00:34:59.1064735Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_slice.rs:13:33
+2026-12-10T00:34:59.1065639Z    |
+2026-12-10T00:34:59.1066082Z 13 | pub fn slice_read(bytes: &[u8], index: usize) -> u8 {
+2026-12-10T00:34:59.1066828Z    |                                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`
+2026-12-10T00:34:59.1067687Z    |
+2026-12-10T00:34:59.1068233Z    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:34:59.1068721Z 
+2026-12-10T00:34:59.1069092Z error[E0999]: assertion might fail: possible out-of-bounds access
+2026-12-10T00:34:59.1069823Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_slice.rs:14:5
+2026-12-10T00:34:59.1070339Z    |
+2026-12-10T00:34:59.1070631Z 14 |     bytes[bytes.len()]
+2026-12-10T00:34:59.1070932Z    |     ^^^^^^^^^^^^^^^^^^
+2026-12-10T00:34:59.1071198Z 
+2026-12-10T00:34:59.1071397Z error: aborting due to 1 previous error
+2026-12-10T00:34:59.1071670Z 
+2026-12-10T00:34:59.1071858Z warning: 1 warning emitted
+2026-12-10T00:34:59.1072108Z 
+2026-12-10T00:34:59.1072368Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:34:59.1072748Z 
+2026-12-10T00:34:59.1077808Z + rustc --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_pointer_width.rs
+2026-12-10T00:34:59.1273866Z 
+2026-12-10T00:34:59.1275683Z + flux --edition=2024 --crate-type=lib --color=never --target x86_64-unknown-linux-gnu --out-dir /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline --cfg flux -Fcheck-overflow=strict -Fallow-raw-deref=none /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_pointer_width.rs
+2026-12-10T00:34:59.1963208Z error[E0999]: refinement type error
+2026-12-10T00:34:59.1964347Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_pointer_width.rs:21:14
+2026-12-10T00:34:59.1964768Z    |
+2026-12-10T00:34:59.1965173Z 21 |     unsafe { std::ptr::copy(source.as_ptr(), destination.as_mut_ptr(), 2) };
+2026-12-10T00:34:59.1965601Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:34:59.1966017Z    |
+2026-12-10T00:34:59.1966258Z note: this is the condition that cannot be proved
+2026-12-10T00:34:59.1966594Z   --> lib/flux-core/src/ptr/mod.rs:306:4
+2026-12-10T00:34:59.1966796Z 
+2026-12-10T00:34:59.1966909Z error[E0999]: refinement type error
+2026-12-10T00:34:59.1967360Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/environment-baseline/bad_pointer_width.rs:21:14
+2026-12-10T00:34:59.1967865Z    |
+2026-12-10T00:34:59.1968189Z 21 |     unsafe { std::ptr::copy(source.as_ptr(), destination.as_mut_ptr(), 2) };
+2026-12-10T00:34:59.1968599Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:34:59.1968882Z    |
+2026-12-10T00:34:59.1969126Z note: this is the condition that cannot be proved
+2026-12-10T00:34:59.1969439Z   --> lib/flux-core/src/ptr/mod.rs:305:4
+2026-12-10T00:34:59.1969580Z 
+2026-12-10T00:34:59.1969725Z error: aborting due to 2 previous errors
+2026-12-10T00:34:59.1969899Z 
+2026-12-10T00:34:59.1970039Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:34:59.1970244Z 
+2026-12-10T00:34:59.1970562Z PASS: M0 smoke probes only; no fd_read proof is claimed
+2026-12-10T00:34:59.2093136Z ##[group]Run mkdir -p artifacts/fd-read/sequential-worker
+2026-12-10T00:34:59.2093750Z [36;1mmkdir -p artifacts/fd-read/sequential-worker[0m
+2026-12-10T00:34:59.2094286Z [36;1mrustc --edition=2024 --test verification/flux/sequential_worker.rs -o artifacts/fd-read/sequential-worker/runtime-tests[0m
+2026-12-10T00:34:59.2094921Z [36;1martifacts/fd-read/sequential-worker/runtime-tests | tee artifacts/fd-read/sequential-worker/runtime-tests.log[0m
+2026-12-10T00:34:59.2122516Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:59.2122938Z ##[endgroup]
+2026-12-10T00:34:59.7117256Z 
+2026-12-10T00:34:59.7118057Z running 4 tests
+2026-12-10T00:34:59.7119036Z test tests::eof_and_zero_capacity_return_empty_buffers ... ok
+2026-12-10T00:34:59.7119429Z test tests::exact_read_respects_position ... ok
+2026-12-10T00:34:59.7119844Z test tests::short_read_returns_only_initialized_result_bytes ... ok
+2026-12-10T00:34:59.7120431Z test tests::read_failure_is_propagated ... ok
+2026-12-10T00:34:59.7120713Z 
+2026-12-10T00:34:59.7121315Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-10T00:34:59.7121663Z 
+2026-12-10T00:34:59.7148780Z ##[group]Run unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+2026-12-10T00:34:59.7149171Z [36;1munset FLUX_DRIVER FLUX_COMPAT_RECEIPT[0m
+2026-12-10T00:34:59.7149525Z [36;1mpython3 verification/flux/compile_primitive_specs.py[0m
+2026-12-10T00:34:59.7177739Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:59.7178127Z ##[endgroup]
+2026-12-10T00:34:59.7851125Z warning: feature `custom_inner_attributes` is declared but not used
+2026-12-10T00:34:59.7851542Z  --> <crate attribute>:1:27
+2026-12-10T00:34:59.7851814Z   |
+2026-12-10T00:34:59.7852049Z 1 | #![feature(register_tool, custom_inner_attributes)]
+2026-12-10T00:34:59.7852382Z   |                           ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:34:59.7852634Z   |
+2026-12-10T00:34:59.7852938Z   = note: `#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:34:59.7853205Z 
+2026-12-10T00:34:59.7853453Z warning: 1 warning emitted
+2026-12-10T00:34:59.7853626Z 
+2026-12-10T00:34:59.7854269Z [1msummary.[0m 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 19.19ms[0m
+2026-12-10T00:34:59.7854562Z 
+2026-12-10T00:34:59.7937421Z ##[group]Run python3 verification/flux/check_slice_constructor.py
+2026-12-10T00:34:59.7937843Z [36;1mpython3 verification/flux/check_slice_constructor.py[0m
+2026-12-10T00:34:59.7964422Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:34:59.7964731Z env:
+2026-12-10T00:34:59.7965150Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:34:59.7965617Z ##[endgroup]
+2026-12-10T00:34:59.8445608Z positive/rustc: exit 0
+2026-12-10T00:34:59.8445845Z 
+2026-12-10T00:34:59.9638012Z positive/flux: exit 0
+2026-12-10T00:34:59.9656169Z [1msummary.[0m 4 functions processed: 4 checked; 0 trusted; 0 ignored. 18 constraints solved. Finished in 102.46ms[0m
+2026-12-10T00:34:59.9662005Z 
+2026-12-10T00:34:59.9847690Z wrong_length/rustc: exit 0
+2026-12-10T00:34:59.9848043Z 
+2026-12-10T00:35:00.0929709Z wrong_length/flux: exit 1
+2026-12-10T00:35:00.0930263Z error[E0999]: refinement type error
+2026-12-10T00:35:00.0931016Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/wrong_length.rs:13:5
+2026-12-10T00:35:00.0931562Z    |
+2026-12-10T00:35:00.0931963Z 13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len / 2) }
+2026-12-10T00:35:00.0932388Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:00.0932713Z 
+2026-12-10T00:35:00.0932846Z error: aborting due to 1 previous error
+2026-12-10T00:35:00.0933070Z 
+2026-12-10T00:35:00.0933246Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:00.0933756Z 
+2026-12-10T00:35:00.1143623Z missing_byte_capacity/rustc: exit 0
+2026-12-10T00:35:00.1143985Z 
+2026-12-10T00:35:00.2226034Z missing_byte_capacity/flux: exit 1
+2026-12-10T00:35:00.2226687Z error[E0999]: refinement type error
+2026-12-10T00:35:00.2227367Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_byte_capacity.rs:13:14
+2026-12-10T00:35:00.2227994Z    |
+2026-12-10T00:35:00.2228423Z 13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.2228867Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.2229251Z    |
+2026-12-10T00:35:00.2229588Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.2230012Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:66:48
+2026-12-10T00:35:00.2230383Z    |
+2026-12-10T00:35:00.2230646Z 66 |     requires p.addr > 0 && p.base <= p.addr && p.size >= 0 &&
+2026-12-10T00:35:00.2230970Z    |                                                ^^^^^^^^^^^
+2026-12-10T00:35:00.2231181Z 
+2026-12-10T00:35:00.2231279Z error[E0999]: refinement type error
+2026-12-10T00:35:00.2231743Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_byte_capacity.rs:13:14
+2026-12-10T00:35:00.2232135Z    |
+2026-12-10T00:35:00.2232378Z 13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.2232769Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.2233045Z    |
+2026-12-10T00:35:00.2233501Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.2233900Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:70:14
+2026-12-10T00:35:00.2234287Z    |
+2026-12-10T00:35:00.2234528Z 70 |              p.addr + len * T::size_of() <= usize::MAX)]
+2026-12-10T00:35:00.2234850Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:00.2235060Z 
+2026-12-10T00:35:00.2235155Z error[E0999]: refinement type error
+2026-12-10T00:35:00.2235594Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_byte_capacity.rs:13:14
+2026-12-10T00:35:00.2235999Z    |
+2026-12-10T00:35:00.2236238Z 13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.2236902Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.2237215Z    |
+2026-12-10T00:35:00.2237454Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.2237851Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:68:14
+2026-12-10T00:35:00.2238245Z    |
+2026-12-10T00:35:00.2238468Z 68 |              len * T::size_of() <= p.size &&
+2026-12-10T00:35:00.2238752Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:00.2238933Z 
+2026-12-10T00:35:00.2239038Z error: aborting due to 3 previous errors
+2026-12-10T00:35:00.2239223Z 
+2026-12-10T00:35:00.2239385Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:00.2239566Z 
+2026-12-10T00:35:00.2424375Z missing_word_bytes/rustc: exit 0
+2026-12-10T00:35:00.2424605Z 
+2026-12-10T00:35:00.3502915Z missing_word_bytes/flux: exit 1
+2026-12-10T00:35:00.3503868Z error[E0999]: refinement type error
+2026-12-10T00:35:00.3504669Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_word_bytes.rs:22:14
+2026-12-10T00:35:00.3505403Z    |
+2026-12-10T00:35:00.3507446Z 22 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.3507938Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.3508391Z    |
+2026-12-10T00:35:00.3508684Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.3509212Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:68:14
+2026-12-10T00:35:00.3509639Z    |
+2026-12-10T00:35:00.3509914Z 68 |              len * T::size_of() <= p.size &&
+2026-12-10T00:35:00.3510300Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:00.3510706Z 
+2026-12-10T00:35:00.3510852Z error[E0999]: refinement type error
+2026-12-10T00:35:00.3511407Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_word_bytes.rs:22:14
+2026-12-10T00:35:00.3511907Z    |
+2026-12-10T00:35:00.3512234Z 22 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.3512669Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.3512980Z    |
+2026-12-10T00:35:00.3513208Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.3513806Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:70:14
+2026-12-10T00:35:00.3514139Z    |
+2026-12-10T00:35:00.3514372Z 70 |              p.addr + len * T::size_of() <= usize::MAX)]
+2026-12-10T00:35:00.3514700Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:00.3514879Z 
+2026-12-10T00:35:00.3515003Z error: aborting due to 2 previous errors
+2026-12-10T00:35:00.3515159Z 
+2026-12-10T00:35:00.3515301Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:00.3515481Z 
+2026-12-10T00:35:00.3726764Z missing_alignment/rustc: exit 0
+2026-12-10T00:35:00.3727045Z 
+2026-12-10T00:35:00.4795545Z missing_alignment/flux: exit 1
+2026-12-10T00:35:00.4796137Z error[E0999]: refinement type error
+2026-12-10T00:35:00.4796922Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_alignment.rs:22:14
+2026-12-10T00:35:00.4797540Z    |
+2026-12-10T00:35:00.4798283Z 22 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.4799244Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.4799846Z    |
+2026-12-10T00:35:00.4800680Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.4801270Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:67:14
+2026-12-10T00:35:00.4801890Z    |
+2026-12-10T00:35:00.4802273Z 67 |              p.addr % T::align_of() == 0 &&
+2026-12-10T00:35:00.4802743Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:00.4803013Z 
+2026-12-10T00:35:00.4803166Z error: aborting due to 1 previous error
+2026-12-10T00:35:00.4803628Z 
+2026-12-10T00:35:00.4803862Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:00.4804139Z 
+2026-12-10T00:35:00.5009011Z nullable_zst/rustc: exit 0
+2026-12-10T00:35:00.5009317Z 
+2026-12-10T00:35:00.6102427Z nullable_zst/flux: exit 1
+2026-12-10T00:35:00.6102877Z error[E0999]: refinement type error
+2026-12-10T00:35:00.6103633Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/nullable_zst.rs:30:14
+2026-12-10T00:35:00.6104062Z    |
+2026-12-10T00:35:00.6104395Z 30 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.6104755Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.6105049Z    |
+2026-12-10T00:35:00.6105358Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.6105903Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:66:14
+2026-12-10T00:35:00.6106369Z    |
+2026-12-10T00:35:00.6106739Z 66 |     requires p.addr > 0 && p.base <= p.addr && p.size >= 0 &&
+2026-12-10T00:35:00.6107167Z    |              ^^^^^^^^^^
+2026-12-10T00:35:00.6107362Z 
+2026-12-10T00:35:00.6107542Z error: aborting due to 1 previous error
+2026-12-10T00:35:00.6107771Z 
+2026-12-10T00:35:00.6107927Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:00.6108200Z 
+2026-12-10T00:35:00.6301686Z missing_isize_bound/rustc: exit 0
+2026-12-10T00:35:00.6301918Z 
+2026-12-10T00:35:00.7442388Z missing_isize_bound/flux: exit 1
+2026-12-10T00:35:00.7442841Z error[E0999]: refinement type error
+2026-12-10T00:35:00.7444143Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_isize_bound.rs:13:14
+2026-12-10T00:35:00.7444747Z    |
+2026-12-10T00:35:00.7445154Z 13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+2026-12-10T00:35:00.7445831Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:00.7446252Z    |
+2026-12-10T00:35:00.7446789Z note: this is the condition that cannot be proved
+2026-12-10T00:35:00.7447632Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:69:14
+2026-12-10T00:35:00.7448414Z    |
+2026-12-10T00:35:00.7448889Z 69 |              len * T::size_of() <= isize::MAX &&
+2026-12-10T00:35:00.7449502Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:00.7449700Z 
+2026-12-10T00:35:00.7449914Z error: aborting due to 1 previous error
+2026-12-10T00:35:00.7450152Z 
+2026-12-10T00:35:00.7450303Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:00.7450570Z 
+2026-12-10T00:35:00.7545997Z ##[group]Run python3 verification/flux/check_sequential_worker.py
+2026-12-10T00:35:00.7546627Z [36;1mpython3 verification/flux/check_sequential_worker.py[0m
+2026-12-10T00:35:00.7578094Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:00.7578422Z env:
+2026-12-10T00:35:00.7578864Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:00.7579301Z ##[endgroup]
+2026-12-10T00:35:00.8109060Z positive/rustc: exit 0
+2026-12-10T00:35:00.8687089Z positive/flux: exit 0
+2026-12-10T00:35:00.8922939Z extra-byte/rustc: exit 0
+2026-12-10T00:35:00.9532824Z extra-byte/flux: exit 1
+2026-12-10T00:35:00.9533257Z error[E0999]: refinement type error
+2026-12-10T00:35:00.9533688Z error: aborting due to 1 previous error
+2026-12-10T00:35:00.9633743Z ##[group]Run unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+2026-12-10T00:35:00.9634121Z [36;1munset FLUX_DRIVER FLUX_COMPAT_RECEIPT[0m
+2026-12-10T00:35:00.9634907Z [36;1mpython3 verification/flux/probe_original.py --case range --selector def:validate_range --slice-backed-only --stop-on-crash --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/baseline-original-range[0m
+2026-12-10T00:35:00.9664697Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:00.9665053Z env:
+2026-12-10T00:35:00.9665491Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:00.9665943Z ##[endgroup]
+2026-12-10T00:35:15.5617118Z + cargo rustc --locked --target x86_64-unknown-linux-gnu -p wiggle --no-default-features --lib -- --cfg fd_read_probe_range
+2026-12-10T00:35:24.5288404Z range: conditional-slice-bound-checked-mutations-required
+2026-12-10T00:35:24.5289102Z summary. 102 functions processed: 1 checked; 101 trusted; 0 ignored. 7 constraints solved. Finished in 242.98ms
+2026-12-10T00:35:24.5295268Z Probe collection finished; no production spatial proof is claimed.
+2026-12-10T00:35:24.5379381Z ##[group]Run python3 verification/flux/check_clone_specs.py
+2026-12-10T00:35:24.5380004Z [36;1mpython3 verification/flux/check_clone_specs.py[0m
+2026-12-10T00:35:24.5419176Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:24.5419638Z env:
+2026-12-10T00:35:24.5420277Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:24.5421049Z ##[endgroup]
+2026-12-10T00:35:24.8144155Z Cross-crate std Range Clone endpoint relation: passed
+2026-12-10T00:35:24.8145341Z Cross-crate std Range length relation: passed
+2026-12-10T00:35:24.8235439Z ##[group]Run python3 verification/flux/check_original_contracts.py --only-range --positive-report artifacts/fd-read/baseline-original-range/original-body-probes.json
+2026-12-10T00:35:24.8236948Z [36;1mpython3 verification/flux/check_original_contracts.py --only-range --positive-report artifacts/fd-read/baseline-original-range/original-body-probes.json[0m
+2026-12-10T00:35:24.8275792Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:24.8276140Z env:
+2026-12-10T00:35:24.8276981Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:24.8277687Z ##[endgroup]
+2026-12-10T00:35:30.6855704Z range: original-contract-checked-well-typed-body-mutation-rejected
+2026-12-10T00:35:36.4414323Z range-no-bounds-check: original-contract-checked-well-typed-body-mutation-rejected
+2026-12-10T00:35:42.2889037Z range-wrong-byte-count: original-contract-checked-well-typed-body-mutation-rejected
+2026-12-10T00:35:42.2982972Z ##[group]Run python3 verification/flux/check_slice_accessor.py
+2026-12-10T00:35:42.2983872Z [36;1mpython3 verification/flux/check_slice_accessor.py[0m
+2026-12-10T00:35:42.3011341Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:42.3011725Z env:
+2026-12-10T00:35:42.3012205Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:42.3012656Z ##[endgroup]
+2026-12-10T00:35:48.2226875Z summary. 103 functions processed: 3 checked; 100 trusted; 0 ignored. 11 constraints solved. Finished in 251.29ms
+2026-12-10T00:35:48.2317794Z ##[group]Run python3 verification/flux/check_iovec_metadata.py
+2026-12-10T00:35:48.2318207Z [36;1mpython3 verification/flux/check_iovec_metadata.py[0m
+2026-12-10T00:35:48.2346543Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:48.2346894Z env:
+2026-12-10T00:35:48.2347400Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:48.2347897Z ##[endgroup]
+2026-12-10T00:35:48.3122669Z positive/rustc: exit 0
+2026-12-10T00:35:48.3123057Z 
+2026-12-10T00:35:48.3965226Z positive/flux: exit 0
+2026-12-10T00:35:48.3966492Z [1msummary.[0m 2 functions processed: 2 checked; 0 trusted; 0 ignored. 14 constraints solved. Finished in 66.41ms[0m
+2026-12-10T00:35:48.3967135Z 
+2026-12-10T00:35:48.4177591Z iterator_probe/rustc: exit 0
+2026-12-10T00:35:48.4177855Z 
+2026-12-10T00:35:48.5304115Z iterator_probe/flux: exit 1
+2026-12-10T00:35:48.5304969Z error[E0999]: refinement type error
+2026-12-10T00:35:48.5313144Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/iterator_probe.rs:27:19
+2026-12-10T00:35:48.5314231Z    |
+2026-12-10T00:35:48.5314905Z 27 |         .and_then(|offset| base.checked_add(offset))
+2026-12-10T00:35:48.5315491Z    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:48.5316033Z    |
+2026-12-10T00:35:48.5316483Z note: this is the condition that cannot be proved
+2026-12-10T00:35:48.5317296Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/iterator_probe.rs:22:113
+2026-12-10T00:35:48.5317942Z    |
+2026-12-10T00:35:48.5318618Z 22 | ...u32, index: u32) -> Option<u32[base + index * 8]>[base + index * 8 <= u32::MAX]))]
+2026-12-10T00:35:48.5319226Z    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:48.5319651Z 
+2026-12-10T00:35:48.5319898Z error: aborting due to 1 previous error
+2026-12-10T00:35:48.5320281Z 
+2026-12-10T00:35:48.5320574Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:48.5320960Z 
+2026-12-10T00:35:48.5522696Z partial_offset/rustc: exit 0
+2026-12-10T00:35:48.5523018Z 
+2026-12-10T00:35:48.6625164Z partial_offset/flux: exit 0
+2026-12-10T00:35:48.6625981Z [1msummary.[0m 3 functions processed: 3 checked; 0 trusted; 0 ignored. 15 constraints solved. Finished in 90.17ms[0m
+2026-12-10T00:35:48.6626312Z 
+2026-12-10T00:35:48.6807354Z wrong_stride/rustc: exit 0
+2026-12-10T00:35:48.6807864Z warning: constant `IOVEC_STRIDE` is never used
+2026-12-10T00:35:48.6808333Z  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:8:7
+2026-12-10T00:35:48.6808761Z   |
+2026-12-10T00:35:48.6808978Z 8 | const IOVEC_STRIDE: u32 = 8;
+2026-12-10T00:35:48.6809257Z   |       ^^^^^^^^^^^^
+2026-12-10T00:35:48.6809471Z   |
+2026-12-10T00:35:48.6809747Z   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:35:48.6810504Z 
+2026-12-10T00:35:48.6810608Z warning: 1 warning emitted
+2026-12-10T00:35:48.6810765Z 
+2026-12-10T00:35:48.6810769Z 
+2026-12-10T00:35:48.7679408Z wrong_stride/flux: exit 1
+2026-12-10T00:35:48.7679922Z warning: constant `IOVEC_STRIDE` is never used
+2026-12-10T00:35:48.7680616Z  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:8:7
+2026-12-10T00:35:48.7681095Z   |
+2026-12-10T00:35:48.7681371Z 8 | const IOVEC_STRIDE: u32 = 8;
+2026-12-10T00:35:48.7681743Z   |       ^^^^^^^^^^^^
+2026-12-10T00:35:48.7682013Z   |
+2026-12-10T00:35:48.7682363Z   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:35:48.7682652Z 
+2026-12-10T00:35:48.7682823Z error[E0999]: refinement type error
+2026-12-10T00:35:48.7683618Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:18:2
+2026-12-10T00:35:48.7684127Z    |
+2026-12-10T00:35:48.7684379Z 18 | }
+2026-12-10T00:35:48.7684779Z    |  ^ a postcondition cannot be proved
+2026-12-10T00:35:48.7684975Z 
+2026-12-10T00:35:48.7685399Z error[E0999]: refinement type error
+2026-12-10T00:35:48.7685916Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:18:2
+2026-12-10T00:35:48.7686477Z    |
+2026-12-10T00:35:48.7686789Z 18 | }
+2026-12-10T00:35:48.7687112Z    |  ^ a postcondition cannot be proved
+2026-12-10T00:35:48.7687466Z    |
+2026-12-10T00:35:48.7687772Z note: this is the condition that cannot be proved
+2026-12-10T00:35:48.7688382Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_stride.rs:12:87
+2026-12-10T00:35:48.7688944Z    |
+2026-12-10T00:35:48.7689547Z 12 | #[cfg_attr(flux, flux::sig(fn(base: u32, index: u32) -> Option<u32[base + index * 8]>[base + index * 8 <= u32::MAX]))]
+2026-12-10T00:35:48.7690246Z    |                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:48.7690572Z 
+2026-12-10T00:35:48.7690803Z error: aborting due to 2 previous errors
+2026-12-10T00:35:48.7691024Z 
+2026-12-10T00:35:48.7691207Z warning: 1 warning emitted
+2026-12-10T00:35:48.7691467Z 
+2026-12-10T00:35:48.7691628Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:48.7691959Z 
+2026-12-10T00:35:48.7894390Z wrong_field/rustc: exit 0
+2026-12-10T00:35:48.7894681Z 
+2026-12-10T00:35:48.8758845Z wrong_field/flux: exit 1
+2026-12-10T00:35:48.8759754Z error[E0999]: refinement type error
+2026-12-10T00:35:48.8760603Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_field.rs:41:5
+2026-12-10T00:35:48.8761313Z    |
+2026-12-10T00:35:48.8761842Z 41 |     Some((start as usize..second as usize, start as usize..end))
+2026-12-10T00:35:48.8762396Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:48.8762896Z    |
+2026-12-10T00:35:48.8763652Z note: this is the condition that cannot be proved
+2026-12-10T00:35:48.8764290Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/wrong_field.rs:32:155
+2026-12-10T00:35:48.8764830Z    |
+2026-12-10T00:35:48.8765396Z 32 | ... r.end == start + 4 && r.end <= len}, Range<usize>{r: r.start == start + 4 && r.end == start + 8 && r.end <= len})>[start % 4 == ...
+2026-12-10T00:35:48.8766102Z    |                                                          ^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:48.8766451Z 
+2026-12-10T00:35:48.8766644Z error: aborting due to 1 previous error
+2026-12-10T00:35:48.8766879Z 
+2026-12-10T00:35:48.8767099Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:48.8767407Z 
+2026-12-10T00:35:48.8966902Z missing_bounds/rustc: exit 0
+2026-12-10T00:35:48.8967299Z warning: unused variable: `len`
+2026-12-10T00:35:48.8967752Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:33:42
+2026-12-10T00:35:48.8968151Z    |
+2026-12-10T00:35:48.8968477Z 33 | pub fn iovec_metadata_ranges(start: u32, len: usize) -> Option<(Range<usize>, Range<usize>)> {
+2026-12-10T00:35:48.8969262Z    |                                          ^^^ help: if this is intentional, prefix it with an underscore: `_len`
+2026-12-10T00:35:48.8969612Z    |
+2026-12-10T00:35:48.8969901Z    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:35:48.8970167Z 
+2026-12-10T00:35:48.8970290Z warning: 1 warning emitted
+2026-12-10T00:35:48.8970421Z 
+2026-12-10T00:35:48.8970424Z 
+2026-12-10T00:35:48.9811815Z missing_bounds/flux: exit 1
+2026-12-10T00:35:48.9812196Z warning: unused variable: `len`
+2026-12-10T00:35:48.9812642Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:33:42
+2026-12-10T00:35:48.9813055Z    |
+2026-12-10T00:35:48.9813570Z 33 | pub fn iovec_metadata_ranges(start: u32, len: usize) -> Option<(Range<usize>, Range<usize>)> {
+2026-12-10T00:35:48.9814066Z    |                                          ^^^ help: if this is intentional, prefix it with an underscore: `_len`
+2026-12-10T00:35:48.9814492Z    |
+2026-12-10T00:35:48.9815015Z    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:35:48.9815293Z 
+2026-12-10T00:35:48.9815394Z error[E0999]: refinement type error
+2026-12-10T00:35:48.9815808Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:41:5
+2026-12-10T00:35:48.9816223Z    |
+2026-12-10T00:35:48.9816491Z 41 |     Some((start as usize..second as usize, second as usize..end))
+2026-12-10T00:35:48.9816844Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:48.9817187Z    |
+2026-12-10T00:35:48.9817442Z note: this is the condition that cannot be proved
+2026-12-10T00:35:48.9817869Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:32:217
+2026-12-10T00:35:48.9818240Z    |
+2026-12-10T00:35:48.9818614Z 32 | ...nd == start + 8 && r.end <= len})>[start % 4 == 0 && start + 4 <= u32::MAX && start + 8 <= len]))]
+2026-12-10T00:35:48.9819025Z    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:48.9819236Z 
+2026-12-10T00:35:48.9819332Z error[E0999]: refinement type error
+2026-12-10T00:35:48.9819765Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:41:5
+2026-12-10T00:35:48.9820153Z    |
+2026-12-10T00:35:48.9820410Z 41 |     Some((start as usize..second as usize, second as usize..end))
+2026-12-10T00:35:48.9820797Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:48.9821096Z    |
+2026-12-10T00:35:48.9821659Z note: this is the condition that cannot be proved
+2026-12-10T00:35:48.9822069Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:32:201
+2026-12-10T00:35:48.9822441Z    |
+2026-12-10T00:35:48.9822861Z 32 | ...e<usize>{r: r.start == start + 4 && r.end == start + 8 && r.end <= len})>[start % 4 == 0 && start + 4 <= u32::MAX && start + 8 <=...
+2026-12-10T00:35:48.9823419Z    |                                                              ^^^^^^^^^^^^
+2026-12-10T00:35:48.9823686Z 
+2026-12-10T00:35:48.9823801Z error[E0999]: refinement type error
+2026-12-10T00:35:48.9824202Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:41:5
+2026-12-10T00:35:48.9824576Z    |
+2026-12-10T00:35:48.9824853Z 41 |     Some((start as usize..second as usize, second as usize..end))
+2026-12-10T00:35:48.9825194Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:48.9825532Z    |
+2026-12-10T00:35:48.9825759Z note: this is the condition that cannot be proved
+2026-12-10T00:35:48.9826190Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:32:124
+2026-12-10T00:35:48.9826560Z    |
+2026-12-10T00:35:48.9826949Z 32 | ...Range<usize>{r: r.start == start && r.end == start + 4 && r.end <= len}, Range<usize>{r: r.start == start + 4 && r.end == start +...
+2026-12-10T00:35:48.9827496Z    |                                                              ^^^^^^^^^^^^
+2026-12-10T00:35:48.9827693Z 
+2026-12-10T00:35:48.9827796Z error: aborting due to 3 previous errors
+2026-12-10T00:35:48.9828020Z 
+2026-12-10T00:35:48.9828147Z warning: 1 warning emitted
+2026-12-10T00:35:48.9828303Z 
+2026-12-10T00:35:48.9828440Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:48.9828655Z 
+2026-12-10T00:35:49.0029304Z partial_wrong_stride/rustc: exit 0
+2026-12-10T00:35:49.0029589Z 
+2026-12-10T00:35:49.1154623Z partial_wrong_stride/flux: exit 1
+2026-12-10T00:35:49.1154993Z error[E0999]: refinement type error
+2026-12-10T00:35:49.1155426Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/partial_wrong_stride.rs:27:19
+2026-12-10T00:35:49.1155840Z    |
+2026-12-10T00:35:49.1156128Z 27 |         .and_then(|offset| base.checked_add(offset))
+2026-12-10T00:35:49.1156513Z    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:49.1157065Z 
+2026-12-10T00:35:49.1157169Z error: aborting due to 1 previous error
+2026-12-10T00:35:49.1157350Z 
+2026-12-10T00:35:49.1157467Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:49.1157692Z 
+2026-12-10T00:35:49.1368785Z partial_wrong_base/rustc: exit 0
+2026-12-10T00:35:49.1369212Z warning: unused variable: `base`
+2026-12-10T00:35:49.1369760Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/partial_wrong_base.rs:24:38
+2026-12-10T00:35:49.1370204Z    |
+2026-12-10T00:35:49.1370556Z 24 | pub fn iovec_offset_through_and_then(base: u32, index: u32) -> Option<u32> {
+2026-12-10T00:35:49.1371035Z    |                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+2026-12-10T00:35:49.1371388Z    |
+2026-12-10T00:35:49.1371722Z    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:35:49.1371996Z 
+2026-12-10T00:35:49.1372124Z warning: 1 warning emitted
+2026-12-10T00:35:49.1372290Z 
+2026-12-10T00:35:49.1372294Z 
+2026-12-10T00:35:49.2487820Z partial_wrong_base/flux: exit 1
+2026-12-10T00:35:49.2488371Z warning: unused variable: `base`
+2026-12-10T00:35:49.2489153Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/partial_wrong_base.rs:24:38
+2026-12-10T00:35:49.2489727Z    |
+2026-12-10T00:35:49.2498592Z 24 | pub fn iovec_offset_through_and_then(base: u32, index: u32) -> Option<u32> {
+2026-12-10T00:35:49.2499393Z    |                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+2026-12-10T00:35:49.2499829Z    |
+2026-12-10T00:35:49.2500242Z    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T00:35:49.2500570Z 
+2026-12-10T00:35:49.2500718Z error[E0999]: refinement type error
+2026-12-10T00:35:49.2501201Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/partial_wrong_base.rs:27:19
+2026-12-10T00:35:49.2501848Z    |
+2026-12-10T00:35:49.2502182Z 27 |         .and_then(|offset| index.checked_add(offset))
+2026-12-10T00:35:49.2502712Z    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:49.2502970Z 
+2026-12-10T00:35:49.2503134Z error: aborting due to 1 previous error
+2026-12-10T00:35:49.2503609Z 
+2026-12-10T00:35:49.2503721Z warning: 1 warning emitted
+2026-12-10T00:35:49.2503967Z 
+2026-12-10T00:35:49.2504157Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:49.2504406Z 
+2026-12-10T00:35:49.2580123Z ##[group]Run python3 verification/flux/check_memory_range_extent.py
+2026-12-10T00:35:49.2580587Z [36;1mpython3 verification/flux/check_memory_range_extent.py[0m
+2026-12-10T00:35:49.2608581Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:49.2608904Z env:
+2026-12-10T00:35:49.2609312Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:49.2609973Z ##[endgroup]
+2026-12-10T00:35:49.3124545Z positive/rustc: exit 0
+2026-12-10T00:35:49.3125013Z 
+2026-12-10T00:35:49.4139140Z positive/flux: exit 0
+2026-12-10T00:35:49.4140238Z [1msummary.[0m 3 functions processed: 3 checked; 0 trusted; 0 ignored. 10 constraints solved. Finished in 83.59ms[0m
+2026-12-10T00:35:49.4140723Z 
+2026-12-10T00:35:49.4357168Z weakened_guard/rustc: exit 0
+2026-12-10T00:35:49.4357486Z 
+2026-12-10T00:35:49.5423245Z weakened_guard/flux: exit 1
+2026-12-10T00:35:49.5424185Z error[E0999]: refinement type error
+2026-12-10T00:35:49.5424795Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/weakened_guard.rs:27:9
+2026-12-10T00:35:49.5425239Z    |
+2026-12-10T00:35:49.5425547Z 27 |     Ok((NonNull::slice_from_raw_parts(start, width), width))
+2026-12-10T00:35:49.5425878Z    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:49.5426256Z    |
+2026-12-10T00:35:49.5426485Z note: this is the condition that cannot be proved
+2026-12-10T00:35:49.5426799Z   --> lib/flux-core/src/ptr/non_null.rs:145:17
+2026-12-10T00:35:49.5427026Z 
+2026-12-10T00:35:49.5427126Z error[E0999]: refinement type error
+2026-12-10T00:35:49.5427544Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/weakened_guard.rs:27:5
+2026-12-10T00:35:49.5427949Z    |
+2026-12-10T00:35:49.5428196Z 27 |     Ok((NonNull::slice_from_raw_parts(start, width), width))
+2026-12-10T00:35:49.5428590Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:49.5428906Z    |
+2026-12-10T00:35:49.5429137Z note: this is the condition that cannot be proved
+2026-12-10T00:35:49.5429579Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/weakened_guard.rs:14:206
+2026-12-10T00:35:49.5429972Z    |
+2026-12-10T00:35:49.5430336Z 14 | ...art, n - r.start], usize[r.end - r.start]), ()>[r.start <= r.end && r.end <= len]))]
+2026-12-10T00:35:49.5430712Z    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:49.5430903Z 
+2026-12-10T00:35:49.5431016Z error: aborting due to 2 previous errors
+2026-12-10T00:35:49.5431227Z 
+2026-12-10T00:35:49.5431371Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:49.5431552Z 
+2026-12-10T00:35:49.5668385Z wrong_width/rustc: exit 0
+2026-12-10T00:35:49.5668761Z 
+2026-12-10T00:35:49.6725404Z wrong_width/flux: exit 1
+2026-12-10T00:35:49.6726003Z error[E0999]: refinement type error
+2026-12-10T00:35:49.6726692Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/wrong_width.rs:27:5
+2026-12-10T00:35:49.6727266Z    |
+2026-12-10T00:35:49.6868880Z 27 |     Ok((NonNull::slice_from_raw_parts(start, width), 0))
+2026-12-10T00:35:49.6869298Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:49.6869572Z    |
+2026-12-10T00:35:49.6869826Z note: this is the condition that cannot be proved
+2026-12-10T00:35:49.6870288Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/wrong_width.rs:14:183
+2026-12-10T00:35:49.6870685Z    |
+2026-12-10T00:35:49.6871052Z 14 | ...esult<(NonNull<[u8]>[b, b + r.start, n - r.start], usize[r.end - r.start]), ()>[r.start <= r.end && r.end <= len]))]
+2026-12-10T00:35:49.6871689Z    |                                                             ^^^^^^^^^^^^^^^
+2026-12-10T00:35:49.6871992Z 
+2026-12-10T00:35:49.6872099Z error: aborting due to 1 previous error
+2026-12-10T00:35:49.6872667Z 
+2026-12-10T00:35:49.6872812Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:49.6873530Z 
+2026-12-10T00:35:49.6950858Z unchecked_caller/rustc: exit 0
+2026-12-10T00:35:49.6951108Z 
+2026-12-10T00:35:49.7935703Z unchecked_caller/flux: exit 1
+2026-12-10T00:35:49.7938625Z error[E0999]: refinement type error
+2026-12-10T00:35:49.7939206Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unchecked_caller.rs:35:22
+2026-12-10T00:35:49.7939957Z    |
+2026-12-10T00:35:49.7940361Z 35 |     let (_, width) = unsafe { memory_range_extent(base, len, range) }.expect("range was validated");
+2026-12-10T00:35:49.7940937Z    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:49.7941371Z    |
+2026-12-10T00:35:49.7941666Z note: this is the condition that cannot be proved
+2026-12-10T00:35:49.7942065Z   --> lib/flux-core/src/result.rs:84:27
+2026-12-10T00:35:49.7942484Z 
+2026-12-10T00:35:49.7942749Z error: aborting due to 1 previous error
+2026-12-10T00:35:49.7942957Z 
+2026-12-10T00:35:49.7943124Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:49.7943522Z 
+2026-12-10T00:35:49.8147525Z unrelated_snapshot_length/rustc: exit 0
+2026-12-10T00:35:49.8147795Z 
+2026-12-10T00:35:49.9349635Z unrelated_snapshot_length/flux: exit 1
+2026-12-10T00:35:49.9351352Z error[E0999]: refinement type error
+2026-12-10T00:35:49.9352189Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:61:14
+2026-12-10T00:35:49.9352852Z    |
+2026-12-10T00:35:49.9353239Z 61 |     unsafe { validated_range_width(base, len, range) }
+2026-12-10T00:35:49.9353931Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:49.9354362Z    |
+2026-12-10T00:35:49.9354699Z note: this is the condition that cannot be proved
+2026-12-10T00:35:49.9355278Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:32:72
+2026-12-10T00:35:49.9355698Z    |
+2026-12-10T00:35:49.9356140Z 32 | #[cfg_attr(flux, flux::sig(fn(base: NonNull<u8>[@b, b, @n], len: usize{len == n && len <= isize::MAX}, Range<usize>[@r]) -> usize[r....
+2026-12-10T00:35:49.9356732Z    |                                                                        ^^^^^^^^
+2026-12-10T00:35:49.9356995Z 
+2026-12-10T00:35:49.9357153Z error[E0999]: refinement type error
+2026-12-10T00:35:49.9357591Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:61:14
+2026-12-10T00:35:49.9358054Z    |
+2026-12-10T00:35:49.9358319Z 61 |     unsafe { validated_range_width(base, len, range) }
+2026-12-10T00:35:49.9358660Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:49.9358998Z    |
+2026-12-10T00:35:49.9359247Z note: this is the condition that cannot be proved
+2026-12-10T00:35:49.9359753Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:32:84
+2026-12-10T00:35:49.9360172Z    |
+2026-12-10T00:35:49.9360691Z 32 | #[cfg_attr(flux, flux::sig(fn(base: NonNull<u8>[@b, b, @n], len: usize{len == n && len <= isize::MAX}, Range<usize>[@r]) -> usize[r....
+2026-12-10T00:35:49.9361247Z    |                                                                                    ^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:49.9361557Z 
+2026-12-10T00:35:49.9361721Z error[E0999]: refinement type error
+2026-12-10T00:35:49.9362275Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:61:14
+2026-12-10T00:35:49.9362826Z    |
+2026-12-10T00:35:49.9363152Z 61 |     unsafe { validated_range_width(base, len, range) }
+2026-12-10T00:35:49.9363798Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:49.9364182Z    |
+2026-12-10T00:35:49.9364502Z note: this is the condition that cannot be proved
+2026-12-10T00:35:49.9365396Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/unrelated_snapshot_length.rs:32:177
+2026-12-10T00:35:49.9365961Z    |
+2026-12-10T00:35:49.9366332Z 32 | ...]) -> usize[r.end - r.start] requires r.start <= r.end && r.end <= len))]
+2026-12-10T00:35:49.9366751Z    |                                                              ^^^^^^^^^^^^
+2026-12-10T00:35:49.9367207Z 
+2026-12-10T00:35:49.9367372Z error: aborting due to 3 previous errors
+2026-12-10T00:35:49.9367576Z 
+2026-12-10T00:35:49.9367754Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:49.9367987Z 
+2026-12-10T00:35:49.9592422Z slice_success_probe/rustc: exit 0
+2026-12-10T00:35:49.9592663Z 
+2026-12-10T00:35:50.1184483Z slice_success_probe/flux: exit 0
+2026-12-10T00:35:50.1185754Z [1msummary.[0m 5 functions processed: 5 checked; 0 trusted; 0 ignored. 23 constraints solved. Finished in 140.67ms[0m
+2026-12-10T00:35:50.1186551Z 
+2026-12-10T00:35:50.1420475Z slice_success_unchecked_caller/rustc: exit 0
+2026-12-10T00:35:50.1420779Z 
+2026-12-10T00:35:50.3118428Z slice_success_unchecked_caller/flux: exit 1
+2026-12-10T00:35:50.3118843Z error[E0999]: refinement type error
+2026-12-10T00:35:50.3119470Z    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_unchecked_caller.rs:108:17
+2026-12-10T00:35:50.3120011Z     |
+2026-12-10T00:35:50.3120397Z 108 |       let bytes = unsafe { memory_range_slice(definition.base, definition.current_length, range) }
+2026-12-10T00:35:50.3120867Z     |  _________________^
+2026-12-10T00:35:50.3121079Z 109 | |         .expect("range was validated");
+2026-12-10T00:35:50.3121354Z     | |______________________________________^ a precondition cannot be proved
+2026-12-10T00:35:50.3121594Z     |
+2026-12-10T00:35:50.3121767Z note: this is the condition that cannot be proved
+2026-12-10T00:35:50.3122007Z    --> lib/flux-core/src/result.rs:84:27
+2026-12-10T00:35:50.3122142Z 
+2026-12-10T00:35:50.3122242Z error: aborting due to 1 previous error
+2026-12-10T00:35:50.3122400Z 
+2026-12-10T00:35:50.3122553Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:50.3122772Z 
+2026-12-10T00:35:50.3367593Z slice_success_wrong_length/rustc: exit 0
+2026-12-10T00:35:50.3367898Z 
+2026-12-10T00:35:50.5009560Z slice_success_wrong_length/flux: exit 1
+2026-12-10T00:35:50.5009964Z error[E0999]: refinement type error
+2026-12-10T00:35:50.5010506Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_wrong_length.rs:97:14
+2026-12-10T00:35:50.5011033Z    |
+2026-12-10T00:35:50.5011309Z 97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len() / 2)) }
+2026-12-10T00:35:50.5011635Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:50.5011832Z 
+2026-12-10T00:35:50.5011911Z error[E0999]: refinement type error
+2026-12-10T00:35:50.5012291Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_wrong_length.rs:97:14
+2026-12-10T00:35:50.5012639Z    |
+2026-12-10T00:35:50.5012850Z 97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len() / 2)) }
+2026-12-10T00:35:50.5013157Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:50.5013620Z    |
+2026-12-10T00:35:50.5013804Z note: this is the condition that cannot be proved
+2026-12-10T00:35:50.5014211Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_wrong_length.rs:87:142
+2026-12-10T00:35:50.5014569Z    |
+2026-12-10T00:35:50.5014875Z 87 | ...en <= isize::MAX}, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], ()>[r.start <= r.end && r.end <= len]))]
+2026-12-10T00:35:50.5015238Z    |                                                             ^^^^^^^^^^^^^^^
+2026-12-10T00:35:50.5015425Z 
+2026-12-10T00:35:50.5015511Z error: aborting due to 2 previous errors
+2026-12-10T00:35:50.5015650Z 
+2026-12-10T00:35:50.5016061Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:50.5016251Z 
+2026-12-10T00:35:50.5250117Z slice_success_weakened_guard/rustc: exit 0
+2026-12-10T00:35:50.5250392Z 
+2026-12-10T00:35:50.6884976Z slice_success_weakened_guard/flux: exit 1
+2026-12-10T00:35:50.6887317Z error[E0999]: refinement type error
+2026-12-10T00:35:50.6888135Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:14
+2026-12-10T00:35:50.6889021Z    |
+2026-12-10T00:35:50.6889415Z 97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+2026-12-10T00:35:50.6889892Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+2026-12-10T00:35:50.6890287Z    |
+2026-12-10T00:35:50.6890603Z note: this is the condition that cannot be proved
+2026-12-10T00:35:50.6891101Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:87:164
+2026-12-10T00:35:50.6891561Z    |
+2026-12-10T00:35:50.6892097Z 87 | ...[@r]) -> Result<&mut [u8][r.end - r.start], ()>[r.start <= r.end && r.end <= len]))]
+2026-12-10T00:35:50.6892503Z    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:50.6892725Z 
+2026-12-10T00:35:50.6892848Z error[E0999]: refinement type error
+2026-12-10T00:35:50.6893518Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:17
+2026-12-10T00:35:50.6893995Z    |
+2026-12-10T00:35:50.6894292Z 97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+2026-12-10T00:35:50.6894698Z    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:50.6895008Z    |
+2026-12-10T00:35:50.6895225Z note: this is the condition that cannot be proved
+2026-12-10T00:35:50.6895639Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:68:14
+2026-12-10T00:35:50.6895933Z    |
+2026-12-10T00:35:50.6896115Z 68 |              len * T::size_of() <= p.size &&
+2026-12-10T00:35:50.6896390Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:50.6896571Z 
+2026-12-10T00:35:50.6896681Z error[E0999]: refinement type error
+2026-12-10T00:35:50.6897078Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:17
+2026-12-10T00:35:50.6897444Z    |
+2026-12-10T00:35:50.6897650Z 97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+2026-12-10T00:35:50.6897974Z    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:50.6898213Z    |
+2026-12-10T00:35:50.6898386Z note: this is the condition that cannot be proved
+2026-12-10T00:35:50.6898700Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:70:14
+2026-12-10T00:35:50.6899010Z    |
+2026-12-10T00:35:50.6899189Z 70 |              p.addr + len * T::size_of() <= usize::MAX)]
+2026-12-10T00:35:50.6899444Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:50.6899588Z 
+2026-12-10T00:35:50.6899660Z error[E0999]: refinement type error
+2026-12-10T00:35:50.6900024Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:17
+2026-12-10T00:35:50.6900366Z    |
+2026-12-10T00:35:50.6900561Z 97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+2026-12-10T00:35:50.6900869Z    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+2026-12-10T00:35:50.6901108Z    |
+2026-12-10T00:35:50.6901276Z note: this is the condition that cannot be proved
+2026-12-10T00:35:50.6901587Z   --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:69:14
+2026-12-10T00:35:50.6901865Z    |
+2026-12-10T00:35:50.6902041Z 69 |              len * T::size_of() <= isize::MAX &&
+2026-12-10T00:35:50.6902263Z    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T00:35:50.6902598Z 
+2026-12-10T00:35:50.6902686Z error: aborting due to 4 previous errors
+2026-12-10T00:35:50.6902827Z 
+2026-12-10T00:35:50.6902938Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:50.6903088Z 
+2026-12-10T00:35:50.7090616Z provenance_probe/rustc: exit 0
+2026-12-10T00:35:50.7090840Z 
+2026-12-10T00:35:50.8254108Z provenance_probe/flux: exit 1
+2026-12-10T00:35:50.8254560Z error[E0999]: refinement type error
+2026-12-10T00:35:50.8255501Z   --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/provenance_probe.rs:69:44
+2026-12-10T00:35:50.8256008Z    |
+2026-12-10T00:35:50.8256306Z 69 |     core::ptr::with_exposed_provenance_mut(addr)
+2026-12-10T00:35:50.8256637Z    |                                            ^^^^ a postcondition cannot be proved
+2026-12-10T00:35:50.8256822Z 
+2026-12-10T00:35:50.8256906Z error: aborting due to 1 previous error
+2026-12-10T00:35:50.8257050Z 
+2026-12-10T00:35:50.8257172Z Error: process exited unsuccessfully: exit status: 1
+2026-12-10T00:35:50.8257340Z 
+2026-12-10T00:35:50.8257517Z provenance_probe: postcondition remains unproved with existing specifications.
+2026-12-10T00:35:50.8489514Z constructor_probe/rustc: exit 0
+2026-12-10T00:35:50.8489798Z 
+2026-12-10T00:35:50.9717850Z constructor_probe/flux: exit 0
+2026-12-10T00:35:50.9719137Z [1msummary.[0m 4 functions processed: 4 checked; 0 trusted; 0 ignored. 16 constraints solved. Finished in 104.03ms[0m
+2026-12-10T00:35:50.9719751Z 
+2026-12-10T00:35:50.9720080Z constructor_probe: postcondition checked with existing specifications.
+2026-12-10T00:35:50.9808882Z ##[group]Run unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+2026-12-10T00:35:50.9809289Z [36;1munset FLUX_DRIVER FLUX_COMPAT_RECEIPT[0m
+2026-12-10T00:35:50.9810225Z [36;1mpython3 verification/flux/probe_original.py --case memory-slice --selector def:into_range_mut --without-std --stop-on-crash --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/baseline-memory-ranges[0m
+2026-12-10T00:35:50.9848918Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:35:50.9849272Z env:
+2026-12-10T00:35:50.9849807Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:35:50.9850349Z ##[endgroup]
+2026-12-10T00:36:12.5664112Z + cargo rustc --locked --target x86_64-unknown-linux-gnu -p wasmtime --no-default-features --features runtime,component-model,async --lib -- --cfg fd_read_probe_memory_slice
+2026-12-10T00:36:29.1955980Z memory-slice: open-refinement-obligation-not-a-bug-finding
+2026-12-10T00:36:29.1956395Z error[E0999]: refinement type error
+2026-12-10T00:36:29.1956739Z error[E0999]: refinement type error
+2026-12-10T00:36:29.1957015Z error[E0999]: refinement type error
+2026-12-10T00:36:29.1957269Z error[E0999]: refinement type error
+2026-12-10T00:36:29.1957513Z error[E0999]: refinement type error
+2026-12-10T00:36:29.1957766Z error[E0999]: refinement type error
+2026-12-10T00:36:29.1958009Z error[E0999]: refinement type error
+2026-12-10T00:36:29.1958413Z error: could not compile `wasmtime` (lib) due to 7 previous errors; 3 warnings emitted
+2026-12-10T00:36:29.1962298Z Probe collection finished; no production spatial proof is claimed.
+2026-12-10T00:36:29.2043022Z ##[group]Run python3 verification/flux/check_slice_accessor.py --with-wasmtime
+2026-12-10T00:36:29.2043888Z [36;1mpython3 verification/flux/check_slice_accessor.py --with-wasmtime[0m
+2026-12-10T00:36:29.2072026Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T00:36:29.2072290Z env:
+2026-12-10T00:36:29.2072659Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:36:29.2073051Z ##[endgroup]
+2026-12-10T00:36:53.1868509Z error[E0999]: refinement type error
+2026-12-10T00:36:53.1868924Z error: could not compile `wiggle` (lib) due to 1 previous error; 22 warnings emitted
+2026-12-10T00:36:53.1946818Z ##[error]Process completed with exit code 1.
+2026-12-10T00:36:53.2004944Z ##[group]Run actions/upload-artifact@v7
+2026-12-10T00:36:53.2005190Z with:
+2026-12-10T00:36:53.2005365Z   name: baseline-sequential-worker
+2026-12-10T00:36:53.2005575Z   path: artifacts/fd-read
+2026-12-10T00:36:53.2005759Z   if-no-files-found: warn
+2026-12-10T00:36:53.2005946Z   compression-level: 6
+2026-12-10T00:36:53.2006115Z   overwrite: false
+2026-12-10T00:36:53.2006289Z   include-hidden-files: false
+2026-12-10T00:36:53.2006588Z   archive: true
+2026-12-10T00:36:53.2006760Z env:
+2026-12-10T00:36:53.2007118Z   FD_READ_PRIMITIVE_MANIFEST: /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/file-primitive-specs/extern-specs.json
+2026-12-10T00:36:53.2007530Z ##[endgroup]
+2026-12-10T00:36:53.3823093Z With the provided path, there will be 339 files uploaded
+2026-12-10T00:36:53.3827035Z Artifact name is valid!
+2026-12-10T00:36:53.3827382Z Root directory input is valid!
+2026-12-10T00:36:53.5668117Z Uploading artifact: baseline-sequential-worker.zip
+2026-12-10T00:36:53.5695306Z Beginning upload of artifact content to blob storage
+2026-12-10T00:36:54.0108966Z Uploaded bytes 2837543
+2026-12-10T00:36:54.0259736Z Finished uploading artifact content to blob storage!
+2026-12-10T00:36:54.0260514Z SHA256 digest of uploaded artifact is b69d3ce9c5bc9884b5cf2497ce08bfa09cb256900e5dabf66af753089141bcaa
+2026-12-10T00:36:54.0260993Z Finalizing artifact upload
+2026-12-10T00:36:54.3611208Z Artifact baseline-sequential-worker successfully finalized. Artifact ID 16352191672
+2026-12-10T00:36:54.3611829Z Artifact baseline-sequential-worker has been successfully uploaded! Final size is 2837543 bytes. Artifact ID is 16352191672
+2026-12-10T00:36:54.3612375Z Artifact download URL: https://github.com/sji005/wasmtime/actions/runs/48440904551/artifacts/16352191672
+2026-12-10T00:36:54.3780875Z Post job cleanup.
+2026-12-10T00:36:54.4455572Z [command]/usr/bin/git version
+2026-12-10T00:36:54.4489097Z git version 2.56.1
+2026-12-10T00:36:54.4512583Z Temporarily overriding HOME='/home/runner/work/_temp/d4f21bf0-6ebd-49d7-b830-b188663604d8' before making global git config changes
+2026-12-10T00:36:54.4513648Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T00:36:54.4516339Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wasmtime/wasmtime
+2026-12-10T00:36:54.4541440Z Removing SSH command configuration
+2026-12-10T00:36:54.4546024Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T00:36:54.4571121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T00:36:54.4738201Z Removing HTTP extra header
+2026-12-10T00:36:54.4744533Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T00:36:54.4766380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T00:36:54.4941892Z Removing includeIf entries pointing to credentials config files
+2026-12-10T00:36:54.4946167Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T00:36:54.4979070Z includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path
+2026-12-10T00:36:54.4979750Z includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path
+2026-12-10T00:36:54.4980356Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T00:36:54.4980900Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T00:36:54.4985451Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path
+2026-12-10T00:36:54.5004386Z /home/runner/work/_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:36:54.5010961Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1315c094\-f65a\-44a8\-8201\-e24d2afadc9f\.config
+2026-12-10T00:36:54.5041972Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path
+2026-12-10T00:36:54.5063941Z /home/runner/work/_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:36:54.5068756Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wasmtime/wasmtime/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1315c094\-f65a\-44a8\-8201\-e24d2afadc9f\.config
+2026-12-10T00:36:54.5092377Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T00:36:54.5114458Z /github/runner_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:36:54.5121194Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1315c094\-f65a\-44a8\-8201\-e24d2afadc9f\.config
+2026-12-10T00:36:54.5143755Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T00:36:54.5159366Z /github/runner_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config
+2026-12-10T00:36:54.5164250Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1315c094\-f65a\-44a8\-8201\-e24d2afadc9f\.config
+2026-12-10T00:36:54.5188926Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T00:36:54.5362292Z Removing credentials config '/home/runner/work/_temp/git-credentials-1315c094-f65a-44a8-8201-e24d2afadc9f.config'
+2026-12-10T00:36:54.5472215Z Cleaning up orphan processes

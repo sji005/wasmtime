@@ -1,0 +1,39 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_byte_capacity.rs:13:14
+   |
+13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:66:48
+   |
+66 |     requires p.addr > 0 && p.base <= p.addr && p.size >= 0 &&
+   |                                                ^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_byte_capacity.rs:13:14
+   |
+13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:70:14
+   |
+70 |              p.addr + len * T::size_of() <= usize::MAX)]
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/slice-constructor/missing_byte_capacity.rs:13:14
+   |
+13 |     unsafe { std::slice::from_raw_parts_mut(ptr, len) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:68:14
+   |
+68 |              len * T::size_of() <= p.size &&
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

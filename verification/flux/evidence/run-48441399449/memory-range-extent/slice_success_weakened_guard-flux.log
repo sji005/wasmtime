@@ -1,0 +1,51 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:14
+   |
+97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a postcondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:87:164
+   |
+87 | ...[@r]) -> Result<&mut [u8][r.end - r.start], ()>[r.start <= r.end && r.end <= len]))]
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:17
+   |
+97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:68:14
+   |
+68 |              len * T::size_of() <= p.size &&
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:17
+   |
+97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:70:14
+   |
+70 |              p.addr + len * T::size_of() <= usize::MAX)]
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/memory-range-extent/slice_success_weakened_guard.rs:97:17
+   |
+97 |     unsafe { Ok(std::slice::from_raw_parts_mut(start, range.len())) }
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/flux/file_read_specs.rs:69:14
+   |
+69 |              len * T::size_of() <= isize::MAX &&
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 4 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

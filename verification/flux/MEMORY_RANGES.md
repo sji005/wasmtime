@@ -48,9 +48,14 @@ precondition with the current refinements. To close that obligation, the
 length and base must carry the same store, instance and memory selection
 through the two lookups. The next contracts must retain the relation through
 `VMMemoryDefinition::load`, its length accessor, and conversion of the
-VM pointer into the raw byte pointer. Exact width alone, including a checked
-specification for `Range<usize>::len`, leaves the raw slice constructor
-obligation open. See [STATUS.md](STATUS.md) for the executable proof inventory.
+VM pointer into the raw byte pointer. Exact width alone originally left the raw
+slice constructor obligation open. The approved constructor contract now checks
+exact length for an already-bounded pointer. A supplied-allocation model checks
+a real slice and expect, including the conditional Ok guarantee. The original
+VM lookup still must supply those pointer/extent premises; its production
+preconditions and caller success remain open. See [STATUS.md](STATUS.md) for
+the executable inventory and [VM_ALLOCATION_CONTRACT_REVIEW.md](VM_ALLOCATION_CONTRACT_REVIEW.md)
+for the unimplemented next boundary proposal.
 
 ## Zero-start subranges in copy-back
 
