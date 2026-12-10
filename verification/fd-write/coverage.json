@@ -123,7 +123,7 @@
       "trust": "T-VEC,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48602436195: original-text to_vec compiled as Rust, but Flux crashed on the associated Pointee::Pointer projection before a positive summary; no mutation ran. Source validity, copy, initialization and M2 remain open"
+      "latest_evidence": "Run 48604127246: original-text to_vec compiled but Flux crashed on the associated Pointee::Pointer projection. A transformed slice-parts snapshot compiled and avoided the crash, but failed four ptr::copy validity/alignment preconditions; no mutation ran. Source validity, copy, initialization and M2 remain open"
     },
     {
       "id": "W10",

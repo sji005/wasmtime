@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48604127246",
+  "source_revision": "194582a1c4cabb98ca5341e32082b4bb9daa0b84",
+  "environment": "original to_vec crashed; transformed slice-parts snapshot reached open ptr::copy preconditions; no mutation ran",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16433044709,
+      "sha256": "4d922ff1bc53b8292d898a13dbc4cda312ed421e48c624ec531d2c7b80786d68"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16433006624,
+      "sha256": "da356fb6aae035327af9c5b9476a5fcb459b9842e42e498e8585807f161153c5"
+    }
+  ]
+}

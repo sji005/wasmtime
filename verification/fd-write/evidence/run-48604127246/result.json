@@ -1,0 +1,129 @@
+{
+  "claim": "Original-text to_vec diagnostic only; not a copy safety or M2 proof",
+  "source_revision": "194582a1c4cabb98ca5341e32082b4bb9daa0b84",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "original_source_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
+  "original_method_sha256": "c247397ca6134b1c764a53cae071c9cb736da74a3e214b5ad9ba5a717b85ca72",
+  "snapshot_source_sha256": "2e4fc2d677e72453ecdd6cc61161721d7ccaff0c3459e64a3d66f92d6e495d2b",
+  "included_source_sha256": "49eb95d9ef1e5fbc3e30723aaad9a5b50f962e7f7a44ebc92ecbe6f963159484",
+  "selected_body": "GuestMemory::to_vec",
+  "expected_checked": 1,
+  "compiler_working_directory": "/",
+  "features": [
+    "--no-default-features",
+    "--features",
+    "wasmtime,wasmtime/runtime,wasmtime/std"
+  ],
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "limitations": "Default contract; source validity, byte layout, allocation, copy and initialization effects and excluded dependencies remain unproved.",
+  "status": "diagnostic-failed",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "49eb95d9ef1e5fbc3e30723aaad9a5b50f962e7f7a44ebc92ecbe6f963159484",
+      "expected_checked": 1,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m2_copy_positive_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m2_copy_positive_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "checker-crash",
+      "summaries": []
+    },
+    {
+      "name": "slice-parts-snapshot",
+      "source_sha256": "64e81202d7a44692edd66fabdb4409701c3c68436c17adbf88026629b532da11",
+      "expected_checked": 2,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m2_copy_slice_parts_snapshot_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m2_copy_slice_parts_snapshot_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ],
+  "snapshot_control": "not attempted: snapshot positive did not pass",
+  "reason": "Original to_vec Flux crash; transformed snapshot is diagnostic only"
+}

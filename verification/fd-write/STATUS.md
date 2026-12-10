@@ -22,6 +22,16 @@ case, retains its crash as a failing gate, and labels the transformed case
 separately. The helper and transformed body must both check before the
 oversized `set_len` control is attempted; neither can prove the original body.
 
+[Run 48604127246](https://github.com/sji005/wasmtime/actions/runs/48604127246)
+reproduced the original associated-pointer crash. The transformed snapshot
+compiled as Rust and avoided that crash, but Flux failed E0999 on four
+`ptr::copy` preconditions; neither selected body received a passing summary
+and no mutation was attempted. The pinned, hash-verified Flux specification
+requires source and destination validity and alignment. Four integration
+tests passed; the environment job failed at the original crash, before the
+later M1 frontier step. This snapshot does not prove original copy safety.
+Full digest-verified [evidence](evidence/run-48604127246/) is retained.
+
 ## Guest range validator diagnostic
 
 The next runner-only full Wiggle snapshot selects the original-text
