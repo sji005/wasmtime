@@ -26,6 +26,8 @@ def main():
     assert sysroot.resolve() == Path(receipt["sysroot"]).resolve()
     for name, expected in receipt["sysroot_sha256"].items():
         assert hashlib.sha256((sysroot / name).read_bytes()).hexdigest() == expected, name
+    primitive = json.loads(Path(env["FD_READ_PRIMITIVE_MANIFEST"]).read_text())
+    assert primitive["source_sha256_lf"] == hashlib.sha256((HERE / "file_read_specs.rs").read_text().encode()).hexdigest()
     original = (ROOT / "crates/wiggle/src/lib.rs").read_text()
     old = next(a["annotation"] for a in json.loads((HERE / "annotations.json").read_text())["crates/wiggle/src/lib.rs"] if "pub fn as_slice_mut(" in a["anchor"])
     new = "    #[cfg_attr(flux, flux::sig(fn(&mut GuestMemory[@m], GuestPtr<[u8]>[@p]) -> Result<Option<&mut [u8]{n: n == p.pointer.1 && n <= m.slice_len}>{present: present == (m.kind != 1)}, GuestError>))]\n"
@@ -50,6 +52,7 @@ def main():
                CARGO_TARGET_DIR=str(Path(env["RUNNER_TEMP"]) / "fd-read-tuple-accessor-target"))
     report = {"claim": "annotation-only copy of production bodies, slice-backed configuration only; candidate experiment, no accepted production theorem",
               "checker": receipt, "flags": FLAGS, "status": "running",
+              "primitive_specifications": primitive,
               "original_sha256_lf": hashlib.sha256(original.encode()).hexdigest(),
               "positive_sha256_lf": hashlib.sha256(positive.encode()).hexdigest(),
               "annotation_changes": [{"before": old, "after": new}, {"anchor": helper_anchor, "insert": helper_spec}],
