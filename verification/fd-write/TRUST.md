@@ -28,15 +28,17 @@ contract. It is loaded into the isolated original-text accessor diagnostic
 only after its positive, negative and borrowed-slice controls pass. Its numeric
 premises do not establish provenance, initialization, lifetime or immutability;
 these remain explicit Rust/VM obligations. It is not a proof of the production
-accessor. No pointer bridge, checker patch or verification restriction
+accessor. No allocation-provenance bridge, checker patch or verification restriction
 relaxation is introduced.
 
-The user also approved testing two diagnostic-only primitive contracts in
-[nonnull_primitive_specs.rs](nonnull_primitive_specs.rs): a valid
-`NonZeroUsize::get` returns a positive value, and
-`with_exposed_provenance_mut` preserves its numeric address. These contracts
-make no allocation, capacity, provenance, lifetime or identity claim. Their
-control gate must pass before either is loaded into original-text diagnostics.
+The user also approved testing two diagnostic-only primitive contracts: a
+valid `NonZeroUsize::get` returns a positive value, and
+`with_exposed_provenance_mut` preserves its numeric address. The latter is in
+[nonnull_primitive_specs.rs](nonnull_primitive_specs.rs); the former is not
+implemented because Flux rejected its specialized generic impl. The address
+contract makes no allocation, capacity, provenance, lifetime or identity
+claim. Its control gate must pass before it is loaded into original-text
+diagnostics.
 
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem

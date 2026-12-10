@@ -26,6 +26,12 @@ stopped at the new gate: Flux's extern-spec parser expected `fn` rather than
 `pub const fn` in the `NonZeroUsize` impl. No contract or control ran.
 The retry removes those declaration modifiers without changing either
 contract's meaning.
+[Run 48536212367](https://github.com/sji005/wasmtime/actions/runs/48536212367)
+then rejected the specialization: the underlying `NonZero<T>` implementation
+is generic, and Flux requires the extern impl's generic parameters to match.
+This did not test either contract. The next gate tests only the independent
+address-preservation contract; it does not generalize positivity to signed
+`NonZero<T>` or assume the `NonZeroUsize::get` result.
 
 ## VM pointer chain remains open
 

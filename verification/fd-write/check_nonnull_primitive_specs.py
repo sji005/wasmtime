@@ -6,7 +6,7 @@ import os
 import platform
 import subprocess
 
-from m1_frontier import EXPOSED_NONNULL, NONZERO_GET
+from m1_frontier import EXPOSED_NONNULL
 from m1_probe import CRASH, FLAGS, HERE, ROOT, SUMMARY, TARGET, run, save, sha
 
 OUTPUT = ROOT / "artifacts/fd-write/nonnull-primitive-spec"
@@ -30,8 +30,7 @@ def main():
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
         "spec_sha256": sha(SPEC.read_bytes()),
-        "trusted": ["NonZeroUsize::get returns positive",
-                    "with_exposed_provenance_mut preserves the input address"],
+        "trusted": ["with_exposed_provenance_mut preserves the input address"],
         "flags": FLAGS, "status": "running", "cases": [],
     }
 
@@ -98,9 +97,6 @@ def main():
                     entry["status"] = "passed" if expected == "pass" else "rejected-as-expected"
                     record()
 
-        case("nonzero-positive", NONZERO_GET, "pass", "value.get()")
-        case("nonzero-stronger", NONZERO_GET.replace("v > 0", "v > 1"),
-             "reject", "value.get()")
         case("address-positive", EXPOSED_NONNULL, "pass", "with_exposed_provenance_mut(addr)")
         case("address-zero", EXPOSED_NONNULL.replace("with_exposed_provenance_mut(addr)",
                                                     "with_exposed_provenance_mut(0)"),
