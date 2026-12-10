@@ -95,7 +95,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48589185603: original-text validate_range checked with its existing success contract; empty-range mutation rejected. The contract excludes Ranges from the slice-length bound, and selected VM extent, actual indexing and M1 remain open. Run 48505669317: runner-only slice_parts snapshot resolved the associated-pointer crash but failed at memory.data()[range] indexing"
+      "latest_evidence": "Run 48599692507: original-text validate_range checked with its existing success contract; empty-range and missing-bounds-error mutations rejected. The contract excludes Ranges from the slice-length bound, and selected VM extent, actual indexing and M1 remain open. Run 48505669317: runner-only slice_parts snapshot resolved the associated-pointer crash but failed at memory.data()[range] indexing"
     },
     {
       "id": "W08",

@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48599692507",
+  "source_revision": "5857fbc034b2b1c4ef2b14df1b6f68560faf9710",
+  "environment": "original-text range validator checked; empty-range and missing-bounds-error mutations rejected; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16429959545,
+      "sha256": "adff7d0280065f5efd64e4ad519c46f1187b9515696ab5c34e17e71c1f4a4bae"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16431751829,
+      "sha256": "766e53c5da4059cbd6d91365912c4fb80e17c65348be3967bcc1f190633eb653"
+    }
+  ]
+}

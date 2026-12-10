@@ -1,0 +1,180 @@
+{
+  "claim": "Original-text range validator diagnostic; not selected-memory or M1 proof",
+  "source_revision": "5857fbc034b2b1c4ef2b14df1b6f68560faf9710",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "original_source_sha256": "be83764093bcbf6af95524866904da88f14742199900590e98cdd5d591a2e07d",
+  "original_method_sha256": "0f81b0ddae0dca50b13e8c5b35bf81d4a8059a72b41ccebbf3b70306bd3ff9b8",
+  "snapshot_source_sha256": "a16d5bed04edde1c4f56ade5677697ebc44a4564c930e875bdac6c9cccdfbda1",
+  "included_source_sha256": "69832621114d3cd8112b3b65f1cd6931be24e71fa09745011241d529ba79306f",
+  "selected_body": "GuestMemory::validate_range",
+  "expected_checked": 1,
+  "compiler_working_directory": "/",
+  "features": [
+    "--no-default-features",
+    "--features",
+    "wasmtime,wasmtime/runtime,wasmtime/std"
+  ],
+  "production_runtime_changes": [],
+  "new_trusted_specifications": [],
+  "limitations": "Existing annotation only; excluded callees remain unproved. The Ranges variant's selected-memory extent and actual accesses remain open.",
+  "status": "range-contract-checked-M1-open",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "69832621114d3cd8112b3b65f1cd6931be24e71fa09745011241d529ba79306f",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_range_positive_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_range_positive_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "101",
+          "0",
+          "7"
+        ]
+      ]
+    },
+    {
+      "name": "empty-range",
+      "source_sha256": "62970553eeb1a48b823a51364902c2cd7bff2d76e07dff21a384e4b591daa6e1",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_range_empty_range_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_range_empty_range_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "missing-bounds-error",
+      "source_sha256": "bec3eeeef4b2f43ee32f4a3ddb3209bdd2ff15092199ac2b999e5a92ff82b704",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_range_missing_bounds_error_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wiggle",
+            "--no-default-features",
+            "--features",
+            "wasmtime,wasmtime/runtime,wasmtime/std",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_range_missing_bounds_error_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ]
+}

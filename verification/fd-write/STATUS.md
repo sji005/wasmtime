@@ -22,6 +22,16 @@ The next separate control removes the bounds-error branch to test whether
 the same contract detects an unchecked out-of-bounds result for slice-backed
 memory. It does not strengthen the `Ranges` contract.
 
+[Run 48599692507](https://github.com/sji005/wasmtime/actions/runs/48599692507)
+rechecked the original-text method (one checked, 101 excluded/trusted, zero
+ignored, seven constraints). Both the empty-range and omitted bounds-error
+mutations compiled as Rust and were rejected at the respective length and
+slice-backed bound postconditions. Four integration tests passed. The
+environment job failed at the existing M1 frontier. The bound is conditional
+on `m.kind != 2`; it does not establish bounds for `GuestMemory::Ranges`
+against its VM allocation, actual memory accesses or M1. Full digest-verified
+[evidence](evidence/run-48599692507/) is retained.
+
 ## Checked stream remainder decrease
 
 [Run 48546670596](https://github.com/sji005/wasmtime/actions/runs/48546670596)
