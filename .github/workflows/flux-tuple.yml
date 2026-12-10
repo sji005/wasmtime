@@ -10,6 +10,7 @@ on:
       - 'verification/flux/tuple_checker.rs'
       - 'verification/flux/tuple_guestptr_checker.rs'
       - 'verification/flux/check_tuple_checker.py'
+      - 'verification/flux/check_tuple_accessor.py'
       - '.github/workflows/flux-tuple.yml'
 
 permissions:
@@ -31,6 +32,7 @@ jobs:
         run: |
           python3 verification/flux/check_sources.py
           python3 -m py_compile verification/flux/check_tuple_checker.py
+          python3 -m py_compile verification/flux/check_tuple_accessor.py
           bash -n verification/flux/toolchain/build_tuple.sh
       - name: Install pinned Rust compiler
         run: |
@@ -75,6 +77,8 @@ jobs:
         run: python3 verification/flux/check_environment.py --output-dir artifacts/fd-read/environment-tuple-candidate
       - name: Check tuples and reject Rust-valid projection, construction and write mutations
         run: python3 verification/flux/check_tuple_checker.py
+      - name: Probe exact count annotations on copied production slice-backed bodies
+        run: python3 verification/flux/check_tuple_accessor.py
       - name: Confirm baseline sysroot was unchanged
         if: always()
         run: |
