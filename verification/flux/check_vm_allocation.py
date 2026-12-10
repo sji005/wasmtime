@@ -26,6 +26,9 @@ def selectors(snapshot=None):
         'def:internal_data_size', 'def:into_range_mut',
         'def:MemoryRanges>::len', "def:MemoryRanges<'_>>::len", "def:MemoryRanges<'a>>::len",
         'def:MemoryRanges>::data_range_mut', "def:MemoryRanges<'_>>::data_range_mut", "def:MemoryRanges<'a>>::data_range_mut",
+        'def:MemoryRanges::len', "def:MemoryRanges<'_>::len", "def:MemoryRanges<'a>::len", "def:MemoryRanges::<'_>::len", "def:MemoryRanges::<'a>::len",
+        'def:MemoryRanges::data_range_mut', "def:MemoryRanges<'_>::data_range_mut", "def:MemoryRanges<'a>::data_range_mut", "def:MemoryRanges::<'_>::data_range_mut", "def:MemoryRanges::<'a>::data_range_mut",
+        'def:runtime::memory::{impl#13}::len', 'def:runtime::memory::{impl#13}::data_range_mut',
     ])
 
 
