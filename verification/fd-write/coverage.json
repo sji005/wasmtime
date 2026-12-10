@@ -149,7 +149,7 @@
       "trust": "T-STREAM,T-VEC,T-TASK",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Runs 48544693414 and 48546670596: instrumented chunk.len() <= 4096 and strict remainder decrease checked with selected helpers and rejecting mutations. Run 48549783606: stock Flux could not prove the instrumented Vec::from(chunk) length equality; mutation skipped. Source bounds, Vec copying, stream effects, asynchronous liveness and M3 remain open"
+      "latest_evidence": "Runs 48544693414, 48546670596 and 48585770966: instrumented chunk bound, strict remainder decrease and split-length partition checked with rejecting mutations. Run 48549783606: stock Flux could not prove Vec::from(chunk) length equality; mutation skipped. Source bounds, contiguity, Vec copying, stream effects, asynchronous liveness and M3 remain open"
     },
     {
       "id": "W12",

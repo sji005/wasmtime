@@ -32,6 +32,14 @@ partition the current input length. A duplicated-slice mutation must compile
 and fail at the untrusted Boolean helper after a positive. This adds no trust
 contract and does not establish contiguity, byte contents, ownership or M3.
 
+[Run 48585770966](https://github.com/sji005/wasmtime/actions/runs/48585770966)
+checked the instrumented split-length partition and helper (two checked,
+5,184 excluded/trusted, zero ignored, four constraints). A duplicated-slice
+mutation compiled as Rust and was rejected at the helper. Four integration
+tests passed; the environment job failed at the existing M1 frontier.
+This is not a proof of contiguity, copying, stream effects or M3.
+Full digest-verified [evidence](evidence/run-48585770966/) is retained.
+
 ## Approved VM bridge diagnostic
 
 The user approved designing and testing a diagnostic-only trusted bridge

@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48585770966",
+  "source_revision": "788c5f5f294023cb6d41664562f1e67eb380bb9f",
+  "environment": "instrumented split-length partition checked; duplicated-slice mutation rejected; M1 and M3 remain open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16426531498,
+      "sha256": "962ee188711af1e66666b81db0dcc12f8126ac05921ea51caffcd1e6e758d088"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16423748073,
+      "sha256": "3c8a584808f08c4789ee9870b8ad1b86fc1efae07e16fa332693cb84525f1cb8"
+    }
+  ]
+}
