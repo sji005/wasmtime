@@ -82,6 +82,13 @@ remained open. Four integration tests passed; the environment job failed at
 the original-copy checker crash. These are isolated diagnostics, not proofs
 of the generic production copy or M2.
 Full digest-verified [evidence](evidence/run-48621555483/) is retained.
+The user approved a diagnostic-only trusted `Vec<u8>` allocation bridge. The
+next standalone runner first checks an untrusted numeric carrier and a
+missing-capacity mutation. Only after those pass does it test a byte-copy
+consumer under the bridge, with a zero-capacity copy control. It separately
+checks whether oversized `set_len` is rejected and whether the resulting
+length can be established. The assumed same-allocation identity, lifetime,
+provenance and initialization are not proved.
 
 ## Guest range validator diagnostic
 

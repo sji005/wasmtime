@@ -56,6 +56,13 @@ that receiver's `len()`. It is only valid for the one guarded diagnostic call
 that supplies that result and must not be reused as a general contract.
 Neither the equality nor the getter or allocator is verified by assuming it.
 
+The user approved a diagnostic-only `Vec<u8>` allocation bridge. On normal
+return it assumes that the zero-length vector and returned pointer identify
+the same live owned allocation with at least the requested capacity, proper
+alignment and numeric bounds; zero capacity permits no nonzero byte access.
+The trusted bridge is not a proof of allocation identity, provenance,
+initialization, `set_len` safety, the original copy body or M2.
+
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem
 confinement are excluded. This is a scoped memory-isolation investigation.
