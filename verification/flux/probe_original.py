@@ -43,6 +43,7 @@ CASES = [
     ("pointer-iter", "wiggle", "crates/wiggle/src/lib.rs", "    pub fn iter(", ["--all-features"]),
     ("pointer-subrange", "wiggle", "crates/wiggle/src/lib.rs", "    pub fn get_range(", ["--all-features"]),
     ("memory-slice", "wasmtime", "crates/wasmtime/src/runtime/memory.rs", "    fn into_range_mut(", ["--no-default-features", "--features", "runtime,std,component-model,async"]),
+    ("vm-definition", "wasmtime", "crates/wasmtime/src/runtime/vm/vmcontext.rs", "def:VMMemoryDefinition", ["--no-default-features", "--features", "runtime,component-model,async"]),
     ("guest-size", "wiggle", "crates/wiggle/src/guest_type.rs", "def:>::guest_size", ["--all-features"]),
     ("guest-align", "wiggle", "crates/wiggle/src/guest_type.rs", "def:>::guest_align", ["--all-features"]),
     ("iovec-selector", "wasmtime-wasi", "crates/wasi/src/p1.rs", "    fn first_non_empty_iovec(", ["--no-default-features", "--features", "p1"]),

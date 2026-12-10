@@ -119,6 +119,13 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/flux/probe_original.py --case memory-slice --selector def:into_range_mut --without-std --stop-on-crash --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/baseline-memory-ranges
+      - name: Probe original VM definition loading before adding any origin contract
+        # The VM-definition probe keeps the existing raw-dereference restriction.
+        # Its diagnostics identify what remains before the caller can receive a
+        # checked matching base/length relationship; it assumes no new contract.
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/flux/probe_original.py --case vm-definition --stop-on-crash --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/baseline-vm-definition
       - name: Check the accessor against Wasmtime-enabled Wiggle
         run: python3 verification/flux/check_slice_accessor.py --with-wasmtime
       - name: Retain complete diagnostics including failures
