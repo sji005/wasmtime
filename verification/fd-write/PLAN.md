@@ -124,6 +124,13 @@ counted only the witness. Do not iterate owner strings or broad-select the
 whole impl. The next M1 work needs a concrete selection remedy or an approved
 snapshot/specification boundary.
 
+Run `48513013948` closed the checked-witness experiment: the file-isolated
+`len` and `data` bodies passed separately, but the witness that required
+`bytes.len() == expected` to return true failed E0999, and the combined
+invocation failed for the same obligation. Mutations are not attempted after
+the combined positive. M1 remains open; further work requires a new approved
+specification or different evidence boundary.
+
 ## Actual path and effects
 
 ```text

@@ -1,5 +1,24 @@
 # fd_write execution checkpoint
 
+## December 10, 2026: immutable witness true contract fails
+
+[Run 48513013948](https://github.com/sji005/wasmtime/actions/runs/48513013948),
+source `f87d6dc8468a04eaf1161fd3b955f8c1df56d5da`, passed M0 and independent
+integration, but did not pass the immutable witness gate. The file-isolated
+`len` and `data` bodies passed ordinary Rust and stock Flux in separate
+invocations. the exact true-result witness, `bytes.len() == expected`, could
+not prove its `bool[true]` postcondition in the runner snapshot:
+
+```text
+error[E0999]: refinement type error
+bytes.len() == expected
+a postcondition cannot be proved
+```
+
+The combined witness invocation therefore also failed. Mutations were not
+attempted because the required combined positive did not pass. No production
+body, external specification or trust boundary was changed. M1 remains open.
+
 ## File isolation worked; ordinary assert did not enforce the witness
 
 [Run 48510681480](https://github.com/sji005/wasmtime/actions/runs/48510681480),

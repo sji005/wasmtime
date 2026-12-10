@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48510681480: file-isolated snapshot selected exactly len/data/witness (3 checked, 4323 excluded-trusted, 0 ignored); ordinary assert(false) accepted, so equality remains unproved; +1 control rejected for overflow only"
+      "latest_evidence": "Run 48513013948: file-isolated len/data passed separately; true-result witness and combined group failed E0999 at bytes.len() == expected, so the exact equality remains unproved"
     },
     {
       "id": "W03",
