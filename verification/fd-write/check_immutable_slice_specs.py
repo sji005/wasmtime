@@ -128,7 +128,7 @@ def main():
         case("u8-positive", probe("u8"), "pass")
         case("u16-positive", probe("u16"), "pass")
         case("zst-positive", probe("()"), "pass")
-        case("empty-positive", probe("u8").replace("len: usize) ->", "len: usize[0]) ->", 1), "pass")
+        case("empty-positive", probe("u8").replace("len: usize) ->", "len: usize{len == 0}) ->", 1), "pass")
         case("wrong-length", probe("u8", width="0"), "a postcondition cannot be proved")
         for name in ("nonnull", "alignment", "base", "capacity", "size", "nowrap"):
             ty = "u16" if name == "alignment" else "u8"
