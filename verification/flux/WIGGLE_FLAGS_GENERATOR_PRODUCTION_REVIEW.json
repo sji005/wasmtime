@@ -1,5 +1,5 @@
 {
-  "status": "APPLIED: user approved both exact patches including generated hidden-hook removal; stock-Flux verification pending",
+  "status": "APPLIED: both exact patches including hidden hooks approved; production runtime checks passed; Flux exits zero but coverage guard stopped",
   "baseline_revision": "6bb6029e383feafe12080505be771612a6ae774b",
   "source": "crates/wiggle/generate/src/types/flags.rs",
   "original_source_sha256_lf": "8c3aa3717b47b1a80d15c0b8ea63158add32e78c23fe2b0b9ee8cd23a2619a4b",
@@ -35,8 +35,8 @@
     },
     "actual_wasi_p1_library_check": "passed with copied generator candidate and unchanged --locked root manifest",
     "review_registry_packages_match_production_lock": 32,
-    "production_flux": "not invoked; no proof of Flux acceptance or fd_read",
-    "full_runtime_regression_suite": "not run for generator candidate; targeted comparison and actual P1 library type-check only",
+    "production_flux": "Flux positive exited zero in run 48559585070; exact-three-checked coverage guard rejected mixed function/static count; no accepted ReadBuffer gate",
+    "full_runtime_regression_suite": "Four production Wiggle and two generated P1 regressions passed in run 48559585070; full repository suite not run",
     "git_apply_checks": "both exact reviewed patches applied without modification",
     "git_diff_check": "passed",
     "production_and_verification_configuration_unchanged": false,
@@ -80,5 +80,44 @@
     "guard_logic": "unchanged; original frozen hashes retained, 6 exact new input hashes added",
     "workflow": "path filters only; jobs, proof flags, checker, trust and check bodies unchanged",
     "reconstruction": "passed exact original block -> proposed generator source"
+  },
+  "applied_validation": {
+    "run_id": 48559585070,
+    "job_id": 149197980097,
+    "artifact_id": 16412556559,
+    "url": "https://github.com/sji005/wasmtime/actions/runs/48559585070",
+    "source_revision": "a676f04b174d891ff87d6e71eca6ebe0c338d399",
+    "archive_sha256": "ba1e1403888342039902f0fe92ef29349223f5b769c03446262a60bb0c508695",
+    "file_sha256": {
+      "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+      "compiler-invocation.json": "ae6da03bc789a809fe6bd30df22da9eddb4bf7872f6c51813a4ca74d9e8efd48",
+      "complete-artifact.zip": "ba1e1403888342039902f0fe92ef29349223f5b769c03446262a60bb0c508695",
+      "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+      "flux.log": "1ffcd55d23548765eada221247a5dd62de108afece107819edbd1ca7b52b2b01",
+      "job.log": "d94d0b27482762ca642ae24b6a57ca890ebcff5fb6a739e56e4ae7746dc11a6d",
+      "ordinary-compiler-invocation.json": "870f8d7df5d0b590f0a402aa8505b87ec0535f68bf5880d7822ead549b8b3cc5",
+      "read-buffer-result.json": "39a6823b105e25ed3899b696a3caef67238ae890a2679a676fd2d1c492dadfe8"
+    },
+    "passed": [
+      "37 frozen inputs, 34 edges, 59 annotations, four runtime records",
+      "Pinned driver and 11 standard artifacts; six negative guard controls",
+      "M0, synchronous runtime and slice-constructor controls",
+      "Four production Wiggle runtime tests",
+      "Two generated P1 runtime tests",
+      "Actual production P1 ordinary Rust compilation",
+      "Flux positive exited zero; prior generated-flags diagnostics absent"
+    ],
+    "stopped": "Exact-three-checked coverage guard rejected mixed function/static summary: 3991 processed, 2525 checked, 3988 trusted, zero ignored",
+    "skipped": "All five semantic mutations and all later verification gates",
+    "proof_flags": [
+      "-Fcheck-overflow=strict",
+      "-Fallow-raw-deref=none",
+      "-Fstd-extern-specs=on",
+      "-Ffixpoint-timeout=30"
+    ],
+    "checker_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+    "accepted_read_buffer_gate": false,
+    "post_stop_changes": "Evidence and documentation only; Flux, implementation, contracts, trust, flags and coverage logic unchanged",
+    "next_step": "Unapplied timings-only diagnostic rerun retaining current guard; enumerate exact checked function/static identities before proposing any coverage accounting change"
   }
 }

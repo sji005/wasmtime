@@ -1,5 +1,24 @@
 # Execution checkpoint
 
+## Wiggle generator runtime checks passed; ReadBuffer coverage guard stopped
+
+Run 48559585070 tested a676f04b174d891ff87d6e71eca6ebe0c338d399.
+Both approved generator patches are applied. Source scope, unchanged checker
+identity and guard controls passed. All four production Wiggle and two generated
+P1 runtime tests passed. Ordinary Rust and Flux both exited zero for the actual
+ReadBuffer positive. The former generated flags errors are absent.
+
+Flux reported 3991 functions processed: 2525 checked; 3988 trusted; 0 ignored.
+The exact-three-checked coverage guard rejected this summary. Reading the clean
+pinned checker shows that checked includes static initializers, while processed
+and trusted count functions. The three-function difference is consistent with
+the intended methods, but exact identities remain unenumerated. No accepted
+ReadBuffer proof: five mutations and all later steps were skipped. Implementation
+and proof work stopped; only read-only diagnosis and evidence/docs followed.
+READBUFFER_COVERAGE_REVIEW.md proposes an unapplied timings-only diagnostic rerun,
+keeping the current coverage guard intact. Flux, trust, restrictions and coverage
+logic remain unchanged. Archive/logs/identity are in evidence/run-48559585070.
+
 ## Approved Wiggle generator patches applied; verification pending
 
 The user approved both exact reviewed patches, including removal of the
