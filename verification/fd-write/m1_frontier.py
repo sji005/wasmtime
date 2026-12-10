@@ -34,6 +34,22 @@ pub fn rebuild(source: &[u8]) -> &[u8] {
     unsafe { core::slice::from_raw_parts(source.as_ptr(), source.len()) }
 }
 """
+NONZERO_GET = """#[cfg(flux)]
+extern crate flux_core;
+
+#[cfg_attr(flux, flux::sig(fn(value: core::num::NonZeroUsize) -> usize{v: v > 0}))]
+pub fn nonzero_get(value: core::num::NonZeroUsize) -> usize {
+    value.get()
+}
+"""
+EXPOSED_NONNULL = """#[cfg(flux)]
+extern crate flux_core;
+
+#[cfg_attr(flux, flux::sig(fn(addr: usize{addr > 0}) -> *mut{p: p.addr > 0} u8))]
+pub fn exposed_nonnull(addr: usize) -> *mut u8 {
+    core::ptr::with_exposed_provenance_mut(addr)
+}
+"""
 LOOKUP = """
 /// Verification-only comparison of the two original VM length lookup paths.
 #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> bool[true]))]
@@ -132,6 +148,26 @@ def main():
         exact["control"] = wrong["status"]
     else:
         exact["control"] = "not attempted: exact-length positive did not pass"
+
+    for name, text, original, mutated in (
+        ("nonzero-get", NONZERO_GET, "    value.get()", "    0"),
+        ("exposed-nonnull", EXPOSED_NONNULL,
+         "    core::ptr::with_exposed_provenance_mut(addr)",
+         "    core::ptr::with_exposed_provenance_mut(0)"),
+    ):
+        positive = standalone(name, text)
+        if positive["status"] == "positive-checked-mutations-required":
+            assert text.count(original) == 1
+            negative = standalone(name + "-wrong-result", text.replace(original, mutated, 1))
+            log = (OUTPUT / (name + "-wrong-result") / "flux.log").read_text()
+            if (negative["status"] != "open-refinement-obligation"
+                    or "a postcondition cannot be proved" not in log):
+                raise RuntimeError(name + ": wrong-result postcondition was not rejected")
+            positive["control"] = "ordinary Rust accepted wrong result; Flux rejected postcondition"
+        elif positive["status"] == "open-refinement-obligation":
+            positive["control"] = "not attempted: positive did not pass"
+        else:
+            raise RuntimeError(name + ": unexpected checker result")
 
     output = OUTPUT / "vm-lookup"
     output.mkdir(exist_ok=True)

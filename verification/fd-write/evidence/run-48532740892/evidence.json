@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48532740892",
+  "source_revision": "29f0419d4e857f6a586723804bd6e36bd6d5b0ed",
+  "environment": "M0 and constructor controls passed; pointer chain and accessor remain open; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16400496523,
+      "sha256": "c482df6030dec4a9ea6b528d8b482f7c9986618b4d091ea51c49f4850b280341"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16400441481,
+      "sha256": "37d809c298c580b49426fcd463ceb3d9112a252d7e894b8c0bed1e00321a1702"
+    }
+  ]
+}

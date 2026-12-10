@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48531363081: with the approved constructor specification, original-text data fails nonnull, base, capacity, size and nonwrapping preconditions. VM identity, extent and M1 remain open"
+      "latest_evidence": "Run 48532740892: data with annotated as_ptr still fails base, capacity, size and nonwrapping; as_non_null is excluded. VM identity, extent and M1 remain open"
     },
     {
       "id": "W03",
@@ -40,7 +40,7 @@
       "trust": "T-LINMEM",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48531363081: original-text data cannot establish base pointer nonnullness or capacity at the constructor; exposed provenance and matching allocation remain open"
+      "latest_evidence": "Run 48532740892: as_ptr checks conditional on excluded as_non_null and rejects a null mutation; selecting as_non_null fails the new_unchecked nonnull precondition. Exposed provenance and matching allocation remain open"
     },
     {
       "id": "W04",

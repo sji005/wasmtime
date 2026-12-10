@@ -1,5 +1,25 @@
 # fd_write execution checkpoint
 
+## VM pointer chain remains open
+
+[Run 48532740892](https://github.com/sji005/wasmtime/actions/runs/48532740892)
+checked the annotated original-text `VmPtr::as_ptr` alone (one checked,
+4,325 excluded/trusted, zero ignored) and rejected a Rust-compilable null
+return. This is conditional on its excluded `as_non_null` callee. Selecting
+that callee as well failed E0999: Flux could not establish the nonnull
+precondition of `NonNull::new_unchecked` after exposed-provenance pointer
+reconstruction. The accessor plus `as_ptr`, still excluding `as_non_null`,
+no longer reported the constructor's nonnull premise, but still could not
+prove base, capacity, size or nonwrapping. It did not establish the pointer
+chain, selected allocation or extent. Four integration tests passed.
+[Evidence](evidence/run-48532740892/) includes digest-verified full artifacts.
+
+The smallest next diagnostic isolates whether stock Flux preserves nonzero
+values through `NonZeroUsize::get` and preserves a nonzero address through
+`with_exposed_provenance_mut`. These are untrusted standalone functions, with
+Rust-compilable wrong-result controls only after positive checks. They assume
+no VM allocation extent or provenance and introduce no external spec.
+
 ## Original accessor still lacks constructor premises
 
 [Run 48531363081](https://github.com/sji005/wasmtime/actions/runs/48531363081)
