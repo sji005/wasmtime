@@ -1,5 +1,26 @@
 # Mutable-slice result contract failure — reviewed annotation applied
 
+## Accepted verification result
+
+[Run 48567978456](https://github.com/sji005/wasmtime/actions/runs/48567978456)
+succeeded on 31dd0756d55386b570e75b9621e3b20b15109da6 with the exact approved
+annotation. The source guard verifies unchanged registered runtime bodies.
+Stock driver and all 11 standard artifact identities matched. The slice-backed
+four-body accessor check passed (14 constraints); the Wasmtime-enabled no-std
+four-body Wiggle check passed (15 constraints) with selected VM forwarding
+rechecked against the existing VM boundary. All three accessor mutations
+(extra byte, skipped validation, wrong exact length) compiled as ordinary Rust
+and were rejected by refinements. The five ReadBuffer mutations and all other
+scheduled baseline gates/controls were retained and passed.
+
+This closes the reported wrapper result-contract obligation under these
+configurations. It adds no runtime change or trusted fact. Existing exact-tuple
+capability probes still diagnose their known limitations; full std, original
+selector/typed-copy/async composition and whole-hostcall effects remain open.
+See evidence/run-48567978456/receipt.json and STATUS.md. No further code changes.
+
+## Application checkpoint before verification
+
 The user approved the exact annotation-only strengthening below. It is now
 applied to the helper and its annotations.json entry. All prior guarantees,
 runtime bodies, Flux, proof restrictions, trust and mutation tests remain

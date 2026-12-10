@@ -1,36 +1,19 @@
 # The fd_read path, component by component
 
-L18 follow-up: the user approved the exact annotation-only helper strengthening
-in ACCESSOR_RESULT_CONTRACT_REVIEW.md. It is applied with the matching registry
-entry, preserving all old guarantees and runtime bodies. Stock-Flux verification
-is pending; no compiler, trust, proof-restriction or mutation-test change.
+Current accepted checkpoint: run 48567978456 is green after the approved
+annotation-only strengthening. ReadBuffer's three contracts/five mutations,
+VM forwarding/five mutations, range/worker controls and both four-body production
+accessor configurations passed; the no-std Wasmtime accessor's three mutations
+were rejected. L18 is closed within that scope. Whole-associated-tuple capability
+probes retain L10/L11; original selector, typed-copy, caller/effect composition
+and the whole fd_read theorem remain open. Runtime code, Flux and trust unchanged.
 
-Latest accepted step: run 48564582171 checked the actual ReadBuffer new/len/prefix
-contracts with exact method coverage and rejected all five Rust-valid semantic
-mutations. VM forwarding/validator and worker/range controls also passed within
-their recorded boundaries. The slice-backed accessor gate then failed on the
-legacy wrapper's result contract (L18); later gates were skipped. Whole fd_read
-remains open. No production, compiler, trust or proof restriction changes.
-
-The user subsequently approved exact-method coverage accounting for component
-29. The harness now requires new/len/prefix once each and no unexpected method
-paths, separately accounts for tracing static entries and checks summary totals
-with zero ignored functions. Stale timing artifacts are removed before Flux.
-Eight coverage regression tests pass; all five semantic mutations are retained.
-Actual production/mutation and later proof gates are pending. Compiler,
-production, contracts, restrictions and trust remain unchanged.
-
-Current generator checkpoint: the user approved and applied both exact Wiggle
-generator review patches, including hidden PublicFlags-hook removal. Components
-26–28 now use the reviewed concrete integer generator. Their pre-application
-comparison evidence remains finite compatibility evidence. Source scope passes
-37 inputs / 34 edges / 59 annotations / four runtime source records; actual
-production runtime checks passed in run 48559585070. Flux exited zero, but the
-exact-three-checked coverage guard stopped on mixed function/static counts.
-ReadBuffer and later proof gates remain open. Flux and trust are unchanged.
-The authorized timings-only retry (48561509878) identifies exactly new, len and
-prefix once each, plus 2522 tracing static-initializer entries. The same coverage
-guard still rejects; no mutations or coverage logic changes followed.
+Current source scope is 37 frozen inputs, 34 recorded edges, 59 registered
+annotations and four cumulative runtime source records. The approved scalar
+payload, filesystem flags and Wiggle generator refactors are applied. Coverage
+requires exactly three ReadBuffer methods and accounts for tracing statics
+separately; all eight coverage regression tests pass. Historical run-by-run
+checkpoints are retained in STATUS.md and the evidence directories.
 
 This is the reading map for `flux/fd-read-memory-isolation`, based on Wasmtime
 `7c83a428028b44e1a73b40aa6a912d6700983624`. The initial theorem targets Linux
@@ -39,31 +22,13 @@ The complete hostcall theorem is open. This map groups all 34 inspected edges
 in [coverage.json](coverage.json); it is an inspection inventory, not a proof
 that the graph is complete. Source hashes are in [sources.json](sources.json).
 
-The user-approved scalar-payload refactor is now applied exactly as reviewed.
 ReadBuffer (E34) carries concrete payload offset/count through fd_read, and
-Wiggle's new scalar helpers hold the original validation/copy operations.
-Three cumulative runtime records and 59 Flux attributes are registered.
-Four Wiggle and two generated P1 runtime tests passed in run 48535119556.
-The first production ReadBuffer Flux gate stopped at the OpenMode bitflags
-crash (L12); identity/mutation/accessor verification remains open. Earlier
-production bounds results describe the pre-refactor checkpoint. No further
-implementation change followed the failure until separate user review.
-The exact approved OpenMode remedy is now applied and registered as the third
-production refactor. OPENMODE_PRODUCTION_REVIEW.md records its API/hidden-hook
-boundaries and isolated ordinary-Rust comparison evidence. Six production
-runtime regressions and ordinary Rust compilation passed in run 48532259866;
-stock Flux then stopped at the next bitflags type, PathFlags (L13).
-The user separately approved the exact PathFlags workaround. It is applied
-in 12936c5; ordinary Rust and all six runtime tests passed. Stock Flux now
-stops at OpenFlags (L14); no ReadBuffer proof or subsequent runtime repair.
-The user then approved the exact OpenFlags patch, applied in 3455ae4. All six
-runtime tests and ordinary Rust compilation passed in run 48540287872;
-stock Flux now stops at DescriptorFlags (L15). No implementation change
-followed the new failure; the ReadBuffer proof remains open.
-The exact approved DescriptorFlags replacement is applied in 003311e.
-Ordinary Rust and six runtime tests passed in run 48547980431; stock Flux
-now fails in generated P0 Rights (L16). No generator or further runtime edit
-followed; no completed ReadBuffer proof.
+Wiggle's scalar helpers hold the reviewed validation/copy operations. The
+constructor, length, prefix and mutable byte-accessor results above apply to
+these current production bodies, relative to the recorded contracts. Exact
+selector-to-field identity, typed copy-back and whole-caller effects are open.
+The compatibility histories in components 20–28 retain the earlier macro
+blockers and reviewed remedies; the current accepted proof state is above.
 
 All modified-compiler results are invalid, including older compatibility,
 adapter and async experiments. See invalidated_compiler_results.json. Only
@@ -127,7 +92,7 @@ guest fd, iovecs pointer/count, nread pointer
 | 9. Typed reads and alignment — E09, E13 | [guest_type.rs](../../crates/wiggle/src/guest_type.rs), [lib.rs](../../crates/wiggle/src/lib.rs), `validate_size_align` / `align_cells` | Validate the full byte range, split/cast cells with correct layout/alignment, prove a scalar exists before indexing, then use relaxed atomic loads and little-endian conversion. This path reads metadata. | Historical original integer layout proofs used modified Flux and must be re-established with stock Flux. Isolated layout/bounds controls do not prove the production macros. Typed conversions, atomic casts and access footprints remain open. Shared concurrency is excluded. |
 | 10. Common byte-range validator — E10, E11 | [lib.rs](../../crates/wiggle/src/lib.rs), `validate_range` | Multiply guest count by guest element width with overflow protection; retain offset, ordering, exact byte count and endpoint within memory. Distinguish slice-backed length from MemoryRanges length. | Original Wasmtime-enabled validator now checks the endpoint against the selected extent: one body, seven constraints. Existing slice-backed shifted-offset, removed-guard and halved-width controls still pass. No-std configuration; full typed-access composition remains open. |
 | 11. Host descriptor and bookkeeping — E28 | [p1.rs](../../crates/wasi/src/p1.rs), `transact`, descriptor access and `fd_read` | After metadata selection, initialize/look up host descriptors and dispatch File/Stdin/Badf. Host-only dependencies require no-guest-effect accounting. File-position overflow may occur after payload writes. | Source ordering inspected and concrete errors tested. No wholesale descriptor wrapper is trusted; error/effect composition remains open. Filesystem authority is outside this memory theorem. |
-| 12. Mutable payload acquisition — E14, E15 | [lib.rs](../../crates/wiggle/src/lib.rs), `as_slice_mut_at`; [p1.rs](../../crates/wasi/src/p1.rs) | Pass explicit selected offset/count, run the original validator and memory match, and require exact returned length. The legacy pointer API delegates. | Approved scalar refactor applied; its slice-backed four-body gate now fails on the legacy wrapper result relation (L18) in run 48564582171. No completed accessor proof. Earlier three-body / 12-constraint bounds evidence applies to pre-refactor production. Whole GuestPtr identity and full-std integration remain open. |
+| 12. Mutable payload acquisition — E14, E15 | [lib.rs](../../crates/wiggle/src/lib.rs), `as_slice_mut_at`; [p1.rs](../../crates/wasi/src/p1.rs) | Pass explicit selected offset/count, run the original validator and memory match, and require exact returned length. The legacy pointer API delegates. | Current four-body slice-backed accessor check passed in run 48567978456 (14 constraints); Wasmtime-enabled no-std check passed (15 constraints), with three Rust-valid mutations rejected. L18 is closed by the approved annotation strengthening. Exact scalar length and selected extent checked; whole GuestPtr identity, full std and caller composition remain open. |
 | 13. Direct file read and external boundary — E16, E17 | [unix.rs](../../crates/wasi/src/filesystem/unix.rs), `read_at_cursor_unspecified`; [file specs](file_read_specs.rs) | Forward exactly the supplied mutable slice to `FileExt::read_at`; successful count must fit that slice. External writes must stay in the slice on success and error and preserve unrelated allocations. | Earlier full-WASI adapter result used a modified compiler and is invalid. Recheck with the unmodified compiler. OS confinement/framing remains T-FILE; caller/effect composition is open. |
 | 14. Worker ownership and task machinery — E18, E19, E20 | [p1.rs](../../crates/wasi/src/p1.rs), [filesystem.rs](../../crates/wasi/src/filesystem.rs), [runtime.rs](../../crates/wasi/src/runtime.rs), [scheduling boundary](SCHEDULING.md) | Drop the temporary guest slice, allocate initialized owned Vec, capture host buffer/position, read and truncate, then return the Vec. A cancelled task may finish its host read; it must not retain a borrowed guest pointer. | Synchronous transformed worker's returned-length contract checked with T-FILE/T-VEC. Scheduling and faithful result forwarding are T-TASK. Original callback, captures and async-to-copy composition remain open; L06. |
 | 15. Subrange and copy-back — E21, E22 | ReadBuffer::prefix in [p1.rs](../../crates/wasi/src/p1.rs), copy_from_slice_at in [lib.rs](../../crates/wiggle/src/lib.rs) | Establish count <= selected count, checked u32 conversion, unchanged base, equal lengths and complete typed copy bounds. Empty copy still returns before unused-destination validation. | Approved prefix/scalar-helper refactor applied. Actual prefix contract checked with five ReadBuffer mutations rejected in run 48564582171; typed validation, pointer capacities and async caller composition remain open. |
@@ -338,7 +303,7 @@ a runtime defect or an unsupported compiler feature.
 | L15 | [ReadBuffer positive after approved OpenFlags repair](evidence/run-48540287872/flux.log): filesystem.rs:991 DescriptorFlags bounds obligation, then ICE comparing InternalBitFlags with DescriptorFlags::PublicFlags::Internal | Same macro mechanisms reported for the six-bit descriptor/status type. Ordinary Rust and six runtime tests passed. No ReadBuffer proof. | User approved the exact mask-63 replacement and hidden-hook removal; applied in 003311e. Ordinary Rust/runtime checks passed, then stock Flux failed at generated P0 Rights (L16). No Flux/trust/restriction change. |
 | L16 | [ReadBuffer positive after approved DescriptorFlags repair](evidence/run-48547980431/flux.log): p0.rs:26 from_witx-generated Rights bounds obligation, then ICE comparing InternalBitFlags with Rights::PublicFlags::Internal | Same macro mechanisms reported in a public generated u64 type. P0 is enabled by the p1 gate. Source scope, baseline identity, ordinary Rust and six runtime tests passed. | The user subsequently approved both exact generator patches including hidden-hook removal, applied in a676f04. Six runtime tests passed and Flux exited zero without the former errors in run 48559585070. The coverage guard now stops at L17; no accepted ReadBuffer gate. Flux/trust/restrictions unchanged. |
 | L17 | [ReadBuffer coverage result](evidence/run-48559585070/read-buffer-result.json), confirmed by [timing retry](evidence/run-48561509878/timing-analysis.json): Flux exits zero with 2525 checked, while the former gate required three | Harness coverage mismatch, not a compiler rejection. Exact timings identify new/len/prefix once each plus 2522 tracing static-initializer entries. FnChecked includes statics; 3991 processed minus 3988 trusted equals three functions. | User approved exact-method accounting. Run 48564582171 passed the production positive and rejected all five Rust-valid mutations. No compiler, production, contract, trust or proof-restriction change. |
-| L18 | [Slice-backed accessor diagnostic](evidence/run-48564582171/accessor-flux.log): E0999 at lib.rs:166:38, a postcondition cannot be proved; note points to legacy result relation at line 163 | Ordinary Rust passed; stock Flux did not prove the helper-to-wrapper Some/None contract implication. The abstract integer kind lacks an explicit finite-variant relation in these formulas. No crash or established runtime bug. | Stopped; subsequent gates skipped. ACCESSOR_RESULT_CONTRACT_REVIEW.md proposes an unapplied annotation-only strengthening of the helper, retaining its old guarantees and all production bodies. No annotation, compiler, trust or restriction change after failure. |
+| L18 | [Slice-backed accessor diagnostic](evidence/run-48564582171/accessor-flux.log): E0999 at lib.rs:166:38, legacy result postcondition unproved | The helper result predicate alone did not imply the legacy predicate over arbitrary abstract integer kinds. No crash or established runtime defect. | User approved an annotation-only conjunction preserving all guarantees. Run 48567978456 passed both four-body accessor configurations and all three Wasmtime accessor mutations; runtime code, Flux, trust and restrictions unchanged. See ACCESSOR_RESULT_CONTRACT_REVIEW.md. |
 
 ## Continuation rule agreed December 9, 2026
 

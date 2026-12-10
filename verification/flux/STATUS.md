@@ -1,5 +1,41 @@
 # Execution checkpoint
 
+## Annotation-only strengthening passed; all scheduled baseline gates green
+
+Run 48567978456 (job 149227899136) succeeded on
+31dd0756d55386b570e75b9621e3b20b15109da6. The sole production-source edit
+was the approved helper postcondition conjunction, registered exactly in
+annotations.json. Runtime code, Flux, all old guarantees, proof flags, trust,
+selectors and mutation tests remain unchanged. Source scope passes 37 frozen
+inputs / 34 edges / 59 attributes / four cumulative runtime records.
+
+Eight coverage controls, 12 checker/standard identities, six identity controls,
+M0/primitive/constructor controls and all six production runtime tests passed.
+Actual ReadBuffer new/len/prefix passed with exact coverage; all five Rust-valid
+semantic mutations were rejected. VM forwarding/validator and its five controls,
+the transformed worker/control, and original range/three controls passed.
+
+The slice-backed accessor now checks four production bodies, 14 constraints.
+The Wasmtime-enabled no-std accessor checks four Wiggle bodies, 15 constraints,
+with four selected Wasmtime forwarding bodies rechecked under the accepted
+VM contract; its extra-byte, skipped-validation and wrong-exact-length mutations
+are ordinary-Rust valid and refinement-rejected. The prior wrapper result
+failure L18 is closed relative to these contracts/configurations. Iovec metadata
+and supplied allocation-extent isolated controls passed as well.
+
+The final capability probes retain the known whole-associated-tuple no-field /
+mismatched-sort diagnostics (L10/L11). They are expected open capabilities,
+not successful exact GuestPtr identity proofs. Concrete tuple control passed
+and its swapped-components mutation was rejected. No new unexpected failure.
+
+This is a green baseline pipeline, not a whole fd_read theorem. Original
+metadata-to-ReadBuffer selection, typed copy-back and direct/async caller
+composition, final result store and effect/error framing remain open. No new
+annotation/runtime/compiler change followed the run; only evidence/docs.
+Full artifact, reports, logs, invocations and identity are in
+evidence/run-48567978456; archive SHA-256:
+7760fc85f6940acbc153dcbf63c5abd517b45558b4ad695c798184c7e7df1888.
+
 ## Approved accessor annotation strengthening applied; verification pending
 
 The user approved adding the legacy result relation as a conjunction to

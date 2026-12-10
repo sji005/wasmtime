@@ -1,0 +1,48 @@
+{
+  "scope": "Approved production Wiggle accessor (slice-backed); four selected Wasmtime forwarding bodies rechecked when enabled, other dependency bodies unverified",
+  "source_revision": "31dd0756d55386b570e75b9621e3b20b15109da6",
+  "production_sha256_lf": "d84ac6ee7d7721d9980f5ecc31732039dd4909d741ea0c1d59c4e0c1e19098bd",
+  "runtime_change": "scalar-payload-and-existing-tuple-accessor",
+  "helper_contract": "Rust-valid concrete tuple returned; checked with its default tuple contract, not trusted; exact GuestPtr identity remains open",
+  "accessor_contract": "as_slice_mut_at exact supplied count and selected extent; legacy as_slice_mut retains bounds/result contract and open whole-GuestPtr identity",
+  "identity_probe": "check_pointer_identity.py records the unsupported whole-tuple index separately; a successful bounds proof is not an exact identity proof",
+  "status": "production-accessor-slice-and-range-checked",
+  "runs": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_slice_backed_ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "mode": "flux",
+      "command": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "wiggle",
+        "--no-default-features",
+        "--lib",
+        "--",
+        "--cfg",
+        "fd_read_slice_accessor_slice_backed_flux"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

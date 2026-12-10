@@ -1,0 +1,111 @@
+{
+  "run_id": 48567978456,
+  "job_id": 149227899136,
+  "artifact_id": 16415683274,
+  "url": "https://github.com/sji005/wasmtime/actions/runs/48567978456",
+  "source_revision": "31dd0756d55386b570e75b9621e3b20b15109da6",
+  "workflow_conclusion": "success",
+  "archive_sha256": "7760fc85f6940acbc153dcbf63c5abd517b45558b4ad695c798184c7e7df1888",
+  "file_sha256": {
+    "accessor-compiler-invocation.json": "774495799d414d4f1d51e4fe704e5e3261eaca24b67163a8f04279321eda5055",
+    "accessor-extra-byte-flux.log": "0fa239157ad2dc789ddf381a7c3f427178d23c8e47e611e7dbb4fd3aba84f2e0",
+    "accessor-flux.log": "31a532cb8068dfc73f95afa01ae189846b97f6065e02a13cd304a5c45d4d0b41",
+    "accessor-ordinary-compiler-invocation.json": "200492689d00038c1dc3088d283378244fd8153455e84cac015efc51b4bb5e62",
+    "accessor-result.json": "8c34f760bcec22aa236321d2e6cd08e09d7fa6d81df6f1055dad9673e235ce9f",
+    "accessor-skipped-validation-flux.log": "c26a087bd050b510edde5386b3c0e173fe60aea864890388277426631902a284",
+    "accessor-wasmtime-flux.log": "d59ae357583797fbb8539be817bf742ef9e890200c0f62665b56e0e3118acb43",
+    "accessor-wasmtime-invocation.json": "f0ffc1aeab818ad15ec10c73cee7aa700717748a276efc698e630292b76c5324",
+    "accessor-wasmtime-result.json": "78b169fa405f4e31769d5f92e82f090335a3e111e207808cac9d3f8f95a53416",
+    "accessor-wasmtime-vm-invocation.json": "b5f53ddb98fd2fa98e6a17e1ffb146d9801c56c15ee09646dcd6c1d4479a31b8",
+    "accessor-wrong-exact-length-flux.log": "7e632f37f1f1bd9990c97e26b3ace4c9ab1b2df416ad624e0036748be7c27cd0",
+    "allocation-extent-result.json": "663e2adb0cae89bed0a8b8600e5fe0b28b8c26c298255a5a4789901969c9c5f8",
+    "baseline-guard.json": "2b48e90fa9be5783ba7969bcd9ef42d56988e97969962a1fb30885091d00386f",
+    "complete-artifact.zip": "7760fc85f6940acbc153dcbf63c5abd517b45558b4ad695c798184c7e7df1888",
+    "driver.sha256": "c75f923a52fa6e0e19f7c9f3b8835dbe32de0271757a6b575f604d2489277210",
+    "iovec-metadata-result.json": "e4b6e7269c69e01f832d0111ff9440651a6956f8c1f08672be919f4afb899363",
+    "job.log": "1d14a2d5611a020b97555fbb82d7d159f47d818865fb14b04de3cb98cf923cc2",
+    "original-range-result.json": "bb8694afdc04b86b48bd064defd54977dc976f4d86ac5585875769aa0e87bc21",
+    "pointer-associated-projection-flux.log": "396ef1b39e5b4e4bb883c4295cb3991fb73a6eceab35155a183f48fc70f74ddc",
+    "pointer-direct-projection-flux.log": "1360cabdb9c7aa46178cf15ef2727488f6e4ae9e854070a3bd1a1ec6028e018f",
+    "pointer-identity-result.json": "b504045c0011ff085e00afee1991ded04e26fdff100596482fa308a473dc3abd",
+    "range-mutations-result.json": "222e75ac24c34a38a3084b438828a187728e240a76c9dc707be81ada0bb69ea4",
+    "read-buffer-changed-prefix-base-flux.log": "e21230c821714fd35b3232abe0f123ab833e86e6a6d608633c71d7877621b762",
+    "read-buffer-compiler-invocation.json": "10d637bb10217fa0f2f7142e81054a773d0d5a57d34a2193a89e3ed66a3698c6",
+    "read-buffer-missing-prefix-guard-flux.log": "3a7ae818ec3abfcb3473bff3d07a1c81a4e0e5524a6119b3b84a887547790e8d",
+    "read-buffer-positive-flux.log": "e3473bc01d26d6d7cd57cf4ed41dceff32b6cccf4da89f57ebd3977c024b5120",
+    "read-buffer-result.json": "99d5ac2fc1db4ee60ebd71c29fec695422ee43384ead3d0a06cf0884eddb838f",
+    "read-buffer-swapped-constructor-flux.log": "ee675723cd974562c3a30edef5d4a83b68c68e78bdc77fb1d1c4c4901d2c1fae",
+    "read-buffer-timings.json": "f8c5574e9bef48056d7897eac7548479501f0d680b7234fb84395ee797e32552",
+    "read-buffer-wrong-length-flux.log": "179f0f7097ea202680e3a70d26da3409a89c2598bbb0d29620794fa2ee2ea42e",
+    "read-buffer-wrong-prefix-length-flux.log": "37ad13b6ec8e00654e1fe875c2003c18236fca6bf0385d7e9312dd39e5cb72aa",
+    "sequential-worker-result.json": "47cc1f0d4da1cdc093aa417e711d0e1037d67802555ce72b55d680b6500e8c6d",
+    "vm-allocation-result.json": "4723e1ec164bad7fd18c8d7ee4d5ea04f2e3c724dbc71414b2369ed23a14b0db"
+  },
+  "checker_revision": "b68c177c5ace7cb3644fdeea140dc5d18669c6cc",
+  "proof_flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "read_buffer_exact_coverage": {
+    "methods": {
+      "p1::ReadBuffer::prefix": 1,
+      "p1::ReadBuffer::new": 1,
+      "p1::ReadBuffer::len": 1
+    },
+    "tracing_static_entries": 2522,
+    "distinct_static_display_paths": 1218,
+    "total_body_entries": 2525,
+    "processed_functions": 3991,
+    "trusted_functions": 3988,
+    "ignored_functions": 0
+  },
+  "report_statuses": {
+    "read-buffer-result.json": "production-read-buffer-checked-five-mutations-rejected",
+    "accessor-result.json": "production-accessor-slice-and-range-checked",
+    "accessor-wasmtime-result.json": "production-accessor-slice-and-range-checked",
+    "vm-allocation-result.json": "original-forwarding-and-validator-checked-five-mutations-rejected",
+    "sequential-worker-result.json": "sequential-length-contract-checked-and-mutant-rejected",
+    "iovec-metadata-result.json": "passed",
+    "allocation-extent-result.json": "passed",
+    "pointer-identity-result.json": "diagnostics-recorded-exact-guestptr-identity-remains-open"
+  },
+  "accessor_coverage": {
+    "slice_backed": "4 checked, 101 trusted, zero ignored; 14 constraints",
+    "wasmtime_enabled_without_std": "4 Wiggle bodies checked, 101 trusted, zero ignored; 15 constraints; 4 selected Wasmtime forwarding bodies, 14 constraints",
+    "accessor_mutations": [
+      {
+        "name": "extra-byte",
+        "status": "rust-valid-refinement-rejection"
+      },
+      {
+        "name": "skipped-validation",
+        "status": "rust-valid-refinement-rejection"
+      },
+      {
+        "name": "wrong-exact-length",
+        "status": "rust-valid-refinement-rejection"
+      }
+    ]
+  },
+  "passed": [
+    "Source scope: 37 frozen inputs, 34 edges, 59 attributes, four runtime records",
+    "Eight exact-coverage regression tests",
+    "12 pinned artifact identities and six baseline guard controls",
+    "M0, synchronous runtime, existing primitives and slice-constructor controls",
+    "Four production Wiggle and two generated P1 runtime tests",
+    "Production ReadBuffer constructor/length/prefix and five Rust-valid semantic mutations",
+    "Original VM forwarding/validator and five mutations under existing no-std VM boundary",
+    "Transformed sequential worker and extra-byte mutant",
+    "Original Wiggle range and three mutations",
+    "Production slice-backed accessor four-body check",
+    "Isolated iovec metadata and supplied allocation-extent controls",
+    "Production Wasmtime-enabled no-std accessor four-body check and three mutations"
+  ],
+  "known_open": "Whole-associated-tuple projections retain previously recorded no-field/mismatched-sort diagnostics; concrete tuple controls passed. Not a production exact GuestPtr identity proof.",
+  "runtime_change": "None: only the reviewed helper postcondition conjunction and annotations.json entry changed",
+  "constraints": "Pinned Flux, runtime bodies, legacy and helper guarantees, strict proof flags, trust, selectors and all existing mutation tests retained",
+  "post_run_changes": "Evidence and documentation only",
+  "remaining": "Metadata-to-selected-buffer identity, typed copy-back, original async and direct hostcall composition, generated result-store/effect framing, and whole fd_read remain open"
+}
