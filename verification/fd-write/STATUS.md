@@ -1,5 +1,21 @@
 # fd_write execution checkpoint
 
+## File-write alias and error ordering regressions
+
+[Run 48526072112](https://github.com/sji005/wasmtime/actions/runs/48526072112),
+source `d04f0444b0250d7c26c3e9de014dc057ce698b9d`, passed all four Linux
+integration tests. Twelve additional cases cover invalid payloads, result
+pointers aliasing the payload, and invalid result pointers after file output,
+across direct and worker writes with and without append. Whole guest memory
+and file contents are checked. The runner's formatting patch was empty.
+
+The separate environment job failed in the previously recorded fuel-probe
+root-directory PermissionDenied, before a fuel positive or mutation. This
+run predates the merged correction and does not affect the later fuel evidence.
+Digest-verified archives and selected logs are in
+[evidence/run-48526072112](evidence/run-48526072112/). These concrete tests do
+not prove M1 or the full guest-memory isolation theorem.
+
 ## Original-text fuel subtraction guard checked with a real arithmetic control
 
 [Run 48525222008](https://github.com/sji005/wasmtime/actions/runs/48525222008),

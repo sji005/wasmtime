@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48526072112",
+  "source_revision": "d04f0444b0250d7c26c3e9de014dc057ce698b9d",
+  "integration": "success: 4 tests, including 12 added file-write cases; rustfmt patch empty",
+  "environment": "failure: fuel probe hit the previously recorded root-directory PermissionDenied; no new fuel result",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16397387071,
+      "sha256": "aa79409d7745392061c37cc7388bef43662bf9dba8946e713ddf6ec322bdc36b"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16397860493,
+      "sha256": "0d4b3f769b3c742774265d3c4ba5f981e28bf4e255cfb286a9602de540da00ae"
+    }
+  ]
+}
