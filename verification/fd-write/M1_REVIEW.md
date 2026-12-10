@@ -1,7 +1,9 @@
 # M1 limitations and proposed next decisions
 
-Status: discussion only. No workaround below has been implemented or approved
-as part of the M1 run. See [STATUS.md](STATUS.md) for exact runner evidence.
+The accessor/refactor proposals below remain unimplemented. The user approved
+isolating immutable MemoryRanges checks using existing capabilities; the
+file-glob snapshot probe is described in [M1_IMMUTABLE.md](M1_IMMUTABLE.md).
+See [STATUS.md](STATUS.md) for exact runner evidence.
 
 ## Associated pointer representation in original as_slice
 

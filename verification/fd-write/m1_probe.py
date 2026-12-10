@@ -65,7 +65,7 @@ def wrap(args):
     if mode == "flux":
         command = ["flux", *rustargs, "--cfg", "flux", *FLAGS,
                    "-Ffull-compilation=on", f"-Flog-dir={output / 'flux-log'}",
-                   *("-Finclude=def:" + name for name in
+                   *("-Finclude=" + name for name in
                      json.loads(os.environ["FD_WRITE_M1_SELECTORS"]))]
         # Load only the inherited, reviewed File/Range specs, unchanged.
         primitive = json.loads(Path(os.environ["FD_READ_PRIMITIVE_MANIFEST"]).read_text())
@@ -214,7 +214,7 @@ def main():
                 case["selectors"] = selectors
                 case["matched_hir_owners"] = matched
                 case["selector_limit"] = "Stock Flux uses substring matching; prefix siblings remain explicitly included"
-                env["FD_WRITE_M1_SELECTORS"] = json.dumps(selectors)
+                env["FD_WRITE_M1_SELECTORS"] = json.dumps(["def:" + name for name in selectors])
             if mode == "flux":
                 case["status"] = classify(code, log, len(case["matched_hir_owners"]))
                 case["summaries"] = SUMMARY.findall(log)

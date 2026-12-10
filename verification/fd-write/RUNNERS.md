@@ -14,8 +14,8 @@ records driver identity, and runs the existing three positive/negative smoke
 controls. It uploads diagnostics even on failure. It never builds or selects
 the historical patched compatibility driver.
 
-For M1, this job then loads the unchanged inherited File/Range specifications
-and runs m1_probe.py. Real crate snapshots are compiled as ordinary Rust,
+The initial M1 job loaded the unchanged inherited File/Range specifications
+and ran m1_probe.py. Real crate snapshots were compiled as ordinary Rust,
 expanded to HIR for method-name discovery, and checked by stock Flux. The
 Wasmtime snapshot appends an untrusted same-receiver length assertion; no
 production method body is replaced. Each mode gets a distinct compiler cfg
@@ -28,6 +28,14 @@ avoid the inherited pagemap checker crash; it is not a proof of full P1.
 The Wiggle probe enables Wasmtime/std. Source-position selection is avoided;
 stock name selection also includes prefix siblings, which are recorded from
 HIR alongside expected coverage. No broad dependency trust is inferred.
+
+The next isolated probe runs m1_immutable_probe.py instead, retaining the
+initial harness for reproducibility. It uses stock file globs on a full-crate
+snapshot with byte-identical len/data methods relocated into included files.
+Each accessor, the untrusted caller and the combined group run separately.
+See [M1_IMMUTABLE.md](M1_IMMUTABLE.md) for provenance, exact expected body counts,
+excluded/trusted dependencies, mutation gates and the snapshot-only claim.
+It avoids re-running the known Wiggle crash and does not patch the checker.
 
 `integration` separately checks the source manifest, installs matching Rust
 and Wasm targets, compiles Wiggle/WASI P1, executes the new original-binding
