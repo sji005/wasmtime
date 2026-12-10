@@ -78,7 +78,8 @@
       "sink": "atomic integer loads",
       "trust": "T-CORE,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
-      "status": "open"
+      "status": "open",
+      "latest_evidence": "Run 48517863473: inherited specialized iovec arithmetic and mutations checked; fresh Ciovec syntax matches stride 8, alignment 4, offsets 0/4. Exact success at and_then, generic iterator, generated reader and typed loads remain open"
     },
     {
       "id": "W07",

@@ -1,0 +1,21 @@
+{
+  "run": "https://github.com/sji005/wasmtime/actions/runs/48517863473",
+  "source_revision": "7206dd258b4e24e1c623d12b4478002325c41af9",
+  "artifacts": {
+    "environment.zip": {
+      "id": 16391477701,
+      "sha256": "2ddb697954e266f8fbc0fb37a1e09d378c4b0c886519c7ad3d9c4c180c898f60"
+    },
+    "integration.zip": {
+      "id": 16391413789,
+      "sha256": "4d69a586560864912205eb8fa257689ed9dae420472d2b93002a4a168a20470e"
+    }
+  },
+  "verification": "Downloaded GitHub artifact ZIP bytes were SHA-256 checked against GitHub artifact metadata.",
+  "selected_files": [
+    "iovec-metadata/result.json",
+    "iovec-metadata/partial-offset-flux.log",
+    "iovec-metadata/exact-success-flux.log",
+    "glue/p1-ciovec-guest-type.rs"
+  ]
+}

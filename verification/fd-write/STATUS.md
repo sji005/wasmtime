@@ -1,13 +1,25 @@
 # fd_write execution checkpoint
 
-## Metadata arithmetic and Ciovec layout checks staged
+## Metadata arithmetic and Ciovec layout checks
 
-The workflow now reruns the inherited specialized iovec arithmetic checks and
-their controls with the pinned checker. Separately, fresh P1 expansion must
-match Ciovec stride 8, alignment 4 and read-offset syntax 0 and 4. Both are
-diagnostic gates only; they do not prove the original generic iterator,
-generated reader, scalar loads, or their composition. No new specification
-or production body is changed. Results are pending.
+[Run 48517863473](https://github.com/sji005/wasmtime/actions/runs/48517863473),
+source `7206dd258b4e24e1c623d12b4478002325c41af9`, passed M0 and the
+unchanged inherited specialized iovec arithmetic checks and controls. The
+partial successful-offset contract checked three bodies and 15 constraints,
+with zero trusted or ignored local bodies. Wrong-stride, wrong-field,
+missing-bounds, wrong-base and partial wrong-stride mutations compiled as Rust
+and were rejected by Flux. The stronger exact-success probe still failed E0999
+at `and_then`; a successful value contract does not establish success.
+
+Independent P1 integration passed, including three runtime tests and fresh
+expansion. The generated Ciovec stride 8, alignment 4 and read offsets 0 and 4
+matched the newly checked syntax anchors. This matches the specialized model's
+layout but does not check the generic iterator, generated reader, typed loads,
+or their composition. The environment job still failed at the same M1 extent
+witness. No new specification or production body was changed.
+
+Both artifact archives were independently digest-checked and retained in
+[evidence/run-48517863473](evidence/run-48517863473/). M1 remains open.
 
 ## Immutable constructor diagnostic: exact length remains open
 
@@ -28,6 +40,8 @@ has SHA-256
 `f5d8538797cd9dfb4b4be47f846b0c6ba77dced7cf483d2888303dfc1b1e35e8`;
 the integration artifact has SHA-256
 `e1881fd88458cabe088c63e1140b80c1c1db5da25d5238e8fdac8eb262c561bf`.
+Both downloaded archives were independently digest-checked and retained in
+[evidence/run-48515830430](evidence/run-48515830430/).
 
 ## Immutable isolation complete; exact extent comparison remains open
 
