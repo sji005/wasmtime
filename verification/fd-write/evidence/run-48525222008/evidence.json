@@ -1,0 +1,59 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48525222008",
+  "source_revision": "9bdb89be734af73c4e75d925c7ca46918cdc0ff2",
+  "environment": "job failure from control diagnostic text matching; original logs show valid positive and negative local arithmetic results",
+  "integration": "success: 4 tests / 33 scenarios",
+  "fuel_positive": "ordinary Rust and Flux passed; 1 checked, 5184 excluded/trusted, 0 ignored, 2 constraints",
+  "fuel_control": "ordinary Rust passed; Flux E0999 arithmetic operation may overflow at self.hostcall_fuel -= fuel after removing guard",
+  "analysis": "This is a genuine rejection of unguarded unsigned subtraction. The harness expected underflow wording and rejected the valid control. Original report preserved verbatim.",
+  "fix_scope": "Accept either arithmetic diagnostic label at the same subtraction; compiler inputs and checker flags unchanged. Classification-only fix not recompiled.",
+  "limitations": "Original-text full-crate snapshot; local arithmetic guard only, not exact fuel/error accounting or complete M1",
+  "new_trusted_specifications": [],
+  "production_runtime_changes": [],
+  "artifacts": [
+    {
+      "id": 16395295672,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NTI5NTY3Mg==",
+      "name": "fd-write-environment",
+      "size_in_bytes": 757665,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395295672",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395295672/zip",
+      "expired": false,
+      "digest": "sha256:fc43277e2e478fc9529b6316bd2c2ecb2242fe4f4a29f25831668e0c1a72d74d",
+      "created_at": "2026-12-10T10:30:17Z",
+      "updated_at": "2026-12-10T10:30:17Z",
+      "expires_at": "2027-03-10T10:27:43Z",
+      "workflow_run": {
+        "id": 48525222008,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "9bdb89be734af73c4e75d925c7ca46918cdc0ff2"
+      },
+      "archive": "environment.zip",
+      "digest_verified": true
+    },
+    {
+      "id": 16395071315,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NTA3MTMxNQ==",
+      "name": "fd-write-integration",
+      "size_in_bytes": 614631,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395071315",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395071315/zip",
+      "expired": false,
+      "digest": "sha256:44fc3e415218c15b97af6e36fa9f88db13003d40d398351e1596f7626405aa74",
+      "created_at": "2026-12-10T10:33:03Z",
+      "updated_at": "2026-12-10T10:33:03Z",
+      "expires_at": "2027-03-10T10:27:43Z",
+      "workflow_run": {
+        "id": 48525222008,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "9bdb89be734af73c4e75d925c7ca46918cdc0ff2"
+      },
+      "archive": "integration.zip",
+      "digest_verified": true
+    }
+  ]
+}

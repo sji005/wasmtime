@@ -1,0 +1,21 @@
+error[E0999]: arithmetic operation may overflow
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_addition.rs:9:5
+  |
+9 |     x + y + 1
+  |     ^^^^^^^^^
+
+error[E0999]: refinement type error
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_addition.rs:9:5
+  |
+9 |     x + y + 1
+  |     ^^^^^^^^^ a postcondition cannot be proved
+  |
+note: this is the condition that cannot be proved
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_addition.rs:7:73
+  |
+7 | #[cfg_attr(flux, flux::sig(fn(x: u32, y: u32{y <= u32::MAX - x}) -> u32[x + y]))]
+  |                                                                         ^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

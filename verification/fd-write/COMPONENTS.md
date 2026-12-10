@@ -65,3 +65,15 @@ completed its limited check; the corrected caller's bool[true] postcondition
 for data().len() == len() failed with E0999. No crash or new mutation occurred.
 This pinpoints the missing extent relationship without proving VM identity,
 constructor safety or the full production path. See M1_IMMUTABLE.md.
+
+## M1 per-access metadata and result ordering
+
+Run 48520900450 adds 14 original-binding cases, giving 33 passing scenarios.
+The first nonempty entry stops further metadata reads: count can include an
+entry beyond memory if it is never visited. An empty entry instead continues
+and exposes that invalid next entry. Array fuel is still charged up front;
+selected payload fuel precedes its access. Bad-descriptor and fuel errno
+branches skip even an invalid result pointer, while a successful stream write
+can precede a result-alignment trap. Whole-memory and output comparisons check
+those concrete effects. Model visited field ranges and the actual branch
+ordering, not an invented full-array validation or all-or-nothing output rule.

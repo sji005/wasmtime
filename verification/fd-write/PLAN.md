@@ -198,6 +198,17 @@ allocation. Prove iteration stride, checked arithmetic, two complete u32
 Ciovec field reads, alignment, first-nonempty selection and fuel/error exits.
 Prove the four-byte nwritten store, not just the returned host integer.
 
+Metadata bounds apply to each entry actually visited, not an assumed up-front
+validation of the whole declared array. Run 48520900450 confirms that a valid
+first nonempty entry at the last eight memory bytes succeeds even when count
+includes a subsequent out-of-bounds entry. An empty first entry reaches that
+next entry and traps. Fuel charges the declared array count before iteration,
+then the selected payload length. Keep fuel limits separate from guest-range
+validation. Errno exits skip the final result store even if its pointer would
+be invalid; successful writes can emit output before a result-store trap.
+These are original-binding observations to preserve in the eventual proof,
+not universal contracts established by the tests.
+
 Reuse fd_read's checked integer layout/range facts only with matching source,
 features, checker provenance and demonstrated contract loading. Keep its
 generic GuestPtr and associated-type limitations open. A conditional Some

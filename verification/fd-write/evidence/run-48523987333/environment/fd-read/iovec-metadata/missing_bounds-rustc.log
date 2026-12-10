@@ -1,0 +1,10 @@
+warning: unused variable: `len`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-read/iovec-metadata/missing_bounds.rs:33:42
+   |
+33 | pub fn iovec_metadata_ranges(start: u32, len: usize) -> Option<(Range<usize>, Range<usize>)> {
+   |                                          ^^^ help: if this is intentional, prefix it with an underscore: `_len`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

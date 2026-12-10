@@ -177,7 +177,6 @@ def wrap(args):
         for kind in ("rmeta", "rlib"):
             command += ["--extern", "force:fd_read_file_primitive=" + primitive["artifacts"][kind]]
         command += ["-L", "dependency=" + str(Path(primitive["artifacts"]["rmeta"]).parent)]
-    save(output / f"{mode}-compiler-invocation.json", command)
     compiler_cwd = os.environ.get("FD_WRITE_M1_COMPILER_CWD")
     if compiler_cwd is not None:
         assert Path(compiler_cwd).is_absolute()
@@ -189,6 +188,11 @@ def wrap(args):
                 assert Path(command[i + 1].split("=", 1)[1]).is_absolute()
             if value == "-L":
                 assert Path(command[i + 1].split("=", 1)[-1]).is_absolute()
+        if mode == "flux":
+            # Stock Flux creates a temporary directory beneath lean-dir even
+            # with Lean checking disabled. Keep it in this case's artifacts.
+            command += ["-Flean-dir=" + str(output)]
+    save(output / f"{mode}-compiler-invocation.json", command)
     save(output / f"{mode}-compiler-context.json", {
         "working_directory": compiler_cwd or os.getcwd(),
         "source": rustargs[matches[0]], "output_paths_from_cargo": True,

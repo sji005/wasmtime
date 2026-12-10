@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 16395295672,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NTI5NTY3Mg==",
+      "name": "fd-write-environment",
+      "size_in_bytes": 757665,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395295672",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395295672/zip",
+      "expired": false,
+      "digest": "sha256:fc43277e2e478fc9529b6316bd2c2ecb2242fe4f4a29f25831668e0c1a72d74d",
+      "created_at": "2026-12-10T10:30:17Z",
+      "updated_at": "2026-12-10T10:30:17Z",
+      "expires_at": "2027-03-10T10:27:43Z",
+      "workflow_run": {
+        "id": 48525222008,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "9bdb89be734af73c4e75d925c7ca46918cdc0ff2"
+      }
+    },
+    {
+      "id": 16395071315,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NTA3MTMxNQ==",
+      "name": "fd-write-integration",
+      "size_in_bytes": 614631,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395071315",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16395071315/zip",
+      "expired": false,
+      "digest": "sha256:44fc3e415218c15b97af6e36fa9f88db13003d40d398351e1596f7626405aa74",
+      "created_at": "2026-12-10T10:33:03Z",
+      "updated_at": "2026-12-10T10:33:03Z",
+      "expires_at": "2027-03-10T10:27:43Z",
+      "workflow_run": {
+        "id": 48525222008,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "9bdb89be734af73c4e75d925c7ca46918cdc0ff2"
+      }
+    }
+  ]
+}

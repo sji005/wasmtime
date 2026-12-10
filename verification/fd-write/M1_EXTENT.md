@@ -91,3 +91,22 @@ the source-map working directory and excluded by the existing glob match.
 No checker code, trust attribute or production body changes. Require matching
 ordinary compilation, exactly one checked body, zero ignored and the normal
 missing-guard underflow control. Record actual compiler context separately.
+
+Run 48523987333 passed ordinary compilation with the explicit `/` context,
+but Flux attempted to create a temporary file there and stopped with
+PermissionDenied at global_env.rs:80. It yielded no fuel result or mutation.
+The retry retains the ordinary compiler context that already compiled and
+sets the stock lean-dir output path to the absolute case artifact directory,
+where Flux creates its temporary directory even when Lean checking is off.
+All source/dependency/output paths remain absolute and the glob is relative
+to `/`. This changes an output location, not verification mode or permissions.
+
+Run 48525222008 then checked the original-text fuel method: exactly 1 checked,
+5184 excluded/trusted, 0 ignored, 2 constraints. The missing-guard mutation
+compiled ordinarily and was rejected by Flux at `self.hostcall_fuel -= fuel`.
+Flux labels that subtraction diagnostic “arithmetic operation may overflow”.
+The harness expected the narrower word “underflow” and therefore failed its
+control gate despite the genuine arithmetic rejection. Preserve that original
+report and distinguish the verified local guard from the failed job label.
+The continuation accepts the pinned checker's over/underflow diagnostic at
+that exact subtraction; no checker setting, method text or mutation changes.

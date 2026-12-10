@@ -66,7 +66,7 @@
       "trust": "T-CORE",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48520900450: original-binding fuel, metadata alignment/error ordering and first-nonempty stopping cases pass; universal original-loop proof remains open"
+      "latest_evidence": "Run 48525222008: original-text consume_fuel guard snapshot checked 1 body/2 constraints; missing guard compiled and Flux rejected the subtraction (overflow label caused a reporting-gate failure). Full fuel/iterator composition remains open; 33 binding scenarios pass."
     },
     {
       "id": "W06",

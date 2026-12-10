@@ -6,6 +6,15 @@ the fd_read experiment's Flux attributes. Two fd_write attributes now state
 preliminary immutable-access obligations on unchanged bodies. No fd_write
 proof is claimed.
 
+M1 now has 33 passing original-binding scenarios and an isolated original-text
+fuel subtraction check with a genuine missing-guard arithmetic rejection.
+The constructor and matching VM lookup diagnostics expose separate exact-
+extent gaps; generic pointer sorts and generated access composition remain
+open. See [STATUS.md](STATUS.md) and [M1_EXTENT.md](M1_EXTENT.md). A narrow
+immutable primitive proposal is documented in
+[IMMUTABLE_SLICE_CONTRACT_REVIEW.md](IMMUTABLE_SLICE_CONTRACT_REVIEW.md)
+and remains unimplemented pending the required boundary discussion.
+
 The [immutable-only continuation](https://github.com/sji005/wasmtime/actions/runs/48513013948)
 successfully isolated len/data using stock file globs and exact-text runner
 snapshots. Each accessor completed its limited check; the explicit caller

@@ -1,0 +1,21 @@
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_pointer_width.rs:21:14
+   |
+21 |     unsafe { std::ptr::copy(source.as_ptr(), destination.as_mut_ptr(), 2) };
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/ptr/mod.rs:306:4
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/environment/bad_pointer_width.rs:21:14
+   |
+21 |     unsafe { std::ptr::copy(source.as_ptr(), destination.as_mut_ptr(), 2) };
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/ptr/mod.rs:305:4
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

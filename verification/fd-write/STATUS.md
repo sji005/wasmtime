@@ -1,5 +1,65 @@
 # fd_write execution checkpoint
 
+## Original-text fuel subtraction guard checked with a real arithmetic control
+
+[Run 48525222008](https://github.com/sji005/wasmtime/actions/runs/48525222008),
+source 9bdb89be734af73c4e75d925c7ca46918cdc0ff2, passed ordinary compilation
+of the exact original consume_fuel method in the full WASI snapshot. The
+corrected source/output paths isolated exactly one checked body, 5184
+excluded/trusted bodies, zero ignored, and two solved constraints. Removing
+the guard compiled as ordinary Rust and Flux rejected the unsigned subtraction
+at fd_write_m1_fuel.rs:6 with E0999 arithmetic operation may overflow.
+
+The environment job still failed: its control gate expected the literal word
+underflow, while this pinned checker uses overflow for the subtraction. The
+original report/logs are preserved unchanged. The continuation corrects only
+the diagnostic match to accept over/underflow at the same subtraction. Rust
+source, mutation and checker flags are unchanged; that classification-only
+fix was not recompiled. The positive and genuine negative logs support the
+local guard result, not a claim that the historical job succeeded.
+
+Independent integration passed all four tests / 33 scenarios, with empty
+formatting output. The later extent-frontier step was skipped after the gate
+failure; run 48520900450 remains the recorded result for those gaps. No new
+checker crash occurred in this attempt. No trusted specification or production
+runtime body changed.
+
+Scope: the existing guard prevents arithmetic failure in the subtraction.
+This is an original-text snapshot/default-contract result, not a checked exact
+fuel state transition, success/error equivalence, array charging composition,
+guest-memory footprint or complete M1 theorem. Selected VM extent, exact
+immutable constructor length, generic pointer sorts and generated accesses
+remain open. The constructor proposal awaits the user's decision under the
+plan's explicit specification/trust discussion rule.
+
+Full digest-verified artifacts and logs:
+[evidence/run-48525222008](evidence/run-48525222008/). SHA-256 environment
+fc43277e2e478fc9529b6316bd2c2ecb2242fe4f4a29f25831668e0c1a72d74d;
+integration 44fc3e415218c15b97af6e36fa9f88db13003d40d398351e1596f7626405aa74.
+
+## Fuel path-normalization attempt: temporary-directory infrastructure failure
+
+[Run 48523987333](https://github.com/sji005/wasmtime/actions/runs/48523987333),
+source f0b9e8a6966a43d07dcb3aae25607f1a39732b63, passed ordinary compilation
+with compiler working directory `/`. Flux then panicked creating a temporary
+directory there: PermissionDenied at global_env.rs:80. This is an output-path
+infrastructure failure before the selection experiment produced a result,
+not a refinement rejection or recurrence of the bitflags type error. There
+was no positive fuel summary or mutation. Integration passed four tests /
+33 scenarios. Full digest-verified archives and logs are in
+[evidence/run-48523987333](evidence/run-48523987333/).
+
+The pinned flags source provides lean-dir, defaulting to `./`; global_env
+creates a temporary directory there even with Lean checking off. The next
+retry sets this existing output option to the absolute case artifact path.
+The source context, body, glob, checker and strict verification settings stay
+as in the last attempt. No permissions are changed. Ordinary compilation and
+the exact-count/underflow control gates still apply. See M1_EXTENT.md.
+
+SHA-256: environment
+1c4ebe7aa67d6a241d055ab9191dfb9db4d79f6507a769f56a2b0e25b3ebd56b;
+integration cc67b63c461a0c06e81006c042c83874b0c0b8097c335c9561d6fd74106bf4de.
+
 ## Full WASI fuel attempt stopped on unrelated macro selection
 
 [Run 48522957315](https://github.com/sji005/wasmtime/actions/runs/48522957315),
