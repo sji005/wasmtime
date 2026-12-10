@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48537144773",
+  "source_revision": "c1b0f67d16307b032d5c1541ccdc77d886595e8a",
+  "environment": "M0 and approved address-contract controls passed; original pointer chain and accessor remain open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16403191399,
+      "sha256": "8af2156f8ecd87785e2c5f70605ba35d4008bafd5f249a82bc1e954861ba9aa1"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16401791799,
+      "sha256": "6f37c82b4884ca342935f4728f45776c0ddbde4407fbaea525c0ebaa178c219b"
+    }
+  ]
+}

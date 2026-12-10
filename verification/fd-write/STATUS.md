@@ -1,5 +1,17 @@
 # fd_write execution checkpoint
 
+## Address contract does not close the pointer chain
+
+[Run 48537144773](https://github.com/sji005/wasmtime/actions/runs/48537144773)
+passed M0, the approved address-preservation controls and four integration
+tests. With that contract loaded, the annotated `as_ptr` alone checked one
+body with 4,325 excluded/trusted and zero ignored; its null-return control
+was rejected. Selecting `as_non_null` too still failed the nonnull precondition
+of `NonNull::new_unchecked`. The data accessor still lacked base, capacity,
+size and nonwrapping premises. No pointer-chain, allocation, extent or M1
+proof follows. The overall environment job failed while M1 remains open.
+Full digest-verified [evidence](evidence/run-48537144773/) is retained.
+
 ## Two primitive nonnull relationships are missing
 
 [Run 48533979076](https://github.com/sji005/wasmtime/actions/runs/48533979076)

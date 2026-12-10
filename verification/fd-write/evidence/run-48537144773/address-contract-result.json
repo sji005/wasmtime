@@ -1,0 +1,217 @@
+{
+  "claim": "Diagnostic-only trusted primitive contracts; no allocation or M1 proof",
+  "source_revision": "c1b0f67d16307b032d5c1541ccdc77d886595e8a",
+  "spec_sha256": "d882d9826ff68f50d314fd2c2db7534d43fea5e8dc8acdcb8f25c284d7a8e3e0",
+  "trusted": [
+    "with_exposed_provenance_mut preserves the input address"
+  ],
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "status": "diagnostic-controls-passed-M1-open",
+  "cases": [
+    {
+      "name": "address-positive",
+      "source_sha256": "170e23b17fba9e091d079fc72c573a9d65e425ddec79e1d40450c4da4d52ec8e",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-positive/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-positive",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-positive/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_nonnull_primitive_spec=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rmeta",
+            "--extern",
+            "force:fd_write_nonnull_primitive_spec=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rlib",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-positive/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "address-zero",
+      "source_sha256": "48ab859e041f22811d66d60caf164c8a75adbea237fe25a0d407e4c513628a56",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-zero",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-zero/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-zero",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-zero/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_nonnull_primitive_spec=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rmeta",
+            "--extern",
+            "force:fd_write_nonnull_primitive_spec=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rlib",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-zero/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "summaries": [],
+      "status": "rejected-as-expected"
+    },
+    {
+      "name": "address-exact",
+      "source_sha256": "e10d04a65e046f41ed96e3bddb437b038c85be0f412499944b42d22fbd237d3b",
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-exact",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-exact/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-exact",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-exact/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Ffull-compilation=on",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_nonnull_primitive_spec=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rmeta",
+            "--extern",
+            "force:fd_write_nonnull_primitive_spec=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rlib",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/address-exact/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "status": "passed"
+    }
+  ],
+  "spec_command": [
+    "flux",
+    "--crate-name",
+    "fd_write_nonnull_primitive_spec",
+    "--edition=2024",
+    "--crate-type=lib",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--emit=metadata,link",
+    "--out-dir",
+    "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec",
+    "--cfg",
+    "flux",
+    "-Ffull-compilation=on",
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30",
+    "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/flux-log",
+    "/home/runner/work/wasmtime/wasmtime/verification/fd-write/nonnull_primitive_specs.rs"
+  ],
+  "spec_exit_code": 0,
+  "spec_artifacts": {
+    "rmeta": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rmeta",
+    "rlib": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.rlib",
+    "fluxmeta": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/nonnull-primitive-spec/spec/libfd_write_nonnull_primitive_spec.fluxmeta"
+  }
+}

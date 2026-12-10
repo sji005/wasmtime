@@ -1,0 +1,133 @@
+   Compiling wasmtime v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/wasmtime)
+warning: unexpected `cfg` condition name: `fd_write_m1_witness`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_witness.rs:5:7
+  |
+5 | #[cfg(fd_write_m1_witness)]
+  |       ^^^^^^^^^^^^^^^^^^^
+  |
+  = help: expected names are: `arc_try_new`, `asan`, `default_target_pulley`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `has_custom_fiber`, `has_custom_sync`, `has_host_compiler_backend`, `has_mmu_interruption_runtime`, `has_native_signals`, `has_virtual_memory`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fd_write_m1_witness)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fd_write_m1_witness)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_witness.rs:6:12
+  |
+6 | #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> bool[true]))]
+  |            ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/memory.rs:1760:16
+     |
+1760 |     #[cfg_attr(flux, flux::sig(fn(MemoryRanges, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_data.rs:3:16
+  |
+3 |     #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> &[u8]{n: n <= isize::MAX}))]
+  |                ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/vm/fd_write_m1_vm_as_ptr.rs:2:16
+  |
+2 |     #[cfg_attr(flux, flux::sig(fn(&VmPtr<T>) -> *mut{p: p.addr > 0} T))]
+  |                ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W unstable-features`
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:27
+  |
+1 | #![feature(register_tool, custom_inner_attributes)]
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_data.rs:8:18
+   |
+ 8 |         unsafe { slice::from_raw_parts(definition.base.as_ptr(), definition.current_length()) }
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/fd-write/immutable_slice_specs.rs:13:12
+   |
+13 |         && p.addr + len * T::size_of() <= usize::MAX)]
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_data.rs:8:18
+   |
+ 8 |         unsafe { slice::from_raw_parts(definition.base.as_ptr(), definition.current_length()) }
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/fd-write/immutable_slice_specs.rs:12:12
+   |
+12 |         && len * T::size_of() <= isize::MAX
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_data.rs:8:18
+   |
+ 8 |         unsafe { slice::from_raw_parts(definition.base.as_ptr(), definition.current_length()) }
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/fd-write/immutable_slice_specs.rs:10:12
+   |
+10 |         && p.base <= p.addr
+   |            ^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-immutable-spec/wasmtime/src/runtime/fd_write_m1_data.rs:8:18
+   |
+ 8 |         unsafe { slice::from_raw_parts(definition.base.as_ptr(), definition.current_length()) }
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /home/runner/work/wasmtime/wasmtime/verification/fd-write/immutable_slice_specs.rs:11:12
+   |
+11 |         && len * T::size_of() <= p.size
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error: process exited unsuccessfully: exit status: 1
+warning: `wasmtime` (lib) generated 7 warnings
+error: could not compile `wasmtime` (lib) due to 4 previous errors; 7 warnings emitted

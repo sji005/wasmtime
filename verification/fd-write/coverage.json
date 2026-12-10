@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48532740892: data with annotated as_ptr still fails base, capacity, size and nonwrapping; as_non_null is excluded. VM identity, extent and M1 remain open"
+      "latest_evidence": "Run 48537144773: data with annotated as_ptr and the approved address contract still fails base, capacity, size and nonwrapping; as_non_null is excluded. VM identity, extent and M1 remain open"
     },
     {
       "id": "W03",
@@ -40,7 +40,7 @@
       "trust": "T-LINMEM",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48533979076: standalone NonZeroUsize::get > 0 and exposed-provenance reconstruction from a nonzero address both fail E0999. Run 48532740892: as_ptr checks only conditional on excluded as_non_null. Matching allocation remains open"
+      "latest_evidence": "Run 48537144773: approved address preservation passes controls, but the original as_non_null chain still fails the new_unchecked nonnull precondition; as_ptr alone is conditional. NonZeroUsize::get positivity and matching allocation remain open"
     },
     {
       "id": "W04",
