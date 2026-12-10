@@ -1,0 +1,18 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48570237439",
+  "source_revision": "6224bbf20feb67fa512184c9f4cb15050b940565",
+  "environment": "instrumented slice-to-selected-length composition checked under trusted bridge, equality and constructor; zero-length mutation rejected; M1 remains open",
+  "integration": "success: four original-binding tests",
+  "artifacts": [
+    {
+      "name": "environment.zip",
+      "id": 16418362969,
+      "sha256": "a25c75b782b285cffd7f8ab2652c0e05f6cd584f7452153e09c4dd60f7a2a8d4"
+    },
+    {
+      "name": "integration.zip",
+      "id": 16418055820,
+      "sha256": "44eb996116a6e25dda247d30258433d642109bbd15af6ce215e3497f4ae66023"
+    }
+  ]
+}

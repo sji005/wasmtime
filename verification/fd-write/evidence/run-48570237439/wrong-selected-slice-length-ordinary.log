@@ -1,0 +1,135 @@
+   Compiling wasmtime v52.0.0-dev (/home/runner/work/wasmtime/wasmtime/crates/wasmtime)
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_data.rs:16:12
+   |
+16 | #[cfg_attr(flux, flux::sig(fn(bool[true])))]
+   |            ^^^^
+   |
+   = help: expected names are: `arc_try_new`, `asan`, `default_target_pulley`, `docsrs`, `feature`, `fuzzing`, `gc_zeal`, `has_custom_fiber`, `has_custom_sync`, `has_host_compiler_backend`, `has_mmu_interruption_runtime`, `has_native_signals`, `has_virtual_memory`, `pulley_assume_llvm_makes_tail_calls`, `pulley_disable_interp_simd`, `pulley_tail_calls`, and `test` and 34 more
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: requested on the command line with `-W unexpected-cfgs`
+
+warning: unexpected `cfg` condition name: `fd_write_m1_witness`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_witness.rs:5:7
+  |
+5 | #[cfg(fd_write_m1_witness)]
+  |       ^^^^^^^^^^^^^^^^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fd_write_m1_witness)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fd_write_m1_witness)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_witness.rs:6:12
+  |
+6 | #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> bool[true]))]
+  |            ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_vm_bridge.rs:2:12
+  |
+2 | #[cfg_attr(flux, flux::refined_by(n: int))]
+  |            ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_vm_bridge.rs:12:12
+   |
+12 | #[cfg_attr(flux, flux::sig(fn(&MemoryRanges, usize[@n]) -> FdWriteVmExtent[n]))]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_vm_bridge.rs:13:12
+   |
+13 | #[cfg_attr(flux, flux::trusted)]
+   |            ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+    --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/memory.rs:1760:16
+     |
+1760 |     #[cfg_attr(flux, flux::sig(fn(MemoryRanges, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>))]
+     |                ^^^^
+     |
+     = help: consider using a Cargo feature instead
+     = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+     = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+     = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_data.rs:3:16
+  |
+3 |     #[cfg_attr(flux, flux::sig(fn(&MemoryRanges) -> &[u8]{n: n <= isize::MAX}))]
+  |                ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_vm_bridge.rs:4:16
+  |
+4 |     #[cfg_attr(flux, flux::field(*const{p: p.addr > 0 && p.base <= p.addr
+  |                ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `flux`
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_vm_bridge.rs:7:16
+  |
+7 |     #[cfg_attr(flux, flux::field(usize[n]))]
+  |                ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(flux)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(flux)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wasmtime` (lib) generated 10 warnings
+    Finished `dev` profile [unoptimized] target(s) in 7.11s

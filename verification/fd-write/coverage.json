@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48560349148: transformed accessor and exact-length assertion pass conditionally on the trusted VM bridge and constructor. Run 48562931433: bridge length versus original len remains open. The bridge and VM identity are assumed, not proved; M1 remains open"
+      "latest_evidence": "Run 48570237439: transformed slice-to-selected-length assertion passed with a rejecting mutation, conditional on the approved VM bridge, equality assumption and constructor. The equality signature is invalid for arbitrary inputs and restricted to one diagnostic call. Original body, VM identity and M1 remain open"
     },
     {
       "id": "W03",

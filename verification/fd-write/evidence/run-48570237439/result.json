@@ -1,0 +1,561 @@
+{
+  "claim": "Transformed accessor under a trusted VM bridge; no original-body or M1 proof",
+  "source_revision": "6224bbf20feb67fa512184c9f4cb15050b940565",
+  "snapshot": {
+    "original_source_sha256": "4d07dac582219b1af4d2838c2b5f89d022dd497bd26a246a02afeeb727d07041",
+    "snapshot_source_sha256": "bc95f48be26db6f3a0336b6687f82c91e8719b70017da7bbc887ba9cbcf03de6",
+    "relocated_methods": {
+      "len": {
+        "source_start_line": 1735,
+        "exact_method_text_sha256": "76639e6677e58751b56632c93e46d0b664b629410f197877e512c03c7e6d9b2e",
+        "unchanged_text": true
+      },
+      "data": {
+        "source_start_line": 1745,
+        "exact_method_text_sha256": "21ba5e9fd337933043d847e0fe913bd707ce75c6cd9659f7468b259ef72a47f6",
+        "unchanged_text": true
+      }
+    },
+    "included_files": {
+      "len": {
+        "path": "artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_len.rs",
+        "sha256": "f2802fa5e590f8cde0f6d5e7df834cc7df1320d6d9fea992e24b6644fc3a1ae9"
+      },
+      "data": {
+        "path": "artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_data.rs",
+        "sha256": "8355a481db472eb733ce49dbe7dbc92679f1e5ec8deb8226045f1404fb308860"
+      },
+      "witness": {
+        "path": "artifacts/fd-write/m1-vm-bridge/wasmtime/src/runtime/fd_write_m1_witness.rs",
+        "sha256": "1db2a97ccd83f0f016e81dd2797a97e3d513ff3d9b704620c3a2b4635a7a8c2c"
+      }
+    }
+  },
+  "transformed_data_sha256": "e9906354ac4516d5fb73a5c555a7ac957d36fb65d2f4c5d1a5bbb428680ded0c",
+  "trusted_bridge_sha256": "d3a09b93ba79cfb23d0f9f2c3fcb05cc4eb46dca983c3dbafc96f4fc44454db6",
+  "shape_probe_sha256": "49048c25735a7538e3c48b52e1557df99f5984e05af90b17d8103e260f7c7d5b",
+  "constructor_spec_sha256": "be1bc09aead7fc055b84f761c7d907b2ec4de5f423a8ac486fe3dc34b0565968",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "trust": "The unverified bridge assumes that the actual selected store/instance/index lookup returns a live, initialized, stable, unshared allocation whose base and current length satisfy all numeric constructor premises for the borrow. Its body and the allocator are not verified; raw pointer refinements do not encode allocation identity, provenance, initialization or lifetime.",
+  "status": "transformed-accessor-conditional-M1-open",
+  "cases": [
+    {
+      "name": "positive",
+      "source_sha256": "e9906354ac4516d5fb73a5c555a7ac957d36fb65d2f4c5d1a5bbb428680ded0c",
+      "expected_checked": 1,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_positive_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_positive_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "1",
+          "4326",
+          "0",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "oversized-length",
+      "source_sha256": "3f9fc00a53c2ce12861f24256838cff086f59545691246fa0a4f3fe92e31ce6a",
+      "expected_checked": 1,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_oversized_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_oversized_length_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "exact-length",
+      "source_sha256": "da8d98e7ee0a4f0c123337d8a10af4e5f013d14209c8310884e830a385269984",
+      "expected_checked": 2,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_exact_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_exact_length_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "2",
+          "4326",
+          "0",
+          "5"
+        ]
+      ]
+    },
+    {
+      "name": "zero-length",
+      "source_sha256": "587b43ece791505fb9a4657e727a421bd57893d32ebdccc993579c209a33d412",
+      "expected_checked": 2,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_zero_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_zero_length_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "bridge-versus-len",
+      "source_sha256": "8f05054bd6255cf2022ce712dc8c1568dc564f38e92898fe53834556a5a76bea",
+      "expected_checked": 3,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_bridge_versus_len_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_bridge_versus_len_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "assumed-selected-length",
+      "source_sha256": "c1cced41516a93c107e3deff9daf5e00d023a7d3bbbf5e811feea5e9383c3559",
+      "expected_checked": 3,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_assumed_selected_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_assumed_selected_length_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "3",
+          "4325",
+          "0",
+          "5"
+        ]
+      ]
+    },
+    {
+      "name": "wrong-selected-length",
+      "source_sha256": "7d3189947bb7cf29b54b0228d41a2401ca3280e6f4d497720f8ba6a36b1498a7",
+      "expected_checked": 3,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_wrong_selected_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_wrong_selected_length_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    },
+    {
+      "name": "selected-slice-length",
+      "source_sha256": "11f357b69466f79ed91c2d9b2f6b709155d4842cdd884a5fb6f1be2d69503450",
+      "expected_checked": 3,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_selected_slice_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_selected_slice_length_flux"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "status": "positive-checked-mutations-required",
+      "summaries": [
+        [
+          "3",
+          "4325",
+          "0",
+          "6"
+        ]
+      ]
+    },
+    {
+      "name": "wrong-selected-slice-length",
+      "source_sha256": "2265ef2ca68ad00dd20e84484d0327d51bc04b96bd45f6896d700d477aeae7f8",
+      "expected_checked": 3,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_wrong_selected_slice_length_ordinary"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "cargo",
+            "rustc",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "-p",
+            "wasmtime",
+            "--no-default-features",
+            "--features",
+            "runtime,component-model,async",
+            "--lib",
+            "--",
+            "--cfg",
+            "fd_write_m1_witness",
+            "--cfg",
+            "fd_write_vm_bridge_wrong_selected_slice_length_flux"
+          ],
+          "exit_code": 101
+        }
+      ],
+      "status": "open-refinement-obligation",
+      "summaries": []
+    }
+  ],
+  "exact_length": "instrumented equality checked under bridge and constructor",
+  "bridge_versus_len": "instrumented equality remains open",
+  "equality_bridge": {
+    "sha256": "bc81f1abe242f2c23440cbd8672e8c2a19c2fbfd91646daaa07ec646fb7d4723",
+    "trust": "Only the designated call passes the same receiver's len result. The trusted signature cannot express that requirement and would be unsound for arbitrary observed lengths; no other call is permitted. Equality and VM validity are assumed, not proved."
+  },
+  "assumed_selected_length": "equality checked only under explicit trust",
+  "selected_slice_length": "instrumented composition checked under explicit trust"
+}

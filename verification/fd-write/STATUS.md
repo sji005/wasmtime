@@ -97,6 +97,16 @@ The next case combines the selected-length assumption with the constructor
 and checks the resulting slice length using an untrusted assertion helper.
 It remains a transformed, conditional diagnostic.
 
+[Run 48570237439](https://github.com/sji005/wasmtime/actions/runs/48570237439)
+checked the instrumented slice-to-selected-length comparison under the
+trusted VM bridge, equality assumption and constructor (three checked,
+4,325 excluded/trusted, zero ignored, six constraints). A zero-length
+constructor mutation compiled and failed at the helper. Four integration
+tests passed. The trusted equality signature remains invalid for arbitrary
+inputs and is confined to the designated call. This is not a proof of
+the assumptions, original accessor, or M1. Full digest-verified
+[evidence](evidence/run-48570237439/) is retained.
+
 ## Checked stream output-slice bound
 
 [Run 48544693414](https://github.com/sji005/wasmtime/actions/runs/48544693414)
