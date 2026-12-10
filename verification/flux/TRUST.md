@@ -1,5 +1,29 @@
 # Trust boundaries and open obligations
 
+The user approved the selected VM allocation contract proposed in
+VM_ALLOCATION_CONTRACT_REVIEW.md. Its implementation is now being checked;
+approval is not a proof result. The exact machine boundary is recorded in
+[vm_allocation_contract.json](vm_allocation_contract.json). Four production
+observations are explicitly trusted: StoreOpaque's Index<StoreInstanceId>,
+Instance::memory, VMMemoryDefinition::current_length and VmPtr::as_ptr.
+The last requires a valid selected-allocation witness. No arbitrary integer
+address or VmPtr receives an allocation capacity.
+
+The map carried by the store borrow is indexed by store-instance identity and
+defined memory index. Each result carries a base, logical extent and validity
+bit. A valid witness requires a non-null base, nonnegative isize-sized extent
+and no address wrap. MemoryRanges retains that same selected map entry across
+its length lookup and pointer lookup. Correct initialization, exclusivity,
+allocation generation and stability during the store borrow are T-LINMEM/T-RUST
+assumptions. Memory::data_ranges_and_store_data_mut supplying this witness is
+an explicit producer assumption, not a checked producer-body theorem.
+
+Memory::internal_data_size, MemoryRanges::len, into_range_mut, data_range_mut
+and GuestMemory::validate_range remain checked targets. These bodies are not
+trusted. Standard Flux flags and runtime bodies remain unchanged. The original
+loader's earlier zero-constraint probe is historical feasibility evidence;
+its body is not added to the checked range-forwarding claim.
+
 The full WASI crate check established the original Unix adapter's success-count
 contract relative to the explicit `FileExt::read_at` contract. Heap effects and
 caller composition remain open. The original Wiggle range arithmetic contract
@@ -24,7 +48,8 @@ The prepared byte/u32/ZST and borrowed-slice probes require positive checks
 and wrong-length/capacity/alignment/nullability/isize controls. See
 [SLICE_CONTRACT_REVIEW.md](SLICE_CONTRACT_REVIEW.md). The four positive bodies
 and six negative controls passed in runs 48440003420/48441399449. No new
-VM-origin contract is included in that approval or in the resulting proofs.
+VM-origin contract was included in that constructor approval or those results.
+The subsequent separately approved VM boundary is described above.
 
 | ID | External assumption / machinery | Exact boundary and limitation |
 | --- | --- | --- |
@@ -44,7 +69,8 @@ or reimplemented models of production functions. The successful case's three
 contracts, the ordinary Rust compilation of all variants, and the specific
 negative Flux diagnostics must all pass before using this candidate checker.
 
-There are no explicitly trusted/ignored production annotations. Flux counts
+The four explicitly trusted production observations are listed above and in
+the contract inventory. There are no explicit ignore annotations. Flux counts
 functions excluded by an include selector as trusted; all such bodies remain
 unverified here. The local empty explicit-annotation inventory never means all
 dependencies have been verified. In

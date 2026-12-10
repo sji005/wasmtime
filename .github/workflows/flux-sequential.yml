@@ -23,6 +23,12 @@ on:
       - 'verification/flux/compile_primitive_specs.py'
       - 'verification/flux/slice_constructor.rs'
       - 'verification/flux/check_slice_constructor.py'
+      - 'verification/flux/check_vm_allocation.py'
+      - 'verification/flux/vm_allocation_contract.json'
+      - 'verification/flux/annotations.json'
+      - 'crates/wasmtime/src/runtime/**'
+      - 'crates/environ/src/types.rs'
+      - 'crates/wiggle/src/lib.rs'
       - '.github/workflows/flux-sequential.yml'
 
 permissions:
@@ -45,6 +51,7 @@ jobs:
           python3 verification/flux/check_sources.py
           python3 -m py_compile verification/flux/check_sequential_worker.py verification/flux/probe_original.py verification/flux/check_original_contracts.py verification/flux/check_iovec_metadata.py verification/flux/build_fixpoint.py verification/flux/check_fixpoint_build.py
           python3 -m py_compile verification/flux/check_slice_constructor.py verification/flux/compile_primitive_specs.py
+          python3 -m py_compile verification/flux/check_vm_allocation.py
           bash -n verification/flux/install.sh
       - name: Install pinned Rust compiler
         run: |
@@ -99,6 +106,8 @@ jobs:
           python3 verification/flux/compile_primitive_specs.py
       - name: Check the slice constructor contract and reject invalid callers
         run: python3 verification/flux/check_slice_constructor.py
+      - name: Check original forwarding with the approved selected VM allocation contract
+        run: python3 verification/flux/check_vm_allocation.py
       - name: Check sequential worker and reject an extra returned byte
         run: python3 verification/flux/check_sequential_worker.py
       - name: Probe original Wiggle range with baseline name selection and pause on crashes
@@ -119,13 +128,6 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/flux/probe_original.py --case memory-slice --selector def:into_range_mut --without-std --stop-on-crash --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/baseline-memory-ranges
-      - name: Probe original VM definition loading before adding any origin contract
-        # The VM-definition probe keeps the existing raw-dereference restriction.
-        # Its diagnostics identify what remains before the caller can receive a
-        # checked matching base/length relationship; it assumes no new contract.
-        run: |
-          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
-          python3 verification/flux/probe_original.py --case vm-definition --stop-on-crash --environment-dir artifacts/fd-read/environment-baseline --output-dir artifacts/fd-read/baseline-vm-definition
       - name: Check the accessor against Wasmtime-enabled Wiggle
         run: python3 verification/flux/check_slice_accessor.py --with-wasmtime
       - name: Retain complete diagnostics including failures

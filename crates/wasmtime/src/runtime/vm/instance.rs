@@ -88,6 +88,8 @@ pub use allocator::*;
 /// `Pin::new_unchecked` should be here in this module in just a few `unsafe`
 /// locations and it's recommended to use existing helpers if you can.
 #[repr(C)] // ensure that the vmctx field is last.
+#[cfg_attr(flux, flux::opaque)]
+#[cfg_attr(flux, flux::refined_by(identity: int, memories: (int, int) -> VMMemoryDefinition))]
 pub struct Instance {
     /// The index, within a `Store` that this instance lives at
     id: InstanceId,
@@ -480,6 +482,8 @@ impl Instance {
     /// Return the indexed `VMMemoryDefinition`, loaded from vmctx memory
     /// already.
     #[inline]
+    #[cfg_attr(flux, flux::trusted)]
+    #[cfg_attr(flux, flux::sig(fn(&Instance[@i], DefinedMemoryIndex[@index]) -> VMMemoryDefinition[i.memories(i.identity, index)]))]
     pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {
         unsafe { VMMemoryDefinition::load(self.memory_ptr(index).as_ptr()) }
     }

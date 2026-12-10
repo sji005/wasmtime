@@ -7,6 +7,7 @@ This is a provenance/change guard, not a call-graph completeness proof.
 
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -27,8 +28,15 @@ def specification_only(annotation):
     prefix = "#[cfg_attr(flux, flux::"
     if not text.startswith(prefix) or any(token in text for token in ('"', '//', '/*')):
         return False
-    kind = text[len(prefix):].split("(", 1)[0]
-    if kind not in ("sig", "refined_by", "field", "variant", "assoc"):
+    match = re.match(r"[a-z_]+", text[len(prefix):])
+    kind = match.group() if match else None
+    if kind not in ("sig", "refined_by", "field", "variant", "assoc", "invariant", "opaque", "trusted", "specs"):
+        return False
+    # Detached declarations only attach field refinements to macro-generated
+    # structs. They must not introduce a function body, assumption or axiom.
+    if kind == "specs" and any(token in text for token in ("fn ", "impl ", "axiom", "trusted", "ignore", "defs")):
+        return False
+    if kind in ("opaque", "trusted") and text != prefix + kind + ")]":
         return False
     stack = []
     pairs = {')': '(', ']': '[', '}': '{'}
@@ -47,6 +55,10 @@ def main():
     manifest = json.loads((HERE / "sources.json").read_text())
     baseline = manifest["baseline"]
     annotations = json.loads((HERE / "annotations.json").read_text())
+    boundary = json.loads((HERE / "vm_allocation_contract.json").read_text())
+    actual_trusted = sorted((path, a["anchor"]) for path, additions in annotations.items()
+                            for a in additions if a["annotation"].strip() == "#[cfg_attr(flux, flux::trusted)]")
+    assert actual_trusted == sorted((a["source"], a["anchor"]) for a in boundary["trusted_observations"]), "unregistered trusted production observation"
     assert set(annotations) <= set(manifest["files"]), "annotation outside frozen dependencies"
     assert baseline == json.loads((HERE / "pins.json").read_text())["baseline"], "baseline pin drift"
     subprocess.run(["git", "merge-base", "--is-ancestor", baseline, "HEAD"], cwd=ROOT, check=True)

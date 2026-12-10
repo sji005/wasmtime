@@ -1,5 +1,15 @@
 # Execution checkpoint
 
+## Approved selected VM contract: compiler checks in progress
+
+The user approved the selected-allocation origin/representation boundary.
+The implementation adds four narrowly inventoried trusted observations and
+ties the MemoryRanges length and base lookups to one store-scoped map entry.
+Production bodies and proof flags remain unchanged. The new checker emits
+dependency refinement metadata using the pinned Flux and checks the original
+forwarding bodies and Wasmtime-enabled range validator. No new successful
+production result is claimed until its positive and mutation checks pass.
+
 ## Constructor and conditional slice-success proofs checked
 
 The approved constructor contract passed in

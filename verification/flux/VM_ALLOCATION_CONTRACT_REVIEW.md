@@ -1,7 +1,9 @@
 # Proposed next boundary: selected VM allocation and pointer representation
 
-Status: discussion only. No new VM-origin contract, trusted VM body, runtime
-refactor or proof-flag change has been adopted.
+Status: user approved. The annotation-only implementation is being checked.
+The exact trusted observations are listed in vm_allocation_contract.json and
+TRUST.md. No runtime refactor or proof-flag change is included. Positive and
+mutation checks must pass before any new checked result is claimed.
 
 ## What the approved constructor step established
 

@@ -482,6 +482,14 @@ wasmtime_environ::for_each_vm_type!(define_vm_types);
 // trait.
 unsafe impl VmSafe for VMMemoryDefinition {}
 
+#[cfg_attr(flux, flux::specs {
+    #[refined_by(base: int, extent: int, valid: bool)]
+    #[invariant(valid => (base > 0 && extent >= 0 && extent <= isize::MAX && base + extent <= usize::MAX))]
+    struct VMMemoryDefinition {
+        base: VmPtr<u8>[base, extent, valid],
+        current_length: AtomicUsize,
+    }
+})]
 impl VMMemoryDefinition {
     /// Return the current length (in bytes) of the [`VMMemoryDefinition`] by
     /// performing a relaxed load; do not use this function for situations in
@@ -492,6 +500,8 @@ impl VMMemoryDefinition {
     /// observes. Since Wasm memory only grows, this under-estimation may be
     /// acceptable in certain cases.
     #[inline]
+    #[cfg_attr(flux, flux::trusted)]
+    #[cfg_attr(flux, flux::sig(fn(&VMMemoryDefinition[@m]) -> usize[m.extent]))]
     pub fn current_length(&self) -> usize {
         self.current_length.load(Ordering::Relaxed)
     }

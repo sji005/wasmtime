@@ -20,7 +20,7 @@
     },
     {
       "anchor": "    Ranges(wasmtime::MemoryRanges<'a>),\n",
-      "annotation": "    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges) -> GuestMemory[0, 2]))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges[@m]) -> GuestMemory[m.definition.extent, 2]))]\n"
     },
     {
       "anchor": "pub struct GuestPtr<T: ?Sized + Pointee> {\n",
@@ -64,7 +64,7 @@
     },
     {
       "anchor": "    fn validate_range<T>(&self, offset: u32, len: u32) -> Result<Range<usize>, GuestError>\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, len: u32) -> Result<Range<usize>{r: r.start == offset && r.start <= r.end && r.end - r.start <= u32::MAX && (m.kind != 2 => r.end <= m.slice_len) && (<T as GuestType>::guest_size_matches_layout() => r.end - r.start == len * T::size_of())}, GuestError>))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, len: u32) -> Result<Range<usize>{r: r.start == offset && r.start <= r.end && r.end - r.start <= u32::MAX && r.end <= m.slice_len && (<T as GuestType>::guest_size_matches_layout() => r.end - r.start == len * T::size_of())}, GuestError>))]\n"
     },
     {
       "anchor": "    pub fn as_slice_mut(&mut self, ptr: GuestPtr<[u8]>) -> Result<Option<&mut [u8]>, GuestError> {\n",
@@ -102,7 +102,135 @@
   "crates/wasmtime/src/runtime/memory.rs": [
     {
       "anchor": "    fn into_range_mut(self, range: Range<usize>) -> Result<&'a mut [u8], MemoryAccessError> {\n",
-      "annotation": "    #[cfg_attr(flux, flux::sig(fn(MemoryRanges, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>))]\n"
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.definition.extent]))]\n"
+    },
+    {
+      "anchor": "pub struct Memory {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(instance: int, index: int))]\n"
+    },
+    {
+      "anchor": "    instance: StoreInstanceId,\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(StoreInstanceId[instance]))]\n"
+    },
+    {
+      "anchor": "    index: DefinedMemoryIndex,\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(DefinedMemoryIndex[index]))]\n"
+    },
+    {
+      "anchor": "pub struct MemoryRanges<'a> {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(instance: int, index: int, definition: vm::VMMemoryDefinition))]\n"
+    },
+    {
+      "anchor": "pub struct MemoryRanges<'a> {\n",
+      "annotation": "#[cfg_attr(flux, flux::invariant(definition.valid))]\n"
+    },
+    {
+      "anchor": "    memory: Memory,\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(Memory[instance, index]))]\n"
+    },
+    {
+      "anchor": "    store: &'a mut StoreOpaque,\n",
+      "annotation": "    #[cfg_attr(flux, flux::field(&'a mut StoreOpaque{memories: memories(instance, index) == definition}))]\n",
+      "expected_count": 2,
+      "occurrence": 1
+    },
+    {
+      "anchor": "    pub fn len(&self) -> usize {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@m]) -> usize[m.definition.extent]))]\n",
+      "expected_count": 2,
+      "occurrence": 1
+    },
+    {
+      "anchor": "    pub(crate) fn internal_data_size(&self, store: &StoreOpaque) -> usize {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&Memory[@m], &StoreOpaque[@memories]) -> usize[memories(m.instance, m.index).extent]))]\n"
+    },
+    {
+      "anchor": "    pub fn data_range_mut(&mut self, range: Range<usize>) -> Result<&mut [u8], MemoryAccessError> {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.definition.extent]))]\n"
+    }
+  ],
+  "crates/wasmtime/src/runtime/store/data.rs": [
+    {
+      "anchor": "pub struct StoreInstanceId {\n",
+      "annotation": "#[cfg_attr(flux, flux::opaque)]\n"
+    },
+    {
+      "anchor": "pub struct StoreInstanceId {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(identity: int))]\n"
+    },
+    {
+      "anchor": "    fn index(&self, id: StoreInstanceId) -> &Self::Output {\n",
+      "annotation": "    #[cfg_attr(flux, flux::trusted)]\n"
+    },
+    {
+      "anchor": "    fn index(&self, id: StoreInstanceId) -> &Self::Output {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@memories], StoreInstanceId[@identity]) -> &vm::Instance[identity, memories]))]\n"
+    }
+  ],
+  "crates/wasmtime/src/runtime/store.rs": [
+    {
+      "anchor": "pub struct StoreOpaque {\n",
+      "annotation": "#[cfg_attr(flux, flux::opaque)]\n"
+    },
+    {
+      "anchor": "pub struct StoreOpaque {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(memories: (int, int) -> vm::VMMemoryDefinition))]\n"
+    }
+  ],
+  "crates/wasmtime/src/runtime/vm/instance.rs": [
+    {
+      "anchor": "pub struct Instance {\n",
+      "annotation": "#[cfg_attr(flux, flux::opaque)]\n"
+    },
+    {
+      "anchor": "pub struct Instance {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(identity: int, memories: (int, int) -> VMMemoryDefinition))]\n"
+    },
+    {
+      "anchor": "    pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {\n",
+      "annotation": "    #[cfg_attr(flux, flux::trusted)]\n"
+    },
+    {
+      "anchor": "    pub fn memory(&self, index: DefinedMemoryIndex) -> VMMemoryDefinition {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&Instance[@i], DefinedMemoryIndex[@index]) -> VMMemoryDefinition[i.memories(i.identity, index)]))]\n"
+    }
+  ],
+  "crates/wasmtime/src/runtime/vm/provenance.rs": [
+    {
+      "anchor": "pub struct VmPtr<T> {\n",
+      "annotation": "#[cfg_attr(flux, flux::opaque)]\n"
+    },
+    {
+      "anchor": "pub struct VmPtr<T> {\n",
+      "annotation": "#[cfg_attr(flux, flux::refined_by(base: int, extent: int, valid: bool))]\n"
+    },
+    {
+      "anchor": "    pub fn as_ptr(&self) -> *mut T {\n",
+      "annotation": "    #[cfg_attr(flux, flux::trusted)]\n"
+    },
+    {
+      "anchor": "    pub fn as_ptr(&self) -> *mut T {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&VmPtr<T>[@p]) -> *mut[p.base, p.base, p.extent] T requires p.valid))]\n"
+    }
+  ],
+  "crates/wasmtime/src/runtime/vm/vmcontext.rs": [
+    {
+      "anchor": "impl VMMemoryDefinition {\n",
+      "annotation": "#[cfg_attr(flux, flux::specs {\n    #[refined_by(base: int, extent: int, valid: bool)]\n    #[invariant(valid => (base > 0 && extent >= 0 && extent <= isize::MAX && base + extent <= usize::MAX))]\n    struct VMMemoryDefinition {\n        base: VmPtr<u8>[base, extent, valid],\n        current_length: AtomicUsize,\n    }\n})]\n"
+    },
+    {
+      "anchor": "    pub fn current_length(&self) -> usize {\n",
+      "annotation": "    #[cfg_attr(flux, flux::trusted)]\n"
+    },
+    {
+      "anchor": "    pub fn current_length(&self) -> usize {\n",
+      "annotation": "    #[cfg_attr(flux, flux::sig(fn(&VMMemoryDefinition[@m]) -> usize[m.extent]))]\n"
+    }
+  ],
+  "crates/environ/src/types.rs": [
+    {
+      "anchor": "pub struct DefinedMemoryIndex(u32);\n",
+      "annotation": "#[cfg_attr(flux, flux::specs {\n    #[refined_by(index: int)]\n    struct DefinedMemoryIndex(u32[index]);\n})]\n"
     }
   ]
 }

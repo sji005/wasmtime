@@ -440,6 +440,8 @@ impl<T> DerefMut for StoreInner<T> {
 /// used internally in Wasmtime when dependence on the `T` of `Store<T>` isn't
 /// necessary, allowing code to be monomorphic and compiled into the `wasmtime`
 /// crate itself.
+#[cfg_attr(flux, flux::opaque)]
+#[cfg_attr(flux, flux::refined_by(memories: (int, int) -> vm::VMMemoryDefinition))]
 pub struct StoreOpaque {
     // This `StoreOpaque` structure has references to itself. These aren't
     // immediately evident, however, so we need to tell the compiler that it

@@ -88,6 +88,8 @@ use wasmtime_environ::VMSharedTypeIndex;
 /// necessary when sharing data structures with compiled code. Prefer to use
 /// `NonNull` or `SendSyncPtr` where possible.
 #[repr(transparent)]
+#[cfg_attr(flux, flux::opaque)]
+#[cfg_attr(flux, flux::refined_by(base: int, extent: int, valid: bool))]
 pub struct VmPtr<T> {
     ptr: NonZeroUsize,
     _marker: marker::PhantomData<SendSyncPtr<T>>,
@@ -114,6 +116,8 @@ impl<T> VmPtr<T> {
     }
 
     /// Similar to `as_send_sync`, but returns a `*mut T`.
+    #[cfg_attr(flux, flux::trusted)]
+    #[cfg_attr(flux, flux::sig(fn(&VmPtr<T>[@p]) -> *mut[p.base, p.base, p.extent] T requires p.valid))]
     pub fn as_ptr(&self) -> *mut T {
         self.as_non_null().as_ptr()
     }

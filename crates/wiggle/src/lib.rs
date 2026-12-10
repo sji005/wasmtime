@@ -50,7 +50,7 @@ pub enum GuestMemory<'a> {
     /// written are considered modified (see
     /// `wasmtime::Memory::data_ranges_and_store_data_mut`).
     #[cfg(feature = "wasmtime")]
-    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges) -> GuestMemory[0, 2]))]
+    #[cfg_attr(flux, flux::variant((wasmtime::MemoryRanges[@m]) -> GuestMemory[m.definition.extent, 2]))]
     Ranges(wasmtime::MemoryRanges<'a>),
 }
 
@@ -340,7 +340,7 @@ impl<'a> GuestMemory<'a> {
         Ok(mid)
     }
 
-    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, len: u32) -> Result<Range<usize>{r: r.start == offset && r.start <= r.end && r.end - r.start <= u32::MAX && (m.kind != 2 => r.end <= m.slice_len) && (<T as GuestType>::guest_size_matches_layout() => r.end - r.start == len * T::size_of())}, GuestError>))]
+    #[cfg_attr(flux, flux::sig(fn(&GuestMemory[@m], offset: u32, len: u32) -> Result<Range<usize>{r: r.start == offset && r.start <= r.end && r.end - r.start <= u32::MAX && r.end <= m.slice_len && (<T as GuestType>::guest_size_matches_layout() => r.end - r.start == len * T::size_of())}, GuestError>))]
     fn validate_range<T>(&self, offset: u32, len: u32) -> Result<Range<usize>, GuestError>
     where
         T: GuestTypeTransparent,

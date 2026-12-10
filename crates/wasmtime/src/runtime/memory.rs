@@ -213,11 +213,14 @@ impl core::error::Error for MemoryAccessError {}
 /// be provided.
 #[derive(Copy, Clone, Debug)]
 #[repr(C)] // here for the C API
+#[cfg_attr(flux, flux::refined_by(instance: int, index: int))]
 pub struct Memory {
     /// The internal store instance that this memory belongs to.
+    #[cfg_attr(flux, flux::field(StoreInstanceId[instance]))]
     instance: StoreInstanceId,
     /// The index of the memory, within `instance` above, that this memory
     /// refers to.
+    #[cfg_attr(flux, flux::field(DefinedMemoryIndex[index]))]
     index: DefinedMemoryIndex,
 }
 
@@ -617,6 +620,7 @@ impl Memory {
         self.internal_data_size(store.as_context().0)
     }
 
+    #[cfg_attr(flux, flux::sig(fn(&Memory[@m], &StoreOpaque[@memories]) -> usize[memories(m.instance, m.index).extent]))]
     pub(crate) fn internal_data_size(&self, store: &StoreOpaque) -> usize {
         store[self.instance].memory(self.index).current_length()
     }
@@ -1726,13 +1730,18 @@ mod tests {
 /// [`MemoryRanges::data`]) and modified with
 /// [`MemoryRanges::data_range_mut`], which considers only the range it
 /// returns modified.
+#[cfg_attr(flux, flux::refined_by(instance: int, index: int, definition: vm::VMMemoryDefinition))]
+#[cfg_attr(flux, flux::invariant(definition.valid))]
 pub struct MemoryRanges<'a> {
+    #[cfg_attr(flux, flux::field(Memory[instance, index]))]
     memory: Memory,
+    #[cfg_attr(flux, flux::field(&'a mut StoreOpaque{memories: memories(instance, index) == definition}))]
     store: &'a mut StoreOpaque,
 }
 
 impl<'a> MemoryRanges<'a> {
     /// The length of the memory, in bytes.
+    #[cfg_attr(flux, flux::sig(fn(&MemoryRanges[@m]) -> usize[m.definition.extent]))]
     pub fn len(&self) -> usize {
         self.memory.internal_data_size(self.store)
     }
@@ -1760,6 +1769,7 @@ impl<'a> MemoryRanges<'a> {
 
     /// `range` of the memory, for modification, or an error if it is out of
     /// bounds. Only this range is considered modified.
+    #[cfg_attr(flux, flux::sig(fn(&mut MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.definition.extent]))]
     pub fn data_range_mut(&mut self, range: Range<usize>) -> Result<&mut [u8], MemoryAccessError> {
         MemoryRanges {
             memory: self.memory,
@@ -1768,7 +1778,7 @@ impl<'a> MemoryRanges<'a> {
         .into_range_mut(range)
     }
 
-    #[cfg_attr(flux, flux::sig(fn(MemoryRanges, Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>))]
+    #[cfg_attr(flux, flux::sig(fn(MemoryRanges[@m], Range<usize>[@r]) -> Result<&mut [u8][r.end - r.start], MemoryAccessError>[r.start <= r.end && r.end <= m.definition.extent]))]
     fn into_range_mut(self, range: Range<usize>) -> Result<&'a mut [u8], MemoryAccessError> {
         let len = self.len();
         if range.start > range.end || range.end > len {

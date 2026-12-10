@@ -30,6 +30,7 @@
     "crates/wasmtime/src/runtime/store/data.rs": "52fbf3e54cbf9c2af1da0741465ad30e0ed5d888e9c80f0b5c93533be106e41b",
     "crates/wasmtime/src/runtime/vm/instance.rs": "8ffb8b577bb5db1a32e869c167bfcbd695f7dcf865f3ce141c6c1ce7aab6956e",
     "crates/wasmtime/src/runtime/vm/provenance.rs": "bc9330fa74fb9eadfdb698380751eacbb9fdf475dedd863e04c49dcfd18ff7da",
-    "crates/environ/src/vmtypes.rs": "a7186f11e40b3f8f8a79ecddf95daf14297b886a7c486b5a2aff50b9aca9ba7b"
+    "crates/environ/src/vmtypes.rs": "a7186f11e40b3f8f8a79ecddf95daf14297b886a7c486b5a2aff50b9aca9ba7b",
+    "crates/environ/src/types.rs": "d3adc70ef5c8a25c8d297d65e35524a29239fc7e8c99c3b33bde8207890099b0"
   }
 }

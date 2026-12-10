@@ -1623,6 +1623,10 @@ entity_impl_with_try_clone!(DefinedTableIndex);
 
 /// Index type of a defined memory inside the WebAssembly module.
 #[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Serialize, Deserialize)]
+#[cfg_attr(flux, flux::specs {
+    #[refined_by(index: int)]
+    struct DefinedMemoryIndex(u32[index]);
+})]
 pub struct DefinedMemoryIndex(u32);
 entity_impl_with_try_clone!(DefinedMemoryIndex);
 

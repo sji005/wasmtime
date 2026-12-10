@@ -244,6 +244,8 @@ fn store_id_mismatch() {
 /// the `vm::Instance` that is associated with this id.
 #[repr(C)] // used by reference in the C API
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(flux, flux::opaque)]
+#[cfg_attr(flux, flux::refined_by(identity: int))]
 pub struct StoreInstanceId {
     store_id: StoreId,
     instance: InstanceId,
@@ -311,6 +313,8 @@ impl Index<StoreInstanceId> for StoreOpaque {
     type Output = vm::Instance;
 
     #[inline]
+    #[cfg_attr(flux, flux::trusted)]
+    #[cfg_attr(flux, flux::sig(fn(&StoreOpaque[@memories], StoreInstanceId[@identity]) -> &vm::Instance[identity, memories]))]
     fn index(&self, id: StoreInstanceId) -> &Self::Output {
         id.get(self)
     }
