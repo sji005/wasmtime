@@ -19,6 +19,15 @@ pub fn copy_cells(src: &[UnsafeCell<u8>], dst: &mut [u8]) {
     unsafe { std::ptr::copy(src.as_ptr().cast(), dst.as_mut_ptr(), src.len()) };
 }
 """
+GENERIC_CELLS = """\
+#![allow(dead_code)]
+#[cfg(flux)] extern crate flux_core;
+use std::cell::UnsafeCell;
+#[cfg_attr(flux, flux::sig(fn(src: &[UnsafeCell<T>][@n], dst: &mut [T][n])))]
+pub fn copy_cells<T: Copy>(src: &[UnsafeCell<T>], dst: &mut [T]) {
+    unsafe { std::ptr::copy(src.as_ptr().cast(), dst.as_mut_ptr(), src.len()) };
+}
+"""
 VECTOR = """\
 #![allow(dead_code)]
 #[cfg(flux)] extern crate flux_core;
@@ -50,8 +59,8 @@ def main():
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
         "checker": "unmodified pinned Flux", "flags": FLAGS,
-        "limitations": "Byte-specialized standalone examples; guest validation, VM identity, "
-                       "generic types, data initialization and actual copy effects remain open.",
+        "limitations": "Standalone examples only; guest validation, VM identity, "
+                       "data initialization and actual copy effects remain open.",
         "status": "running", "cases": [],
     }
 
@@ -87,6 +96,8 @@ def main():
     try:
         for name, source, before, after in (
             ("cells", CELLS, "dst.as_mut_ptr(), src.len()", "dst.as_mut_ptr(), usize::MAX"),
+            ("generic-cells", GENERIC_CELLS,
+             "dst.as_mut_ptr(), src.len()", "dst.as_mut_ptr(), usize::MAX"),
             ("vector", VECTOR, "Vec::with_capacity(src.len())", "Vec::with_capacity(0)"),
         ):
             if source.count(before) != 1:

@@ -69,6 +69,9 @@ Four integration tests passed. The environment job failed at the existing
 original-copy checker crash, before the later M1 frontier step. These results
 do not prove VM identity, generic layout, initialization or M2. Full
 digest-verified [evidence](evidence/run-48617820582/) is retained.
+The next standalone case tests the same slice-to-slice source shape with a
+generic `T: Copy`, keeping both borrowed slices at the same element length.
+It adds no trusted contract and cannot establish the guest or Vec boundaries.
 
 ## Guest range validator diagnostic
 
