@@ -89,6 +89,10 @@ jobs:
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
           python3 verification/fd-write/check_immutable_slice_specs.py
+      - name: Check diagnostic nonnull primitive specifications
+        run: |
+          unset FLUX_DRIVER FLUX_COMPAT_RECEIPT
+          python3 verification/fd-write/check_nonnull_primitive_specs.py
       - name: Check inherited specialized metadata arithmetic
         run: |
           unset FLUX_DRIVER FLUX_COMPAT_RECEIPT

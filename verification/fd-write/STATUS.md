@@ -18,6 +18,10 @@ pointer capacity, live provenance, lifetime or VM identity. Both would need
 explicit approval and controls before use; they would not solve the remaining
 base/capacity/extent or generic-pointer obligations.
 
+The user approved testing these two contracts. The new runner gate first
+compiles them and checks standalone positive and wrong-result controls. It
+does not yet load them into the original-text pointer or accessor diagnostics.
+
 ## VM pointer chain remains open
 
 [Run 48532740892](https://github.com/sji005/wasmtime/actions/runs/48532740892)

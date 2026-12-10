@@ -31,6 +31,13 @@ these remain explicit Rust/VM obligations. It is not a proof of the production
 accessor. No pointer bridge, checker patch or verification restriction
 relaxation is introduced.
 
+The user also approved testing two diagnostic-only primitive contracts in
+[nonnull_primitive_specs.rs](nonnull_primitive_specs.rs): a valid
+`NonZeroUsize::get` returns a positive value, and
+`with_exposed_provenance_mut` preserves its numeric address. These contracts
+make no allocation, capacity, provenance, lifetime or identity claim. Their
+control gate must pass before either is loaded into original-text diagnostics.
+
 Shared-memory effects/concurrency, Windows, 32-bit arithmetic, fd_pwrite,
 general Memory APIs, compiler correctness, contents, rights and filesystem
 confinement are excluded. This is a scoped memory-isolation investigation.
