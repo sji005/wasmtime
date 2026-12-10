@@ -1,0 +1,55 @@
+{
+  "run_url": "https://github.com/sji005/wasmtime/actions/runs/48625493603",
+  "source_revision": "4add231f26e58552cf6056caf2d9c9b049a80daf",
+  "environment": "failure: empty-control annotation could not bind width when width: usize[0] was used",
+  "integration": "success: four tests / 33 scenarios",
+  "analysis": "No-wrap implication checked with inherited pointer invariants, false strict bound rejected. All preceding missing-premise and wrong-byte-unit controls rejected. Empty annotation corrected to width: usize plus width == 0 requirement; spec unchanged.",
+  "spec_source_sha256": "82e665dca683d6b027b670ef21fb773341fa609d54488b63e7b7554ea16ce3a0",
+  "limitations": "Acceptance incomplete: remaining empty/ZST and borrowed cases skipped; M1 open.",
+  "artifacts": [
+    {
+      "id": 16445177551,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ0NTE3NzU1MQ==",
+      "name": "fd-write-environment",
+      "size_in_bytes": 281736,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16445177551",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16445177551/zip",
+      "expired": false,
+      "digest": "sha256:9986913cc00816b09b3310c667db49c5668157dd444916894590155948ced768",
+      "created_at": "2026-12-10T19:14:08Z",
+      "updated_at": "2026-12-10T19:14:08Z",
+      "expires_at": "2027-03-10T19:13:10Z",
+      "workflow_run": {
+        "id": 48625493603,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "4add231f26e58552cf6056caf2d9c9b049a80daf"
+      },
+      "archive": "environment.zip",
+      "digest_verified": true
+    },
+    {
+      "id": 16443303847,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ0MzMwMzg0Nw==",
+      "name": "fd-write-integration",
+      "size_in_bytes": 614823,
+      "url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16443303847",
+      "archive_download_url": "https://api.github.com/repos/sji005/wasmtime/actions/artifacts/16443303847/zip",
+      "expired": false,
+      "digest": "sha256:6da4351fca39eb1586f6be314b6f5248aef331965b62c1261d865a811725ceee",
+      "created_at": "2026-12-10T19:17:25Z",
+      "updated_at": "2026-12-10T19:17:25Z",
+      "expires_at": "2027-03-10T19:13:10Z",
+      "workflow_run": {
+        "id": 48625493603,
+        "repository_id": 1460695501,
+        "head_repository_id": 1460695501,
+        "head_branch": "flux/fd-write-memory-isolation",
+        "head_sha": "4add231f26e58552cf6056caf2d9c9b049a80daf"
+      },
+      "archive": "integration.zip",
+      "digest_verified": true
+    }
+  ]
+}

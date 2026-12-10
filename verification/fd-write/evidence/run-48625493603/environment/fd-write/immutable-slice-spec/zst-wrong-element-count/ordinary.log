@@ -1,0 +1,10 @@
+warning: unused variable: `width`
+  --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-wrong-element-count/probe.rs:10:45
+   |
+10 | pub unsafe fn rebuild<'a>(start: *const (), width: usize) -> &'a [()] {
+   |                                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

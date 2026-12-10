@@ -34,7 +34,7 @@ def main():
         "checked_production_bodies": [],
         "new_trusted_specifications": [{
             "primitive": "core::slice::from_raw_parts",
-            "scope": "isolated acceptance controls only; see immutable-slice-spec/result.json",
+            "scope": "isolated acceptance controls and acceptance-gated original data() snapshot; see per-probe reports",
             "source_sha256": hashlib.sha256((HERE / "immutable_slice_specs.rs").read_bytes()).hexdigest(),
             "review": "verification/fd-write/IMMUTABLE_SLICE_CONTRACT_REVIEW.md",
         }],

@@ -14,9 +14,10 @@ open. See [STATUS.md](STATUS.md) and [M1_EXTENT.md](M1_EXTENT.md). A narrow
 immutable primitive proposal is documented in
 [IMMUTABLE_SLICE_CONTRACT_REVIEW.md](IMMUTABLE_SLICE_CONTRACT_REVIEW.md)
 and is now user-authorized and implemented in isolated acceptance probes.
-Initial bounded controls passed; a redundant nonwrapping control was corrected
-after inspecting the pinned pointer invariants. Remaining controls are pending
-the retry. Other M1 checks still load inherited specifications only.
+All 22 isolated controls passed in run 48626134548, including exact borrowed
+reconstruction and its wrong-length rejection. The follow-up original data()
+snapshot requires that accepted report and matching spec hashes. The separate
+VM equality, generic pointer and generated-access obligations remain open.
 
 The [immutable-only continuation](https://github.com/sji005/wasmtime/actions/runs/48513013948)
 successfully isolated len/data using stock file globs and exact-text runner

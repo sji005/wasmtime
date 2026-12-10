@@ -1,0 +1,5 @@
+{
+  "working_directory": "/home/runner/work/wasmtime/wasmtime",
+  "source": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/m1-frontier/vm-lookup/wasmtime/src/lib.rs",
+  "output_paths_from_cargo": true
+}

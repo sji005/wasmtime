@@ -1,0 +1,1274 @@
+{
+  "claim": "Immutable standard-library constructor contract controls only; M1 remains open",
+  "source_revision": "22458fc31b76a6914260094eccc16cff9fcd34e0",
+  "spec_source_sha256": "82e665dca683d6b027b670ef21fb773341fa609d54488b63e7b7554ea16ce3a0",
+  "checker": "unmodified pinned Flux",
+  "flags": [
+    "-Fcheck-overflow=strict",
+    "-Fallow-raw-deref=none",
+    "-Fstd-extern-specs=on",
+    "-Ffixpoint-timeout=30"
+  ],
+  "new_trusted_specifications": [
+    "core::slice::from_raw_parts"
+  ],
+  "unencoded_obligations": [
+    "single allocation/provenance",
+    "initialized valid T values",
+    "liveness and output lifetime",
+    "shared access and mutation permissions"
+  ],
+  "production_bodies_checked": [],
+  "cases": [
+    {
+      "name": "no-spec-exact-borrow",
+      "source_sha256": "0e9fec417b720929877c6e62f8e43d146be55d7a6fd8caf43d614c6484eb3169",
+      "expected": "postcondition",
+      "new_spec_loaded": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/no-spec-exact-borrow",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/no-spec-exact-borrow/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/no-spec-exact-borrow",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/no-spec-exact-borrow/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/no-spec-exact-borrow/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-postcondition"
+    },
+    {
+      "name": "bounded-bytes",
+      "source_sha256": "3b83db81da5fe6aea205f6e4663752b7d24aa1af19df07288513d710ffff9815",
+      "expected": "positive",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-bytes",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-bytes/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-bytes",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-bytes/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-bytes/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "bounded-two-byte-elements",
+      "source_sha256": "c4eae3b72f9a6dca16edcefb0463f02b7ed667a3dd2f253cbcde364e04b0dace",
+      "expected": "positive",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-two-byte-elements",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-two-byte-elements/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-two-byte-elements",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-two-byte-elements/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-two-byte-elements/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "bounded-zero-sized-elements",
+      "source_sha256": "49ca93f30e2b4041dd936de964a22e1b5004fa1485431d3b97e88a70c78b0f3c",
+      "expected": "positive",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-zero-sized-elements",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-zero-sized-elements/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-zero-sized-elements",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-zero-sized-elements/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-zero-sized-elements/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "bounded-generic-elements",
+      "source_sha256": "23f7dd565d2fa625f28ae0fa06d1f63469fd0a7fa678ae994ab3ac136b35d1d5",
+      "expected": "positive",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-generic-elements",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-generic-elements/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-generic-elements",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-generic-elements/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-generic-elements/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "4"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "bounded-wrong-length",
+      "source_sha256": "6b505bf686dfdde73899869c21f54fff30c2dd3f5d9c28875dd2c18f161a79ba",
+      "expected": "postcondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-wrong-length",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-wrong-length/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-wrong-length",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-wrong-length/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/bounded-wrong-length/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-postcondition"
+    },
+    {
+      "name": "zst-wrong-element-count",
+      "source_sha256": "e637723a3820b7de321e103aca8bc2fd2041c3ebe0257e800956eacc2b0b517b",
+      "expected": "postcondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-wrong-element-count",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-wrong-element-count/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-wrong-element-count",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-wrong-element-count/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-wrong-element-count/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-postcondition"
+    },
+    {
+      "name": "pointer-capacity-implies-no-wrap",
+      "source_sha256": "bbae5eb80a85f676da3d1d6932085ad89fb9255c4d7855b130a468474e714e1d",
+      "expected": "positive",
+      "new_spec_loaded": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-implies-no-wrap",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-implies-no-wrap/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-implies-no-wrap",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-implies-no-wrap/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-implies-no-wrap/flux-log"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "pointer-capacity-false-strict-bound",
+      "source_sha256": "9d4a2f19a59c9c5a2a36b1ad7fa39b901765c1df7ce3a66ff362e0b16fa4db76",
+      "expected": "postcondition",
+      "new_spec_loaded": false,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-false-strict-bound",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-false-strict-bound/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-false-strict-bound",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-false-strict-bound/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/pointer-capacity-false-strict-bound/flux-log"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-postcondition"
+    },
+    {
+      "name": "redundant-explicit-nonwrapping",
+      "source_sha256": "b0cc1f19b0a2e5e94bc9b08367e9e0978dbcdf7f85f43ec643d6f2176ce5a00f",
+      "expected": "positive",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/redundant-explicit-nonwrapping",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/redundant-explicit-nonwrapping/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/redundant-explicit-nonwrapping",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/redundant-explicit-nonwrapping/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/redundant-explicit-nonwrapping/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "missing-capacity",
+      "source_sha256": "1120e4243fe3cf84bda23ce53ff73adae37c4c7700d9cd7f23d384d1b0b38492",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-capacity/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-capacity/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-capacity/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "missing-alignment",
+      "source_sha256": "aed877ae6a894e5aed8f85a7afd3d3674ecfded99d3656ab49ab000e2013fc74",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-alignment",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-alignment/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-alignment",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-alignment/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-alignment/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "missing-non-null",
+      "source_sha256": "f836656c1d34cfe6ea16b2e87694fd8383d1a1af83af394c8d1c1353103e10b0",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-non-null",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-non-null/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-non-null",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-non-null/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-non-null/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "missing-isize-limit",
+      "source_sha256": "a55955b19b6cec17c64b5a93c867b4427ae791e09521f2b1c5afbb61d6f16d81",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-isize-limit",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-isize-limit/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-isize-limit",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-isize-limit/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-isize-limit/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "missing-allocation-lower-bound",
+      "source_sha256": "4e87aa65a9475b4ea83d26d97780592318fe095f3b45f846b7fb2119469b9e4b",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-allocation-lower-bound",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-allocation-lower-bound/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-allocation-lower-bound",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-allocation-lower-bound/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/missing-allocation-lower-bound/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "elements-compared-to-byte-capacity",
+      "source_sha256": "fbbfaacee98d8c7f75910d140698c87178c8506f89326b9c469e3d2aef6cbc2f",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/elements-compared-to-byte-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/elements-compared-to-byte-capacity/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/elements-compared-to-byte-capacity",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/elements-compared-to-byte-capacity/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/elements-compared-to-byte-capacity/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "empty-aligned",
+      "source_sha256": "2419627c353095894ad7a8e921ffd5e23cee23defa15fe1cfc2496216959ade1",
+      "expected": "positive",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "empty-missing-non-null",
+      "source_sha256": "954be1ca8576fecb8aaa99c58b3f25ac2c665919970cfa81a7d4908ad5779d6d",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-non-null",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-non-null/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-non-null",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-non-null/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-non-null/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "empty-missing-alignment",
+      "source_sha256": "f1790162d9afbb8f123b3607c4aa2dd1762660d44de7de703cf973010ceed36c",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-alignment",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-alignment/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-alignment",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-alignment/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-missing-alignment/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "zst-missing-non-null",
+      "source_sha256": "37374427f483c9d61b0ad7c0ea0ffef82a099e410702233518184fbb4d9ac8c7",
+      "expected": "precondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-missing-non-null",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-missing-non-null/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-missing-non-null",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-missing-non-null/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/zst-missing-non-null/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-precondition"
+    },
+    {
+      "name": "borrowed-reconstruction",
+      "source_sha256": "0e9fec417b720929877c6e62f8e43d146be55d7a6fd8caf43d614c6484eb3169",
+      "expected": "positive",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-reconstruction",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-reconstruction/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-reconstruction",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-reconstruction/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-reconstruction/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "summaries": [
+        [
+          "1",
+          "0",
+          "0",
+          "7"
+        ]
+      ],
+      "status": "positive-checked"
+    },
+    {
+      "name": "borrowed-wrong-length",
+      "source_sha256": "46e86038a11ac3c8aa780e37fbd00dc77fd4f3a252a95501e7e0f0147a25efc3",
+      "expected": "postcondition",
+      "new_spec_loaded": true,
+      "runs": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "rustc",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-wrong-length",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-wrong-length/probe.rs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "mode": "flux",
+          "command": [
+            "flux",
+            "--edition=2024",
+            "--crate-type=lib",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--color=never",
+            "--out-dir",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-wrong-length",
+            "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-wrong-length/probe.rs",
+            "--cfg",
+            "flux",
+            "-Fcheck-overflow=strict",
+            "-Fallow-raw-deref=none",
+            "-Fstd-extern-specs=on",
+            "-Ffixpoint-timeout=30",
+            "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/borrowed-wrong-length/flux-log",
+            "-Zunstable-options",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+            "--extern",
+            "force:fd_write_immutable_primitive=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+            "-L",
+            "dependency=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive"
+          ],
+          "exit_code": 1
+        }
+      ],
+      "status": "rejected-postcondition"
+    }
+  ],
+  "status": "isolated-constructor-controls-passed",
+  "spec_compilation": {
+    "command": [
+      "flux",
+      "--crate-name",
+      "fd_write_immutable_primitive",
+      "--edition=2024",
+      "--crate-type=lib",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "--color=never",
+      "--emit=metadata,link",
+      "--out-dir",
+      "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive",
+      "--cfg",
+      "flux",
+      "-Ffull-compilation=on",
+      "-Fcheck-overflow=strict",
+      "-Fallow-raw-deref=none",
+      "-Fstd-extern-specs=on",
+      "-Ffixpoint-timeout=30",
+      "-Flog-dir=/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/flux-log",
+      "/home/runner/work/wasmtime/wasmtime/verification/fd-write/immutable_slice_specs.rs"
+    ],
+    "exit_code": 0
+  },
+  "spec_artifacts": {
+    "rlib": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+      "sha256": "79b0f430a9508ecdcf627c9abee5de306fc1484293a29a253d28ab2c2a840ec2"
+    },
+    "rmeta": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+      "sha256": "841a74ec0ba61c222efdf729974658263b11361ebd0d988344e040c61746c005"
+    },
+    "fluxmeta": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.fluxmeta",
+      "sha256": "84e0f0ca50b3fb09a629d894c8cff3bdf5a239c02f2a41be4d81b73887b6c608"
+    }
+  },
+  "composition": "not attempted in this acceptance run; VM extent remains separate"
+}

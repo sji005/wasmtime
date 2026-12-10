@@ -81,6 +81,15 @@ retry checks that implication and rejects a false strict upper bound before
 attempting borrowed reconstruction. No as_ptr extension is needed for this
 fact. All later existing checks still load inherited specs only.
 
+After complete constructor acceptance, `m1_constructor_callers.py` may load
+the hash-matched accepted spec only into the selected Wasmtime invocation.
+It checks byte-identical original `MemoryRanges::data` text relocated with
+the existing `prepare` machinery, using normalized file selection and the
+same strict flags. Ordinary compilation runs first. Record original caller
+precondition failures at the constructor without assuming VM extent, base
+capacity, initialization or permissions. No mutations run after a failed
+positive. The full M1 and original source arrangement remain open.
+
 Upload the complete `artifacts/fd-write` tree plus shared installer and
 metadata arithmetic output under `artifacts/fd-read`. Each run must identify its Git SHA,
 target, actual features, Rust/Flux/solver versions, driver hash, inputs and

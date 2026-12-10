@@ -34,12 +34,12 @@ The inherited mutable proposal remains unimplemented.
 
 ## Continuation checkpoint: December 10, 2026
 
-Current continuation: implement the reviewed immutable `from_raw_parts`
-primitive only in an isolated acceptance harness. Repeat unchanged M0, check
-exact output length and generic byte units, reject missing numeric premises,
-and cover empty/ZST cases. Attempt borrowed reconstruction without changing
-as_ptr; report any remaining nonwrapping premise openly. Do not load the new
-contract in production/snapshot checks before acceptance. This does not close
+Current continuation: the reviewed immutable `from_raw_parts` primitive passed
+all 22 isolated acceptance controls in run 48626134548. Exact borrowed length
+and its wrong-length rejection passed without changing as_ptr; stock pointer
+invariants supply the nonwrapping implication. The next exact original data()
+snapshot may load the accepted primitive only after validating the complete
+report and source/artifact hashes on that runner. This does not close
 the independent VM forwarding or generated-access obligations. The older
 checkpoint paragraphs below are retained as history; STATUS.md is authoritative.
 

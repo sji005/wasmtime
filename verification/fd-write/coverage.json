@@ -26,7 +26,7 @@
       "trust": "T-LINMEM,T-RUST",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48520900450: borrow-based raw reconstruction exact length and separate matching VM lookup comparison each fail a normal postcondition after ordinary Rust passes; both extent frontiers remain open"
+      "latest_evidence": "Run 48626134548: accepted immutable primitive passes all 22 isolated controls, including exact borrowed length and wrong-length rejection. Separate original VM equality remains open under inherited specs. Acceptance-gated original data() caller diagnostic prepared; no full W02 proof."
     },
     {
       "id": "W03",
@@ -66,7 +66,7 @@
       "trust": "T-CORE",
       "configuration": "unshared Linux x86-64 P1/P2",
       "status": "open",
-      "latest_evidence": "Run 48525222008: original-text consume_fuel guard snapshot checked 1 body/2 constraints; missing guard compiled and Flux rejected the subtraction (overflow label caused a reporting-gate failure). Full fuel/iterator composition remains open; 33 binding scenarios pass."
+      "latest_evidence": "Run 48626134548: original-text consume_fuel guard snapshot and corrected negative gate both pass: 1 checked body/2 constraints, ordinary missing-guard compilation then genuine Flux subtraction rejection. Full fuel/iterator composition remains open; 33 binding scenarios pass."
     },
     {
       "id": "W06",

@@ -3,10 +3,11 @@
 Status: user authorized implementation with "go" after the concrete proposal
 and M1 options discussion. The narrow external specification is now staged in
 `immutable_slice_specs.rs`, with runner-only acceptance controls in
-`check_immutable_slice_specs.py`. Run 48623821936 passed the initial bounded
-controls; a redundant negative expectation stopped acceptance and is corrected
-for a retry (see STATUS.md). It is loaded only for
-these isolated controls, not exported to production/snapshot checks.
+`check_immutable_slice_specs.py`. Run 48626134548 passed all 22 acceptance
+controls, including exact borrowed reconstruction and its wrong-length rejection
+(see STATUS.md). It is not exported globally. The subsequent
+`m1_constructor_callers.py` may load the hash-matched accepted contract only
+into its selected original-text Wasmtime snapshot invocation.
 This is separate from the still-open selected-memory extent forwarding proof.
 
 ## Evidence and source
@@ -66,8 +67,8 @@ confirmed it in pinned Flux `crates/flux-middle/src/rty/mod.rs:3155`, Git blob
 `9fd0bb3d7f8e3895adfb7816247ccc5338f8aa33`, alongside its positive/negative
 raw-pointer invariant tests. Thus byte capacity implies nonwrapping; as_ptr
 does not need a new trusted extension for this fact. The constructor keeps
-its explicit nonwrapping premise. The next runner checks this implication
-without the new spec and rejects a strictly stronger false bound. Do not
+its explicit nonwrapping premise. Run 48626134548 checked this implication
+without the new spec and rejected a strictly stronger false bound. Do not
 weaken the constructor or silently strengthen any other primitive.
 
 ## Acceptance before composition

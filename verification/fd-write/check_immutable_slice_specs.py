@@ -5,6 +5,7 @@ Never execute generated probes. No production accessor, VM getter or local
 helper is trusted. Keep this spec out of other checks until acceptance is met.
 """
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -112,7 +113,7 @@ def main():
             paths = list(spec_dir.glob("*." + extension))
             if len(paths) != 1:
                 raise RuntimeError("Expected one primitive artifact for " + extension)
-            artifacts[extension] = {"path": str(paths[0]), "sha256": sha(paths[0].read_bytes())}
+            artifacts[extension] = {"path": str(paths[0]), "sha256": hashlib.sha256(paths[0].read_bytes()).hexdigest()}
         report["spec_artifacts"] = artifacts
         save(spec_dir / "extern-specs.json", {
             "crate": "fd_write_immutable_primitive", "source_sha256": report["spec_source_sha256"],

@@ -1,5 +1,34 @@
 # fd_write execution checkpoint
 
+## Immutable constructor acceptance complete; original caller diagnostic prepared
+
+[Run 48626134548](https://github.com/sji005/wasmtime/actions/runs/48626134548),
+source `22458fc31b76a6914260094eccc16cff9fcd34e0`, passed all 22 isolated
+constructor controls: eight positive cases each checked one body with zero
+trusted/ignored, and fourteen Rust-compilable expected refinement rejections.
+Exact borrowed reconstruction passed with seven constraints; its zero-length
+return was rejected. Generic T, u16 byte capacity, empty and ZST coverage all
+passed. The reviewed specification is unchanged across the three attempts,
+SHA-256 `82e665dca683d6b027b670ef21fb773341fa609d54488b63e7b7554ea16ce3a0`.
+
+Unchanged M0 and inherited metadata controls passed. The original-text fuel
+guard and missing-guard control both passed their harness gates (one checked,
+5184 excluded/trusted, zero ignored, two constraints for the positive). The
+environment job still failed at the historical M1 frontier: that probe keeps
+inherited specs only, so its exact constructor and independent VM equality
+remain open. This does not contradict the separately loaded primitive result.
+Integration passed all four tests / 33 scenarios, with empty rustfmt output.
+Full digest-verified archives and selected logs are retained under
+`evidence/run-48626134548/`; the preceding annotation failure is preserved
+under `evidence/run-48625493603/`.
+
+The next `m1_constructor_callers.py` experiment requires the complete accepted
+report and matching source/binary hashes before loading the new primitive into
+only the selected Wasmtime Flux invocation. It checks exact original data()
+text in the full-crate file-relocated snapshot, with no new VM or local-helper
+contract. Constructor caller premises remain proof targets. No local compile,
+solver or test has run; M1 remains open.
+
 ## No-wrap implication checked; empty-control annotation corrected
 
 [Run 48625493603](https://github.com/sji005/wasmtime/actions/runs/48625493603),

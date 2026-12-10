@@ -1,0 +1,22 @@
+{
+  "crate": "fd_write_immutable_primitive",
+  "source_sha256": "82e665dca683d6b027b670ef21fb773341fa609d54488b63e7b7554ea16ce3a0",
+  "artifacts": {
+    "rlib": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rlib",
+      "sha256": "79b0f430a9508ecdcf627c9abee5de306fc1484293a29a253d28ab2c2a840ec2"
+    },
+    "rmeta": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.rmeta",
+      "sha256": "841a74ec0ba61c222efdf729974658263b11361ebd0d988344e040c61746c005"
+    },
+    "fluxmeta": {
+      "path": "/home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/primitive/libfd_write_immutable_primitive.fluxmeta",
+      "sha256": "84e0f0ca50b3fb09a629d894c8cff3bdf5a239c02f2a41be4d81b73887b6c608"
+    }
+  },
+  "trusted": [
+    "core::slice::from_raw_parts"
+  ],
+  "scope": "isolated acceptance probes only; not exported through GITHUB_ENV"
+}

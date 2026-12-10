@@ -1,0 +1,25 @@
+error[E0999]: invalid use of refinement parameter
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned/probe.rs:9:82
+  |
+9 | ...&& p.size >= 0 && p.addr % 2 == 0 && width * 2 <= p.size && width * 2 <= isize::MAX && p.addr + width * 2 <= usize::MAX))]
+  |                                         ^^^^^ parameter `width` refers to a type with no indices
+
+error[E0999]: invalid use of refinement parameter
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned/probe.rs:9:105
+  |
+9 | ...r % 2 == 0 && width * 2 <= p.size && width * 2 <= isize::MAX && p.addr + width * 2 <= usize::MAX))]
+  |                                         ^^^^^ parameter `width` refers to a type with no indices
+
+error[E0999]: invalid use of refinement parameter
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned/probe.rs:9:141
+  |
+9 | ... width * 2 <= isize::MAX && p.addr + width * 2 <= usize::MAX))]
+  |                                         ^^^^^ parameter `width` refers to a type with no indices
+
+error[E0999]: invalid use of refinement parameter
+ --> /home/runner/work/wasmtime/wasmtime/artifacts/fd-write/immutable-slice-spec/empty-aligned/probe.rs:8:81
+  |
+8 | #[cfg_attr(flux, flux::sig(fn(start: *const[@p] u16, width: usize[0]) -> &[u16][width]
+  |                                                                                 ^^^^^ parameter `width` refers to a type with no indices
+
+Error: process exited unsuccessfully: exit status: 1
